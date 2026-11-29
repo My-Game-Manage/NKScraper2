@@ -976,8 +976,58 @@ class RacePredictor:
         race_name = race_info.get("race_name", "")
         target_date = race_info.get("target_date", "")
 
+        # 追加項目の取得（グレード、条件、距離、芝ダ障害、コース、天候、馬場状態）
+        race_grade = race_info.get("race_grade", "")
+        race_class = race_info.get("race_class", "")
+        race_type = race_info.get("race_type", "")         # 例: ダート / 芝 / 障害
+        race_distance = race_info.get("race_distance", "") # 例: 1600m
+        race_course = race_info.get("race_course", "")     # 例: 左 Cコース
+        weather = race_info.get("weather", "晴")
+        condition = race_info.get("condition", "良")
+
+        # レース条件の文字列構築
+        cond_parts = [p for p in [race_class, race_grade] if p]
+        cond_str = " / ".join(cond_parts) if cond_parts else "一般"
+
+        # コース詳細表示の組み立て
+        course_str = f"{race_type}{race_distance}".strip()
+        if race_course:
+            course_str += f" ({race_course})"
+        if not course_str:
+            course_str = "情報なし"
+
+        # 会場・コース毎のバイアス概要テキスト判定
+        bias_notes = []
+        if "ダート" in race_type or "ダ" in race_type:
+            bias_notes.append("ダート戦：砂被りを回避できる外枠（5〜8枠）および大型馬の押し切りが優勢。内枠は包まれるリスクに注意。")
+            if track == "東京":
+                bias_notes.append("東京ダート特性：ワンターン芝スタート＋長い直線。スピードに乗れる外枠先行・好位差しが好走傾向。")
+            elif track in ["浦和", "川崎", "園田", "高知"]:
+                bias_notes.append(f"{track}特性：小回りコースのため4角先頭〜好位の粘り込みバイアスが極めて強力。")
+            elif track in ["中山", "阪神", "京都"]:
+                bias_notes.append(f"{track}ダート特性：急坂・直線短さを考慮したパワーと先行力が重視される。")
+        elif "芝" in race_type:
+            bias_notes.append("芝戦：直線での決め手・上がり3Fタイム上位馬および適性枠順が軸。")
+            if track == "東京":
+                bias_notes.append("東京芝特性：長い直線での瞬発力・決め手勝負。Cコース使用時は内目の伸び脚にも注目。")
+        elif "障害" in race_type:
+            bias_notes.append("障害戦：安定した飛越力とタフなスタミナ・経験値が最重視される。")
+
+        if not bias_notes:
+            bias_notes.append("特筆すべき異常バイアスなし（標準的なコース傾向）")
+
+        bias_text = "\n".join([f"    - {note}" for note in bias_notes])
+
         lines = [
             f"# 【出走全頭能力評価・徹底予想】{target_date} {track}{race_num}R {race_name}",
+            "",
+            "## 📌 レース概要・条件 ＆ 馬場・コースバイアス",
+            f"*   **開催日・レース** : {target_date} 【{track}】 第{race_num}R",
+            f"*   **レース名・条件** : **{race_name}** （条件: {cond_str}）",
+            f"*   **コース・距離** : **{course_str}**",
+            f"*   **天候・馬場状態** : **天候: {weather} / 馬場状態: {condition}**",
+            "*   **コース特性・バイアス分析** :",
+            f"{bias_text}",
             "",
             "## 🎯 出走全頭・総合評価スコア一覧 (100点満点採点 / 馬能力最重視版)",
             "",
