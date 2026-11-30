@@ -283,17 +283,19 @@ class NkReportAnalyzer:
             overall_win_rate = f"{(total_wins / total_rides * 100):.1f}%"
             overall_top3_rate = f"{(total_top3 / total_rides * 100):.1f}%"
 
-            # 戦術・コース
+            # 戦術・コース (全NAチェック追加)
             tac_g = jockey_tactics[jockey_tactics["騎手ID"] == j_id]
-            if not tac_g.empty:
-                best_tactic_row = tac_g.loc[tac_g["複勝率_num"].idxmax()]
+            valid_tac = tac_g["複勝率_num"].dropna() if not tac_g.empty else pd.Series(dtype=float)
+            if not valid_tac.empty:
+                best_tactic_row = tac_g.loc[valid_tac.idxmax()]
                 best_tactic = f"{best_tactic_row['展開脚質']} ({best_tactic_row['複勝率_num']}%)"
             else:
                 best_tactic = "データ不足"
 
             c_g = jockey_course[jockey_course["騎手ID"] == j_id]
-            if not c_g.empty:
-                best_course_row = c_g.loc[c_g["複勝率_num"].idxmax()]
+            valid_c = c_g["複勝率_num"].dropna() if not c_g.empty else pd.Series(dtype=float)
+            if not valid_c.empty:
+                best_course_row = c_g.loc[valid_c.idxmax()]
                 best_course = f"{best_course_row['タイプ_norm']} ({best_course_row['複勝率_num']}%)"
             else:
                 best_course = "データ不足"
@@ -425,11 +427,13 @@ class NkReportAnalyzer:
             overall_win_rate = f"{(total_wins / total_runs * 100):.1f}%"
             overall_top3_rate = f"{(total_top3 / total_runs * 100):.1f}%"
 
+            # 会場適性 (全NAチェック追加)
             v_group = trainer_venue[trainer_venue["厩舎ID"] == t_id]
-            if not v_group.empty:
-                best_row = v_group.loc[v_group["複勝率_num"].idxmax()]
+            valid_v = v_group["複勝率_num"].dropna() if not v_group.empty else pd.Series(dtype=float)
+            if not valid_v.empty:
+                best_row = v_group.loc[valid_v.idxmax()]
                 best_venue = f"{best_row['開催']} ({best_row['複勝率_num']}%)"
-                worst_row = v_group.loc[v_group["複勝率_num"].idxmin()]
+                worst_row = v_group.loc[valid_v.idxmin()]
                 worst_venue = f"{worst_row['開催']} ({worst_row['複勝率_num']}%)"
             else:
                 best_venue, worst_venue = "データ不足", "データ不足"
