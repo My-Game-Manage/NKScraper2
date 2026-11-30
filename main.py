@@ -7,18 +7,52 @@ import json
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
-from src.constants.netkeibatag import JYO_NAME_MAP
-from src.scraper import NkScraper
-from src.core.simulator import (
-    SimulationEngine,
-    RaceEvaluator,
-    RacePredictor,
-    PersonnelTrendAnalyzer,
-    SimulationConfig,
-)
-from src.core.prediction_verifier import NkPredictionVerifier
-from src.core.writer import NkWriter
-from src.utils.date_utils import get_today_jst, get_yesterday_date
+try:
+    from src.constants.netkeibatag import JYO_NAME_MAP
+except ImportError:
+    from netkeibatag import JYO_NAME_MAP
+
+try:
+    from src.scraper import NkScraper
+except ImportError:
+    from scraper import NkScraper
+
+try:
+    from src.core.simulator import (
+        SimulationEngine,
+        RaceEvaluator,
+        RacePredictor,
+        PersonnelTrendAnalyzer,
+        SimulationConfig,
+    )
+except ImportError:
+    from simulator import (
+        SimulationEngine,
+        RaceEvaluator,
+        RacePredictor,
+        PersonnelTrendAnalyzer,
+        SimulationConfig,
+    )
+
+try:
+    from src.core.prediction_verifier import NkPredictionVerifier
+except ImportError:
+    from prediction_verifier import NkPredictionVerifier
+
+try:
+    from src.core.writer import NkWriter
+except ImportError:
+    from writer import NkWriter
+
+try:
+    from src.core.formatter import NkFormatter
+except ImportError:
+    from formatter import NkFormatter
+
+try:
+    from src.utils.date_utils import get_today_jst, get_yesterday_date
+except ImportError:
+    from date_utils import get_today_jst, get_yesterday_date
 
 
 def parse_list_arg(arg):
@@ -94,7 +128,54 @@ def load_shutuba_races(target_date: str, is_test: bool = False) -> list:
 
     return races
 
-def run_prediction_workflow(target_date: str, course_codes: list, race_nums: list, is_test: bool = False):
+def run_shutuba_summary_workflow(
+    target_date: str,
+    course_codes: list,
+    race_nums: list = None,
+    is_test: bool = False
+) -> list:
+    """
+    保存済みの出馬表データから同会場の全レース出馬表まとめMarkdown(ハルシネーションチェック用)を生成・保存する
+    """
+    target_date = target_date or get_today_jst_str()
+    shutuba_races = load_shutuba_races(target_date, is_test=is_test)
+
+    if not shutuba_races:
+        logging.warning(f"⚠️ 対象日付 ({target_date}) の出馬表データが見つかりませんでした。")
+        return []
+
+    # 会場ごとにグループ化
+    venue_races = {}
+    for race_data in shutuba_races:
+        track = str(race_data.get("race_track", ""))
+        if not track:
+            continue
+
+        if course_codes:
+            track_code = NAME_TO_CODE.get(track, "")
+            if track_code not in course_codes and track not in course_codes:
+                continue
+
+        if track not in venue_races:
+            venue_races[track] = []
+        venue_races[track].append(race_data)
+
+    formatter = NkFormatter()
+    writer = NkWriter(base_dir="data_test" if is_test else "data")
+    saved_paths = []
+
+    for venue_name, r_list in venue_races.items():
+        try:
+            summary_md = formatter.generate_venue_shutuba_summary_markdown(target_date, venue_name, r_list)
+            save_path = writer.save_shutuba_summary_markdown(target_date, venue_name, summary_md, is_test=is_test)
+            logging.info(f"📋 【ハルシネーションチェック用出馬表まとめ】出力完了: {save_path}")
+            saved_paths.append(save_path)
+        except Exception as e:
+            logging.error(f"出馬表まとめMarkdown生成エラー ({venue_name}): {e}")
+
+    return saved_paths
+
+def run_prediction_workflow(target_date: str, course_codes: list, race_nums: list, trials: int = 1000, is_test: bool = False):
     """保存済みの出馬表データから自動予想Markdown(note用)を生成する"""
     target_date = target_date or get_today_jst_str()
     results_dir = Path("data_test/results") if is_test else Path("data/results")
@@ -129,7 +210,7 @@ def run_prediction_workflow(target_date: str, course_codes: list, race_nums: lis
             if race_nums and r_num not in target_race_nums:
                 continue
 
-            pred_res = predictor.predict_race(race_data, horse_master)
+            pred_res = predictor.predict_race(race_data, horse_master, mc_trials=trials)
             if not pred_res:
                 continue
 
@@ -151,6 +232,89 @@ def run_prediction_workflow(target_date: str, course_codes: list, race_nums: lis
             logging.error(f"予想出力エラー ({race_data.get('race_id', '')}): {e}")
 
     logging.info(f"✅ 全 {generated_count} レースの予想Markdownを作成しました。 (出力先: {out_dir})")
+    # ハルシネーションチェック用・同会場全レース出馬表まとめMarkdownの自動生成
+    run_shutuba_summary_workflow(target_date, course_codes, race_nums, is_test=is_test)
+
+
+def run_single_race_simulation_workflow(
+    target_date: str,
+    course_codes: list,
+    race_nums: list,
+    race_id: str = "",
+    trials: int = 1000,
+    is_test: bool = False
+):
+    """メインレース・指定単体レース向けの高精度モンテカルロシミュレーションを実行する"""
+    target_date = target_date or get_today_jst_str()
+    results_dir = Path("data_test/results") if is_test else Path("data/results")
+    horses_dir = Path("data_test/horses") if is_test else Path("data/horses")
+    out_dir = Path("data_test/predictions") if is_test else Path("data/predictions")
+
+    sim_engine = SimulationEngine(results_dir=str(results_dir), horses_dir=str(horses_dir))
+    all_races = sim_engine.load_all_races()
+    horse_master = sim_engine.load_horse_master()
+    j_prof, t_prof = PersonnelTrendAnalyzer.extract_profiles_from_races(all_races)
+
+    evaluator = RaceEvaluator(SimulationConfig(), jockey_profiles=j_prof, trainer_profiles=t_prof)
+    predictor = RacePredictor(evaluator)
+
+    shutuba_races = load_shutuba_races(target_date, is_test=is_test)
+
+    target_race_nums = [str(n).zfill(2) for n in race_nums] + [str(int(n)) for n in race_nums if str(n).isdigit()]
+    matched_races = []
+
+    for race_data in shutuba_races:
+        r_id = str(race_data.get("race_id", ""))
+        track = str(race_data.get("race_track", ""))
+        r_num = str(race_data.get("race_num", ""))
+
+        if race_id and r_id == str(race_id):
+            matched_races.append(race_data)
+            break
+
+        if course_codes:
+            track_code = NAME_TO_CODE.get(track, "")
+            if track_code not in course_codes and track not in course_codes:
+                continue
+
+        if race_nums and r_num not in target_race_nums:
+            continue
+
+        matched_races.append(race_data)
+
+    if not matched_races:
+        logging.warning(
+            f"⚠️ 条件に合致するレースデータが見つかりませんでした "
+            f"(日付: {target_date}, 会場: {course_codes}, レース番号: {race_nums}, race_id: {race_id})"
+        )
+        return
+
+    logging.info(f"🎲 【単体モンテカルロシミュレーション実行】対象: {len(matched_races)} 件 / 試行回数: {trials:,}回")
+
+    for race_data in matched_races:
+        track = str(race_data.get("race_track", ""))
+        r_num = str(race_data.get("race_num", ""))
+        r_name = str(race_data.get("race_name", ""))
+
+        logging.info(f"▶ 単体シミュレーション分析中: {track}{r_num}R {r_name} ({trials:,}回試行)...")
+
+        pred_res = predictor.predict_race(race_data, horse_master, mc_trials=trials)
+        if not pred_res:
+            continue
+
+        note_md = predictor.generate_note_markdown(pred_res)
+
+        r_date = str(race_data.get("target_date", target_date))
+        save_dir = out_dir / r_date / track
+        save_dir.mkdir(parents=True, exist_ok=True)
+
+        formatted_num = r_num.zfill(2)
+        save_path = save_dir / f"{r_date}-{track}{formatted_num}R_mc_prediction.md"
+
+        with open(save_path, "w", encoding="utf-8") as fp:
+            fp.write(note_md)
+
+        logging.info(f"🎯 モンテカルロシミュレーション予想レポートを出力しました: {save_path}")
 
 
 def run_verification_workflow(target_date: str = "", is_test: bool = False):
@@ -197,18 +361,26 @@ def run_verification_workflow(target_date: str = "", is_test: bool = False):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="NetKeiba Data Collector: 開催日トップから指定条件のレースデータを取得し、AI・note用予想を出力します。"
+        description="NetKeiba Data Collector: 開催日トップから指定条件のレースデータを取得し、AI・note用予想および単体レースシミュレーションを出力します。"
     )
 
     parser.add_argument("--date", type=str, default="", help="対象日 (YYYYMMDD). デフォルトは今日の日本時間")
-    parser.add_argument("--course", type=parse_list_arg, default=[], help="会場コードのカンマ区切り (例: 44,54)")
+    parser.add_argument("--course", type=parse_list_arg, default=[], help="会場コードまたは会場名のカンマ区切り (例: 05,東京 または 44,54)")
     parser.add_argument("--race_num", type=parse_list_arg, default=[], help="レース番号のカンマ区切り (例: 1,11)")
+    parser.add_argument("--race_id", type=str, default="", help="対象レースIDの直接指定 (例: 202605050811)")
     parser.add_argument("--no-headless", action="store_false", dest="headless", help="ブラウザを表示して実行")
     parser.set_defaults(headless=True)
+
+    parser.add_argument("--sim_race", action="store_true", dest="sim_race", help="単体レース（メインレース等）の高精度モンテカルロシミュレーションを実行")
+    parser.set_defaults(sim_race=False)
+
+    parser.add_argument("--trials", type=int, default=1000, help="モンテカルロシミュレーションの試行回数 (例: 1000, 5000, 10000. デフォルト: 1000)")
 
     parser.add_argument("--result", action="store_true", dest="result", help="レース結果を取得する場合こちらを設定")
     parser.set_defaults(result=False)
 
+    parser.add_argument("--shutuba_md", action="store_true", dest="shutuba_md", help="同会場の全レース出馬表をまとめたハルシネーションチェック用Markdownを生成")
+    parser.set_defaults(shutuba_md=False)
     parser.add_argument("--update_logic", action="store_true", dest="update_logic", help="予想ロジック(Markdown)の更新のみを実行")
     parser.set_defaults(update_logic=False)
 
@@ -236,13 +408,23 @@ def main():
     target_course_codes = convert_to_course_codes(args.course)
 
     try:
-        if args.verify:
+        if args.sim_race:
+            logging.info(f"【単体シミュレーションモード】指定レースのモンテカルロ分析 ({args.trials:,}回試行) を開始します...")
+            run_single_race_simulation_workflow(
+                target_date, target_course_codes, args.race_num, race_id=args.race_id, trials=args.trials, is_test=args.test
+            )
+
+        elif args.shutuba_md:
+            logging.info("【出馬表まとめ出力モード】同会場の全レース出馬表(ハルシネーションチェック用)を出力します...")
+            run_shutuba_summary_workflow(target_date, target_course_codes, args.race_num, is_test=is_test if 'is_test' in locals() else args.test)
+
+        elif args.verify:
             logging.info("【検証モード】既存の予想MDおよび結果JSONから検証レポート(JRA/NAR別)のみを出力します...")
             run_verification_workflow(target_date, is_test=args.test)
 
         elif args.predict:
             logging.info("【予想生成モード】出馬表データから印・評価スコア・買い目Markdownを自動生成します...")
-            run_prediction_workflow(target_date, target_course_codes, args.race_num, is_test=args.test)
+            run_prediction_workflow(target_date, target_course_codes, args.race_num, trials=args.trials, is_test=args.test)
 
         elif args.update_logic:
             scraper = NkScraper(headless=args.headless)
@@ -268,7 +450,7 @@ def main():
                 is_test=args.test,
             )
             logging.info("【自動予想実行】出馬表取得完了に伴い、自動予想Markdownを出力します...")
-            run_prediction_workflow(target_date, target_course_codes, args.race_num, is_test=args.test)
+            run_prediction_workflow(target_date, target_course_codes, args.race_num, trials=args.trials, is_test=args.test)
 
     except KeyboardInterrupt:
         print("\nユーザーにより中断されました。")

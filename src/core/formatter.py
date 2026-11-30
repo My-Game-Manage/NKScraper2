@@ -290,3 +290,102 @@ class NkFormatter:
         )
 
         return markdown_output
+
+    def generate_venue_shutuba_summary_markdown(
+        self,
+        target_date: str,
+        venue_name: str,
+        races_list: List[Dict[str, Any]]
+    ) -> str:
+        """
+        同一会場の全レースの出馬表および基本情報（会場・日付・レース番号・コース種別・距離・条件・天候馬場）を
+        ひとつのMarkdownファイルにまとめる関数。
+        note投稿作成時のハルシネーション（馬名・騎手名・馬番の誤記）検証用に最適化。
+        """
+        if not races_list:
+            return f"# 【出馬表原典・全レース一覧】{target_date} {venue_name}\n\n出馬表データが存在しません。"
+
+        def get_rnum(r):
+            val = r.get("race_num", 0)
+            try:
+                return int(val)
+            except (ValueError, TypeError):
+                return 0
+
+        sorted_races = sorted(races_list, key=get_rnum)
+
+        year = target_date[:4] if len(target_date) >= 8 else ""
+        month = target_date[4:6] if len(target_date) >= 8 else ""
+        day = target_date[6:8] if len(target_date) >= 8 else ""
+        date_formatted = f"{year}-{month}-{day}" if year and month and day else target_date
+
+        md_parts = [
+            f"# 【原典・公式出馬表一覧】{date_formatted} 【{venue_name}】 全{len(sorted_races)}レース出馬表まとめ",
+            "",
+            "> **⚠️ 【AIハルシネーションチェック用照合シート】**",
+            "> 本ファイルはスクレイピングにより取得された公式出馬表の原典データです。",
+            "> note予想記事作成時の馬名・騎手名・馬番・斤量・枠番の誤記（ハルシネーション）を防止・照合するための正解データとしてご活用ください。",
+            "",
+            "---",
+            ""
+        ]
+
+        for race in sorted_races:
+            race_num_raw = str(race.get("race_num", ""))
+            race_num = race_num_raw.zfill(2) if race_num_raw.isdigit() else race_num_raw
+            race_name = race.get("race_name", "")
+            race_grade = race.get("race_grade", "")
+            race_class = race.get("race_class", "")
+            race_type = race.get("race_type", "")
+            race_dist = race.get("race_distance", "")
+            race_course = race.get("race_course", "")
+            weather = race.get("weather", "")
+            condition = race.get("condition", "")
+            start_time = race.get("start_time", "")
+
+            course_str = f"{race_type}{race_dist}".strip()
+            if race_course:
+                course_str += f" ({race_course})"
+            if not course_str:
+                course_str = "情報なし"
+
+            cond_parts = [p for p in [race_class, race_grade] if p]
+            cond_str = " / ".join(cond_parts) if cond_parts else "一般"
+
+            horses = race.get("shutuba_horses", []) or race.get("results", []) or race.get("horses", [])
+
+            md_parts.append(f"## 📌 第{race_num}R **{race_name}**")
+            md_parts.append(f"*   **開催日・会場** : {target_date} 【{venue_name}】 第{race_num}R")
+            md_parts.append(f"*   **レース条件・グレード** : **{race_name}** （条件: {cond_str} / 出走: {len(horses)}頭）")
+            md_parts.append(f"*   **コース・種別・距離** : **{course_str}**")
+            if start_time:
+                md_parts.append(f"*   **発走時刻** : {start_time}")
+            md_parts.append(f"*   **天候・馬場状態** : **天候: {weather or '晴'} / 馬場状態: {condition or '良'}**")
+
+            md_parts.append("")
+            md_parts.append("| 枠 | 馬番 | 馬名 | 性齢 | 斤量 | 騎手 | 厩舎 | 馬ID | 騎手ID | 厩舎ID |")
+            md_parts.append("| :---: | :---: | :--- | :---: | :---: | :--- | :--- | :--- | :--- | :--- |")
+
+            for h in horses:
+                if not isinstance(h, dict):
+                    continue
+                b_num = h.get("bracket_num") or h.get("枠") or h.get("枠番") or ""
+                h_num = h.get("horse_num") or h.get("馬番") or ""
+                h_name = h.get("horse_name") or h.get("馬名") or ""
+                sex_age = h.get("horse_age") or h.get("sex_age") or h.get("性齢") or ""
+                weight = h.get("weight_carried") or h.get("weight") or h.get("斤量") or ""
+                jockey = h.get("jockey") or h.get("騎手") or ""
+                stable = h.get("stable") or h.get("trainer") or h.get("厩舎") or ""
+                h_id = h.get("horse_id") or ""
+                j_id = h.get("jockey_id") or ""
+                s_id = h.get("stable_id") or ""
+
+                md_parts.append(
+                    f"| {b_num} | {h_num} | **{h_name}** | {sex_age} | {weight} | {jockey} | {stable} | {h_id} | {j_id} | {s_id} |"
+                )
+
+            md_parts.append("")
+            md_parts.append("---")
+            md_parts.append("")
+
+        return "\n".join(md_parts)

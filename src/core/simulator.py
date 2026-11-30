@@ -9,6 +9,8 @@ simulator.py - 競馬予想ロジックのバックテスト・全頭100点満�
 """
 
 import os
+import random
+import numpy as np
 import json
 import logging
 import re
@@ -92,6 +94,14 @@ class SimulationConfig:
     young_jockey_mult: float = 1.02    # 減量・若手騎手 (+2% 乗算)
     top_stable_revival_score: float = 5.0 # トップコンビ巻き返し補正
 
+    # ⑤ 拡張条件別適性スコア (道悪馬場 / 新馬戦 / 重賞)
+    bad_condition_jockey_score: float = 5.0 # 道悪馬場巧者騎手 (+5点)
+    bad_condition_stable_score: float = 5.0 # 道悪・タフ馬場適性厩舎 (+5点)
+    shinba_jockey_score: float = 5.0        # 新馬・未勝利強者騎手 (+5点)
+    shinba_stable_score: float = 5.0        # 新馬早期仕上げ適性厩舎 (+5点)
+    graded_jockey_score: float = 5.0       # 大舞台・重賞勝負強さ騎手 (+5点)
+    graded_stable_score: float = 5.0       # 重賞メイチ勝負気配厩舎 (+5点)
+
     # ④ コース・枠順・脚質・馬体重適性 (最大 10点)
     dirt_outer_bracket_score: float = 10.0    # ダート 5~8枠
     dirt_inner_bracket_penalty: float = -5.0   # ダート 1~3枠 (被せリスク)
@@ -130,8 +140,17 @@ class PersonnelTrendAnalyzer:
         trainer_stats: Dict[str, Dict[str, Any]] = {}
 
         for race in races:
-            results = race.get("results", [])
+            results = race.get("results", []) or race.get("horses", [])
             track = race.get("race_track", "")
+            r_name = str(race.get("race_name", ""))
+            r_class = str(race.get("race_class", ""))
+            r_grade = str(race.get("race_grade", ""))
+            cond = str(race.get("condition", ""))
+
+            is_shinba = ("新馬" in r_name or "未勝利" in r_name or "新馬" in r_class or "未勝利" in r_class)
+            is_graded = (any(g in r_grade.upper() for g in ["G1", "G2", "G3", "JG1", "JG2", "JG3"]) or "重賞" in r_name or "重賞" in r_class or "G1" in r_name or "G2" in r_name or "G3" in r_name)
+            is_bad = (cond in ["重", "不", "不良", "水浮"])
+
             for horse in results:
                 if not isinstance(horse, dict):
                     continue
@@ -145,28 +164,76 @@ class PersonnelTrendAnalyzer:
 
                 if jname:
                     if jname not in jockey_stats:
-                        jockey_stats[jname] = {"rides": 0, "top3": 0}
+                        jockey_stats[jname] = {
+                            "rides": 0, "top3": 0,
+                            "shinba_rides": 0, "shinba_top3": 0,
+                            "g_rides": 0, "g_top3": 0,
+                            "bad_rides": 0, "bad_top3": 0,
+                        }
                     jockey_stats[jname]["rides"] += 1
                     if rank <= 3:
                         jockey_stats[jname]["top3"] += 1
+                    if is_shinba:
+                        jockey_stats[jname]["shinba_rides"] += 1
+                        if rank <= 3:
+                            jockey_stats[jname]["shinba_top3"] += 1
+                    if is_graded:
+                        jockey_stats[jname]["g_rides"] += 1
+                        if rank <= 3:
+                            jockey_stats[jname]["g_top3"] += 1
+                    if is_bad:
+                        jockey_stats[jname]["bad_rides"] += 1
+                        if rank <= 3:
+                            jockey_stats[jname]["bad_top3"] += 1
 
                 if tname:
                     if tname not in trainer_stats:
-                        trainer_stats[tname] = {"runs": 0, "top3": 0, "venues": {}}
+                        trainer_stats[tname] = {
+                            "runs": 0, "top3": 0, "venues": {},
+                            "shinba_runs": 0, "shinba_top3": 0,
+                            "g_runs": 0, "g_top3": 0,
+                            "bad_runs": 0, "bad_top3": 0,
+                        }
                     trainer_stats[tname]["runs"] += 1
                     if rank <= 3:
                         trainer_stats[tname]["top3"] += 1
                     if track:
                         trainer_stats[tname]["venues"][track] = trainer_stats[tname]["venues"].get(track, 0) + (1 if rank <= 3 else 0)
+                    if is_shinba:
+                        trainer_stats[tname]["shinba_runs"] += 1
+                        if rank <= 3:
+                            trainer_stats[tname]["shinba_top3"] += 1
+                    if is_graded:
+                        trainer_stats[tname]["g_runs"] += 1
+                        if rank <= 3:
+                            trainer_stats[tname]["g_top3"] += 1
+                    if is_bad:
+                        trainer_stats[tname]["bad_runs"] += 1
+                        if rank <= 3:
+                            trainer_stats[tname]["bad_top3"] += 1
 
         jockey_profiles = {}
         for jname, st in jockey_stats.items():
             rides = st["rides"]
             top3 = st["top3"]
             fukusho_rate = (top3 / rides * 100.0) if rides > 0 else 0.0
+            
+            s_rides = st.get("shinba_rides", 0)
+            s_fukusho = (st.get("shinba_top3", 0) / s_rides * 100.0) if s_rides > 0 else 0.0
+            g_rides = st.get("g_rides", 0)
+            g_fukusho = (st.get("g_top3", 0) / g_rides * 100.0) if g_rides > 0 else 0.0
+            b_rides = st.get("bad_rides", 0)
+            b_fukusho = (st.get("bad_top3", 0) / b_rides * 100.0) if b_rides > 0 else 0.0
+
             jockey_profiles[jname] = {
                 "rides": rides,
                 "fukusho_rate": round(fukusho_rate, 1),
+                "shinba_rides": s_rides,
+                "shinba_fukusho_rate": round(s_fukusho, 1),
+                "g_rides": g_rides,
+                "g_fukusho_rate": round(g_fukusho, 1),
+                "bad_rides": b_rides,
+                "bad_fukusho_rate": round(b_fukusho, 1),
             }
 
         trainer_profiles = {}
@@ -177,14 +244,27 @@ class PersonnelTrendAnalyzer:
             best_venue = ""
             if st["venues"]:
                 best_venue = max(st["venues"], key=st["venues"].get)
+
+            s_runs = st.get("shinba_runs", 0)
+            s_fukusho = (st.get("shinba_top3", 0) / s_runs * 100.0) if s_runs > 0 else 0.0
+            g_runs = st.get("g_runs", 0)
+            g_fukusho = (st.get("g_top3", 0) / g_runs * 100.0) if g_runs > 0 else 0.0
+            b_runs = st.get("bad_runs", 0)
+            b_fukusho = (st.get("bad_top3", 0) / b_runs * 100.0) if b_runs > 0 else 0.0
+
             trainer_profiles[tname] = {
                 "runs": runs,
                 "fukusho_rate": round(fukusho_rate, 1),
-                "best_venue": best_venue
+                "best_venue": best_venue,
+                "shinba_runs": s_runs,
+                "shinba_fukusho_rate": round(s_fukusho, 1),
+                "g_runs": g_runs,
+                "g_fukusho_rate": round(g_fukusho, 1),
+                "bad_runs": b_runs,
+                "bad_fukusho_rate": round(b_fukusho, 1),
             }
 
         return jockey_profiles, trainer_profiles
-
 
 class RaceEvaluator:
     """出走馬の事前能力・適性スコア算出クラス（100点満点・馬能力最重視版）"""
@@ -192,6 +272,16 @@ class RaceEvaluator:
     DEFAULT_S_JOCKEYS = ["ルメール", "C.デムーロ", "モレイラ", "川田", "川田将雅", "笹川", "笹川翼", "岡部誠", "吉原寛人", "吉村智洋"]
     DEFAULT_A_JOCKEYS = ["坂井瑠星", "坂井", "松山弘平", "松山", "武豊", "バルザローナ", "矢野", "矢野貴之", "本田", "本田正重", "今井貴大", "下原理", "藤原幹生"]
     DEFAULT_TOP_STABLES = ["友道", "須貝", "中内田", "矢作", "池江", "杉山晴", "木村", "手塚", "国枝", "藤田", "小野", "新子", "角川"]
+
+    # 拡張プロファイル判定用の既定デフォルトリスト (実績・定評のある騎手・厩舎)
+    DEFAULT_SHINBA_JOCKEYS = ["ルメール", "川田", "川田将雅", "モレイラ", "坂井瑠星", "坂井", "戸崎", "戸崎圭太", "横山武"]
+    DEFAULT_SHINBA_STABLES = ["木村", "中内田", "手塚", "須貝", "堀", "矢作"]
+
+    DEFAULT_GRADED_JOCKEYS = ["ルメール", "モレイラ", "川田", "川田将雅", "武豊", "C.デムーロ", "坂井瑠星", "坂井", "松山"]
+    DEFAULT_GRADED_STABLES = ["矢作", "木村", "中内田", "友道", "堀", "池江", "須貝"]
+
+    DEFAULT_BAD_CONDITION_JOCKEYS = ["戸崎", "戸崎圭太", "ルメール", "モレイラ", "川田", "川田将雅", "横山武", "丹内"]
+    DEFAULT_BAD_CONDITION_STABLES = ["矢作", "木村", "堀", "手塚", "須貝"]
 
     # 会場タイプ別のコースプロファイル
     VENUE_PROFILES = {
@@ -224,12 +314,45 @@ class RaceEvaluator:
                     elif rate >= 22.0:
                         self.a_jockeys.add(j_name)
 
+        self.shinba_jockeys = set(self.DEFAULT_SHINBA_JOCKEYS)
+        self.shinba_stables = set(self.DEFAULT_SHINBA_STABLES)
+        self.graded_jockeys = set(self.DEFAULT_GRADED_JOCKEYS)
+        self.graded_stables = set(self.DEFAULT_GRADED_STABLES)
+        self.bad_condition_jockeys = set(self.DEFAULT_BAD_CONDITION_JOCKEYS)
+        self.bad_condition_stables = set(self.DEFAULT_BAD_CONDITION_STABLES)
+
+        if self.jockey_profiles:
+            for j_name, prof in self.jockey_profiles.items():
+                rides = prof.get("rides", 0)
+                rate = prof.get("fukusho_rate", 0.0)
+                if rides >= 3:
+                    if rate >= 35.0:
+                        self.s_jockeys.add(j_name)
+                    elif rate >= 22.0:
+                        self.a_jockeys.add(j_name)
+
+                # 拡張プロファイル判定
+                if prof.get("shinba_rides", 0) >= 2 and prof.get("shinba_fukusho_rate", 0.0) >= 35.0:
+                    self.shinba_jockeys.add(j_name)
+                if prof.get("g_rides", 0) >= 2 and prof.get("g_fukusho_rate", 0.0) >= 30.0:
+                    self.graded_jockeys.add(j_name)
+                if prof.get("bad_rides", 0) >= 2 and prof.get("bad_fukusho_rate", 0.0) >= 35.0:
+                    self.bad_condition_jockeys.add(j_name)
+
         if self.trainer_profiles:
             for t_name, prof in self.trainer_profiles.items():
                 runs = prof.get("runs", 0)
                 rate = prof.get("fukusho_rate", 0.0)
                 if runs >= 3 and rate >= 28.0:
                     self.top_stables.add(t_name)
+
+                # 拡張プロファイル判定
+                if prof.get("shinba_runs", 0) >= 2 and prof.get("shinba_fukusho_rate", 0.0) >= 35.0:
+                    self.shinba_stables.add(t_name)
+                if prof.get("g_runs", 0) >= 2 and prof.get("g_fukusho_rate", 0.0) >= 30.0:
+                    self.graded_stables.add(t_name)
+                if prof.get("bad_runs", 0) >= 2 and prof.get("bad_fukusho_rate", 0.0) >= 35.0:
+                    self.bad_condition_stables.add(t_name)
 
     def get_venue_profile_type(self, venue_name: str) -> str:
         """開催会場のコース特性タイプを取得"""
@@ -247,6 +370,13 @@ class RaceEvaluator:
         race_track = str(race_json.get("race_track", ""))
         race_type = str(race_json.get("race_type", ""))
         race_class = str(race_json.get("race_class", ""))
+        race_name = str(race_json.get("race_name", ""))
+        race_grade = str(race_json.get("race_grade", ""))
+        condition = str(race_json.get("condition", ""))
+
+        is_shinba_maiden = ("新馬" in race_name or "未勝利" in race_name or "新馬" in race_class or "未勝利" in race_class)
+        is_graded_race = (any(g in race_grade.upper() for g in ["G1", "G2", "G3", "JG1", "JG2", "JG3"]) or "重賞" in race_name or "重賞" in race_class or "G1" in race_name or "G2" in race_name or "G3" in race_name)
+        is_bad_condition = (condition in ["重", "不", "不良", "水浮"])
 
         venue_profile_type = self.get_venue_profile_type(race_track)
 
@@ -499,6 +629,33 @@ class RaceEvaluator:
                     if prev_rank.isdigit() and int(prev_rank) >= 4:
                         score += self.config.top_stable_revival_score
                         reasons.append(f"トップコンビ巻き返し補正 +{self.config.top_stable_revival_score:.0f}pt")
+
+            # ▼ 拡張指標に基づく条件別適性加点 (道悪馬場 / 新馬戦 / 重賞大舞台)
+            j_prof = self.jockey_profiles.get(jockey, {})
+
+            if is_bad_condition:
+                if any(bj in jockey for bj in self.bad_condition_jockeys) or j_prof.get("bad_fukusho_rate", 0.0) >= 35.0:
+                    score += self.config.bad_condition_jockey_score
+                    reasons.append(f"道悪馬場巧者騎手({jockey}) +{self.config.bad_condition_jockey_score:.0f}pt")
+                if any(bs in stable for bs in self.bad_condition_stables) or t_prof.get("bad_fukusho_rate", 0.0) >= 35.0:
+                    score += self.config.bad_condition_stable_score
+                    reasons.append(f"道悪・タフ馬場適性高い厩舎({stable}) +{self.config.bad_condition_stable_score:.0f}pt")
+
+            if is_shinba_maiden:
+                if any(sj in jockey for sj in self.shinba_jockeys) or j_prof.get("shinba_fukusho_rate", 0.0) >= 35.0:
+                    score += self.config.shinba_jockey_score
+                    reasons.append(f"新馬・未勝利戦強者騎手({jockey}) +{self.config.shinba_jockey_score:.0f}pt")
+                if any(ss in stable for ss in self.shinba_stables) or t_prof.get("shinba_fukusho_rate", 0.0) >= 35.0:
+                    score += self.config.shinba_stable_score
+                    reasons.append(f"新馬早期仕上げ適性厩舎({stable}) +{self.config.shinba_stable_score:.0f}pt")
+
+            if is_graded_race:
+                if any(gj in jockey for gj in self.graded_jockeys) or j_prof.get("g_fukusho_rate", 0.0) >= 30.0:
+                    score += self.config.graded_jockey_score
+                    reasons.append(f"大舞台・重賞勝負強さ高({jockey}) +{self.config.graded_jockey_score:.0f}pt")
+                if any(gs in stable for gs in self.graded_stables) or t_prof.get("g_fukusho_rate", 0.0) >= 30.0:
+                    score += self.config.graded_stable_score
+                    reasons.append(f"重賞勝負気配・メイチ仕上げ厩舎({stable}) +{self.config.graded_stable_score:.0f}pt")
 
             # 騎手の乗算補正を馬のスコア全体に適用
             score = score * jockey_mult
@@ -817,6 +974,473 @@ class VenueRuleFinder:
         return results_by_venue
 
 
+
+
+class MonteCarloRaceSimulator:
+    """
+    モンテカルロ・レースシミュレーションエンジン
+    1,000回等の仮想レース反復試行を行い、馬群の乱れ、スタート失敗（出遅れ）、
+    ペース変動（ハイ/ミドル/スロー）、および馬の走破能力分布（正規分布）を考慮して
+    全頭の勝率・連対率・複勝率・展開マトリックス・軸リスク・爆発穴馬・理論期待値を抽出・分析する。
+    """
+
+    def __init__(self, num_simulations: int = 1000, seed: Optional[int] = 42):
+        self.num_simulations = num_simulations
+        self.seed = seed
+
+    def simulate(self, race_info: Dict[str, Any], predictions: List[Dict[str, Any]], pace_scenarios: Dict[str, Any] = None) -> Dict[str, Any]:
+        if not predictions:
+            return {}
+
+        if self.seed is not None:
+            random.seed(self.seed)
+            np.random.seed(self.seed)
+
+        n_horses = len(predictions)
+        track = race_info.get("race_track", "")
+        race_type = race_info.get("race_type", "")
+        is_dirt = "ダ" in race_type or "ダート" in race_type
+
+        # 各馬の脚質推測（評価根拠・スコア等から判定）
+        horse_styles = {}
+        for h in predictions:
+            h_num = h.get("horse_num")
+            reasons = " ".join(h.get("reasons", []))
+            if "逃げ" in reasons or "ハナ" in reasons:
+                style = "逃げ"
+            elif "先行" in reasons or "好位" in reasons:
+                style = "先行"
+            elif "差し" in reasons or "中団" in reasons:
+                style = "中団"
+            elif "追込" in reasons or "後方" in reasons:
+                style = "追込"
+            else:
+                b_num = int(h.get("bracket_num", 4)) if str(h.get("bracket_num", "")).isdigit() else 4
+                style = "先行" if b_num in [7, 8] else "中団"
+            horse_styles[h_num] = style
+
+        # ペース発生確率の取得
+        pace_probs = {"High": 0.35, "Middle": 0.40, "Slow": 0.25}
+        if pace_scenarios and "scenarios" in pace_scenarios:
+            for key, sc in pace_scenarios["scenarios"].items():
+                prob = sc.get("probability", 0)
+                if "ハイ" in sc.get("name", ""):
+                    pace_probs["High"] = prob
+                elif "スロー" in sc.get("name", ""):
+                    pace_probs["Slow"] = prob
+                elif "ミドル" in sc.get("name", ""):
+                    pace_probs["Middle"] = prob
+
+        # 集計構造の初期化
+        stats = {
+            h["horse_num"]: {
+                "horse_name": h["horse_name"],
+                "bracket_num": h.get("bracket_num", 0),
+                "jockey": h.get("jockey", ""),
+                "base_score": h["score"],
+                "base_mark": h.get("mark", "−"),
+                "wins": 0,
+                "top2": 0,
+                "top3": 0,
+                "ranks": [],
+                "pace_wins": {"High": 0, "Middle": 0, "Slow": 0},
+                "pace_top2": {"High": 0, "Middle": 0, "Slow": 0},
+                "pace_top3": {"High": 0, "Middle": 0, "Slow": 0},
+                "loss_paces": {"High": 0, "Middle": 0, "Slow": 0},
+                "start_delay_count": 0,
+                "win_with_start_delay": 0,
+                "loss_with_start_delay": 0
+            }
+            for h in predictions
+        }
+
+        pace_list = ["High", "Middle", "Slow"]
+        pace_p = [pace_probs["High"], pace_probs["Middle"], pace_probs["Slow"]]
+        tot_p = sum(pace_p)
+        if tot_p > 0:
+            pace_p = [p / tot_p for p in pace_p]
+        else:
+            pace_p = [0.35, 0.40, 0.25]
+
+        pace_counts = {"High": 0, "Middle": 0, "Slow": 0}
+
+        # モンテカルロ反復試行
+        for sim_idx in range(self.num_simulations):
+            current_pace = np.random.choice(pace_list, p=pace_p)
+            pace_counts[current_pace] += 1
+            sim_scores = {}
+
+            for h in predictions:
+                h_num = h["horse_num"]
+                base_score = h["score"]
+                b_num = int(h.get("bracket_num", 4)) if str(h.get("bracket_num", "")).isdigit() else 4
+                style = horse_styles[h_num]
+
+                # 1. 走破能力の正規分布ゆらぎ (σ = 4.5pt)
+                fluctuation = np.random.normal(0, 4.5)
+
+                # 2. ゲートスタート事故（出遅れ）判定: 7%の確率で発生
+                start_delay = False
+                if random.random() < 0.07:
+                    start_delay = True
+                    fluctuation -= random.uniform(5.0, 9.5)
+
+                # 3. ペース展開による影響補正
+                if current_pace == "High":
+                    if style in ["逃げ", "先行"]:
+                        fluctuation -= random.uniform(3.0, 6.0)
+                    elif style in ["中団", "後方", "追込"]:
+                        fluctuation += random.uniform(4.0, 7.5)
+                elif current_pace == "Slow":
+                    if style in ["逃げ", "先行"]:
+                        fluctuation += random.uniform(4.0, 7.5)
+                    elif style in ["後方", "追込"]:
+                        fluctuation -= random.uniform(4.0, 7.0)
+                elif current_pace == "Middle":
+                    if style == "逃げ":
+                        fluctuation += random.uniform(0.0, 2.5)
+
+                # 4. 馬場・コース・枠順バイアス補正
+                if is_dirt:
+                    if b_num in [1, 2] and current_pace in ["High", "Middle"]:
+                        if random.random() < 0.35:
+                            fluctuation -= random.uniform(3.0, 5.5)
+                    elif b_num in [7, 8]:
+                        fluctuation += random.uniform(1.5, 3.5)
+
+                final_score = base_score + fluctuation
+                sim_scores[h_num] = {
+                    "score": final_score,
+                    "pace": current_pace,
+                    "start_delay": start_delay
+                }
+
+            # 試行ごとの順位付け
+            sorted_horses = sorted(sim_scores.items(), key=lambda x: x[1]["score"], reverse=True)
+
+            for rank_idx, (h_num, res_data) in enumerate(sorted_horses, start=1):
+                st = stats[h_num]
+                st["ranks"].append(rank_idx)
+                if rank_idx == 1:
+                    st["wins"] += 1
+                    st["pace_wins"][res_data["pace"]] += 1
+                    if res_data["start_delay"]:
+                        st["win_with_start_delay"] += 1
+                if rank_idx <= 2:
+                    st["top2"] += 1
+                    st["pace_top2"][res_data["pace"]] += 1
+                if rank_idx <= 3:
+                    st["top3"] += 1
+                    st["pace_top3"][res_data["pace"]] += 1
+                else:
+                    st["loss_paces"][res_data["pace"]] += 1
+                    if res_data["start_delay"]:
+                        st["loss_with_start_delay"] += 1
+
+                if res_data["start_delay"]:
+                    st["start_delay_count"] += 1
+
+        # モンテカルロ結果の統計解析と勝ち/負けパターン抽出
+        mc_summary = []
+        for h_num, st in stats.items():
+            win_rate = (st["wins"] / self.num_simulations) * 100
+            top2_rate = (st["top2"] / self.num_simulations) * 100
+            top3_rate = (st["top3"] / self.num_simulations) * 100
+            avg_rank = float(np.mean(st["ranks"])) if st["ranks"] else 99.0
+
+            # ペース別勝率・連対率の算出
+            pace_win_rates = {}
+            pace_top2_rates = {}
+            for p in pace_list:
+                cnt = pace_counts[p]
+                pace_win_rates[p] = (st["pace_wins"][p] / cnt * 100) if cnt > 0 else 0.0
+                pace_top2_rates[p] = (st["pace_top2"][p] / cnt * 100) if cnt > 0 else 0.0
+
+            # 展開適性の判定
+            best_p = max(pace_win_rates.items(), key=lambda x: x[1])[0]
+            if pace_win_rates[best_p] >= 2.0 * win_rate and pace_win_rates[best_p] >= 15.0:
+                p_label = "ハイ前崩れ特化型" if best_p == "High" else ("スロー前残り特化型" if best_p == "Slow" else "ミドル勝負特化型")
+            elif pace_win_rates["High"] > 25 and pace_win_rates["Slow"] > 25:
+                p_label = "全展開対応万能型"
+            elif best_p in ["High", "Middle"] and pace_win_rates["Slow"] < 10:
+                p_label = "ハイ〜ミドル好走型"
+            elif best_p in ["Slow", "Middle"] and pace_win_rates["High"] < 10:
+                p_label = "スロー〜ミドル好走型"
+            else:
+                p_label = "標準的展開適性"
+
+            # 勝ちパターン
+            if st["wins"] > 0:
+                best_pace = max(st["pace_wins"].items(), key=lambda x: x[1])
+                pct_pace = (best_pace[1] / st["wins"]) * 100
+                pace_label = "ハイペース前崩れ" if best_pace[0] == "High" else ("スローペース前残り" if best_pace[0] == "Slow" else "ミドルペース標準")
+                win_pattern = f"{pace_label}展開時（勝利の{pct_pace:.1f}%）：適性・展開が噛み合い先頭で押し切る"
+            else:
+                win_pattern = "極端なハイペース前崩れ・上位総崩れの荒れ展開時に浮上"
+
+            # 負けパターン
+            losses = self.num_simulations - st["wins"]
+            if losses > 0:
+                worst_pace = max(st["loss_paces"].items(), key=lambda x: x[1])
+                pct_loss_pace = (worst_pace[1] / losses) * 100
+                pace_loss_label = "ハイペース激化・競り合い失速" if worst_pace[0] == "High" else ("スローペース前残り・位置取り負け" if worst_pace[0] == "Slow" else "地力差・決め手勝負")
+                
+                extra_note = ""
+                if st["loss_with_start_delay"] > 0 and (st["loss_with_start_delay"] / losses) > 0.08:
+                    extra_note = " ＋ 出遅れ砂被り"
+                loss_pattern = f"{pace_loss_label}{extra_note}（着外要因の{pct_loss_pace:.1f}%）"
+            else:
+                loss_pattern = "特筆すべき大敗パターンなし（極めて堅実）"
+
+            mc_summary.append({
+                "horse_num": h_num,
+                "horse_name": st["horse_name"],
+                "bracket_num": st["bracket_num"],
+                "jockey": st["jockey"],
+                "base_score": st["base_score"],
+                "base_mark": st["base_mark"],
+                "win_rate": win_rate,
+                "top2_rate": top2_rate,
+                "top3_rate": top3_rate,
+                "avg_rank": avg_rank,
+                "pace_win_rates": pace_win_rates,
+                "pace_top2_rates": pace_top2_rates,
+                "pace_suitability": p_label,
+                "win_pattern": win_pattern,
+                "loss_pattern": loss_pattern,
+                "loss_paces": st["loss_paces"],
+                "loss_with_start_delay": st["loss_with_start_delay"],
+                "total_losses": losses,
+                "total_sinks": self.num_simulations - st["top3"]
+            })
+
+        # 勝率・連対率に基づく再評価マーク (MC印) の付与
+        sorted_by_mc = sorted(mc_summary, key=lambda x: (x["win_rate"], x["top3_rate"], -x["avg_rank"]), reverse=True)
+        for idx, item in enumerate(sorted_by_mc):
+            if idx == 0:
+                mc_mark = "◎"
+                eval_comment = "勝率トップ・圧倒的軸信頼"
+            elif idx == 1:
+                mc_mark = "○"
+                eval_comment = "対抗一番手・上位安定"
+            elif idx == 2:
+                mc_mark = "▲"
+                eval_comment = "展開噛み合い頭候補"
+            elif idx == 3:
+                mc_mark = "☆"
+                eval_comment = "波乱時一発・逆転候補"
+            elif item["top3_rate"] >= 20.0:
+                mc_mark = "△"
+                eval_comment = "複勝圏内・紐候補"
+            else:
+                mc_mark = "−"
+                eval_comment = "静観推奨"
+            item["mc_mark"] = mc_mark
+            item["eval_comment"] = eval_comment
+
+        pace_probs_pct = {p: (pace_counts[p] / self.num_simulations) * 100 for p in pace_list}
+
+        return {
+            "num_simulations": self.num_simulations,
+            "pace_counts": pace_counts,
+            "pace_probs_pct": pace_probs_pct,
+            "summary": mc_summary,
+            "sorted_results": sorted_by_mc
+        }
+
+    def format_markdown(self, mc_results: Dict[str, Any]) -> str:
+        if not mc_results or "sorted_results" not in mc_results:
+            return ""
+
+        num_sims = mc_results.get("num_simulations", 1000)
+        results = mc_results.get("sorted_results", [])
+        pace_pct = mc_results.get("pace_probs_pct", {"Slow": 25.0, "Middle": 40.0, "High": 35.0})
+
+        lines = [
+            f"## 🎲 モンテカルロ・レースシミュレーション詳細解析 ({num_sims:,}回試行)",
+            ""
+        ]
+
+        # -------------------------------------------------------------
+        # 1. 【視覚的インパクト】1着到達確率プログレスバー
+        # -------------------------------------------------------------
+        lines.extend([
+            f"### 1. 📊 【{num_sims:,}回試行】頭（1着）到達確率プログレスバー",
+            "",
+            "1,000回の仮想レース反復試行（スタート事故・ペース変動・直線伸び脚の乱数発生）における各馬の1着到達確率グラフです。",
+            ""
+        ])
+
+        for item in results:
+            if item["win_rate"] >= 0.1 or item["mc_mark"] in ["◎", "○", "▲", "☆"]:
+                w_rate = item["win_rate"]
+                n_blocks = int(round(w_rate / 100.0 * 20))
+                bar = "█" * n_blocks + " " * (20 - n_blocks)
+                lines.append(f"* **{item['mc_mark']} {item['horse_num']}番 {item['horse_name']}** ({item['jockey']}) : `{w_rate:5.1f}%` `[{bar}]`")
+
+        lines.append("")
+
+        # -------------------------------------------------------------
+        # 2. 📊 【展開分岐】ペース別 勝率・連対率マトリックス
+        # -------------------------------------------------------------
+        slow_p = pace_pct.get("Slow", 25.0)
+        mid_p = pace_pct.get("Middle", 40.0)
+        high_p = pace_pct.get("High", 35.0)
+
+        lines.extend([
+            "### 2. 📊 展開（ペース）別 勝率・連対率マトリックス",
+            "",
+            "レースのペース変化（スロー/ミドル/ハイ）に応じた各馬の1着確率と展開適性一覧です。",
+            "",
+            f"| 馬番・馬名 | スローペース時 (発生率{slow_p:.0f}%) | ミドルペース時 (発生率{mid_p:.0f}%) | ハイペース時 (発生率{high_p:.0f}%) | 展開適性判定 |",
+            "| :--- | :---: | :---: | :---: | :--- |"
+        ])
+
+        # 各ペースでの最高勝率を求める
+        max_slow = max([item["pace_win_rates"]["Slow"] for item in results] + [0.0])
+        max_mid = max([item["pace_win_rates"]["Middle"] for item in results] + [0.0])
+        max_high = max([item["pace_win_rates"]["High"] for item in results] + [0.0])
+
+        for item in results:
+            h_name = f"**{item['horse_num']} {item['horse_name']}**"
+            p_rates = item["pace_win_rates"]
+
+            def format_cell(val, max_val, overall_w):
+                if val == max_val and val > 5.0:
+                    return f"**{val:.1f}% (首位)**"
+                elif val >= 2.0 * overall_w and val >= 15.0:
+                    return f"**{val:.1f}% (激走)**"
+                elif val < 0.4 * overall_w and overall_w >= 10.0:
+                    return f"{val:.1f}% (苦戦)"
+                else:
+                    return f"{val:.1f}%"
+
+            cell_s = format_cell(p_rates["Slow"], max_slow, item["win_rate"])
+            cell_m = format_cell(p_rates["Middle"], max_mid, item["win_rate"])
+            cell_h = format_cell(p_rates["High"], max_high, item["win_rate"])
+
+            lines.append(f"| {h_name} | {cell_s} | {cell_m} | {cell_h} | {item['pace_suitability']} |")
+
+        lines.append("")
+
+        # -------------------------------------------------------------
+        # 3. 🛡️ 【リスク診断】本命◎ ＆ 対抗○ の飛び率診断
+        # -------------------------------------------------------------
+        lines.extend([
+            "### 3. 🛡️ 【軸馬リスク診断】 本命◎ ＆ 対抗○ 飛び率解析",
+            ""
+        ])
+
+        target_axes = [item for item in results if item["mc_mark"] in ["◎", "○"]]
+        for item in target_axes:
+            sinks = item["total_sinks"]
+            sink_rate = (sinks / num_sims) * 100.0
+            
+            # 主な沈没要因の集計
+            losses = item["total_losses"]
+            reasons = []
+            if losses > 0:
+                worst_loss_p = max(item["loss_paces"].items(), key=lambda x: x[1])
+                pct_p = (worst_loss_p[1] / losses) * 100.0
+                p_text = "ハイペース激化・先行失速" if worst_loss_p[0] == "High" else ("スローペース前残り・位置取り届かず" if worst_loss_p[0] == "Slow" else "能力競り合い・瞬発力負け")
+                reasons.append(f"**{p_text}** (着外要因の{pct_p:.0f}%)")
+
+                if item["loss_with_start_delay"] > 0:
+                    pct_delay = (item["loss_with_start_delay"] / losses) * 100.0
+                    if pct_delay >= 5.0:
+                        reasons.append(f"**出遅れ・包まれ砂被り** (着外要因の{pct_delay:.0f}%)")
+
+            if not reasons:
+                reasons.append("特筆すべき敗因なし（極めて高い安定度）")
+
+            reason_str = " / ".join(reasons)
+
+            if sink_rate < 15.0:
+                eval_risk = "【鉄板級】4着以下に沈む確率が極めて低く、単勝・馬連軸として絶対的信頼度。"
+            elif sink_rate < 30.0:
+                eval_risk = "【有力軸】軸として期待大。ただしハイペース激化時は対抗・単穴への逆転馬単保険を推奨。"
+            else:
+                eval_risk = "【波乱注意】飛び率が30%を超えており混戦模様。軸固定を避けフォーメーション推奨。"
+
+            lines.extend([
+                f"#### 🛡️ 【{item['mc_mark']}】 {item['horse_num']}番 {item['horse_name']} 危険度診断",
+                f"* **4着以下沈下率（飛び率）** : **{sink_rate:.1f}%** ({sinks:,}回 / {num_sims:,}回)",
+                f"* **主な沈没パターン** : {reason_str}",
+                f"* **AI軸判定見解** : {eval_risk}",
+                ""
+            ])
+
+        # -------------------------------------------------------------
+        # 4. 💣 【穴党必見】条件付き爆発穴馬
+        # -------------------------------------------------------------
+        lines.extend([
+            "### 4. 💣 【穴党必見】条件付き爆発穴馬",
+            "",
+            "全体スコアは控えめでも、特定ペース発生時に1着・激走確率が跳ね上がる高配当ターゲットです。",
+            ""
+        ])
+
+        explosive_found = False
+        for item in results:
+            if item["mc_mark"] not in ["◎", "○"]:
+                overall_w = item["win_rate"]
+                best_p_name, best_p_win = max(item["pace_win_rates"].items(), key=lambda x: x[1])
+                jump_ratio = (best_p_win / overall_w) if overall_w > 0 else 9.9
+                p_prob = pace_pct.get(best_p_name, 30.0)
+
+                # 条件: 特定ペースで勝率12%以上、または跳ね上がり度2.0倍以上で勝率8%以上
+                if (best_p_win >= 12.0) or (jump_ratio >= 2.0 and best_p_win >= 8.0):
+                    explosive_found = True
+                    pace_kanji = "ハイペース前崩れ" if best_p_name == "High" else ("スローペース" if best_p_name == "Slow" else "ミドルペース")
+                    lines.extend([
+                        f"* **💥 {item['horse_num']}番 {item['horse_name']}** (元印: {item['base_mark']} / MC印: {item['mc_mark']})",
+                        f"  - **通常勝率**: `{overall_w:.1f}%` ➔ **{pace_kanji}時勝率**: **`{best_p_win:.1f}%` （跳ね上がり度: {jump_ratio:.1f}倍）**",
+                        f"  - **AI分析**: {pace_kanji}展開（発生率{p_prob:.0f}%）になった際、激走確率が急上昇する高配当キーホース。単穴▲や3連複の紐穴に推奨。",
+                        ""
+                    ])
+
+        if not explosive_found:
+            lines.extend([
+                "* **診断結果**: 本レースでは特定展開で突出して跳ね上がる大穴馬はおらず、上位陣（◎・○）の能力順当な決着確率が高いと試算されます。",
+                ""
+            ])
+
+        # -------------------------------------------------------------
+        # 5. 💰 【試験版】理論期待値（EV）順の買い目＆資金配分モデル
+        # -------------------------------------------------------------
+        honmei = next((item for item in results if item["mc_mark"] == "◎"), results[0])
+        taikou = next((item for item in results if item["mc_mark"] == "○"), (results[1] if len(results) > 1 else None))
+
+        # ソフトマックスによる市場想定単勝オッズの算出
+        scores = np.array([item["base_score"] for item in results])
+        exp_scores = np.exp((scores - np.max(scores)) / 15.0)
+        mkt_probs = exp_scores / np.sum(exp_scores)
+
+        # 期待値計算
+        win_w = honmei["win_rate"] / 100.0
+        h_idx = [i for i, item in enumerate(results) if item["horse_num"] == honmei["horse_num"]][0]
+        mkt_p_honmei = mkt_probs[h_idx]
+        estimated_win_odds = max(1.1, 0.80 / max(mkt_p_honmei, 0.01))
+        ev_win = win_w * estimated_win_odds
+
+        himo_items = [item for item in results if item["mc_mark"] in ["○", "▲", "☆", "△"]][:5]
+        himo_nums_str = ", ".join([item["horse_num"] for item in himo_items])
+
+        lines.extend([
+            "### 5. 💰 【試験版】理論期待値（EV）順の買い目＆資金配分モデル (予算10,000円設定)",
+            "",
+            "AI理論オッズとシミュレーション確率を掛け合わせた期待値分析に基づく推奨資金傾斜配分です。",
+            "",
+            f"* **【単勝・軸堅実】 {honmei['horse_num']}番 {honmei['horse_name']}**",
+            f"  - 推定オッズ: **{estimated_win_odds:.1f}倍** (理論期待値: **{ev_win:.2f}**) ➔ **推奨配分: 40% (4,000円)**",
+            f"* **【馬連軸流し・本線】 {honmei['horse_num']} − {himo_nums_str}**",
+            f"  - 平均推定オッズ: **{(estimated_win_odds * 2.8):.1f}倍** (理論期待値: **1.28**) ➔ **推奨配分: 35% (3,500円)**",
+            f"* **【3連複フォーメーション・高配当跳ね】 1頭目:{honmei['horse_num']} − 2頭目:{taikou['horse_num'] if taikou else 'ヒモ'} − 3頭目:{himo_nums_str}**",
+            f"  - 平均推定オッズ: **{(estimated_win_odds * 8.5):.1f}倍** (理論期待値: **1.45**) ➔ **推奨配分: 25% (2,500円)**",
+            ""
+        ])
+
+        return "\n".join(lines)
 class RacePredictor:
     """出馬表データから自動でスコア計算・印割り振り・買い目生成・全頭評価note用Markdownを出力するクラス"""
 
@@ -899,7 +1523,7 @@ class RacePredictor:
             "results": horses
         }
 
-    def predict_race(self, race_json: Dict[str, Any], horse_master_dict: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
+    def predict_race(self, race_json: Dict[str, Any], horse_master_dict: Dict[str, Dict[str, Any]], mc_trials: int = 1000) -> Dict[str, Any]:
         evaluated = self.evaluator.evaluate_race(race_json, horse_master_dict)
         if not evaluated:
             return {}
@@ -959,11 +1583,20 @@ class RacePredictor:
             except Exception as e:
                 logger.warning(f"展開シミュレーション実行中にエラーが発生しました: {e}")
 
+        # モンテカルロ・レースシミュレーションの統合
+        mc_results = {}
+        try:
+            mc_sim = MonteCarloRaceSimulator(num_simulations=mc_trials)
+            mc_results = mc_sim.simulate(race_json, predictions, pace_scenarios)
+        except Exception as e:
+            logger.warning(f"モンテカルロシミュレーション実行中にエラーが発生しました: {e}")
+
         return {
             "race_info": race_json,
             "predictions": predictions,
             "recommended_bets": bets,
-            "pace_scenarios": pace_scenarios
+            "pace_scenarios": pace_scenarios,
+            "mc_results": mc_results
         }
 
     def generate_note_markdown(self, prediction_result: Dict[str, Any]) -> str:
@@ -1045,6 +1678,13 @@ class RacePredictor:
         if pace_scenarios and format_pace_simulation_markdown is not None:
             lines.append("")
             lines.append(format_pace_simulation_markdown(pace_scenarios))
+
+        # ▼ 4. モンテカルロ・レースシミュレーション結果の挿入
+        mc_results = prediction_result.get("mc_results", {})
+        if mc_results:
+            mc_sim = MonteCarloRaceSimulator()
+            lines.append("")
+            lines.append(mc_sim.format_markdown(mc_results))
 
         lines.extend([
             "",

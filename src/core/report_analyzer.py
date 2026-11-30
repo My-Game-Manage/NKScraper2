@@ -1,18 +1,22 @@
-"""
-NkReportAnalyzer モジュール
-競馬の各種統計・バイアス・騎手・厩舎適性に関するMarkdownレポートを生成するクラス。
-"""
-
+import sys
 import logging
 import pandas as pd
 from typing import Union, List, Dict, Any
 
-from src.utils.text_utils import (
-    dataframe_to_markdown_table,
-    extract_last_corner_pos,
-    get_tactics,
-    normalize_track_type,
-)
+try:
+    from src.utils.text_utils import (
+        dataframe_to_markdown_table,
+        extract_last_corner_pos,
+        get_tactics,
+        normalize_track_type,
+    )
+except ImportError:
+    from text_utils import (
+        dataframe_to_markdown_table,
+        extract_last_corner_pos,
+        get_tactics,
+        normalize_track_type,
+    )
 
 logger = logging.getLogger(__name__)
 
@@ -39,6 +43,11 @@ COLUMN_MAPPING = {
     "weight_diff": "馬体重増減",
     "race_type": "タイプ",
     "race_distance": "距離",
+    "race_name": "レース名",
+    "race_grade": "グレード",
+    "race_class": "クラス",
+    "condition": "馬場状態",
+    "weather": "天候",
 }
 
 
@@ -65,6 +74,31 @@ def prepare_flat_dataframe(all_races_data: Union[List[Dict[str, Any]], Dict[str,
     return df
 
 
+def classify_grade_category(row: pd.Series) -> str:
+    """レース名・グレード・クラスからグレード区分（新馬・未勝利 / 重賞G1-G3 / 条件戦）を判定"""
+    r_name = str(row.get("レース名", ""))
+    r_grade = str(row.get("グレード", ""))
+    r_class = str(row.get("クラス", ""))
+    combined = f"{r_name} {r_grade} {r_class}"
+
+    if any(g in combined for g in ["G1", "G2", "G3", "GⅠ", "GⅡ", "GⅢ", "Jpn1", "Jpn2", "Jpn3", "JpnⅠ", "JpnⅡ", "JpnⅢ", "重賞"]):
+        return "重賞"
+    elif any(s in combined for s in ["新馬", "未勝利"]):
+        return "新馬未勝利"
+    else:
+        return "一般条件戦"
+
+
+def classify_track_condition_category(row: pd.Series) -> str:
+    """馬場状態から（道悪：重・不良 / 良・稍重）を判定"""
+    cond = str(row.get("馬場状態", "")).strip()
+    if cond in ["重", "不良", "水浮", "不", "重不"]:
+        return "道悪"
+    elif cond in ["良", "稍重", "稍", "良稍"]:
+        return "良稍重"
+    return "良稍重" if not cond else cond
+
+
 class NkReportAnalyzer:
     """Markdown形式の各種競馬レポート（バイアス・騎手適性・厩舎適性）生成クラス"""
 
@@ -84,12 +118,10 @@ class NkReportAnalyzer:
 
         non_numeric_tokens = ["取", "除", "中", "失", "取消", "除外", "中止", "失格", "データなし", ""]
 
-        # 着順の数値化
         if "着順" in df.columns:
             df["着順"] = df["着順"].replace(non_numeric_tokens, pd.NA)
             df["着順"] = pd.to_numeric(df["着順"], errors="coerce")
 
-        # 枠番の調整
         if "枠" in df.columns and "枠番" not in df.columns:
             df["枠番"] = df["枠"]
         if "枠番" in df.columns:
@@ -98,7 +130,6 @@ class NkReportAnalyzer:
         if "人気" in df.columns:
             df["人気"] = pd.to_numeric(df["人気"], errors="coerce")
 
-        # 勝率・連対率・複勝率計算用のフラグ
         df["is_win"] = (df["着順"] == 1).fillna(False).astype(int)
         df["is_top2"] = (df["着順"].le(2)).fillna(False).astype(int)
         df["is_top3"] = (df["着順"].le(3)).fillna(False).astype(int)
@@ -154,7 +185,7 @@ class NkReportAnalyzer:
 
             corner_summary_df = corner_grouped[["4角位置帯", "該当頭数", "勝利数", "勝率", "連対数", "連対率", "複勝数", "複勝率"]]
 
-        # 3. 当日騎手・厩舎トレンド集計（ID主体管理）
+        # 3. 当日騎手・厩舎トレンド集計
         jockey_summary_df = pd.DataFrame()
         if "騎手ID" in df.columns:
             jockey_grouped = df.groupby("騎手ID").agg(
@@ -184,7 +215,6 @@ class NkReportAnalyzer:
             trainer_grouped = trainer_grouped.sort_values(by=["勝利数", "複勝数", "出走数"], ascending=[False, False, False]).reset_index(drop=True)
             trainer_summary_df = trainer_grouped[["厩舎ID", "厩舎", "出走数", "勝利数", "勝率", "複勝数", "複勝率"]].head(10)
 
-        # Markdownの組み立て
         year = target_date[:4] if len(target_date) >= 8 else ""
         month = target_date[4:6] if len(target_date) >= 8 else ""
         day = target_date[6:8] if len(target_date) >= 8 else ""
@@ -209,11 +239,11 @@ class NkReportAnalyzer:
 
     def generate_jockey_style_aptitude_markdown(self, all_history_data: Union[List[Dict[str, Any]], Dict[str, Any]]) -> str:
         """
-        蓄積されたレース結果データから「騎手IDベース」で戦術（脚質）適性を分析する
+        蓄積されたレース結果データから「騎手IDベース」で戦術（脚質）およびグレード・道悪適性を分析する
         """
         df = prepare_flat_dataframe(all_history_data)
         if df.empty or "騎手ID" not in df.columns:
-            return "# 騎手スタイル・戦術適性分析プロファイル\n\nデータが存在しません。"
+            return "# 🏇 騎手スタイル・グレード・道悪適性分析プロファイル\n\nデータが存在しません。"
 
         df["着順_num"] = pd.to_numeric(df["着順"], errors="coerce")
         df["is_win"] = (df["着順_num"] == 1).fillna(False).astype(int)
@@ -221,13 +251,15 @@ class NkReportAnalyzer:
 
         df["タイプ_norm"] = df["タイプ"].apply(normalize_track_type) if "タイプ" in df.columns else "不明"
         df["展開脚質"] = df["通過"].apply(get_tactics) if "通過" in df.columns else "不明"
+        df["グレード区分"] = df.apply(classify_grade_category, axis=1)
+        df["馬場区分"] = df.apply(classify_track_condition_category, axis=1)
 
+        # 1. 騎手スタイル・戦術基本集計
         jockey_tactics = df.groupby(["騎手ID", "展開脚質"]).agg(
             騎乗数=("着順_num", "count"),
             勝利数=("is_win", "sum"),
             複勝数=("is_top3", "sum"),
         ).reset_index()
-
         jockey_tactics["複勝率_num"] = (jockey_tactics["複勝数"] / jockey_tactics["騎乗数"] * 100).round(1)
 
         jockey_course = df.groupby(["騎手ID", "タイプ_norm"]).agg(
@@ -237,20 +269,32 @@ class NkReportAnalyzer:
         jockey_course["複勝率_num"] = (jockey_course["複勝数"] / jockey_course["騎乗数"] * 100).round(1)
 
         results = []
-        for j_id, group in jockey_tactics.groupby("騎手ID"):
-            total_rides = group["騎乗数"].sum()
+        grade_results = []
+        track_cond_results = []
+
+        for j_id, group in df.groupby("騎手ID"):
+            total_rides = len(group)
             if total_rides < 1:
                 continue
 
-            jockey_name = df[df["騎手ID"] == j_id]["騎手"].mode()[0] if "騎手" in df.columns and not df[df["騎手ID"] == j_id]["騎手"].mode().empty else str(j_id)
+            jockey_name = group["騎手"].mode()[0] if "騎手" in group.columns and not group["騎手"].mode().empty else str(j_id)
+            total_wins = group["is_win"].sum()
+            total_top3 = group["is_top3"].sum()
+            overall_win_rate = f"{(total_wins / total_rides * 100):.1f}%"
+            overall_top3_rate = f"{(total_top3 / total_rides * 100):.1f}%"
 
-            best_tactic_row = group.loc[group["複勝率_num"].idxmax()]
-            best_tactic = f"{best_tactic_row['展開脚質']} (複勝率:{best_tactic_row['複勝率_num']}%)"
+            # 戦術・コース
+            tac_g = jockey_tactics[jockey_tactics["騎手ID"] == j_id]
+            if not tac_g.empty:
+                best_tactic_row = tac_g.loc[tac_g["複勝率_num"].idxmax()]
+                best_tactic = f"{best_tactic_row['展開脚質']} ({best_tactic_row['複勝率_num']}%)"
+            else:
+                best_tactic = "データ不足"
 
-            c_group = jockey_course[jockey_course["騎手ID"] == j_id]
-            if not c_group.empty:
-                best_course_row = c_group.loc[c_group["複勝率_num"].idxmax()]
-                best_course = f"{best_course_row['タイプ_norm']} (複勝率:{best_course_row['複勝率_num']}%)"
+            c_g = jockey_course[jockey_course["騎手ID"] == j_id]
+            if not c_g.empty:
+                best_course_row = c_g.loc[c_g["複勝率_num"].idxmax()]
+                best_course = f"{best_course_row['タイプ_norm']} ({best_course_row['複勝率_num']}%)"
             else:
                 best_course = "データ不足"
 
@@ -258,26 +302,94 @@ class NkReportAnalyzer:
                 "騎手ID": j_id,
                 "騎手名": jockey_name,
                 "通算騎乗数": total_rides,
+                "通算勝率": overall_win_rate,
+                "通算複勝率": overall_top3_rate,
                 "得意戦術 (最高複勝率脚質)": best_tactic,
-                "得意コース (芝/ダート)": best_course,
+                "得意コース (芝/ダ)": best_course,
             })
 
-        res_df = pd.DataFrame(results)
-        if res_df.empty:
-            return "# 騎手スタイル・戦術適性分析プロファイル\n\n条件に合うデータがありません。"
+            # 2. グレード別集計 (新馬・未勝利 vs 重賞)
+            shinba_df = group[group["グレード区分"] == "新馬未勝利"]
+            g_df = group[group["グレード区分"] == "重賞"]
 
-        res_df = res_df.sort_values(by="通算騎乗数", ascending=False).reset_index(drop=True)
-        table_text = dataframe_to_markdown_table(res_df)
+            s_rides = len(shinba_df)
+            s_top3 = shinba_df["is_top3"].sum()
+            s_rate = f"{(s_top3 / s_rides * 100):.1f}%" if s_rides > 0 else "0.0%"
 
-        return f"# 騎手スタイル・戦術適性分析プロファイル\n\n{table_text}"
+            g_rides = len(g_df)
+            g_top3 = g_df["is_top3"].sum()
+            g_rate = f"{(g_top3 / g_rides * 100):.1f}%" if g_rides > 0 else "0.0%"
+
+            # 評価コメント
+            if s_rides >= 3 and (s_top3 / s_rides) >= 0.4:
+                g_eval = "新馬戦上位・若駒育成力◎"
+            elif g_rides >= 2 and (g_top3 / g_rides) >= 0.3:
+                g_eval = "大舞台・重賞勝負強さ◎"
+            else:
+                g_eval = "標準的"
+
+            grade_results.append({
+                "騎手ID": j_id,
+                "騎手名": jockey_name,
+                "新馬・未勝利騎乗数": s_rides,
+                "新馬戦複勝率": s_rate,
+                "重賞(G1~G3)騎乗数": g_rides,
+                "重賞複勝率": g_rate,
+                "グレード別適性判定": g_eval
+            })
+
+            # 3. 馬場コンディション別集計 (道悪：重・不良)
+            bad_df = group[group["馬場区分"] == "道悪"]
+            good_df = group[group["馬場区分"] == "良稍重"]
+
+            bad_rides = len(bad_df)
+            bad_top3 = bad_df["is_top3"].sum()
+            bad_rate = f"{(bad_top3 / bad_rides * 100):.1f}%" if bad_rides > 0 else "0.0%"
+
+            good_rides = len(good_df)
+            good_top3 = good_df["is_top3"].sum()
+            good_rate = f"{(good_top3 / good_rides * 100):.1f}%" if good_rides > 0 else "0.0%"
+
+            if bad_rides >= 2 and (bad_top3 / bad_rides) >= (good_top3 / max(good_rides, 1) + 0.1):
+                cond_eval = "道悪巧者・荒れ馬場得意"
+            elif bad_rides >= 2 and (bad_top3 / bad_rides) >= 0.4:
+                cond_eval = "道悪好走率高"
+            else:
+                cond_eval = "標準"
+
+            track_cond_results.append({
+                "騎手ID": j_id,
+                "騎手名": jockey_name,
+                "良・稍重騎乗数": good_rides,
+                "良・稍重複勝率": good_rate,
+                "道悪(重・不良)騎乗数": bad_rides,
+                "道悪複勝率": bad_rate,
+                "道悪適性判定": cond_eval
+            })
+
+        res_df = pd.DataFrame(results).sort_values(by="通算騎乗数", ascending=False).reset_index(drop=True)
+        g_res_df = pd.DataFrame(grade_results).sort_values(by="新馬・未勝利騎乗数", ascending=False).reset_index(drop=True)
+        c_res_df = pd.DataFrame(track_cond_results).sort_values(by="道悪(重・不良)騎乗数", ascending=False).reset_index(drop=True)
+
+        md_lines = [
+            "# 🏇 騎手スタイル・グレード別・道悪適性詳細分析プロファイル\n",
+            "## 1. 騎手スタイル ＆ 戦術基本適性プロファイル",
+            dataframe_to_markdown_table(res_df),
+            "\n## 2. 🥇 騎手別 グレード・クラス別成績 (新馬・未勝利戦 ＆ 重賞G1~G3)",
+            dataframe_to_markdown_table(g_res_df),
+            "\n## 3. ☔ 騎手別 馬場状態（良馬場 vs 道悪：重・不良）適性",
+            dataframe_to_markdown_table(c_res_df),
+        ]
+
+        return "\n".join(md_lines)
 
     def generate_trainer_venue_aptitude_markdown(self, all_history_data: Union[List[Dict[str, Any]], Dict[str, Any]]) -> str:
         """
-        蓄積されたレース結果データから「厩舎IDベース」で会場別適性を分析する
+        蓄積されたレース結果データから「厩舎IDベース」で会場適性・グレード別・道悪適性を分析する
         """
         df = prepare_flat_dataframe(all_history_data)
         if df.empty or "厩舎ID" not in df.columns:
-            return "# 厩舎バイタル・会場適性分析プロファイル\n\nデータが存在しません。"
+            return "# 🏛️ 厩舎バイタル・グレード別・道悪適性分析プロファイル\n\nデータが存在しません。"
 
         if "開催" not in df.columns:
             df["開催"] = "当日開催"
@@ -285,6 +397,9 @@ class NkReportAnalyzer:
         df["着順_num"] = pd.to_numeric(df["着順"], errors="coerce")
         df["is_win"] = (df["着順_num"] == 1).fillna(False).astype(int)
         df["is_top3"] = (df["着順_num"] <= 3).fillna(False).astype(int)
+
+        df["グレード区分"] = df.apply(classify_grade_category, axis=1)
+        df["馬場区分"] = df.apply(classify_track_condition_category, axis=1)
 
         trainer_venue = df.groupby(["厩舎ID", "開催"]).agg(
             出走数=("着順_num", "count"),
@@ -295,21 +410,27 @@ class NkReportAnalyzer:
         trainer_venue["複勝率_num"] = (trainer_venue["複勝数"] / trainer_venue["出走数"] * 100).round(1)
 
         results = []
-        for t_id, group in trainer_venue.groupby("厩舎ID"):
-            total_runs = group["出走数"].sum()
+        grade_results = []
+        track_cond_results = []
+
+        for t_id, group in df.groupby("厩舎ID"):
+            total_runs = len(group)
             if total_runs < 1:
                 continue
 
-            trainer_name = df[df["厩舎ID"] == t_id]["厩舎"].mode()[0] if "厩舎" in df.columns and not df[df["厩舎ID"] == t_id]["厩舎"].mode().empty else str(t_id)
+            trainer_name = group["厩舎"].mode()[0] if "厩舎" in group.columns and not group["厩舎"].mode().empty else str(t_id)
 
-            total_top3 = df[df["厩舎ID"] == t_id]["is_top3"].sum()
-            overall_top3_rate = f"{round(total_top3 / total_runs * 100, 1)}%"
+            total_wins = group["is_win"].sum()
+            total_top3 = group["is_top3"].sum()
+            overall_win_rate = f"{(total_wins / total_runs * 100):.1f}%"
+            overall_top3_rate = f"{(total_top3 / total_runs * 100):.1f}%"
 
-            if not group.empty:
-                best_row = group.loc[group["複勝率_num"].idxmax()]
-                best_venue = f"{best_row['開催']} (複勝率:{best_row['複勝率_num']}%)"
-                worst_row = group.loc[group["複勝率_num"].idxmin()]
-                worst_venue = f"{worst_row['開催']} (複勝率:{worst_row['複勝率_num']}%)"
+            v_group = trainer_venue[trainer_venue["厩舎ID"] == t_id]
+            if not v_group.empty:
+                best_row = v_group.loc[v_group["複勝率_num"].idxmax()]
+                best_venue = f"{best_row['開催']} ({best_row['複勝率_num']}%)"
+                worst_row = v_group.loc[v_group["複勝率_num"].idxmin()]
+                worst_venue = f"{worst_row['開催']} ({worst_row['複勝率_num']}%)"
             else:
                 best_venue, worst_venue = "データ不足", "データ不足"
 
@@ -317,16 +438,80 @@ class NkReportAnalyzer:
                 "厩舎ID": t_id,
                 "厩舎名": trainer_name,
                 "総出走数": total_runs,
+                "通算勝率": overall_win_rate,
                 "通算複勝率": overall_top3_rate,
-                "得意競馬場（輸送・コース適性）": best_venue,
-                "苦手競馬場（遠征苦戦等）": worst_venue,
+                "得意競馬場（コース・輸送適性）": best_venue,
+                "苦手競馬場（遠征等）": worst_venue,
             })
 
-        res_df = pd.DataFrame(results)
-        if res_df.empty:
-            return "# 厩舎バイタル・会場適性分析プロファイル\n\n条件に合うデータがありません。"
+            # 2. グレード別集計 (新馬戦仕上げ vs 重賞メイチ)
+            shinba_df = group[group["グレード区分"] == "新馬未勝利"]
+            g_df = group[group["グレード区分"] == "重賞"]
 
-        res_df = res_df.sort_values(by="総出走数", ascending=False).reset_index(drop=True)
-        table_text = dataframe_to_markdown_table(res_df)
+            s_runs = len(shinba_df)
+            s_top3 = shinba_df["is_top3"].sum()
+            s_rate = f"{(s_top3 / s_runs * 100):.1f}%" if s_runs > 0 else "0.0%"
 
-        return f"# 厩舎バイタル・会場適性分析プロファイル\n\n{table_text}"
+            g_runs = len(g_df)
+            g_top3 = g_df["is_top3"].sum()
+            g_rate = f"{(g_top3 / g_runs * 100):.1f}%" if g_runs > 0 else "0.0%"
+
+            if s_runs >= 3 and (s_top3 / s_runs) >= 0.4:
+                g_eval = "早期仕上げ・新馬戦強力"
+            elif g_runs >= 2 and (g_top3 / g_runs) >= 0.3:
+                g_eval = "勝負気配・重賞メイチ型"
+            else:
+                g_eval = "標準的"
+
+            grade_results.append({
+                "厩舎ID": t_id,
+                "厩舎名": trainer_name,
+                "新馬・未勝利出走数": s_runs,
+                "新馬戦複勝率": s_rate,
+                "重賞(G1~G3)出走数": g_runs,
+                "重賞複勝率": g_rate,
+                "厩舎仕上げ特性": g_eval
+            })
+
+            # 3. 馬場状態別集計 (道悪：重・不良)
+            bad_df = group[group["馬場区分"] == "道悪"]
+            good_df = group[group["馬場区分"] == "良稍重"]
+
+            bad_runs = len(bad_df)
+            bad_top3 = bad_df["is_top3"].sum()
+            bad_rate = f"{(bad_top3 / bad_runs * 100):.1f}%" if bad_runs > 0 else "0.0%"
+
+            good_runs = len(good_df)
+            good_top3 = good_df["is_top3"].sum()
+            good_rate = f"{(good_top3 / good_runs * 100):.1f}%" if good_runs > 0 else "0.0%"
+
+            if bad_runs >= 2 and (bad_top3 / bad_runs) >= 0.4:
+                cond_eval = "道悪・タフ馬場巧者"
+            else:
+                cond_eval = "標準"
+
+            track_cond_results.append({
+                "厩舎ID": t_id,
+                "厩舎名": trainer_name,
+                "良・稍重出走数": good_runs,
+                "良・稍重複勝率": good_rate,
+                "道悪(重・不良)出走数": bad_runs,
+                "道悪複勝率": bad_rate,
+                "タフ馬場適性評価": cond_eval
+            })
+
+        res_df = pd.DataFrame(results).sort_values(by="総出走数", ascending=False).reset_index(drop=True)
+        g_res_df = pd.DataFrame(grade_results).sort_values(by="新馬・未勝利出走数", ascending=False).reset_index(drop=True)
+        c_res_df = pd.DataFrame(track_cond_results).sort_values(by="道悪(重・不良)出走数", ascending=False).reset_index(drop=True)
+
+        md_lines = [
+            "# 🏛️ 厩舎バイタル・グレード別・道悪適性詳細分析プロファイル\n",
+            "## 1. 厩舎バイタル ＆ 会場適性基本プロファイル",
+            dataframe_to_markdown_table(res_df),
+            "\n## 2. 🥇 厩舎別 グレード・クラス別成績 (新馬戦早期仕上げ ＆ 重賞メイチ)",
+            dataframe_to_markdown_table(g_res_df),
+            "\n## 3. ☔ 厩舎別 馬場状態（良馬場 vs 道悪：重・不良）適性",
+            dataframe_to_markdown_table(c_res_df),
+        ]
+
+        return "\n".join(md_lines)

@@ -235,3 +235,34 @@ class NkWriter:
             raise e
 
         return file_path
+
+    def save_shutuba_summary_markdown(
+        self,
+        target_date: str,
+        race_track: str,
+        contents: str,
+        is_test: bool = False,
+    ) -> Path:
+        """
+        同会場の全レース出馬表まとめMarkdownを data/predictions/YYYYMMDD/会場/ および data/shutuba_summary/YYYYMMDD/ に保存する
+        """
+        base_dir = Path("data_test/predictions") if is_test else Path("data/predictions")
+        save_dir = base_dir / target_date / race_track
+        save_dir.mkdir(parents=True, exist_ok=True)
+
+        filename = f"{target_date}-{race_track}_全レース出馬表.md"
+        file_path = save_dir / filename
+
+        with open(file_path, "w", encoding="utf-8") as f:
+            f.write(contents)
+
+        summary_dir = Path("data_test/shutuba_summary") if is_test else Path("data/shutuba_summary")
+        sum_save_dir = summary_dir / target_date
+        sum_save_dir.mkdir(parents=True, exist_ok=True)
+        sum_file_path = sum_save_dir / f"{target_date}_{race_track}_全レース出馬表.md"
+
+        with open(sum_file_path, "w", encoding="utf-8") as f:
+            f.write(contents)
+
+        logger.info(f"出馬表まとめMarkdownを保存しました: {file_path}")
+        return file_path
