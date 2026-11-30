@@ -187,7 +187,7 @@ def run_prediction_workflow(target_date: str, course_codes: list, race_nums: lis
     horse_master = sim_engine.load_horse_master()
     j_prof, t_prof = PersonnelTrendAnalyzer.extract_profiles_from_races(all_races)
 
-    evaluator = RaceEvaluator(SimulationConfig(), jockey_profiles=j_prof, trainer_profiles=t_prof)
+    evaluator = RaceEvaluator(SimulationConfig(), jockey_profiles=j_prof, trainer_profiles=t_prof, empirical_races=all_races)
     predictor = RacePredictor(evaluator)
 
     shutuba_races = load_shutuba_races(target_date, is_test=is_test)
@@ -255,7 +255,7 @@ def run_single_race_simulation_workflow(
     horse_master = sim_engine.load_horse_master()
     j_prof, t_prof = PersonnelTrendAnalyzer.extract_profiles_from_races(all_races)
 
-    evaluator = RaceEvaluator(SimulationConfig(), jockey_profiles=j_prof, trainer_profiles=t_prof)
+    evaluator = RaceEvaluator(SimulationConfig(), jockey_profiles=j_prof, trainer_profiles=t_prof, empirical_races=all_races)
     predictor = RacePredictor(evaluator)
 
     shutuba_races = load_shutuba_races(target_date, is_test=is_test)

@@ -30,6 +30,37 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
+# Text utils import with fallback
+try:
+    from src.utils.text_utils import time_to_seconds, normalize_track_type
+except ImportError:
+    try:
+        from text_utils import time_to_seconds, normalize_track_type
+    except ImportError:
+        def time_to_seconds(t_str: Any) -> Optional[float]:
+            if not t_str or not isinstance(t_str, str):
+                return None
+            try:
+                parts = t_str.strip().split(":")
+                if len(parts) == 2:
+                    return float(parts[0]) * 60 + float(parts[1])
+                return float(parts[0])
+            except (ValueError, TypeError):
+                return None
+
+        def normalize_track_type(track_type: Any) -> str:
+            if not track_type:
+                return "不明"
+            t_str = str(track_type).strip()
+            if "芝" in t_str:
+                return "芝"
+            elif "ダ" in t_str or "ダート" in t_str:
+                return "ダート"
+            elif "障" in t_str or "障害" in t_str:
+                return "障害"
+            return "不明"
+
+
 
 def normalize_horse_history(history: List[Any]) -> List[Dict[str, Any]]:
     """
@@ -60,60 +91,64 @@ def normalize_horse_history(history: List[Any]) -> List[Dict[str, Any]]:
 
 @dataclass
 class SimulationConfig:
-    """100点満点評価・シミュレーション用ハイパーパラメータ構成クラス (馬能力最重視型)"""
+    """100点満点評価・シミュレーション用ハイパーパラメータ構成クラス (タイム性能最重視型・非カンスト設計)"""
 
-    # 基礎点 (完全撤廃: 0点スタート)
-    base_score: float = 0.0
+    # デフォルト基礎点 (過去タイム指数がない場合のベース)
+    default_base_score: float = 60.0
+    newcomer_base_ability_score: float = 60.0  # 新馬・データ未蓄積基本想定点
 
-    # ① 馬の絶対能力・競走性能評価 (最大 55点)
-    ability_place_rate_high_score: float = 15.0 # 近5走複勝率60%以上 / 平均3.0位以内
-    ability_place_rate_mid_score: float = 10.0  # 近5走複勝率40%以上 / 平均5.0位以内
-    ability_place_rate_low_score: float = 5.0   # 近5走複勝率20%以上 / 平均7.0位以内
+    # ① 近走実績・能力補正 (タイム指数ベースからの微調整)
+    ability_place_rate_high_score: float = 2.0  # 近5走複勝率60%以上 (+2点)
+    ability_place_rate_mid_score: float = 1.0   # 近5走複勝率40%以上 (+1点)
+    ability_place_rate_low_score: float = 0.5   # 近5走複勝率20%以上 (+0.5点)
 
-    time_diff_excellent_score: float = 15.0     # 勝ち馬とのタイム差 0.2秒以内 (+15点)
-    time_diff_good_score: float = 10.0          # 勝ち馬とのタイム差 0.5秒以内 (+10点)
-    time_diff_fair_score: float = 5.0           # 勝ち馬とのタイム差 0.8秒以内 (+5点)
+    time_diff_excellent_score: float = 1.5      # 勝ち馬とのタイム差 0.2秒以内 (+1.5点)
+    time_diff_good_score: float = 1.0           # 勝ち馬とのタイム差 0.5秒以内 (+1点)
+    time_diff_fair_score: float = 0.5           # 勝ち馬とのタイム差 0.8秒以内 (+0.5点)
 
-    course_distance_aptitude_high: float = 15.0 # 同コース複勝率 50%以上
-    course_distance_aptitude_mid: float = 10.0  # 同コース複勝率 30%以上
-    course_distance_aptitude_low: float = 5.0   # 同コース複勝率 15%以上
+    course_distance_aptitude_high: float = 2.0  # 同コース複勝率 50%以上 (+2点)
+    course_distance_aptitude_mid: float = 1.0   # 同コース複勝率 30%以上 (+1点)
+    course_distance_aptitude_low: float = 0.5   # 同コース複勝率 15%以上 (+0.5点)
 
-    class_proven_score: float = 5.0            # 同クラス〜上級1~3着実績あり
-    newcomer_base_ability_score: float = 15.0  # 新馬・データ未蓄積基本想定点
+    class_proven_score: float = 1.0             # 同クラス〜上級1~3着実績あり (+1点)
 
-    # ② 前走実績・ローテーション (最大 20点)
-    prev_1st_score: float = 20.0                # 前走1着 (勝ち馬)
-    prev_top3_score: float = 15.0               # 前走2~3着
-    prev_4_5th_score: float = 10.0              # 前走4~5着
-    prev_blowout_penalty: float = -10.0          # 前走10着以下大敗
-    prev_blowout_mitigated_penalty: float = -5.0 # トップコンビ時大敗減点緩和
+    # ② 前走実績・ローテーション
+    prev_1st_score: float = 2.0                 # 前走1着 (勝ち馬) (+2点)
+    prev_top3_score: float = 1.0                # 前走2~3着 (+1点)
+    prev_4_5th_score: float = 0.5               # 前走4~5着 (+0.5点)
+    prev_blowout_penalty: float = -2.0          # 前走10着以下大敗 (-2点)
+    prev_blowout_mitigated_penalty: float = -1.0# トップコンビ時大敗減点緩和 (-1点)
 
-    # ③ 騎手・鞍上・厩舎評価 (乗算マルチプライヤー型)
-    s_jockey_mult: float = 1.08        # S評価騎手 (+8% 乗算)
-    a_jockey_mult: float = 1.04        # A評価騎手 (+4% 乗算)
-    young_jockey_mult: float = 1.02    # 減量・若手騎手 (+2% 乗算)
-    top_stable_revival_score: float = 5.0 # トップコンビ巻き返し補正
+    # ③ 中央（JRA）キャリア格付け
+    jra_class_upper_score: float = 3.0          # JRA上級クラス出走歴 (+3点)
+    jra_top3_score: float = 2.0                 # JRA戦で好走歴あり (+2点)
+    jra_td_fair_score: float = 1.0              # JRA戦タイム差適性 (+1点)
+    jra_base_score: float = 0.5                 # JRA出走歴あり (+0.5点)
+
+    # ④ 騎手・鞍上・厩舎評価 (固定加算型：過度な増幅を防止)
+    s_jockey_score: float = 2.0         # S評価騎手 (+2点固定)
+    a_jockey_score: float = 1.0         # A評価騎手 (+1点固定)
+    young_jockey_score: float = 0.5     # 減量・若手騎手 (+0.5点固定)
+    top_stable_revival_score: float = 1.0 # トップコンビ巻き返し補正 (+1点)
 
     # ⑤ 拡張条件別適性スコア (道悪馬場 / 新馬戦 / 重賞)
-    bad_condition_jockey_score: float = 5.0 # 道悪馬場巧者騎手 (+5点)
-    bad_condition_stable_score: float = 5.0 # 道悪・タフ馬場適性厩舎 (+5点)
-    shinba_jockey_score: float = 5.0        # 新馬・未勝利強者騎手 (+5点)
-    shinba_stable_score: float = 5.0        # 新馬早期仕上げ適性厩舎 (+5点)
-    graded_jockey_score: float = 5.0       # 大舞台・重賞勝負強さ騎手 (+5点)
-    graded_stable_score: float = 5.0       # 重賞メイチ勝負気配厩舎 (+5点)
+    bad_condition_jockey_score: float = 1.0  # 道悪馬場巧者騎手 (+1点)
+    bad_condition_stable_score: float = 1.0  # 道悪・タフ馬場適性厩舎 (+1点)
+    shinba_jockey_score: float = 1.0         # 新馬・未勝利強者騎手 (+1点)
+    shinba_stable_score: float = 1.0         # 新馬早期仕上げ適性厩舎 (+1点)
+    graded_jockey_score: float = 1.0        # 大舞台・重賞勝負強さ騎手 (+1点)
+    graded_stable_score: float = 1.0        # 重賞メイチ勝負気配厩舎 (+1点)
 
-    # ④ コース・枠順・脚質・馬体重適性 (最大 10点)
-    dirt_outer_bracket_score: float = 10.0    # ダート 5~8枠
-    dirt_inner_bracket_penalty: float = -5.0   # ダート 1~3枠 (被せリスク)
-    dirt_weight_boost: float = 5.0             # ダート 480kg以上大型馬
-    dirt_apprentice_outer_boost: float = 5.0   # ダート 7~8枠 × 減量騎手
-    turf_favorable_bracket_score: float = 8.0  # 芝 5枠・7枠
-    turf_last3f_boost: float = 8.0             # 芝 上がり33.5秒以下実績
+    # ⑥ コース・枠順・脚質・馬体重適性
+    dirt_outer_bracket_score: float = 1.0     # ダート 5~8枠 (+1点)
+    dirt_inner_bracket_penalty: float = -1.0  # ダート 1~3枠 (被せリスク) (-1点)
+    dirt_weight_boost: float = 1.0            # ダート 480kg以上大型馬 (+1点)
+    turf_favorable_bracket_score: float = 1.0 # 芝 5枠・7枠 (+1.5点)
 
-    # ⑤ 買い目・運用パラメータ
-    bet_type: str = "tansho"                   # "tansho", "fukusho", "umaren", "wide", "sanrenpuku"
-    top_n_selection: int = 3                   # 購入対象とする上位頭数
-    min_score_threshold: float = 40.0          # 最低総合スコア
+    # ⑦ 買い目・運用パラメータ
+    bet_type: str = "tansho"
+    top_n_selection: int = 3
+    min_score_threshold: float = 40.0
     bet_unit_amount: float = 100.0             # 1点あたりの基準金額(円)
 
 
@@ -266,6 +301,360 @@ class PersonnelTrendAnalyzer:
 
         return jockey_profiles, trainer_profiles
 
+
+class TimeIndexEngine:
+    """
+    コース別調整係数 ＆ パーセンテージ比率(%)の無次元化モデルに基づく予測タイム ＆ タイム指数算出エンジン
+    
+    1. 過去データから「会場 × 芝/ダート/障害 × 距離 × クラス × 馬場」ごとの基準タイムを算出
+    2. 会場ごとの「同種別・同距離」のタイム調整係数 (Course Adjustment Factor) を算出
+    3. 過去走タイムを補正係数でコース標準化し、過去走の基準タイムとの「パフォーマンス比率 (%)」を計算
+    4. 今回対象レースの基準タイムにパフォーマンス比率を適用することで、距離変更時（短縮・延長）も
+       物理的に正確な今回距離換算走破タイム(Equivalent Target Time)を算出
+    5. 全過去走の換算走破タイムから最速値(60%)と中央値(40%)で「今回予測タイム (Predicted Time)」を合成
+    6. 基準タイムとの秒数差を算出し、直感的な「タイム指数 (Speed Index)」に変換 [80pt 基準]
+    """
+
+    DEFAULT_BASE_TIMES = {
+        ("芝", 1000): 56.5, ("ダート", 1000): 59.0,
+        ("芝", 1200): 68.5, ("ダート", 1200): 71.5,
+        ("芝", 1400): 80.5, ("ダート", 1400): 84.0,
+        ("芝", 1600): 93.5, ("ダート", 1600): 97.5,
+        ("芝", 1800): 106.5, ("ダート", 1800): 111.5,
+        ("芝", 2000): 119.5, ("ダート", 2000): 125.0,
+        ("芝", 2200): 132.5, ("ダート", 2200): 138.0,
+        ("芝", 2400): 145.5, ("ダート", 2400): 152.0,
+        ("芝", 3000): 185.0, ("ダート", 3000): 192.0,
+    }
+
+    CLASS_OFFSETS = {
+        "G1": -1.2, "G2": -0.8, "G3": -0.5, "OP": -0.4, "リステッド": -0.4,
+        "3勝クラス": -0.3, "2勝クラス": 0.0, "1勝クラス": +0.5,
+        "未勝利": +1.2, "2歳未勝利": +1.2, "新馬": +1.8, "2歳新馬": +1.8
+    }
+
+    def __init__(self, empirical_races: Optional[List[Dict[str, Any]]] = None):
+        self.empirical_base_times: Dict[Tuple[str, str, int, str, str], float] = {}
+        self.venue_overall_base_times: Dict[Tuple[str, int], float] = {}
+        self.venue_specific_base_times: Dict[Tuple[str, str, int], float] = {}
+        self.course_adjustment_factors: Dict[Tuple[str, str, int], float] = {}
+
+        if empirical_races:
+            self.build_empirical_base_times(empirical_races)
+
+    def build_empirical_base_times(self, races: List[Dict[str, Any]]):
+        """
+        過去レース結果データから:
+        1. (開催, タイプ, 距離, クラス, 馬場) ごとの基準タイム
+        2. 会場毎の (同種別・同距離) タイム調整係数 (Course Adjustment Factor)
+        を自動集計・計算する
+        """
+        time_bins: Dict[Tuple[str, str, int, str, str], List[float]] = {}
+        venue_dist_bins: Dict[Tuple[str, str, int], List[float]] = {}
+        overall_type_dist_bins: Dict[Tuple[str, int], List[float]] = {}
+
+        for race in races:
+            track = str(race.get("race_track", ""))
+            r_type = normalize_track_type(race.get("race_type", ""))
+            try:
+                dist_str = re.sub(r"[^\d]", "", str(race.get("race_distance", "")))
+                dist = int(dist_str) if dist_str else 0
+            except ValueError:
+                dist = 0
+            if dist == 0:
+                continue
+
+            r_class = str(race.get("race_class", "") or race.get("race_grade", ""))
+            cond = str(race.get("condition", "良"))
+            results = race.get("results", []) or race.get("horses", [])
+
+            for h in results:
+                if not isinstance(h, dict):
+                    continue
+                rank_str = str(h.get("rank", ""))
+                if rank_str == "1":
+                    t_str = h.get("time", "")
+                    sec = time_to_seconds(t_str)
+                    if sec and sec > 0:
+                        key = (track, r_type, dist, r_class, cond)
+                        if key not in time_bins:
+                            time_bins[key] = []
+                        time_bins[key].append(sec)
+
+                        v_key = (track, r_type, dist)
+                        if v_key not in venue_dist_bins:
+                            venue_dist_bins[v_key] = []
+                        venue_dist_bins[v_key].append(sec)
+
+                        o_key = (r_type, dist)
+                        if o_key not in overall_type_dist_bins:
+                            overall_type_dist_bins[o_key] = []
+                        overall_type_dist_bins[o_key].append(sec)
+
+        for key, secs in time_bins.items():
+            if len(secs) >= 1:
+                self.empirical_base_times[key] = float(np.median(secs))
+
+        for o_key, secs in overall_type_dist_bins.items():
+            self.venue_overall_base_times[o_key] = float(np.median(secs))
+
+        for v_key, secs in venue_dist_bins.items():
+            track, r_type, dist = v_key
+            v_median = float(np.median(secs))
+            self.venue_specific_base_times[v_key] = v_median
+            
+            o_median = self.venue_overall_base_times.get((r_type, dist))
+            if o_median and v_median > 0:
+                self.course_adjustment_factors[v_key] = round(o_median / v_median, 4)
+
+    def get_course_adjustment_factor(self, track: str, r_type: str, distance: int) -> float:
+        """会場毎の同種別・同距離のタイム調整係数を取得（デフォルト: 1.0000）"""
+        key = (track, r_type, distance)
+        return self.course_adjustment_factors.get(key, 1.0000)
+
+    def get_base_time(self, track: str, r_type: str, distance: int, r_class: str, cond: str) -> float:
+        """指定された条件の基準タイム（秒）を取得"""
+        key = (track, r_type, distance, r_class, cond)
+        if key in self.empirical_base_times:
+            return self.empirical_base_times[key]
+
+        for (t, rt, d, c, cd), b_sec in self.empirical_base_times.items():
+            if rt == r_type and abs(d - distance) <= 100 and cd == cond:
+                return b_sec
+
+        norm_type = "芝" if "芝" in r_type else ("ダート" if "ダ" in r_type else "芝")
+        
+        closest_dist = min(
+            [d for (t_type, d) in self.DEFAULT_BASE_TIMES.keys() if t_type == norm_type],
+            key=lambda d: abs(d - distance),
+            default=1600
+        )
+        base_sec = self.DEFAULT_BASE_TIMES.get((norm_type, closest_dist), 95.0)
+
+        if distance != closest_dist:
+            base_sec += (distance - closest_dist) * 0.06
+
+        c_offset = 0.0
+        for cls_name, offset in self.CLASS_OFFSETS.items():
+            if cls_name in r_class:
+                c_offset = offset
+                break
+        base_sec += c_offset
+
+        if cond in ["重", "不", "不良", "水浮"]:
+            if norm_type == "ダート":
+                base_sec -= 0.6
+            else:
+                base_sec += 0.8
+
+        return round(base_sec, 2)
+
+    
+    JRA_TRACKS = {"東京", "中山", "阪神", "京都", "小倉", "新潟", "福島", "中京", "札幌", "函館"}
+    NANKAN_TRACKS = {"大井", "川崎", "船橋", "浦和"}
+    MAJOR_NAR_TRACKS = {"門別", "園田", "姫路"}
+
+    def get_class_offset(self, race_class: str, track: str = "") -> float:
+        """
+        レースクラス名および開催場から地区別・難易度補正値（秒）を取得
+        JRA 2勝クラス = 0.0s を基準とし、数字が大きいほど時計のかかる低難易度クラス
+        """
+        if not race_class and not track:
+            return 0.0
+        
+        r_str = str(race_class or "")
+        t_str = str(track or "")
+
+        # 開催地区の特定
+        is_jra = any(jt in t_str for jt in self.JRA_TRACKS) or any(c in r_str for c in ["3勝クラス", "2勝クラス", "1勝クラス", "未勝利", "新馬"])
+        is_nankan = any(nt in t_str for nt in self.NANKAN_TRACKS)
+        is_major_nar = any(mt in t_str for mt in self.MAJOR_NAR_TRACKS)
+
+        # 重賞・ダートグレード判定
+        if any(g in r_str for g in ["G1", "G2", "G3", "Jpn", "重賞", "ダートグレード"]):
+            if is_jra:
+                if "G1" in r_str: return -1.2
+                if "G2" in r_str: return -0.8
+                return -0.5
+            elif is_nankan:
+                return -0.5
+            elif is_major_nar:
+                return +0.2
+            else:
+                return +1.0
+
+        # OP / リステッド
+        if "OP" in r_str or "オープン" in r_str or "リステッド" in r_str:
+            if is_jra: return -0.4
+            if is_nankan: return -0.1
+            if is_major_nar: return +0.5
+            return +1.2
+
+        # JRA特有クラス
+        if "3勝クラス" in r_str or "1600万" in r_str: return -0.3
+        if "2勝クラス" in r_str or "1000万" in r_str: return 0.0
+        if "1勝クラス" in r_str or "500万" in r_str: return +0.5
+        if "未勝利" in r_str: return +1.2
+        if "新馬" in r_str: return +1.8
+
+        # 地方クラス（A, B, C）の地区別補正
+        if "A1" in r_str or "A級" in r_str or "A" in r_str:
+            if is_nankan: return +0.2
+            if is_major_nar: return +1.0
+            return +1.8
+
+        if "A2" in r_str:
+            if is_nankan: return +0.6
+            if is_major_nar: return +1.2
+            return +2.0
+
+        if "B1" in r_str or "B級" in r_str or "B" in r_str:
+            if is_nankan: return +1.0
+            if is_major_nar: return +1.8
+            return +2.5
+
+        if "B2" in r_str or "B3" in r_str:
+            if is_nankan: return +1.4
+            if is_major_nar: return +2.0
+            return +2.7
+
+        if "C1" in r_str or "C級" in r_str or "C" in r_str:
+            if is_nankan: return +2.0
+            if is_major_nar: return +2.6
+            return +3.2
+
+        if "C2" in r_str or "C3" in r_str:
+            if is_nankan: return +2.4
+            if is_major_nar: return +2.9
+            return +3.5
+
+        if is_nankan: return +2.0
+        if is_major_nar: return +2.5
+        if not is_jra: return +3.0
+
+        return 0.0
+
+    def calculate_predicted_time_and_index(
+        self,
+        history: List[Dict[str, Any]],
+        target_track: str = "",
+        target_type: str = "",
+        target_distance: int = 1600,
+        target_class: str = "",
+        target_cond: str = "良"
+    ) -> Tuple[Optional[float], Optional[float], Optional[float], str]:
+        """
+        【案2：着差（タイム差）ベース ＋ クラス格差補正モデル】
+        
+        1. 各過去走での勝ち馬とのタイム差 (着差 td_val) を取得
+        2. 過去走クラスと今回クラスの難易度差 (クラス格差補正 class_adj = past_offset - target_offset) を計算
+        3. 補正着差 (adjusted_margin = td_val + class_adj) を算出
+        4. クレンジング処理 (大敗走 [着差>2.5s / 着順>10] は原則除外)
+        5. 直近重視の重み付き平均 (80%) ＋ 過去最高走パフォーマンス (20%) で今回予想着差 (predicted_margin) を算出
+        6. 今回予測タイム ＝ target_base_time + predicted_margin
+        7. タイム差 ＝ -predicted_margin (プラスが基準より速い)
+        8. タイム指数 ＝ 60.0pt 基準 + (タイム差 × 5.0pt) [範囲ガード 30.0〜88.0]
+        """
+        target_base_time = self.get_base_time(target_track, target_type, target_distance, target_class, target_cond)
+
+        if not history:
+            return None, None, None, "過去走データなし"
+
+        target_offset = self.get_class_offset(target_class, target_track)
+        valid_runs = []
+        weights_table = [0.45, 0.30, 0.15, 0.05, 0.05]
+
+        for recency_idx, h_row in enumerate(history[:5]):
+            track_h = str(h_row.get("開催", "") or h_row.get("場名", "") or h_row.get("track", ""))
+            r_str = str(h_row.get("着順", "") or h_row.get("rank", ""))
+            rank = int(r_str) if r_str.isdigit() else None
+
+            td_str = str(h_row.get("着差", "") or h_row.get("タイム差", "") or h_row.get("margin", ""))
+            td_val = None
+            try:
+                m = re.search(r"[\d.]+", td_str)
+                if m:
+                    td_val = float(m.group(0))
+            except ValueError:
+                pass
+
+            if rank == 1:
+                td_val = 0.0
+
+            if td_val is None:
+                t_str = h_row.get("タイム", "") or h_row.get("time", "")
+                time_sec = time_to_seconds(t_str)
+                if time_sec and time_sec > 0:
+                    track_h = str(h_row.get("開催", "") or h_row.get("場名", ""))
+                    type_h = normalize_track_type(h_row.get("タイプ", "") or target_type)
+                    dist_str = re.sub(r"[^\d]", "", str(h_row.get("距離", "") or str(target_distance)))
+                    dist_h = int(dist_str) if dist_str else target_distance
+                    cls_h = str(h_row.get("レース名", "") or h_row.get("条件", ""))
+                    cond_h = str(h_row.get("馬場", "") or h_row.get("馬場状態", "良"))
+                    past_base_time = self.get_base_time(track_h, type_h, dist_h, cls_h, cond_h)
+                    td_val = max(0.0, time_sec - past_base_time)
+
+            if td_val is None:
+                continue
+
+            if (td_val > 2.5 or (rank is not None and rank > 10)) and len(valid_runs) > 0:
+                continue
+
+            td_val = min(2.5, td_val)
+
+            cls_h = str(h_row.get("レース名", "") or h_row.get("条件", "") or h_row.get("race_class", ""))
+            past_offset = self.get_class_offset(cls_h, track_h)
+            class_adjustment = past_offset - target_offset
+
+            adjusted_margin = td_val + class_adjustment
+            valid_runs.append((recency_idx, adjusted_margin))
+
+        if not valid_runs:
+            return None, None, None, "有効タイムデータなし"
+
+        margins_only = [m for _, m in valid_runs]
+        best_margin = min(margins_only)
+
+        n = len(valid_runs)
+        if n == 1:
+            weights = [1.0]
+        elif n == 2:
+            weights = [0.65, 0.35]
+        elif n == 3:
+            weights = [0.50, 0.30, 0.20]
+        elif n == 4:
+            weights = [0.45, 0.30, 0.15, 0.10]
+        else:
+            weights = [0.40, 0.28, 0.18, 0.09, 0.05]
+
+        recency_weighted_margin = sum(w * m for w, (idx, m) in zip(weights, valid_runs))
+        predicted_margin = 0.80 * recency_weighted_margin + 0.20 * best_margin
+
+        predicted_time_sec = target_base_time + predicted_margin
+        time_diff_sec = -predicted_margin
+
+        raw_index = 60.0 + (time_diff_sec * 5.0)
+        speed_index = round(min(88.0, max(30.0, raw_index)), 1)
+
+        comment = f"予測タイム: {seconds_to_time(predicted_time_sec)} (基準差: {time_diff_sec:+.2f}s)"
+        return round(predicted_time_sec, 2), round(time_diff_sec, 2), speed_index, comment
+
+
+    def evaluate_history_speed_indices(
+        self,
+        history: List[Dict[str, Any]],
+        current_track: str = "",
+        current_type: str = ""
+    ) -> Tuple[Optional[float], Optional[float], List[float]]:
+        """後方互換用ヘルパーメソッド"""
+        pred_sec, time_diff, speed_idx, comment = self.calculate_predicted_time_and_index(
+            history, current_track, current_type, 1600, "", "良"
+        )
+        if speed_idx is not None:
+            return speed_idx, speed_idx, [speed_idx]
+        return None, None, []
+
+
 class RaceEvaluator:
     """出走馬の事前能力・適性スコア算出クラス（100点満点・馬能力最重視版）"""
 
@@ -294,11 +683,13 @@ class RaceEvaluator:
         self,
         config: SimulationConfig,
         jockey_profiles: Optional[Dict[str, Dict[str, Any]]] = None,
-        trainer_profiles: Optional[Dict[str, Dict[str, Any]]] = None
+        trainer_profiles: Optional[Dict[str, Dict[str, Any]]] = None,
+        empirical_races: Optional[List[Dict[str, Any]]] = None
     ):
         self.config = config
         self.jockey_profiles = jockey_profiles or {}
         self.trainer_profiles = trainer_profiles or {}
+        self.time_index_engine = TimeIndexEngine(empirical_races)
 
         self.s_jockeys = set(self.DEFAULT_S_JOCKEYS)
         self.a_jockeys = set(self.DEFAULT_A_JOCKEYS)
@@ -401,12 +792,35 @@ class RaceEvaluator:
             history = normalize_horse_history(raw_history)
             horse_prof = master_data.get("horse_prof", {})
 
-            # 100点満点評価：基礎点は廃止し0点から採点
-            score = self.config.base_score
+            # コース調整補正付き予測タイム ＆ 新タイム指数の算出
+            dist_str = re.sub(r"[^\d]", "", str(race_json.get("race_distance", "1600")))
+            target_dist_int = int(dist_str) if dist_str else 1600
+
+            pred_time_sec, time_diff_sec, speed_idx, time_comment = self.time_index_engine.calculate_predicted_time_and_index(
+                history,
+                target_track=race_track,
+                target_type=race_type,
+                target_distance=target_dist_int,
+                target_class=race_class,
+                target_cond=condition
+            )
+
+            # --- 🌟【ベース能力スコアの初期化】 (予測タイム・新タイム指数を土台として採用) ---
             reasons = []
+            if history and len(history) > 0:
+                if speed_idx is not None:
+                    score = float(speed_idx)
+                    p_time_str = seconds_to_time(pred_time_sec) if pred_time_sec else "-"
+                    reasons.append(f"ベース能力(予測タイム:{p_time_str} / 指数:{speed_idx:.1f}): {speed_idx:.1f}点")
+                else:
+                    score = self.config.default_base_score
+                    reasons.append(f"ベース能力(過去走基本点): {score:.1f}点")
+            else:
+                score = self.config.newcomer_base_ability_score
+                reasons.append(f"ベース能力(新馬・想定点): {score:.1f}点")
 
             # =========================================================
-            # ① 【馬自身の絶対能力・競走性能評価】(最大 55点)
+            # ① 【近走実績・補正】 (タイム指数ベースからの追加調整)
             # =========================================================
             if history and len(history) > 0:
                 valid_ranks = []
@@ -443,49 +857,46 @@ class RaceEvaluator:
 
                 if place_rate >= 60.0 or avg_rank <= 3.0:
                     score += self.config.ability_place_rate_high_score
-                    reasons.append(f"馬能力:近5走好走率極高(複勝率{place_rate:.0f}%/平均{avg_rank:.1f}位) +{self.config.ability_place_rate_high_score:.0f}pt")
+                    reasons.append(f"近5走好走率極高(複勝率{place_rate:.0f}%/平均{avg_rank:.1f}位) +{self.config.ability_place_rate_high_score:.1f}pt")
                 elif place_rate >= 40.0 or avg_rank <= 5.0:
                     score += self.config.ability_place_rate_mid_score
-                    reasons.append(f"馬能力:近5走安定(複勝率{place_rate:.0f}%/平均{avg_rank:.1f}位) +{self.config.ability_place_rate_mid_score:.0f}pt")
+                    reasons.append(f"近5走安定(複勝率{place_rate:.0f}%/平均{avg_rank:.1f}位) +{self.config.ability_place_rate_mid_score:.0f}pt")
                 elif place_rate >= 20.0 or avg_rank <= 7.0:
                     score += self.config.ability_place_rate_low_score
-                    reasons.append(f"馬能力:近5走掲示板級(複勝率{place_rate:.0f}%/平均{avg_rank:.1f}位) +{self.config.ability_place_rate_low_score:.0f}pt")
+                    reasons.append(f"近5走掲示板級(複勝率{place_rate:.0f}%/平均{avg_rank:.1f}位) +{self.config.ability_place_rate_low_score:.0f}pt")
 
                 if min_time_diff <= 0.2:
                     score += self.config.time_diff_excellent_score
-                    reasons.append(f"馬能力:最高スピード(接戦差{min_time_diff:.1f}s) +{self.config.time_diff_excellent_score:.0f}pt")
+                    reasons.append(f"最高スピード(接戦差{min_time_diff:.1f}s) +{self.config.time_diff_excellent_score:.1f}pt")
                 elif min_time_diff <= 0.5:
                     score += self.config.time_diff_good_score
-                    reasons.append(f"馬能力:接戦好走歴(着差{min_time_diff:.1f}s) +{self.config.time_diff_good_score:.0f}pt")
+                    reasons.append(f"接戦好走歴(着差{min_time_diff:.1f}s) +{self.config.time_diff_good_score:.0f}pt")
                 elif min_time_diff <= 0.8:
                     score += self.config.time_diff_fair_score
-                    reasons.append(f"馬能力:上位タイム差(着差{min_time_diff:.1f}s) +{self.config.time_diff_fair_score:.0f}pt")
+                    reasons.append(f"上位タイム差(着差{min_time_diff:.1f}s) +{self.config.time_diff_fair_score:.0f}pt")
 
                 if same_course_cnt >= 2:
                     sc_rate = (same_course_top3 / same_course_cnt * 100.0)
                     if sc_rate >= 50.0:
                         score += self.config.course_distance_aptitude_high
-                        reasons.append(f"馬能力:同コース超得意(複勝率{sc_rate:.0f}%) +{self.config.course_distance_aptitude_high:.0f}pt")
+                        reasons.append(f"同コース超得意(複勝率{sc_rate:.0f}%) +{self.config.course_distance_aptitude_high:.1f}pt")
                     elif sc_rate >= 30.0:
                         score += self.config.course_distance_aptitude_mid
-                        reasons.append(f"馬能力:同コース適性高(複勝率{sc_rate:.0f}%) +{self.config.course_distance_aptitude_mid:.0f}pt")
+                        reasons.append(f"同コース適性高(複勝率{sc_rate:.0f}%) +{self.config.course_distance_aptitude_mid:.0f}pt")
                     elif sc_rate >= 15.0:
                         score += self.config.course_distance_aptitude_low
-                        reasons.append(f"馬能力:同コース実績あり(複勝率{sc_rate:.0f}%) +{self.config.course_distance_aptitude_low:.0f}pt")
+                        reasons.append(f"同コース実績あり(複勝率{sc_rate:.0f}%) +{self.config.course_distance_aptitude_low:.0f}pt")
 
                 if any(r <= 3 for r in valid_ranks):
                     score += self.config.class_proven_score
-                    reasons.append(f"馬能力:同クラス1~3着実績あり +{self.config.class_proven_score:.0f}pt")
+                    reasons.append(f"同クラス1~3着実績あり +{self.config.class_proven_score:.1f}pt")
 
                 ts_str = str(horse_prof.get("通算成績", ""))
                 win_match = re.search(r"(\d+)勝", ts_str)
                 total_wins = int(win_match.group(1)) if win_match else sum(1 for h in history if str(h.get("着順", "")) == "1")
                 if total_wins >= 5:
-                    score += 5.0
-                    reasons.append(f"馬能力:通算勝利数豊富({total_wins}勝) +5pt")
-            else:
-                score += self.config.newcomer_base_ability_score
-                reasons.append(f"馬能力:新馬・データ未蓄積基本想定点 +{self.config.newcomer_base_ability_score:.0f}pt")
+                    score += 2.0
+                    reasons.append(f"通算勝利数豊富({total_wins}勝) +2pt")
 
             # --- 🌟【中央（JRA）転入馬キャリア格付け & 大敗免除ロジック】 ---
             is_jra_transfer = False
@@ -496,12 +907,10 @@ class RaceEvaluator:
                 
                 if jra_races:
                     is_jra_transfer = True
-                    # 直近前走がJRA戦かどうか
                     first_track = str(history[0].get("開催", ""))
                     if any(jt in first_track for jt in jra_tracks):
                         last_was_jra = True
 
-                    # JRA時代の最高実績・タイム差評価
                     jra_top3 = any(str(h.get("着順", "")).isdigit() and int(str(h.get("着順", ""))) <= 5 for h in jra_races)
                     jra_class_upper = any("1勝" in str(h.get("レース名", "")) or "2勝" in str(h.get("レース名", "")) or "OP" in str(h.get("レース名", "")) or "重賞" in str(h.get("レース名", "")) for h in jra_races)
                     
@@ -516,20 +925,20 @@ class RaceEvaluator:
                             pass
 
                     if jra_class_upper:
-                        score += 25.0
-                        reasons.append("中央キャリア格付け:JRA上級クラス出走歴あり +25pt")
+                        score += self.config.jra_class_upper_score
+                        reasons.append(f"中央キャリア格付け:JRA上級クラス出走歴あり +{self.config.jra_class_upper_score:.1f}pt")
                     elif jra_top3 or jra_min_td <= 1.0:
-                        score += 20.0
-                        reasons.append(f"中央キャリア格付け:JRA戦で好走歴あり(着差{jra_min_td:.1f}s) +20pt")
+                        score += self.config.jra_top3_score
+                        reasons.append(f"中央キャリア格付け:JRA戦好走歴(着差{jra_min_td:.1f}s) +{self.config.jra_top3_score:.1f}pt")
                     elif jra_min_td <= 2.0:
-                        score += 12.0
-                        reasons.append(f"中央キャリア格付け:JRA戦タイム差適性(着差{jra_min_td:.1f}s) +12pt")
+                        score += self.config.jra_td_fair_score
+                        reasons.append(f"中央キャリア格付け:JRA戦タイム差適性(着差{jra_min_td:.1f}s) +{self.config.jra_td_fair_score:.0f}pt")
                     else:
-                        score += 10.0
-                        reasons.append("中央キャリア格付け:JRA出走歴あり基本補正 +10pt")
+                        score += self.config.jra_base_score
+                        reasons.append(f"中央キャリア格付け:JRA出走歴あり +{self.config.jra_base_score:.0f}pt")
 
             # =========================================================
-            # ② 【前走実績・ローテーション】(最大 20点)
+            # ② 【前走実績・ローテーション】
             # =========================================================
             if history and len(history) > 0:
                 h_first = history[0]
@@ -538,15 +947,14 @@ class RaceEvaluator:
                     pr = int(prev_rank_str)
                     if pr == 1:
                         score += self.config.prev_1st_score
-                        reasons.append(f"前走勝ち馬(1着) +{self.config.prev_1st_score:.0f}pt")
+                        reasons.append(f"前走勝ち馬(1着) +{self.config.prev_1st_score:.1f}pt")
                     elif 2 <= pr <= 3:
                         score += self.config.prev_top3_score
-                        reasons.append(f"前走好走({pr}着) +{self.config.prev_top3_score:.0f}pt")
+                        reasons.append(f"前走好走({pr}着) +{self.config.prev_top3_score:.1f}pt")
                     elif 4 <= pr <= 5:
                         score += self.config.prev_4_5th_score
-                        reasons.append(f"前走掲示板({pr}着) +{self.config.prev_4_5th_score:.0f}pt")
+                        reasons.append(f"前走掲示板({pr}着) +{self.config.prev_4_5th_score:.1f}pt")
                     elif pr >= 10:
-                        # JRA戦での大敗はクラス差によるものとして免除 (0点扱い)
                         if last_was_jra:
                             reasons.append(f"前走JRA戦大敗({pr}着)はクラスギャップ考慮によりペナルティ免除")
                         else:
@@ -561,7 +969,7 @@ class RaceEvaluator:
                                 reasons.append(f"前走10着以下大敗 {self.config.prev_blowout_penalty:.0f}pt")
 
             # =========================================================
-            # ③ 【コース・枠順・脚質・馬体重適性】(会場特性タイプ連動)
+            # ③ 【コース・枠順・脚質・馬体重適性】
             # =========================================================
             try:
                 b_num = int(bracket_num)
@@ -571,10 +979,9 @@ class RaceEvaluator:
             if is_dirt:
                 if b_num >= 5:
                     score += self.config.dirt_outer_bracket_score
-                    reasons.append(f"ダート外枠優位({b_num}枠) +{self.config.dirt_outer_bracket_score:.0f}pt")
+                    reasons.append(f"ダート外枠優位({b_num}枠) +{self.config.dirt_outer_bracket_score:.1f}pt")
                 elif 1 <= b_num <= 3:
                     if venue_profile_type == "FRONT_RUNNER_SHORT":
-                        # 小回りコースでは内枠被せリスクを軽減
                         reasons.append(f"小回りダート内枠({b_num}枠) 追走維持可")
                     else:
                         score += self.config.dirt_inner_bracket_penalty
@@ -584,44 +991,42 @@ class RaceEvaluator:
                     hw = float(re.sub(r"[^\d.]", "", horse_weight_str))
                     if hw >= 480:
                         score += self.config.dirt_weight_boost
-                        reasons.append(f"ダート大型馬({hw:.0f}kg) +{self.config.dirt_weight_boost:.0f}pt")
+                        reasons.append(f"ダート大型馬({hw:.0f}kg) +{self.config.dirt_weight_boost:.1f}pt")
                 except ValueError:
                     pass
 
-                # 小回り・先行タイプ会場でのポジション補正
                 if venue_profile_type == "FRONT_RUNNER_SHORT" and history:
                     prev_passing = str(history[0].get("通過", ""))
                     if prev_passing and re.search(r"^[1-3]-", prev_passing):
-                        score += 5.0
-                        reasons.append("小回りコース先行ポジション適性 +5pt")
+                        score += 2.0
+                        reasons.append("小回りコース先行ポジション適性 +2pt")
 
             elif is_turf:
                 if b_num in [5, 7]:
                     score += self.config.turf_favorable_bracket_score
-                    reasons.append(f"芝好走枠({b_num}枠) +{self.config.turf_favorable_bracket_score:.0f}pt")
+                    reasons.append(f"芝好走枠({b_num}枠) +{self.config.turf_favorable_bracket_score:.1f}pt")
 
             # =========================================================
-            # ④ 【騎手・鞍上・厩舎評価】(乗算マルチプライヤー化)
+            # ④ 【騎手・鞍上・厩舎評価】 (固定加算型：乗算廃止)
             # =========================================================
             is_s_jockey = any(sj in jockey for sj in self.s_jockeys)
             is_a_jockey = any(aj in jockey for aj in self.a_jockeys)
             is_top_stable = any(ts in stable for ts in self.top_stables)
 
-            jockey_mult = 1.0
             if is_s_jockey:
-                jockey_mult = self.config.s_jockey_mult
-                reasons.append(f"S評価騎手({jockey}) 乗算補正(x{jockey_mult:.2f})")
+                score += self.config.s_jockey_score
+                reasons.append(f"S評価騎手({jockey}) +{self.config.s_jockey_score:.1f}pt")
             elif is_a_jockey:
-                jockey_mult = self.config.a_jockey_mult
-                reasons.append(f"A評価騎手({jockey}) 乗算補正(x{jockey_mult:.2f})")
+                score += self.config.a_jockey_score
+                reasons.append(f"A評価騎手({jockey}) +{self.config.a_jockey_score:.1f}pt")
             elif any(yj in jockey for yj in ["☆", "△", "▲", "◇", "★"]):
-                jockey_mult = self.config.young_jockey_mult
-                reasons.append(f"減量騎手起用({jockey}) 乗算補正(x{jockey_mult:.2f})")
+                score += self.config.young_jockey_score
+                reasons.append(f"減量騎手起用({jockey}) +{self.config.young_jockey_score:.1f}pt")
 
             t_prof = self.trainer_profiles.get(stable, {})
             if t_prof and t_prof.get("best_venue") == race_track:
-                score += 5.0
-                reasons.append(f"厩舎・コース得意相性({race_track}) +5pt")
+                score += 2.0
+                reasons.append(f"厩舎・コース得意相性({race_track}) +2pt")
 
             if is_top_stable and (is_s_jockey or is_a_jockey):
                 if history and len(history) > 0:
@@ -657,9 +1062,6 @@ class RaceEvaluator:
                     score += self.config.graded_stable_score
                     reasons.append(f"重賞勝負気配・メイチ仕上げ厩舎({stable}) +{self.config.graded_stable_score:.0f}pt")
 
-            # 騎手の乗算補正を馬のスコア全体に適用
-            score = score * jockey_mult
-
             final_score = min(100.0, max(0.0, round(score, 1)))
 
             evaluated_horses.append({
@@ -673,13 +1075,14 @@ class RaceEvaluator:
                 "jockey": jockey,
                 "stable": stable,
                 "score": final_score,
+                "max_time_index": speed_idx,
+                "predicted_time": seconds_to_time(pred_time_sec) if pred_time_sec else "-",
+                "time_diff": time_diff_sec,
                 "reasons": reasons
             })
 
         evaluated_horses.sort(key=lambda x: x["score"], reverse=True)
         return evaluated_horses
-
-
 class SimulationEngine:
     """過去レース結果シミュレーション実行エンジン"""
 
@@ -1664,14 +2067,20 @@ class RacePredictor:
             "",
             "## 🎯 出走全頭・総合評価スコア一覧 (100点満点採点 / 馬能力最重視版)",
             "",
-            "| 印 | 馬番 | 枠 | 馬名 | 騎手 | 総合スコア | 主な評価根拠 |",
-            "| :---: | :---: | :---: | :--- | :--- | :---: | :--- |"
+            "| 印 | 馬番 | 枠 | 馬名 | 騎手 | 総合スコア | 予測タイム (基準差) | タイム指数 | 主な評価根拠 |",
+            "| :---: | :---: | :---: | :--- | :--- | :---: | :---: | :---: | :--- |"
         ]
 
         for p in preds:
             reasons_str = " / ".join(p.get("reasons", [])[:2]) if p.get("reasons") else "基本能力評価"
             score_str = f"{p['score']:.1f}点"
-            lines.append(f"| **{p['mark']}** | {p['horse_num']} | {p['bracket_num']} | **{p['horse_name']}** | {p['jockey']} | `{score_str}` | {reasons_str} |")
+            idx_val = p.get("max_time_index")
+            idx_str = f"{idx_val:.1f}" if idx_val is not None else "-"
+            p_time = p.get("predicted_time", "-")
+            t_diff = p.get("time_diff")
+            diff_str = f"{t_diff:+.2f}s" if t_diff is not None else "-"
+            time_pred_str = f"{p_time} ({diff_str})" if p_time != "-" else "-"
+            lines.append(f"| **{p['mark']}** | {p['horse_num']} | {p['bracket_num']} | **{p['horse_name']}** | {p['jockey']} | `{score_str}` | `{time_pred_str}` | `{idx_str}` | {reasons_str} |")
 
         # ▼ 3. Pace別展開 ＆ 隊列シナリオシミュレーションの挿入
         pace_scenarios = prediction_result.get("pace_scenarios", {})
@@ -1714,3 +2123,16 @@ class RacePredictor:
         ])
 
         return "\n".join(lines)
+
+def seconds_to_time(sec: Any) -> Optional[str]:
+    if sec is None or str(sec).strip() == "":
+        return None
+    try:
+        s_float = float(sec)
+        m = int(s_float // 60)
+        s = s_float % 60
+        if m > 0:
+            return f"{m}:{s:04.1f}"
+        return f"{s:.1f}"
+    except (ValueError, TypeError):
+        return None
