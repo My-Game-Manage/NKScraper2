@@ -7,18 +7,52 @@ import json
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
-from src.constants.netkeibatag import JYO_NAME_MAP
-from src.scraper import NkScraper
-from src.core.simulator import (
-    SimulationEngine,
-    RaceEvaluator,
-    RacePredictor,
-    PersonnelTrendAnalyzer,
-    SimulationConfig,
-)
-from src.core.prediction_verifier import NkPredictionVerifier
-from src.core.writer import NkWriter
-from src.utils.date_utils import get_today_jst, get_yesterday_date
+try:
+    from src.constants.netkeibatag import JYO_NAME_MAP
+except ImportError:
+    from netkeibatag import JYO_NAME_MAP
+
+try:
+    from src.scraper import NkScraper
+except ImportError:
+    from scraper import NkScraper
+
+try:
+    from src.core.simulator import (
+        SimulationEngine,
+        RaceEvaluator,
+        RacePredictor,
+        PersonnelTrendAnalyzer,
+        SimulationConfig,
+    )
+except ImportError:
+    from simulator import (
+        SimulationEngine,
+        RaceEvaluator,
+        RacePredictor,
+        PersonnelTrendAnalyzer,
+        SimulationConfig,
+    )
+
+try:
+    from src.core.prediction_verifier import NkPredictionVerifier
+except ImportError:
+    from prediction_verifier import NkPredictionVerifier
+
+try:
+    from src.core.writer import NkWriter
+except ImportError:
+    from writer import NkWriter
+
+try:
+    from src.core.formatter import NkFormatter
+except ImportError:
+    from formatter import NkFormatter
+
+try:
+    from src.utils.date_utils import get_today_jst, get_yesterday_date
+except ImportError:
+    from date_utils import get_today_jst, get_yesterday_date
 
 
 def parse_list_arg(arg):
@@ -94,6 +128,53 @@ def load_shutuba_races(target_date: str, is_test: bool = False) -> list:
 
     return races
 
+def run_shutuba_summary_workflow(
+    target_date: str,
+    course_codes: list,
+    race_nums: list = None,
+    is_test: bool = False
+) -> list:
+    """
+    保存済みの出馬表データから同会場の全レース出馬表まとめMarkdown(ハルシネーションチェック用)を生成・保存する
+    """
+    target_date = target_date or get_today_jst_str()
+    shutuba_races = load_shutuba_races(target_date, is_test=is_test)
+
+    if not shutuba_races:
+        logging.warning(f"⚠️ 対象日付 ({target_date}) の出馬表データが見つかりませんでした。")
+        return []
+
+    # 会場ごとにグループ化
+    venue_races = {}
+    for race_data in shutuba_races:
+        track = str(race_data.get("race_track", ""))
+        if not track:
+            continue
+
+        if course_codes:
+            track_code = NAME_TO_CODE.get(track, "")
+            if track_code not in course_codes and track not in course_codes:
+                continue
+
+        if track not in venue_races:
+            venue_races[track] = []
+        venue_races[track].append(race_data)
+
+    formatter = NkFormatter()
+    writer = NkWriter(base_dir="data_test" if is_test else "data")
+    saved_paths = []
+
+    for venue_name, r_list in venue_races.items():
+        try:
+            summary_md = formatter.generate_venue_shutuba_summary_markdown(target_date, venue_name, r_list)
+            save_path = writer.save_shutuba_summary_markdown(target_date, venue_name, summary_md, is_test=is_test)
+            logging.info(f"📋 【ハルシネーションチェック用出馬表まとめ】出力完了: {save_path}")
+            saved_paths.append(save_path)
+        except Exception as e:
+            logging.error(f"出馬表まとめMarkdown生成エラー ({venue_name}): {e}")
+
+    return saved_paths
+
 def run_prediction_workflow(target_date: str, course_codes: list, race_nums: list, trials: int = 1000, is_test: bool = False):
     """保存済みの出馬表データから自動予想Markdown(note用)を生成する"""
     target_date = target_date or get_today_jst_str()
@@ -151,6 +232,8 @@ def run_prediction_workflow(target_date: str, course_codes: list, race_nums: lis
             logging.error(f"予想出力エラー ({race_data.get('race_id', '')}): {e}")
 
     logging.info(f"✅ 全 {generated_count} レースの予想Markdownを作成しました。 (出力先: {out_dir})")
+    # ハルシネーションチェック用・同会場全レース出馬表まとめMarkdownの自動生成
+    run_shutuba_summary_workflow(target_date, course_codes, race_nums, is_test=is_test)
 
 
 def run_single_race_simulation_workflow(
@@ -296,6 +379,8 @@ def main():
     parser.add_argument("--result", action="store_true", dest="result", help="レース結果を取得する場合こちらを設定")
     parser.set_defaults(result=False)
 
+    parser.add_argument("--shutuba_md", action="store_true", dest="shutuba_md", help="同会場の全レース出馬表をまとめたハルシネーションチェック用Markdownを生成")
+    parser.set_defaults(shutuba_md=False)
     parser.add_argument("--update_logic", action="store_true", dest="update_logic", help="予想ロジック(Markdown)の更新のみを実行")
     parser.set_defaults(update_logic=False)
 
@@ -328,6 +413,10 @@ def main():
             run_single_race_simulation_workflow(
                 target_date, target_course_codes, args.race_num, race_id=args.race_id, trials=args.trials, is_test=args.test
             )
+
+        elif args.shutuba_md:
+            logging.info("【出馬表まとめ出力モード】同会場の全レース出馬表(ハルシネーションチェック用)を出力します...")
+            run_shutuba_summary_workflow(target_date, target_course_codes, args.race_num, is_test=is_test if 'is_test' in locals() else args.test)
 
         elif args.verify:
             logging.info("【検証モード】既存の予想MDおよび結果JSONから検証レポート(JRA/NAR別)のみを出力します...")

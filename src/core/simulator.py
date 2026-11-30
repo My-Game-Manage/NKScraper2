@@ -94,6 +94,14 @@ class SimulationConfig:
     young_jockey_mult: float = 1.02    # 減量・若手騎手 (+2% 乗算)
     top_stable_revival_score: float = 5.0 # トップコンビ巻き返し補正
 
+    # ⑤ 拡張条件別適性スコア (道悪馬場 / 新馬戦 / 重賞)
+    bad_condition_jockey_score: float = 5.0 # 道悪馬場巧者騎手 (+5点)
+    bad_condition_stable_score: float = 5.0 # 道悪・タフ馬場適性厩舎 (+5点)
+    shinba_jockey_score: float = 5.0        # 新馬・未勝利強者騎手 (+5点)
+    shinba_stable_score: float = 5.0        # 新馬早期仕上げ適性厩舎 (+5点)
+    graded_jockey_score: float = 5.0       # 大舞台・重賞勝負強さ騎手 (+5点)
+    graded_stable_score: float = 5.0       # 重賞メイチ勝負気配厩舎 (+5点)
+
     # ④ コース・枠順・脚質・馬体重適性 (最大 10点)
     dirt_outer_bracket_score: float = 10.0    # ダート 5~8枠
     dirt_inner_bracket_penalty: float = -5.0   # ダート 1~3枠 (被せリスク)
@@ -132,8 +140,17 @@ class PersonnelTrendAnalyzer:
         trainer_stats: Dict[str, Dict[str, Any]] = {}
 
         for race in races:
-            results = race.get("results", [])
+            results = race.get("results", []) or race.get("horses", [])
             track = race.get("race_track", "")
+            r_name = str(race.get("race_name", ""))
+            r_class = str(race.get("race_class", ""))
+            r_grade = str(race.get("race_grade", ""))
+            cond = str(race.get("condition", ""))
+
+            is_shinba = ("新馬" in r_name or "未勝利" in r_name or "新馬" in r_class or "未勝利" in r_class)
+            is_graded = (any(g in r_grade.upper() for g in ["G1", "G2", "G3", "JG1", "JG2", "JG3"]) or "重賞" in r_name or "重賞" in r_class or "G1" in r_name or "G2" in r_name or "G3" in r_name)
+            is_bad = (cond in ["重", "不", "不良", "水浮"])
+
             for horse in results:
                 if not isinstance(horse, dict):
                     continue
@@ -147,28 +164,76 @@ class PersonnelTrendAnalyzer:
 
                 if jname:
                     if jname not in jockey_stats:
-                        jockey_stats[jname] = {"rides": 0, "top3": 0}
+                        jockey_stats[jname] = {
+                            "rides": 0, "top3": 0,
+                            "shinba_rides": 0, "shinba_top3": 0,
+                            "g_rides": 0, "g_top3": 0,
+                            "bad_rides": 0, "bad_top3": 0,
+                        }
                     jockey_stats[jname]["rides"] += 1
                     if rank <= 3:
                         jockey_stats[jname]["top3"] += 1
+                    if is_shinba:
+                        jockey_stats[jname]["shinba_rides"] += 1
+                        if rank <= 3:
+                            jockey_stats[jname]["shinba_top3"] += 1
+                    if is_graded:
+                        jockey_stats[jname]["g_rides"] += 1
+                        if rank <= 3:
+                            jockey_stats[jname]["g_top3"] += 1
+                    if is_bad:
+                        jockey_stats[jname]["bad_rides"] += 1
+                        if rank <= 3:
+                            jockey_stats[jname]["bad_top3"] += 1
 
                 if tname:
                     if tname not in trainer_stats:
-                        trainer_stats[tname] = {"runs": 0, "top3": 0, "venues": {}}
+                        trainer_stats[tname] = {
+                            "runs": 0, "top3": 0, "venues": {},
+                            "shinba_runs": 0, "shinba_top3": 0,
+                            "g_runs": 0, "g_top3": 0,
+                            "bad_runs": 0, "bad_top3": 0,
+                        }
                     trainer_stats[tname]["runs"] += 1
                     if rank <= 3:
                         trainer_stats[tname]["top3"] += 1
                     if track:
                         trainer_stats[tname]["venues"][track] = trainer_stats[tname]["venues"].get(track, 0) + (1 if rank <= 3 else 0)
+                    if is_shinba:
+                        trainer_stats[tname]["shinba_runs"] += 1
+                        if rank <= 3:
+                            trainer_stats[tname]["shinba_top3"] += 1
+                    if is_graded:
+                        trainer_stats[tname]["g_runs"] += 1
+                        if rank <= 3:
+                            trainer_stats[tname]["g_top3"] += 1
+                    if is_bad:
+                        trainer_stats[tname]["bad_runs"] += 1
+                        if rank <= 3:
+                            trainer_stats[tname]["bad_top3"] += 1
 
         jockey_profiles = {}
         for jname, st in jockey_stats.items():
             rides = st["rides"]
             top3 = st["top3"]
             fukusho_rate = (top3 / rides * 100.0) if rides > 0 else 0.0
+            
+            s_rides = st.get("shinba_rides", 0)
+            s_fukusho = (st.get("shinba_top3", 0) / s_rides * 100.0) if s_rides > 0 else 0.0
+            g_rides = st.get("g_rides", 0)
+            g_fukusho = (st.get("g_top3", 0) / g_rides * 100.0) if g_rides > 0 else 0.0
+            b_rides = st.get("bad_rides", 0)
+            b_fukusho = (st.get("bad_top3", 0) / b_rides * 100.0) if b_rides > 0 else 0.0
+
             jockey_profiles[jname] = {
                 "rides": rides,
                 "fukusho_rate": round(fukusho_rate, 1),
+                "shinba_rides": s_rides,
+                "shinba_fukusho_rate": round(s_fukusho, 1),
+                "g_rides": g_rides,
+                "g_fukusho_rate": round(g_fukusho, 1),
+                "bad_rides": b_rides,
+                "bad_fukusho_rate": round(b_fukusho, 1),
             }
 
         trainer_profiles = {}
@@ -179,14 +244,27 @@ class PersonnelTrendAnalyzer:
             best_venue = ""
             if st["venues"]:
                 best_venue = max(st["venues"], key=st["venues"].get)
+
+            s_runs = st.get("shinba_runs", 0)
+            s_fukusho = (st.get("shinba_top3", 0) / s_runs * 100.0) if s_runs > 0 else 0.0
+            g_runs = st.get("g_runs", 0)
+            g_fukusho = (st.get("g_top3", 0) / g_runs * 100.0) if g_runs > 0 else 0.0
+            b_runs = st.get("bad_runs", 0)
+            b_fukusho = (st.get("bad_top3", 0) / b_runs * 100.0) if b_runs > 0 else 0.0
+
             trainer_profiles[tname] = {
                 "runs": runs,
                 "fukusho_rate": round(fukusho_rate, 1),
-                "best_venue": best_venue
+                "best_venue": best_venue,
+                "shinba_runs": s_runs,
+                "shinba_fukusho_rate": round(s_fukusho, 1),
+                "g_runs": g_runs,
+                "g_fukusho_rate": round(g_fukusho, 1),
+                "bad_runs": b_runs,
+                "bad_fukusho_rate": round(b_fukusho, 1),
             }
 
         return jockey_profiles, trainer_profiles
-
 
 class RaceEvaluator:
     """出走馬の事前能力・適性スコア算出クラス（100点満点・馬能力最重視版）"""
@@ -194,6 +272,16 @@ class RaceEvaluator:
     DEFAULT_S_JOCKEYS = ["ルメール", "C.デムーロ", "モレイラ", "川田", "川田将雅", "笹川", "笹川翼", "岡部誠", "吉原寛人", "吉村智洋"]
     DEFAULT_A_JOCKEYS = ["坂井瑠星", "坂井", "松山弘平", "松山", "武豊", "バルザローナ", "矢野", "矢野貴之", "本田", "本田正重", "今井貴大", "下原理", "藤原幹生"]
     DEFAULT_TOP_STABLES = ["友道", "須貝", "中内田", "矢作", "池江", "杉山晴", "木村", "手塚", "国枝", "藤田", "小野", "新子", "角川"]
+
+    # 拡張プロファイル判定用の既定デフォルトリスト (実績・定評のある騎手・厩舎)
+    DEFAULT_SHINBA_JOCKEYS = ["ルメール", "川田", "川田将雅", "モレイラ", "坂井瑠星", "坂井", "戸崎", "戸崎圭太", "横山武"]
+    DEFAULT_SHINBA_STABLES = ["木村", "中内田", "手塚", "須貝", "堀", "矢作"]
+
+    DEFAULT_GRADED_JOCKEYS = ["ルメール", "モレイラ", "川田", "川田将雅", "武豊", "C.デムーロ", "坂井瑠星", "坂井", "松山"]
+    DEFAULT_GRADED_STABLES = ["矢作", "木村", "中内田", "友道", "堀", "池江", "須貝"]
+
+    DEFAULT_BAD_CONDITION_JOCKEYS = ["戸崎", "戸崎圭太", "ルメール", "モレイラ", "川田", "川田将雅", "横山武", "丹内"]
+    DEFAULT_BAD_CONDITION_STABLES = ["矢作", "木村", "堀", "手塚", "須貝"]
 
     # 会場タイプ別のコースプロファイル
     VENUE_PROFILES = {
@@ -226,12 +314,45 @@ class RaceEvaluator:
                     elif rate >= 22.0:
                         self.a_jockeys.add(j_name)
 
+        self.shinba_jockeys = set(self.DEFAULT_SHINBA_JOCKEYS)
+        self.shinba_stables = set(self.DEFAULT_SHINBA_STABLES)
+        self.graded_jockeys = set(self.DEFAULT_GRADED_JOCKEYS)
+        self.graded_stables = set(self.DEFAULT_GRADED_STABLES)
+        self.bad_condition_jockeys = set(self.DEFAULT_BAD_CONDITION_JOCKEYS)
+        self.bad_condition_stables = set(self.DEFAULT_BAD_CONDITION_STABLES)
+
+        if self.jockey_profiles:
+            for j_name, prof in self.jockey_profiles.items():
+                rides = prof.get("rides", 0)
+                rate = prof.get("fukusho_rate", 0.0)
+                if rides >= 3:
+                    if rate >= 35.0:
+                        self.s_jockeys.add(j_name)
+                    elif rate >= 22.0:
+                        self.a_jockeys.add(j_name)
+
+                # 拡張プロファイル判定
+                if prof.get("shinba_rides", 0) >= 2 and prof.get("shinba_fukusho_rate", 0.0) >= 35.0:
+                    self.shinba_jockeys.add(j_name)
+                if prof.get("g_rides", 0) >= 2 and prof.get("g_fukusho_rate", 0.0) >= 30.0:
+                    self.graded_jockeys.add(j_name)
+                if prof.get("bad_rides", 0) >= 2 and prof.get("bad_fukusho_rate", 0.0) >= 35.0:
+                    self.bad_condition_jockeys.add(j_name)
+
         if self.trainer_profiles:
             for t_name, prof in self.trainer_profiles.items():
                 runs = prof.get("runs", 0)
                 rate = prof.get("fukusho_rate", 0.0)
                 if runs >= 3 and rate >= 28.0:
                     self.top_stables.add(t_name)
+
+                # 拡張プロファイル判定
+                if prof.get("shinba_runs", 0) >= 2 and prof.get("shinba_fukusho_rate", 0.0) >= 35.0:
+                    self.shinba_stables.add(t_name)
+                if prof.get("g_runs", 0) >= 2 and prof.get("g_fukusho_rate", 0.0) >= 30.0:
+                    self.graded_stables.add(t_name)
+                if prof.get("bad_runs", 0) >= 2 and prof.get("bad_fukusho_rate", 0.0) >= 35.0:
+                    self.bad_condition_stables.add(t_name)
 
     def get_venue_profile_type(self, venue_name: str) -> str:
         """開催会場のコース特性タイプを取得"""
@@ -249,6 +370,13 @@ class RaceEvaluator:
         race_track = str(race_json.get("race_track", ""))
         race_type = str(race_json.get("race_type", ""))
         race_class = str(race_json.get("race_class", ""))
+        race_name = str(race_json.get("race_name", ""))
+        race_grade = str(race_json.get("race_grade", ""))
+        condition = str(race_json.get("condition", ""))
+
+        is_shinba_maiden = ("新馬" in race_name or "未勝利" in race_name or "新馬" in race_class or "未勝利" in race_class)
+        is_graded_race = (any(g in race_grade.upper() for g in ["G1", "G2", "G3", "JG1", "JG2", "JG3"]) or "重賞" in race_name or "重賞" in race_class or "G1" in race_name or "G2" in race_name or "G3" in race_name)
+        is_bad_condition = (condition in ["重", "不", "不良", "水浮"])
 
         venue_profile_type = self.get_venue_profile_type(race_track)
 
@@ -501,6 +629,33 @@ class RaceEvaluator:
                     if prev_rank.isdigit() and int(prev_rank) >= 4:
                         score += self.config.top_stable_revival_score
                         reasons.append(f"トップコンビ巻き返し補正 +{self.config.top_stable_revival_score:.0f}pt")
+
+            # ▼ 拡張指標に基づく条件別適性加点 (道悪馬場 / 新馬戦 / 重賞大舞台)
+            j_prof = self.jockey_profiles.get(jockey, {})
+
+            if is_bad_condition:
+                if any(bj in jockey for bj in self.bad_condition_jockeys) or j_prof.get("bad_fukusho_rate", 0.0) >= 35.0:
+                    score += self.config.bad_condition_jockey_score
+                    reasons.append(f"道悪馬場巧者騎手({jockey}) +{self.config.bad_condition_jockey_score:.0f}pt")
+                if any(bs in stable for bs in self.bad_condition_stables) or t_prof.get("bad_fukusho_rate", 0.0) >= 35.0:
+                    score += self.config.bad_condition_stable_score
+                    reasons.append(f"道悪・タフ馬場適性高い厩舎({stable}) +{self.config.bad_condition_stable_score:.0f}pt")
+
+            if is_shinba_maiden:
+                if any(sj in jockey for sj in self.shinba_jockeys) or j_prof.get("shinba_fukusho_rate", 0.0) >= 35.0:
+                    score += self.config.shinba_jockey_score
+                    reasons.append(f"新馬・未勝利戦強者騎手({jockey}) +{self.config.shinba_jockey_score:.0f}pt")
+                if any(ss in stable for ss in self.shinba_stables) or t_prof.get("shinba_fukusho_rate", 0.0) >= 35.0:
+                    score += self.config.shinba_stable_score
+                    reasons.append(f"新馬早期仕上げ適性厩舎({stable}) +{self.config.shinba_stable_score:.0f}pt")
+
+            if is_graded_race:
+                if any(gj in jockey for gj in self.graded_jockeys) or j_prof.get("g_fukusho_rate", 0.0) >= 30.0:
+                    score += self.config.graded_jockey_score
+                    reasons.append(f"大舞台・重賞勝負強さ高({jockey}) +{self.config.graded_jockey_score:.0f}pt")
+                if any(gs in stable for gs in self.graded_stables) or t_prof.get("g_fukusho_rate", 0.0) >= 30.0:
+                    score += self.config.graded_stable_score
+                    reasons.append(f"重賞勝負気配・メイチ仕上げ厩舎({stable}) +{self.config.graded_stable_score:.0f}pt")
 
             # 騎手の乗算補正を馬のスコア全体に適用
             score = score * jockey_mult
