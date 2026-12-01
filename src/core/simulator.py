@@ -117,6 +117,9 @@ class SimulationConfig:
         jra_top3_score: float = 2.0,
         jra_td_fair_score: float = 1.0,
         jra_base_score: float = 0.5,
+        min_odds: float = 1.0,
+        max_odds: float = 999.0,
+        min_axis_confidence: str = "ALL"
     ):
         self.bet_type = bet_type
         self.top_n_selection = top_n_selection
@@ -157,6 +160,25 @@ class SimulationConfig:
         self.jra_top3_score = jra_top3_score
         self.jra_td_fair_score = jra_td_fair_score
         self.jra_base_score = jra_base_score
+        self.min_odds = min_odds
+        self.max_odds = max_odds
+        self.min_axis_confidence = min_axis_confidence
+
+
+def determine_axis_confidence_rank(top_score: float, second_score: float) -> Tuple[str, str]:
+    """
+    1位(◎)のスコアおよび2位(○)とのスコア差から軸信頼度ランク ('S', 'A', 'B', 'C') とラベルを判定
+    """
+    score_gap_2 = top_score - second_score
+    if top_score >= 75.0 and score_gap_2 >= 4.0:
+        return "S", "【Sランク】鉄板軸 (圧倒的一強)"
+    elif top_score >= 65.0 or score_gap_2 >= 2.5:
+        return "A", "【Aランク】有力軸 (上位堅実)"
+    elif top_score >= 55.0 and score_gap_2 >= 1.0:
+        return "B", "【Bランク】標準軸 (展開次第)"
+    else:
+        return "C", "【Cランク】混戦軸 (軸崩れ警戒)"
+
 
 class PersonnelTrendAnalyzer:
     @staticmethod
@@ -920,57 +942,253 @@ class SimulationEngine:
         horse_master = self.load_horse_master()
         all_races = races_list if races_list is not None else self.load_all_races()
         j_prof, t_prof = PersonnelTrendAnalyzer.extract_profiles_from_races(all_races)
-        evaluator = RaceEvaluator(
-            config,
-            jockey_profiles=j_prof,
-            trainer_profiles=t_prof,
-            empirical_races=all_races,
-            results_dir=self.results_dir
-        )
+        evaluator = RaceEvaluator(config, jockey_profiles=j_prof, trainer_profiles=t_prof, empirical_races=all_races, results_dir=self.results_dir)
 
+        total_races_evaluated = 0
+        skipped_races_by_confidence = 0
+        skipped_horses_by_odds = 0
         total_races = 0
         total_bets = 0.0
         total_return = 0.0
         hits = 0
+
+        rank_levels = {"S": 4, "A": 3, "B": 2, "C": 1, "ALL": 0}
+        target_conf_level = rank_levels.get(config.min_axis_confidence, 0)
 
         for race_json in all_races:
             evaluated = evaluator.evaluate_race(race_json, horse_master)
             if not evaluated:
                 continue
 
+            total_races_evaluated += 1
+
+            # 1. 軸信頼度（勝負度サマリー）フィルター判定
+            top_score = evaluated[0]["score"] if len(evaluated) > 0 else 0.0
+            second_score = evaluated[1]["score"] if len(evaluated) > 1 else (top_score - 5.0)
+            conf_rank, conf_label = determine_axis_confidence_rank(top_score, second_score)
+            current_conf_level = rank_levels.get(conf_rank, 0)
+
+            if current_conf_level < target_conf_level:
+                skipped_races_by_confidence += 1
+                continue
+
+            # スコア閾値による選出
             target_horses = [h for h in evaluated if h["score"] >= config.min_score_threshold][:config.top_n_selection]
             if not target_horses:
                 continue
 
+            # 2. オッズフィルター判定
+            filtered_target_horses = []
+            for h in target_horses:
+                try:
+                    h_odds = float(h.get("odds", 0.0))
+                except (ValueError, TypeError):
+                    h_odds = 0.0
+
+                if config.min_odds <= h_odds <= config.max_odds:
+                    filtered_target_horses.append(h)
+                else:
+                    skipped_horses_by_odds += 1
+
+            if not filtered_target_horses:
+                continue
+
             total_races += 1
+            race_id = str(race_json.get("race_id", ""))
             payouts_info = race_json.get("payouts", {})
 
+            race_bet = 0.0
+            race_payout = 0.0
+            hit_flag = False
+
             if config.bet_type == "tansho":
-                top_horse = target_horses[0]
-                total_bets += config.bet_unit_amount
+                top_horse = filtered_target_horses[0]
+                race_bet = config.bet_unit_amount
                 if str(top_horse["rank"]) == "1":
-                    hits += 1
+                    hit_flag = True
                     tan_info = payouts_info.get("単勝", {})
                     payout_list = tan_info.get("payouts", [])
                     if payout_list:
-                        total_return += self.parse_payout_amount(payout_list[0])
+                        race_payout = self.parse_payout_amount(payout_list[0])
                     else:
                         try:
-                            total_return += config.bet_unit_amount * float(top_horse["odds"])
+                            race_payout = config.bet_unit_amount * float(top_horse["odds"])
                         except ValueError:
-                            pass
+                            race_payout = 0.0
+
+            elif config.bet_type == "fukusho":
+                top_horse = filtered_target_horses[0]
+                race_bet = config.bet_unit_amount
+                if str(top_horse["rank"]) in ["1", "2", "3"]:
+                    hit_flag = True
+                    fuku_info = payouts_info.get("複勝", {})
+                    res_list = fuku_info.get("results", [])
+                    pay_list = fuku_info.get("payouts", [])
+                    h_num = str(top_horse["horse_num"])
+                    if h_num in res_list and len(pay_list) > res_list.index(h_num):
+                        race_payout = self.parse_payout_amount(pay_list[res_list.index(h_num)])
+                    else:
+                        try:
+                            race_payout = config.bet_unit_amount * (float(top_horse.get("odds", 1.5)) if float(top_horse.get("odds", 1.5)) > 0 else 1.5)
+                        except ValueError:
+                            race_payout = config.bet_unit_amount * 1.5
+
+            elif config.bet_type == "umaren":
+                if len(filtered_target_horses) >= 2:
+                    comb_count = (len(filtered_target_horses) * (len(filtered_target_horses) - 1)) // 2
+                    race_bet = config.bet_unit_amount * comb_count
+                    top_ranks = [h["horse_num"] for h in evaluated if str(h["rank"]) in ["1", "2"]]
+                    if len(top_ranks) == 2:
+                        selected_nums = [h["horse_num"] for h in filtered_target_horses]
+                        if top_ranks[0] in selected_nums and top_ranks[1] in selected_nums:
+                            hit_flag = True
+                            uma_info = payouts_info.get("馬連", {})
+                            pay_list = uma_info.get("payouts", [])
+                            if pay_list:
+                                race_payout = self.parse_payout_amount(pay_list[0])
+
+            elif config.bet_type == "wide":
+                if len(filtered_target_horses) >= 2:
+                    comb_count = (len(filtered_target_horses) * (len(filtered_target_horses) - 1)) // 2
+                    race_bet = config.bet_unit_amount * comb_count
+                    top_ranks = [h["horse_num"] for h in evaluated if str(h["rank"]) in ["1", "2", "3"]]
+                    selected_nums = [h["horse_num"] for h in filtered_target_horses]
+                    hit_pairs = 0
+                    for i in range(len(top_ranks)):
+                        for j in range(i + 1, len(top_ranks)):
+                            if top_ranks[i] in selected_nums and top_ranks[j] in selected_nums:
+                                hit_pairs += 1
+                    if hit_pairs > 0:
+                        hit_flag = True
+                        wide_info = payouts_info.get("ワイド", {})
+                        pay_list = wide_info.get("payouts", [])
+                        for pay_val in pay_list[:hit_pairs]:
+                            race_payout += self.parse_payout_amount(pay_val)
+
+            total_bets += race_bet
+            total_return += race_payout
+            if hit_flag:
+                hits += 1
 
         recovery_rate = (total_return / total_bets * 100.0) if total_bets > 0 else 0.0
         hit_rate = (hits / total_races * 100.0) if total_races > 0 else 0.0
 
         return {
+            "total_races_evaluated": total_races_evaluated,
             "total_races": total_races,
+            "skipped_races_by_confidence": skipped_races_by_confidence,
+            "skipped_horses_by_odds": skipped_horses_by_odds,
             "total_bets": total_bets,
             "total_return": total_return,
-            "hits": hits,
+            "recovery_rate": round(recovery_rate, 1),
             "hit_rate": round(hit_rate, 1),
-            "recovery_rate": round(recovery_rate, 1)
+            "hits": hits,
+            "config": config
         }
+
+    def run_filtered_comparison_backtest(
+        self,
+        base_config: Optional[SimulationConfig] = None,
+        races_list: Optional[List[Dict[str, Any]]] = None
+    ) -> Dict[str, Any]:
+        """
+        オッズフィルター・勝負度サマリー（軸信頼度ランク）ごとの
+        レース絞り込みバックテストを一括実行し、回収率・的中率の改善効果を比較分析する
+        """
+        if base_config is None:
+            base_config = SimulationConfig(bet_type="tansho", top_n_selection=1, min_score_threshold=30.0)
+
+        all_races = races_list if races_list is not None else self.load_all_races()
+
+        # 比較用グリッド条件
+        filter_scenarios = [
+            ("① 【ベースライン】絞り込みなし (全レース対象)", SimulationConfig(
+                bet_type=base_config.bet_type, top_n_selection=base_config.top_n_selection,
+                min_score_threshold=base_config.min_score_threshold, min_odds=1.0, max_odds=999.0, min_axis_confidence="ALL"
+            )),
+            ("② 【勝負度サマリー】軸信頼度 Aランク以上 (有力軸・鉄板軸厳選)", SimulationConfig(
+                bet_type=base_config.bet_type, top_n_selection=base_config.top_n_selection,
+                min_score_threshold=base_config.min_score_threshold, min_odds=1.0, max_odds=999.0, min_axis_confidence="A"
+            )),
+            ("③ 【勝負度サマリー】軸信頼度 Sランクのみ (鉄板軸超厳選)", SimulationConfig(
+                bet_type=base_config.bet_type, top_n_selection=base_config.top_n_selection,
+                min_score_threshold=base_config.min_score_threshold, min_odds=1.0, max_odds=999.0, min_axis_confidence="S"
+            )),
+            ("④ 【オッズフィルター】単勝 2.5倍 〜 15.0倍 (妙味ゾーン厳選)", SimulationConfig(
+                bet_type=base_config.bet_type, top_n_selection=base_config.top_n_selection,
+                min_score_threshold=base_config.min_score_threshold, min_odds=2.5, max_odds=15.0, min_axis_confidence="ALL"
+            )),
+            ("⑤ 【二重厳選】軸信頼度 Aランク以上 ＋ 単勝 2.5倍〜15.0倍", SimulationConfig(
+                bet_type=base_config.bet_type, top_n_selection=base_config.top_n_selection,
+                min_score_threshold=base_config.min_score_threshold, min_odds=2.5, max_odds=15.0, min_axis_confidence="A"
+            )),
+            ("⑥ 【二重超厳選】軸信頼度 Sランクのみ ＋ 単勝 2.0倍〜10.0倍", SimulationConfig(
+                bet_type=base_config.bet_type, top_n_selection=base_config.top_n_selection,
+                min_score_threshold=base_config.min_score_threshold, min_odds=2.0, max_odds=10.0, min_axis_confidence="S"
+            )),
+        ]
+
+        results = []
+        for name, cfg in filter_scenarios:
+            res = self.run_simulation(cfg, races_list=all_races)
+            res["scenario_name"] = name
+            results.append(res)
+
+        return {
+            "bet_type": base_config.bet_type,
+            "total_evaluated_races": results[0]["total_races_evaluated"] if results else 0,
+            "scenarios": results
+        }
+
+    def format_filtered_simulation_markdown(self, comparison_result: Dict[str, Any]) -> str:
+        """
+        レース絞り込みバックテスト結果を解説Markdownレポート形式に整形出力する
+        """
+        b_type = comparison_result.get("bet_type", "tansho")
+        tot_eval = comparison_result.get("total_evaluated_races", 0)
+        scenarios = comparison_result.get("scenarios", [])
+
+        lines = [
+            f"# 🎯 レース絞り込み・オッズ＆勝負度サマリー別 バックテスト検証レポート (馬券種別: {b_type})",
+            "",
+            f"対象過去評価レース総数: **{tot_eval} 件** から、「勝負度サマリー (軸信頼度ランク)」および「オッズフィルター (過剰人気排除・妙味狙い)」による回収率改善効果を検証した結果です。",
+            "",
+            "| 絞り込みシナリオ | 買付レース数 | 見送り数 | 勝率/的中率 | 購入合計 | 回収合計 | 回収率 (ROI) | 改善判定 |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |"
+        ]
+
+        base_roi = scenarios[0]["recovery_rate"] if scenarios else 77.0
+
+        for sc in scenarios:
+            name = sc["scenario_name"]
+            p_races = sc["total_races"]
+            skipped = sc["skipped_races_by_confidence"] + sc["skipped_horses_by_odds"]
+            hit_r = sc["hit_rate"]
+            bets = int(sc["total_bets"])
+            returns = int(sc["total_return"])
+            roi = sc["recovery_rate"]
+
+            if roi >= 100.0:
+                judge = "🔥 **プラス収支達成 (超優秀)**"
+            elif roi > base_roi + 5.0:
+                judge = "✅ 回収率大幅改善 (+5%UP)"
+            elif roi >= base_roi:
+                judge = "⚠️ 同水準"
+            else:
+                judge = "❌ 収支悪化"
+
+            lines.append(f"| {name} | {p_races}件 | {skipped}件 | {hit_r:.1f}% | {bets:,}円 | {returns:,}円 | **{roi:.1f}%** | {judge} |")
+
+        lines.extend([
+            "",
+            "---",
+            "### 💡 バックテスト分析のポイント・立ち回り指南",
+            "- **軸信頼度 Aランク以上への厳選**: 勝負度サマリーで「Cランク(混戦軸)」と判定された波乱含みのレースを見送ることで、無駄な負け筋を排除できます。",
+            "- **過剰人気・オッズ低すぎ馬の見送り**: 単勝オッズ2.0倍未満の絶対的人気馬に頼り切らず、2.5倍〜15.0倍の適正オッズ馬に絞ることでオッズ期待値が跳ね上がります。"
+        ])
+
+        return "\n".join(lines)
+
 
 class VenueRuleFinder:
     def __init__(self, engine: SimulationEngine):

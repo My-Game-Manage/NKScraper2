@@ -4,6 +4,7 @@ import sys
 import logging
 import json
 import shutil
+import os
 import concurrent.futures
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
@@ -55,12 +56,15 @@ try:
 except ImportError:
     from date_utils import get_today_jst, get_yesterday_date
 
+
 def parse_list_arg(arg):
     if not arg:
         return []
     return [item.strip() for item in arg.split(',')]
 
+
 NAME_TO_CODE = {v: k for k, v in JYO_NAME_MAP.items()}
+
 
 def convert_to_course_codes(input_list: list) -> list:
     clean_codes = []
@@ -74,8 +78,10 @@ def convert_to_course_codes(input_list: list) -> list:
             print(f"Warning: 会場名 '{item}' が見つかりません。")
     return clean_codes
 
+
 def get_today_jst_str() -> str:
     return datetime.now(timezone(timedelta(hours=9), 'JST')).strftime('%Y%m%d')
+
 
 def normalize_date_format(date_val) -> str:
     if not date_val:
@@ -86,6 +92,7 @@ def normalize_date_format(date_val) -> str:
         return date_val.strftime('%Y%m%d')
     date_str = str(date_val).strip()
     return "".join(filter(str.isdigit, date_str))
+
 
 def load_shutuba_races(target_date: str, is_test: bool = False) -> list:
     base_dir = Path("data_test/shutuba") if is_test else Path("data/shutuba")
@@ -122,6 +129,7 @@ def load_shutuba_races(target_date: str, is_test: bool = False) -> list:
                 pass
 
     return races
+
 
 def run_shutuba_summary_workflow(
     target_date: str,
@@ -166,6 +174,7 @@ def run_shutuba_summary_workflow(
 
     return saved_paths
 
+
 def _predict_single_race_job(args):
     race_data, horse_master, predictor, out_dir, target_date = args
     try:
@@ -190,6 +199,7 @@ def _predict_single_race_job(args):
     except Exception as e:
         logging.error(f"予想出力エラー ({race_data.get('race_id', '')}): {e}")
         return None
+
 
 def run_prediction_workflow(target_date: str, course_codes: list, race_nums: list, trials: int = 0, is_test: bool = False):
     target_date = target_date or get_today_jst_str()
@@ -242,6 +252,7 @@ def run_prediction_workflow(target_date: str, course_codes: list, race_nums: lis
 
     logging.info(f"✅ 全 {generated_count} レースの予想Markdownを作成しました。 (出力先: {out_dir})")
     run_shutuba_summary_workflow(target_date, course_codes, race_nums, is_test=is_test)
+
 
 def sync_data_to_test(target_date: str = "", copy_all_history: bool = True, src_dir: str = "data", dst_dir: str = "data_test") -> int:
     src_base = Path(src_dir)
@@ -307,6 +318,35 @@ def sync_data_to_test(target_date: str = "", copy_all_history: bool = True, src_
     logging.info(f"✅ data/ から data_test/ へのデータ同期が完了しました (合計 {copied_count} ファイル)")
     return copied_count
 
+
+def run_filtered_backtest_workflow(is_test: bool = False) -> list:
+    """
+    オッズフィルターおよび勝負度サマリー（軸信頼度）による過去レース絞り込みバックテスト検証レポートを生成・保存する
+    """
+    results_dir = Path("data_test/results") if is_test else Path("data/results")
+    horses_dir = Path("data_test/horses") if is_test else Path("data/horses")
+    base_dir = "data_test" if is_test else "data"
+
+    sim_engine = SimulationEngine(results_dir=str(results_dir), horses_dir=str(horses_dir))
+    all_races = sim_engine.load_all_races()
+
+    if not all_races:
+        logging.warning("⚠️ バックテスト対象の過去レース結果データが存在しません。")
+        return []
+
+    logging.info(f"【絞り込みバックテスト】全 {len(all_races)} 件の過去レース結果からオッズ・軸信頼度絞り込み検証を開始します...")
+
+    comp_result = sim_engine.run_filtered_comparison_backtest(races_list=all_races)
+    report_md = sim_engine.format_filtered_simulation_markdown(comp_result)
+
+    writer = NkWriter(base_dir=base_dir)
+    target_date = get_today_jst_str()
+    filename = f"filtered_backtest_report_{target_date}.md"
+    save_path = writer.save_as_markdown(target_date, "reports", filename, report_md, is_test=is_test)
+    logging.info(f"📊 【絞り込みバックテストレポート】出力完了: {save_path}")
+    return [save_path]
+
+
 def run_verification_workflow(target_date: str = "", is_test: bool = False):
     base_dir = "data_test" if is_test else "data"
     if not target_date:
@@ -337,10 +377,18 @@ def run_verification_workflow(target_date: str = "", is_test: bool = False):
             logging.info(f"✅ 検証レポート({cat})を出力しました: {save_path}")
             saved_paths.append(save_path)
 
+    # 絞り込みバックテストレポートの自動生成も同時に実行
+    try:
+        filter_paths = run_filtered_backtest_workflow(is_test=is_test)
+        saved_paths.extend(filter_paths)
+    except Exception as e:
+        logging.error(f"絞り込みバックテストレポート生成エラー: {e}")
+
     if not saved_paths:
         logging.warning(f"対象日付 ({target_date}) の検証可能データが存在しませんでした。")
 
     return saved_paths
+
 
 def main():
     parser = argparse.ArgumentParser(
@@ -373,6 +421,9 @@ def main():
     parser.add_argument("--verify", action="store_true", dest="verify", help="検証レポート生成")
     parser.set_defaults(verify=False)
 
+    parser.add_argument("--filter_backtest", action="store_true", dest="filter_backtest", help="オッズ＆勝負度サマリー絞り込みバックテスト検証レポートを生成")
+    parser.set_defaults(filter_backtest=False)
+
     parser.add_argument("--sync_test", action="store_true", dest="sync_test", help="dataからdata_testへ同期")
     parser.set_defaults(sync_test=False)
 
@@ -394,6 +445,10 @@ def main():
         if args.sync_test:
             logging.info("【データ同期モード】data/ から data_test/ へ必要データを同期します...")
             sync_data_to_test(target_date=target_date, is_test=True)
+
+        elif args.filter_backtest:
+            logging.info("【絞り込みバックテストモード】オッズ＆軸信頼度による比較検証レポートを出力します...")
+            run_filtered_backtest_workflow(is_test=args.test)
 
         elif args.shutuba_md:
             logging.info("【出馬表まとめ出力モード】出馬表まとめを出力します...")
@@ -443,6 +498,7 @@ def main():
         if 'scraper' in locals():
             if hasattr(scraper, 'close'):
                 scraper.close()
+
 
 if __name__ == "__main__":
     main()
