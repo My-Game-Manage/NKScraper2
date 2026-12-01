@@ -1,10 +1,10 @@
-# main.py
-
+# main.py - NetKeiba Data Collector & Prediction Engine
 import argparse
 import sys
 import logging
 import json
 import shutil
+import concurrent.futures
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
@@ -55,9 +55,7 @@ try:
 except ImportError:
     from date_utils import get_today_jst, get_yesterday_date
 
-
 def parse_list_arg(arg):
-    """カンマ区切りの文字列をリストに変換する汎用関数"""
     if not arg:
         return []
     return [item.strip() for item in arg.split(',')]
@@ -90,9 +88,6 @@ def normalize_date_format(date_val) -> str:
     return "".join(filter(str.isdigit, date_str))
 
 def load_shutuba_races(target_date: str, is_test: bool = False) -> list:
-    """
-    指定日付の出馬表JSON（data/shutuba/YYYY/MM/*.json）を最優先読み込みする
-    """
     base_dir = Path("data_test/shutuba") if is_test else Path("data/shutuba")
     date_str = target_date or get_today_jst_str()
 
@@ -112,7 +107,6 @@ def load_shutuba_races(target_date: str, is_test: bool = False) -> list:
         except Exception as e:
             logging.error(f"出馬表JSONパースエラー ({f}): {e}")
 
-    # フォールバック: 過去のMarkdown形式
     if not races:
         md_base = Path("data_test") if is_test else Path("data")
         date_dir = md_base / date_str
@@ -135,9 +129,6 @@ def run_shutuba_summary_workflow(
     race_nums: list = None,
     is_test: bool = False
 ) -> list:
-    """
-    保存済みの出馬表データから同会場の全レース出馬表まとめMarkdown(ハルシネーションチェック用)を生成・保存する
-    """
     target_date = target_date or get_today_jst_str()
     shutuba_races = load_shutuba_races(target_date, is_test=is_test)
 
@@ -145,7 +136,6 @@ def run_shutuba_summary_workflow(
         logging.warning(f"⚠️ 対象日付 ({target_date}) の出馬表データが見つかりませんでした。")
         return []
 
-    # 会場ごとにグループ化
     venue_races = {}
     for race_data in shutuba_races:
         track = str(race_data.get("race_track", ""))
@@ -167,7 +157,7 @@ def run_shutuba_summary_workflow(
 
     for venue_name, r_list in venue_races.items():
         try:
-            summary_md = formatter.generate_venue_shutuba_summary_markdown(target_date, venue_name, r_list)
+            summary_md = formatter.conv_shutuba_to_markdown(r_list)
             save_path = writer.save_shutuba_summary_markdown(target_date, venue_name, summary_md, is_test=is_test)
             logging.info(f"📋 【ハルシネーションチェック用出馬表まとめ】出力完了: {save_path}")
             saved_paths.append(save_path)
@@ -176,102 +166,55 @@ def run_shutuba_summary_workflow(
 
     return saved_paths
 
-def run_prediction_workflow(target_date: str, course_codes: list, race_nums: list, trials: int = 0, is_test: bool = False):
-    """保存済みの出馬表データから自動予想Markdown(note用)を生成する"""
-    target_date = target_date or get_today_jst_str()
-    results_dir = Path("data_test/results") if is_test else Path("data/results")
-    horses_dir = Path("data_test/horses") if is_test else Path("data/horses")
-    out_dir = Path("data_test/predictions") if is_test else Path("data/predictions")
-
-    sim_engine = SimulationEngine(results_dir=str(results_dir), horses_dir=str(horses_dir))
-    all_races = sim_engine.load_all_races()
-    horse_master = sim_engine.load_horse_master()
-    j_prof, t_prof = PersonnelTrendAnalyzer.extract_profiles_from_races(all_races)
-
-    evaluator = RaceEvaluator(SimulationConfig(), jockey_profiles=j_prof, trainer_profiles=t_prof, empirical_races=all_races, results_dir=results_dir)
-    predictor = RacePredictor(evaluator)
-
-    shutuba_races = load_shutuba_races(target_date, is_test=is_test)
-
-    logging.info(f"【予想自動生成】{len(shutuba_races)} 件の出馬表データを読み込み中...")
-
-    generated_count = 0
-    target_race_nums = [str(n).zfill(2) for n in race_nums] + [str(int(n)) for n in race_nums if str(n).isdigit()]
-
-    for race_data in shutuba_races:
-        try:
-            track = str(race_data.get("race_track", ""))
-            r_num = str(race_data.get("race_num", ""))
-
-            if course_codes:
-                track_code = NAME_TO_CODE.get(track, "")
-                if track_code not in course_codes and track not in course_codes:
-                    continue
-
-            if race_nums and r_num not in target_race_nums:
-                continue
-
-            pred_res = predictor.predict_race(race_data, horse_master, mc_trials=0)
-            if not pred_res:
-                continue
-
-            note_md = predictor.generate_note_markdown(pred_res)
-
-            r_date = str(race_data.get("target_date", target_date))
-            save_dir = out_dir / r_date / track
-            save_dir.mkdir(parents=True, exist_ok=True)
-            
-            formatted_num = r_num.zfill(2)
-            save_path = save_dir / f"{r_date}-{track}{formatted_num}R_prediction.md"
-
-            with open(save_path, "w", encoding="utf-8") as fp:
-                fp.write(note_md)
-
-            logging.info(f"🎯 予想出力完了: {save_path}")
-            generated_count += 1
-        except Exception as e:
-            logging.error(f"予想出力エラー ({race_data.get('race_id', '')}): {e}")
-
-    logging.info(f"✅ 全 {generated_count} レースの予想Markdownを作成しました。 (出力先: {out_dir})")
-    # ハルシネーションチェック用・同会場全レース出馬表まとめMarkdownの自動生成
-    run_shutuba_summary_workflow(target_date, course_codes, race_nums, is_test=is_test)
-
-
-def run_single_race_simulation_workflow(
-    target_date: str,
-    course_codes: list,
-    race_nums: list,
-    race_id: str = "",
-    trials: int = 1000,
-    is_test: bool = False
-):
-    """メインレース・指定単体レース向けの高精度モンテカルロシミュレーションを実行する"""
-    target_date = target_date or get_today_jst_str()
-    results_dir = Path("data_test/results") if is_test else Path("data/results")
-    horses_dir = Path("data_test/horses") if is_test else Path("data/horses")
-    out_dir = Path("data_test/predictions") if is_test else Path("data/predictions")
-
-    sim_engine = SimulationEngine(results_dir=str(results_dir), horses_dir=str(horses_dir))
-    all_races = sim_engine.load_all_races()
-    horse_master = sim_engine.load_horse_master()
-    j_prof, t_prof = PersonnelTrendAnalyzer.extract_profiles_from_races(all_races)
-
-    evaluator = RaceEvaluator(SimulationConfig(), jockey_profiles=j_prof, trainer_profiles=t_prof, empirical_races=all_races, results_dir=results_dir)
-    predictor = RacePredictor(evaluator)
-
-    shutuba_races = load_shutuba_races(target_date, is_test=is_test)
-
-    target_race_nums = [str(n).zfill(2) for n in race_nums] + [str(int(n)) for n in race_nums if str(n).isdigit()]
-    matched_races = []
-
-    for race_data in shutuba_races:
-        r_id = str(race_data.get("race_id", ""))
+def _predict_single_race_job(args):
+    race_data, horse_master, predictor, out_dir, target_date = args
+    try:
         track = str(race_data.get("race_track", ""))
         r_num = str(race_data.get("race_num", ""))
+        pred_res = predictor.predict_race(race_data, horse_master, mc_trials=0)
+        if not pred_res:
+            return None
 
-        if race_id and r_id == str(race_id):
-            matched_races.append(race_data)
-            break
+        note_md = predictor.generate_note_markdown(pred_res)
+        r_date = str(race_data.get("target_date", target_date))
+        save_dir = out_dir / r_date / track
+        save_dir.mkdir(parents=True, exist_ok=True)
+        formatted_num = r_num.zfill(2)
+        save_path = save_dir / f"{r_date}-{track}{formatted_num}R_prediction.md"
+
+        with open(save_path, "w", encoding="utf-8") as fp:
+            fp.write(note_md)
+
+        logging.info(f"🎯 予想出力完了: {save_path}")
+        return str(save_path)
+    except Exception as e:
+        logging.error(f"予想出力エラー ({race_data.get('race_id', '')}): {e}")
+        return None
+
+def run_prediction_workflow(target_date: str, course_codes: list, race_nums: list, trials: int = 0, is_test: bool = False):
+    target_date = target_date or get_today_jst_str()
+    results_dir = Path("data_test/results") if is_test else Path("data/results")
+    horses_dir = Path("data_test/horses") if is_test else Path("data/horses")
+    out_dir = Path("data_test/predictions") if is_test else Path("data/predictions")
+
+    sim_engine = SimulationEngine(results_dir=str(results_dir), horses_dir=str(horses_dir))
+    all_races = sim_engine.load_all_races()
+    horse_master = sim_engine.load_horse_master()
+    j_prof, t_prof = PersonnelTrendAnalyzer.extract_profiles_from_races(all_races)
+
+    evaluator = RaceEvaluator(SimulationConfig(), jockey_profiles=j_prof, trainer_profiles=t_prof, empirical_races=all_races, results_dir=results_dir)
+    predictor = RacePredictor(evaluator)
+
+    shutuba_races = load_shutuba_races(target_date, is_test=is_test)
+
+    logging.info(f"【予想自動生成】{len(shutuba_races)} 件の出馬表データを並列処理中...")
+
+    target_race_nums = [str(n).zfill(2) for n in race_nums] + [str(int(n)) for n in race_nums if str(n).isdigit()]
+    filtered_races = []
+
+    for race_data in shutuba_races:
+        track = str(race_data.get("race_track", ""))
+        r_num = str(race_data.get("race_num", ""))
 
         if course_codes:
             track_code = NAME_TO_CODE.get(track, "")
@@ -281,47 +224,91 @@ def run_single_race_simulation_workflow(
         if race_nums and r_num not in target_race_nums:
             continue
 
-        matched_races.append(race_data)
+        filtered_races.append(race_data)
 
-    if not matched_races:
-        logging.warning(
-            f"⚠️ 条件に合致するレースデータが見つかりませんでした "
-            f"(日付: {target_date}, 会場: {course_codes}, レース番号: {race_nums}, race_id: {race_id})"
-        )
-        return
+    jobs = [(r, horse_master, predictor, out_dir, target_date) for r in filtered_races]
+    generated_count = 0
 
-    logging.info(f"🎲 【単体モンテカルロシミュレーション実行】対象: {len(matched_races)} 件 / 試行回数: {trials:,}回")
+    max_workers = min(os.cpu_count() or 4, len(jobs) or 1)
+    if max_workers > 1 and len(jobs) >= 2:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
+            res_list = list(executor.map(_predict_single_race_job, jobs))
+            generated_count = sum(1 for r in res_list if r)
+    else:
+        for job in jobs:
+            res = _predict_single_race_job(job)
+            if res:
+                generated_count += 1
 
-    for race_data in matched_races:
-        track = str(race_data.get("race_track", ""))
-        r_num = str(race_data.get("race_num", ""))
-        r_name = str(race_data.get("race_name", ""))
+    logging.info(f"✅ 全 {generated_count} レースの予想Markdownを作成しました。 (出力先: {out_dir})")
+    run_shutuba_summary_workflow(target_date, course_codes, race_nums, is_test=is_test)
 
-        logging.info(f"▶ 単体シミュレーション分析中: {track}{r_num}R {r_name} ({trials:,}回試行)...")
+def sync_data_to_test(target_date: str = "", copy_all_history: bool = True, src_dir: str = "data", dst_dir: str = "data_test") -> int:
+    src_base = Path(src_dir)
+    dst_base = Path(dst_dir)
 
-        pred_res = predictor.predict_race(race_data, horse_master, mc_trials=0)
-        if not pred_res:
-            continue
+    if not src_base.exists():
+        logging.warning(f"⚠️ コピー元ディレクトリが存在しません: {src_base.resolve()}")
+        return 0
 
-        note_md = predictor.generate_note_markdown(pred_res)
+    dst_base.mkdir(parents=True, exist_ok=True)
+    copied_count = 0
 
-        r_date = str(race_data.get("target_date", target_date))
-        save_dir = out_dir / r_date / track / "mc_predictions"
-        save_dir.mkdir(parents=True, exist_ok=True)
+    src_horses = src_base / "horses"
+    dst_horses = dst_base / "horses"
+    if src_horses.exists():
+        dst_horses.mkdir(parents=True, exist_ok=True)
+        for f in src_horses.glob("**/*.json"):
+            if f.is_file():
+                rel_path = f.relative_to(src_horses)
+                target_f = dst_horses / rel_path
+                target_f.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, target_f)
+                copied_count += 1
 
-        formatted_num = r_num.zfill(2)
-        save_path = save_dir / f"{r_date}-{track}{formatted_num}R_mc_prediction.md"
+    src_proto = src_base / "protocols"
+    dst_proto = dst_base / "protocols"
+    if src_proto.exists():
+        dst_proto.mkdir(parents=True, exist_ok=True)
+        for f in src_proto.glob("**/*"):
+            if f.is_file():
+                rel_path = f.relative_to(src_proto)
+                target_f = dst_proto / rel_path
+                target_f.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, target_f)
+                copied_count += 1
 
-        with open(save_path, "w", encoding="utf-8") as fp:
-            fp.write(note_md)
+    src_shutuba = src_base / "shutuba"
+    dst_shutuba = dst_base / "shutuba"
+    if src_shutuba.exists():
+        dst_shutuba.mkdir(parents=True, exist_ok=True)
+        pattern = f"**/*{target_date}*.json" if target_date else "**/*.json"
+        for f in src_shutuba.glob(pattern):
+            if f.is_file():
+                rel_path = f.relative_to(src_shutuba)
+                target_f = dst_shutuba / rel_path
+                target_f.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, target_f)
+                copied_count += 1
 
-        logging.info(f"🎯 モンテカルロシミュレーション予想レポートを出力しました: {save_path}")
+    src_results = src_base / "results"
+    dst_results = dst_base / "results"
+    if src_results.exists():
+        dst_results.mkdir(parents=True, exist_ok=True)
+        pattern = "**/*.json" if (copy_all_history or not target_date) else f"**/*{target_date}*.json"
+        for f in src_results.glob(pattern):
+            if f.is_file():
+                rel_path = f.relative_to(src_results)
+                target_f = dst_results / rel_path
+                target_f.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, target_f)
+                copied_count += 1
 
+    logging.info(f"✅ data/ から data_test/ へのデータ同期が完了しました (合計 {copied_count} ファイル)")
+    return copied_count
 
 def run_verification_workflow(target_date: str = "", is_test: bool = False):
-    """スクレイピングを実行せず、既存の予想データとレース結果データから検証レポート(JRA/NAR別)のみを生成して保存する"""
     base_dir = "data_test" if is_test else "data"
-    
     if not target_date:
         results_dir = Path(base_dir) / "results"
         found_dates = []
@@ -335,13 +322,9 @@ def run_verification_workflow(target_date: str = "", is_test: bool = False):
                             found_dates.append(d)
                 except Exception:
                     pass
-        if found_dates:
-            target_date = max(found_dates)
-        else:
-            target_date = get_yesterday_date()
+        target_date = max(found_dates) if found_dates else get_yesterday_date()
 
     logging.info(f"【予想検証モード】対象日付 ({target_date}) の予想と結果の照合を開始します...")
-    
     verifier = NkPredictionVerifier(base_dir=base_dir, test_base_dir="data_test")
     writer = NkWriter(base_dir=base_dir)
 
@@ -359,136 +342,41 @@ def run_verification_workflow(target_date: str = "", is_test: bool = False):
 
     return saved_paths
 
-
-
-def sync_data_to_test(target_date: str = "", copy_all_history: bool = True, src_dir: str = "data", dst_dir: str = "data_test") -> int:
-    """
-    data/ (本番環境) から data_test/ (テスト環境) に必要なデータ・ファイルを上書きコピー・同期する。
-    """
-    src_base = Path(src_dir)
-    dst_base = Path(dst_dir)
-
-    if not src_base.exists():
-        logging.warning(f"⚠️ コピー元ディレクトリが存在しません: {src_base.resolve()}")
-        return 0
-
-    dst_base.mkdir(parents=True, exist_ok=True)
-    copied_count = 0
-
-    # 1. 競走馬マスターデータの同期 (data/horses/ -> data_test/horses/)
-    src_horses = src_base / "horses"
-    dst_horses = dst_base / "horses"
-    if src_horses.exists():
-        dst_horses.mkdir(parents=True, exist_ok=True)
-        for f in src_horses.glob("**/*.json"):
-            if f.is_file():
-                rel_path = f.relative_to(src_horses)
-                target_f = dst_horses / rel_path
-                target_f.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(f, target_f)
-                copied_count += 1
-        logging.info(f"🐴 競走馬マスターデータを同期しました: {dst_horses}")
-
-    # 2. 会場別プロトコルの同期 (data/protocols/ -> data_test/protocols/)
-    src_proto = src_base / "protocols"
-    dst_proto = dst_base / "protocols"
-    if src_proto.exists():
-        dst_proto.mkdir(parents=True, exist_ok=True)
-        for f in src_proto.glob("**/*"):
-            if f.is_file():
-                rel_path = f.relative_to(src_proto)
-                target_f = dst_proto / rel_path
-                target_f.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(f, target_f)
-                copied_count += 1
-        logging.info(f"📋 会場プロトコルを同期しました: {dst_proto}")
-
-    # 3. 出馬表 (shutuba) データの同期 (data/shutuba/ -> data_test/shutuba/)
-    src_shutuba = src_base / "shutuba"
-    dst_shutuba = dst_base / "shutuba"
-    if src_shutuba.exists():
-        dst_shutuba.mkdir(parents=True, exist_ok=True)
-        pattern = f"**/*{target_date}*.json" if target_date else "**/*.json"
-        for f in src_shutuba.glob(pattern):
-            if f.is_file():
-                rel_path = f.relative_to(src_shutuba)
-                target_f = dst_shutuba / rel_path
-                target_f.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(f, target_f)
-                copied_count += 1
-        logging.info(f"📋 出馬表(shutuba)データを同期しました (対象日付: '{target_date or '全件'}'): {dst_shutuba}")
-
-    # 4. レース結果 (results) データの同期 (data/results/ -> data_test/results/)
-    src_results = src_base / "results"
-    dst_results = dst_base / "results"
-    if src_results.exists():
-        dst_results.mkdir(parents=True, exist_ok=True)
-        pattern = "**/*.json" if (copy_all_history or not target_date) else f"**/*{target_date}*.json"
-        for f in src_results.glob(pattern):
-            if f.is_file():
-                rel_path = f.relative_to(src_results)
-                target_f = dst_results / rel_path
-                target_f.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(f, target_f)
-                copied_count += 1
-        logging.info(f"🏁 レース結果(results)データを同期しました (全履歴同期: {copy_all_history}): {dst_results}")
-
-    # 5. 日付指定フォルダ (data/YYYYMMDD -> data_test/YYYYMMDD) の同期
-    if target_date:
-        src_date_dir = src_base / target_date
-        dst_date_dir = dst_base / target_date
-        if src_date_dir.exists():
-            for f in src_date_dir.glob("**/*"):
-                if f.is_file():
-                    rel_path = f.relative_to(src_date_dir)
-                    target_f = dst_date_dir / rel_path
-                    target_f.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(f, target_f)
-                    copied_count += 1
-            logging.info(f"📂 日付フォルダ ({target_date}) を同期しました: {dst_date_dir}")
-
-    logging.info(f"✅ data/ から data_test/ へのデータ同期が完了しました (合計 {copied_count} ファイル)")
-    return copied_count
-
-
 def main():
     parser = argparse.ArgumentParser(
-        description="NetKeiba Data Collector: 開催日トップから指定条件のレースデータを取得し、AI・note用予想および単体レースシミュレーションを出力します。"
+        description="NetKeiba Data Collector & Prediction Engine"
     )
 
-    parser.add_argument("--date", type=str, default="", help="対象日 (YYYYMMDD). デフォルトは今日の日本時間")
-    parser.add_argument("--course", type=parse_list_arg, default=[], help="会場コードまたは会場名のカンマ区切り (例: 05,東京 または 44,54)")
-    parser.add_argument("--race_num", type=parse_list_arg, default=[], help="レース番号のカンマ区切り (例: 1,11)")
-    parser.add_argument("--race_id", type=str, default="", help="対象レースIDの直接指定 (例: 202605050811)")
+    parser.add_argument("--date", type=str, default="", help="対象日 (YYYYMMDD)")
+    parser.add_argument("--course", type=parse_list_arg, default=[], help="会場コードまたは会場名")
+    parser.add_argument("--race_num", type=parse_list_arg, default=[], help="レース番号")
+    parser.add_argument("--race_id", type=str, default="", help="対象レースID")
     parser.add_argument("--no-headless", action="store_false", dest="headless", help="ブラウザを表示して実行")
     parser.set_defaults(headless=True)
 
-    parser.add_argument("--sim_race", action="store_true", dest="sim_race", help="単体レース（メインレース等）の高精度モンテカルロシミュレーションを実行")
+    parser.add_argument("--sim_race", action="store_true", dest="sim_race", help="単体レースシミュレーション")
     parser.set_defaults(sim_race=False)
+    parser.add_argument("--trials", type=int, default=1000, help="試行回数")
 
-    parser.add_argument("--trials", type=int, default=1000, help="モンテカルロシミュレーションの試行回数 (例: 1000, 5000, 10000. デフォルト: 1000)")
-
-    parser.add_argument("--result", action="store_true", dest="result", help="レース結果を取得する場合こちらを設定")
+    parser.add_argument("--result", action="store_true", dest="result", help="レース結果取得")
     parser.set_defaults(result=False)
 
-    parser.add_argument("--shutuba_md", action="store_true", dest="shutuba_md", help="同会場の全レース出馬表をまとめたハルシネーションチェック用Markdownを生成")
+    parser.add_argument("--shutuba_md", action="store_true", dest="shutuba_md", help="出馬表まとめMD出力")
     parser.set_defaults(shutuba_md=False)
-    parser.add_argument("--update_logic", action="store_true", dest="update_logic", help="予想ロジック(Markdown)の更新のみを実行")
+
+    parser.add_argument("--update_logic", action="store_true", dest="update_logic", help="予想ロジックプロトコル更新")
     parser.set_defaults(update_logic=False)
 
-    parser.add_argument("--predict", action="store_true", dest="predict", help="出馬表データから自動予想(note投稿用MD)を生成")
+    parser.add_argument("--predict", action="store_true", dest="predict", help="自動予想MD生成")
     parser.set_defaults(predict=False)
 
-    parser.add_argument("--verify", action="store_true", dest="verify", help="既存の予想データとレース結果データから検証レポート(JRA/NAR別)のみを生成")
+    parser.add_argument("--verify", action="store_true", dest="verify", help="検証レポート生成")
     parser.set_defaults(verify=False)
 
-    parser.add_argument("--only_race", action="store_true", dest="only_race", help="出馬表のみ取得する場合指定")
-    parser.set_defaults(only_race=False)
-
-    parser.add_argument("--test", action="store_true", dest="test", help="データ取得テスト用のフォルダに保存")
-    parser.add_argument("--sync_test", action="store_true", dest="sync_test", help="本データ (data/) からテスト環境 (data_test/) へ必要なデータを同期・上書きコピーします")
+    parser.add_argument("--sync_test", action="store_true", dest="sync_test", help="dataからdata_testへ同期")
     parser.set_defaults(sync_test=False)
 
+    parser.add_argument("--test", action="store_true", dest="test", help="テストフォルダ使用")
 
     parser.add_argument('--log', default='INFO', choices=['DEBUG', 'INFO', 'WARNING', 'ERROR'], help='ログレベル')
     args = parser.parse_args()
@@ -504,30 +392,24 @@ def main():
 
     try:
         if args.sync_test:
-            logging.info("【テストデータ同期モード】data/ から data_test/ へ必要なデータを同期(上書きコピー)します...")
-            sync_data_to_test(target_date=target_date)
-
-        elif args.sim_race:
-            logging.info(f"【単体シミュレーションモード】指定レースのモンテカルロ分析 ({args.trials:,}回試行) を開始します...")
-            run_single_race_simulation_workflow(
-                target_date, target_course_codes, args.race_num, race_id=args.race_id, trials=args.trials, is_test=args.test
-            )
+            logging.info("【データ同期モード】data/ から data_test/ へ必要データを同期します...")
+            sync_data_to_test(target_date=target_date, is_test=True)
 
         elif args.shutuba_md:
-            logging.info("【出馬表まとめ出力モード】同会場の全レース出馬表(ハルシネーションチェック用)を出力します...")
-            run_shutuba_summary_workflow(target_date, target_course_codes, args.race_num, is_test=is_test if 'is_test' in locals() else args.test)
+            logging.info("【出馬表まとめ出力モード】出馬表まとめを出力します...")
+            run_shutuba_summary_workflow(target_date, target_course_codes, args.race_num, is_test=args.test)
 
         elif args.verify:
-            logging.info("【検証モード】既存の予想MDおよび結果JSONから検証レポート(JRA/NAR別)のみを出力します...")
+            logging.info("【検証モード】検証レポートを出力します...")
             run_verification_workflow(target_date, is_test=args.test)
 
         elif args.predict:
-            logging.info("【予想生成モード】出馬表データから印・評価スコア・買い目Markdownを自動生成します...")
+            logging.info("【予想生成モード】自動予想Markdownを生成します...")
             run_prediction_workflow(target_date, target_course_codes, args.race_num, trials=args.trials, is_test=args.test)
 
         elif args.update_logic:
             scraper = NkScraper(headless=args.headless)
-            logging.info("【ロジック更新モード】既存の蓄積データから会場別予想プロトコルを更新します...")
+            logging.info("【ロジック更新モード】既存蓄積データから会場別予想プロトコルを更新します...")
             saved_paths = scraper.update_logic_protocols(target_date=target_date, is_test=args.test)
             for venue, path in saved_paths.items():
                 logging.info(f"プロトコル作成完了 ({venue}): {path}")
@@ -561,8 +443,6 @@ def main():
         if 'scraper' in locals():
             if hasattr(scraper, 'close'):
                 scraper.close()
-            if hasattr(scraper, 'fetcher') and hasattr(scraper.fetcher, 'client') and hasattr(scraper.fetcher.client, 'quit'):
-                scraper.fetcher.client.quit()
 
 if __name__ == "__main__":
     main()

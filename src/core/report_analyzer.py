@@ -56,13 +56,37 @@ def prepare_flat_dataframe(all_races_data: Union[List[Dict[str, Any]], Dict[str,
     if not all_races_data:
         return pd.DataFrame()
 
+    flat_data = []
     if isinstance(all_races_data, dict):
-        flat_data = []
         for race_key, race_list in all_races_data.items():
             if isinstance(race_list, list):
-                flat_data.extend(race_list)
-    else:
-        flat_data = all_races_data
+                for item in race_list:
+                    if isinstance(item, dict) and ("results" in item or "horses" in item):
+                        res_list = item.get("results", []) or item.get("horses", [])
+                        for h in res_list:
+                            if isinstance(h, dict):
+                                h_copy = dict(h)
+                                if "race_track" not in h_copy and "race_track" in item:
+                                    h_copy["race_track"] = item["race_track"]
+                                if "target_date" not in h_copy and "target_date" in item:
+                                    h_copy["target_date"] = item["target_date"]
+                                flat_data.append(h_copy)
+                    elif isinstance(item, dict):
+                        flat_data.append(item)
+    elif isinstance(all_races_data, list):
+        for item in all_races_data:
+            if isinstance(item, dict) and ("results" in item or "horses" in item):
+                res_list = item.get("results", []) or item.get("horses", [])
+                for h in res_list:
+                    if isinstance(h, dict):
+                        h_copy = dict(h)
+                        if "race_track" not in h_copy and "race_track" in item:
+                            h_copy["race_track"] = item["race_track"]
+                        if "target_date" not in h_copy and "target_date" in item:
+                            h_copy["target_date"] = item["target_date"]
+                        flat_data.append(h_copy)
+            elif isinstance(item, dict):
+                flat_data.append(item)
 
     if not flat_data:
         return pd.DataFrame()
@@ -530,14 +554,41 @@ class NkReportAnalyzer:
         g_res_df = pd.DataFrame(grade_results).sort_values(by="新馬・未勝利出走数", ascending=False).reset_index(drop=True)
         c_res_df = pd.DataFrame(track_cond_results).sort_values(by="道悪(重・不良)出走数", ascending=False).reset_index(drop=True)
 
+        # 4. ローテーション（出走間隔）別集計
+        rot_results = []
+        try:
+            from simulator import PersonnelTrendAnalyzer
+            _, trainer_profiles = PersonnelTrendAnalyzer.extract_profiles_from_races(all_history_data if isinstance(all_history_data, list) else [])
+        except Exception:
+            trainer_profiles = {}
+
+        for t_id, group in df.groupby("厩舎ID"):
+            trainer_name = group["厩舎"].mode()[0] if "厩舎" in group.columns and not group["厩舎"].mode().empty else str(t_id)
+            t_prof = trainer_profiles.get(trainer_name, {})
+            rot_results.append({
+                "厩舎ID": t_id,
+                "厩舎名": trainer_name,
+                "鉄砲出走数": t_prof.get("teppo_runs", 0),
+                "鉄砲複勝率": f"{t_prof.get('teppo_fukusho_rate', 0.0):.1f}%",
+                "叩き2戦目出走数": t_prof.get("tattaki2_runs", 0),
+                "叩き2戦複勝率": f"{t_prof.get('tattaki2_fukusho_rate', 0.0):.1f}%",
+                "連闘出走数": t_prof.get("short_runs", 0),
+                "連闘複勝率": f"{t_prof.get('short_fukusho_rate', 0.0):.1f}%",
+                "得意ローテーション": t_prof.get("best_rotation", "標準的")
+            })
+
+        r_res_df = pd.DataFrame(rot_results).sort_values(by="鉄砲出走数", ascending=False).reset_index(drop=True) if rot_results else pd.DataFrame()
+
         md_lines = [
-            "# 🏛️ 厩舎バイタル・グレード別・道悪適性詳細分析プロファイル\n",
+            "# 🏛️ 厩舎バイタル・グレード別・道悪・ローテーション適性詳細分析プロファイル\n",
             "## 1. 厩舎バイタル ＆ 会場適性基本プロファイル",
             dataframe_to_markdown_table(res_df),
             "\n## 2. 🥇 厩舎別 グレード・クラス別成績 (新馬戦早期仕上げ ＆ 重賞メイチ)",
             dataframe_to_markdown_table(g_res_df),
             "\n## 3. ☔ 厩舎別 馬場状態（良馬場 vs 道悪：重・不良）適性",
             dataframe_to_markdown_table(c_res_df),
+            "\n## 4. 🔄 厩舎別 ローテーション（鉄砲・叩き2戦目・連闘）適性プロファイル",
+            dataframe_to_markdown_table(r_res_df),
         ]
 
         return "\n".join(md_lines)
