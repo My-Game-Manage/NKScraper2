@@ -4,6 +4,7 @@ import argparse
 import sys
 import logging
 import json
+import shutil
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
@@ -187,7 +188,7 @@ def run_prediction_workflow(target_date: str, course_codes: list, race_nums: lis
     horse_master = sim_engine.load_horse_master()
     j_prof, t_prof = PersonnelTrendAnalyzer.extract_profiles_from_races(all_races)
 
-    evaluator = RaceEvaluator(SimulationConfig(), jockey_profiles=j_prof, trainer_profiles=t_prof, empirical_races=all_races)
+    evaluator = RaceEvaluator(SimulationConfig(), jockey_profiles=j_prof, trainer_profiles=t_prof, empirical_races=all_races, results_dir=results_dir)
     predictor = RacePredictor(evaluator)
 
     shutuba_races = load_shutuba_races(target_date, is_test=is_test)
@@ -255,7 +256,7 @@ def run_single_race_simulation_workflow(
     horse_master = sim_engine.load_horse_master()
     j_prof, t_prof = PersonnelTrendAnalyzer.extract_profiles_from_races(all_races)
 
-    evaluator = RaceEvaluator(SimulationConfig(), jockey_profiles=j_prof, trainer_profiles=t_prof, empirical_races=all_races)
+    evaluator = RaceEvaluator(SimulationConfig(), jockey_profiles=j_prof, trainer_profiles=t_prof, empirical_races=all_races, results_dir=results_dir)
     predictor = RacePredictor(evaluator)
 
     shutuba_races = load_shutuba_races(target_date, is_test=is_test)
@@ -298,7 +299,7 @@ def run_single_race_simulation_workflow(
 
         logging.info(f"▶ 単体シミュレーション分析中: {track}{r_num}R {r_name} ({trials:,}回試行)...")
 
-        pred_res = predictor.predict_race(race_data, horse_master, mc_trials=trials)
+        pred_res = predictor.predict_race(race_data, horse_master, mc_trials=0)
         if not pred_res:
             continue
 
@@ -359,6 +360,97 @@ def run_verification_workflow(target_date: str = "", is_test: bool = False):
     return saved_paths
 
 
+
+def sync_data_to_test(target_date: str = "", copy_all_history: bool = True, src_dir: str = "data", dst_dir: str = "data_test") -> int:
+    """
+    data/ (本番環境) から data_test/ (テスト環境) に必要なデータ・ファイルを上書きコピー・同期する。
+    """
+    src_base = Path(src_dir)
+    dst_base = Path(dst_dir)
+
+    if not src_base.exists():
+        logging.warning(f"⚠️ コピー元ディレクトリが存在しません: {src_base.resolve()}")
+        return 0
+
+    dst_base.mkdir(parents=True, exist_ok=True)
+    copied_count = 0
+
+    # 1. 競走馬マスターデータの同期 (data/horses/ -> data_test/horses/)
+    src_horses = src_base / "horses"
+    dst_horses = dst_base / "horses"
+    if src_horses.exists():
+        dst_horses.mkdir(parents=True, exist_ok=True)
+        for f in src_horses.glob("**/*.json"):
+            if f.is_file():
+                rel_path = f.relative_to(src_horses)
+                target_f = dst_horses / rel_path
+                target_f.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, target_f)
+                copied_count += 1
+        logging.info(f"🐴 競走馬マスターデータを同期しました: {dst_horses}")
+
+    # 2. 会場別プロトコルの同期 (data/protocols/ -> data_test/protocols/)
+    src_proto = src_base / "protocols"
+    dst_proto = dst_base / "protocols"
+    if src_proto.exists():
+        dst_proto.mkdir(parents=True, exist_ok=True)
+        for f in src_proto.glob("**/*"):
+            if f.is_file():
+                rel_path = f.relative_to(src_proto)
+                target_f = dst_proto / rel_path
+                target_f.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, target_f)
+                copied_count += 1
+        logging.info(f"📋 会場プロトコルを同期しました: {dst_proto}")
+
+    # 3. 出馬表 (shutuba) データの同期 (data/shutuba/ -> data_test/shutuba/)
+    src_shutuba = src_base / "shutuba"
+    dst_shutuba = dst_base / "shutuba"
+    if src_shutuba.exists():
+        dst_shutuba.mkdir(parents=True, exist_ok=True)
+        pattern = f"**/*{target_date}*.json" if target_date else "**/*.json"
+        for f in src_shutuba.glob(pattern):
+            if f.is_file():
+                rel_path = f.relative_to(src_shutuba)
+                target_f = dst_shutuba / rel_path
+                target_f.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, target_f)
+                copied_count += 1
+        logging.info(f"📋 出馬表(shutuba)データを同期しました (対象日付: '{target_date or '全件'}'): {dst_shutuba}")
+
+    # 4. レース結果 (results) データの同期 (data/results/ -> data_test/results/)
+    src_results = src_base / "results"
+    dst_results = dst_base / "results"
+    if src_results.exists():
+        dst_results.mkdir(parents=True, exist_ok=True)
+        pattern = "**/*.json" if (copy_all_history or not target_date) else f"**/*{target_date}*.json"
+        for f in src_results.glob(pattern):
+            if f.is_file():
+                rel_path = f.relative_to(src_results)
+                target_f = dst_results / rel_path
+                target_f.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, target_f)
+                copied_count += 1
+        logging.info(f"🏁 レース結果(results)データを同期しました (全履歴同期: {copy_all_history}): {dst_results}")
+
+    # 5. 日付指定フォルダ (data/YYYYMMDD -> data_test/YYYYMMDD) の同期
+    if target_date:
+        src_date_dir = src_base / target_date
+        dst_date_dir = dst_base / target_date
+        if src_date_dir.exists():
+            for f in src_date_dir.glob("**/*"):
+                if f.is_file():
+                    rel_path = f.relative_to(src_date_dir)
+                    target_f = dst_date_dir / rel_path
+                    target_f.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(f, target_f)
+                    copied_count += 1
+            logging.info(f"📂 日付フォルダ ({target_date}) を同期しました: {dst_date_dir}")
+
+    logging.info(f"✅ data/ から data_test/ へのデータ同期が完了しました (合計 {copied_count} ファイル)")
+    return copied_count
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="NetKeiba Data Collector: 開催日トップから指定条件のレースデータを取得し、AI・note用予想および単体レースシミュレーションを出力します。"
@@ -394,6 +486,9 @@ def main():
     parser.set_defaults(only_race=False)
 
     parser.add_argument("--test", action="store_true", dest="test", help="データ取得テスト用のフォルダに保存")
+    parser.add_argument("--sync_test", action="store_true", dest="sync_test", help="本データ (data/) からテスト環境 (data_test/) へ必要なデータを同期・上書きコピーします")
+    parser.set_defaults(sync_test=False)
+
 
     parser.add_argument('--log', default='INFO', choices=['DEBUG', 'INFO', 'WARNING', 'ERROR'], help='ログレベル')
     args = parser.parse_args()
@@ -408,7 +503,11 @@ def main():
     target_course_codes = convert_to_course_codes(args.course)
 
     try:
-        if args.sim_race:
+        if args.sync_test:
+            logging.info("【テストデータ同期モード】data/ から data_test/ へ必要なデータを同期(上書きコピー)します...")
+            sync_data_to_test(target_date=target_date)
+
+        elif args.sim_race:
             logging.info(f"【単体シミュレーションモード】指定レースのモンテカルロ分析 ({args.trials:,}回試行) を開始します...")
             run_single_race_simulation_workflow(
                 target_date, target_course_codes, args.race_num, race_id=args.race_id, trials=args.trials, is_test=args.test

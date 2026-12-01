@@ -30,6 +30,18 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
+def extract_last_corner_pos(passing_order: Any) -> Optional[int]:
+    if not passing_order or not isinstance(passing_order, str):
+        return None
+    try:
+        parts = passing_order.strip().split("-")
+        last_part = parts[-1]
+        digits = "".join(filter(str.isdigit, last_part))
+        return int(digits) if digits else None
+    except Exception:
+        return None
+
+
 # Text utils import with fallback
 try:
     from src.utils.text_utils import time_to_seconds, normalize_track_type
@@ -655,6 +667,160 @@ class TimeIndexEngine:
         return None, None, []
 
 
+
+
+class DailyBiasAnalyzer:
+    """
+    直近（前日・前々日）のレース結果JSONから
+    会場 × トラック種別（芝 / ダート）ごとのバイアス傾向および好調騎手・厩舎を抽出するクラス
+    """
+    @staticmethod
+    def extract_prior_bias(
+        results_dir: Path,
+        target_date: str,
+        race_track: str
+    ) -> Dict[str, Any]:
+        if not results_dir or not results_dir.exists() or not race_track:
+            return {}
+
+        all_json_files = list(results_dir.glob("**/*.json"))
+        date_races_map = {}
+        for f in all_json_files:
+            try:
+                with open(f, "r", encoding="utf-8") as fp:
+                    data = json.load(fp)
+                d = str(data.get("target_date", ""))
+                t = str(data.get("race_track", ""))
+                if d and d < target_date and (t == race_track or not race_track):
+                    if d not in date_races_map:
+                        date_races_map[d] = []
+                    date_races_map[d].append(data)
+            except Exception:
+                continue
+
+        if not date_races_map:
+            return {}
+
+        prior_date = max(date_races_map.keys())
+        prior_races = date_races_map[prior_date]
+
+        bias_by_type = {"芝": {"horses": [], "races": 0}, "ダート": {"horses": [], "races": 0}}
+        hot_jockeys = set()
+        hot_stables = set()
+
+        jockey_counts = {}
+        stable_counts = {}
+
+        for race in prior_races:
+            r_type = str(race.get("race_type", ""))
+            norm_type = "芝" if "芝" in r_type else ("ダート" if "ダ" in r_type or "ダート" in r_type else "")
+            if not norm_type:
+                continue
+
+            bias_by_type[norm_type]["races"] += 1
+            results = race.get("results", []) or race.get("horses", [])
+
+            for h in results:
+                if not isinstance(h, dict):
+                    continue
+                rank_str = str(h.get("rank", ""))
+                if not rank_str.isdigit():
+                    continue
+                rank = int(rank_str)
+
+                b_num_str = str(h.get("bracket_num", ""))
+                b_num = int(b_num_str) if b_num_str.isdigit() else 0
+
+                passing = str(h.get("passing_order", "") or h.get("通過", ""))
+                jname = str(h.get("jockey", "")).strip()
+                tname = str(h.get("stable", "")).strip()
+
+                if rank <= 3:
+                    if jname:
+                        jockey_counts[jname] = jockey_counts.get(jname, 0) + 1
+                    if tname:
+                        stable_counts[tname] = stable_counts.get(tname, 0) + 1
+
+                bias_by_type[norm_type]["horses"].append({
+                    "rank": rank,
+                    "bracket_num": b_num,
+                    "passing": passing,
+                    "jockey": jname,
+                    "stable": tname,
+                    "is_top3": 1 if rank <= 3 else 0
+                })
+
+        for jname, cnt in jockey_counts.items():
+            if cnt >= 2:
+                hot_jockeys.add(jname)
+        for tname, cnt in stable_counts.items():
+            if cnt >= 2:
+                hot_stables.add(tname)
+
+        type_analysis = {}
+        for t_type, data in bias_by_type.items():
+            horses = data["horses"]
+            if not horses:
+                continue
+
+            inner_horses = [h for h in horses if 1 <= h["bracket_num"] <= 3]
+            outer_horses = [h for h in horses if 6 <= h["bracket_num"] <= 8]
+
+            inner_runs = len(inner_horses)
+            inner_top3 = sum(h["is_top3"] for h in inner_horses)
+            inner_rate = (inner_top3 / inner_runs * 100.0) if inner_runs > 0 else 0.0
+
+            outer_runs = len(outer_horses)
+            outer_top3 = sum(h["is_top3"] for h in outer_horses)
+            outer_rate = (outer_top3 / outer_runs * 100.0) if outer_runs > 0 else 0.0
+
+            inner_bias = False
+            outer_bias = False
+            if inner_runs >= 2 and inner_rate >= 35.0 and inner_rate > outer_rate + 5.0:
+                inner_bias = True
+            elif outer_runs >= 2 and outer_rate >= 35.0 and outer_rate > inner_rate + 5.0:
+                outer_bias = True
+
+            front_horses = []
+            back_horses = []
+            for h in horses:
+                pos = extract_last_corner_pos(h["passing"])
+                if pos is not None:
+                    if pos <= 3:
+                        front_horses.append(h)
+                    elif pos >= 6:
+                        back_horses.append(h)
+
+            front_runs = len(front_horses)
+            front_top3 = sum(h["is_top3"] for h in front_horses)
+            front_rate = (front_top3 / front_runs * 100.0) if front_runs > 0 else 0.0
+
+            back_runs = len(back_horses)
+            back_top3 = sum(h["is_top3"] for h in back_horses)
+            back_rate = (back_top3 / back_runs * 100.0) if back_runs > 0 else 0.0
+
+            front_runner_bias = (front_runs >= 2 and front_rate >= 40.0)
+            closer_bias = (back_runs >= 2 and back_rate >= 30.0)
+
+            type_analysis[t_type] = {
+                "inner_rate": round(inner_rate, 1),
+                "outer_rate": round(outer_rate, 1),
+                "inner_bias": inner_bias,
+                "outer_bias": outer_bias,
+                "front_rate": round(front_rate, 1),
+                "back_rate": round(back_rate, 1),
+                "front_runner_bias": front_runner_bias,
+                "closer_bias": closer_bias,
+            }
+
+        return {
+            "prior_date": prior_date,
+            "type_analysis": type_analysis,
+            "hot_jockeys": hot_jockeys,
+            "hot_stables": hot_stables,
+        }
+
+
 class RaceEvaluator:
     """出走馬の事前能力・適性スコア算出クラス（100点満点・馬能力最重視版）"""
 
@@ -684,11 +850,13 @@ class RaceEvaluator:
         config: SimulationConfig,
         jockey_profiles: Optional[Dict[str, Dict[str, Any]]] = None,
         trainer_profiles: Optional[Dict[str, Dict[str, Any]]] = None,
-        empirical_races: Optional[List[Dict[str, Any]]] = None
+        empirical_races: Optional[List[Dict[str, Any]]] = None,
+        results_dir: Optional[Union[str, Path]] = None
     ):
         self.config = config
         self.jockey_profiles = jockey_profiles or {}
         self.trainer_profiles = trainer_profiles or {}
+        self.results_dir = Path(results_dir) if results_dir else Path("data/results")
         self.time_index_engine = TimeIndexEngine(empirical_races)
 
         self.s_jockeys = set(self.DEFAULT_S_JOCKEYS)
@@ -1061,6 +1229,45 @@ class RaceEvaluator:
                 if any(gs in stable for gs in self.graded_stables) or t_prof.get("g_fukusho_rate", 0.0) >= 30.0:
                     score += self.config.graded_stable_score
                     reasons.append(f"重賞勝負気配・メイチ仕上げ厩舎({stable}) +{self.config.graded_stable_score:.0f}pt")
+
+
+            # =========================================================
+            # ⑤ 【前日/近日馬場・トラックバイアス自動加算】
+            # =========================================================
+            target_date_val = str(race_json.get("target_date", ""))
+            prior_bias = {}
+            if hasattr(self, "results_dir") and self.results_dir and target_date_val and race_track:
+                prior_bias = DailyBiasAnalyzer.extract_prior_bias(self.results_dir, target_date_val, race_track)
+
+            if prior_bias and "type_analysis" in prior_bias:
+                p_date = prior_bias.get("prior_date", "")
+                norm_track_type = "芝" if is_turf else ("ダート" if is_dirt else "")
+                type_ana = prior_bias["type_analysis"].get(norm_track_type, {})
+
+                if type_ana:
+                    if type_ana.get("inner_bias") and 1 <= b_num <= 3:
+                        score += 1.5
+                        reasons.append(f"前日({p_date})【{norm_track_type}】内枠優勢バイアス(複勝率{type_ana['inner_rate']}%) +1.5pt")
+                    elif type_ana.get("outer_bias") and 6 <= b_num <= 8:
+                        score += 1.5
+                        reasons.append(f"前日({p_date})【{norm_track_type}】外枠優勢バイアス(複勝率{type_ana['outer_rate']}%) +1.5pt")
+
+                    has_front_tactic = any(kw in " ".join(reasons) for kw in ["先行", "逃げ", "ハナ", "前残り", "小回り"])
+                    has_closer_tactic = any(kw in " ".join(reasons) for kw in ["追込", "差し", "中団後", "上がり"])
+
+                    if type_ana.get("front_runner_bias") and has_front_tactic:
+                        score += 2.0
+                        reasons.append(f"前日({p_date})【{norm_track_type}】前残り傾向バイアス(4角1~3番手複勝率{type_ana['front_rate']}%) +2.0pt")
+                    elif type_ana.get("closer_bias") and has_closer_tactic:
+                        score += 1.5
+                        reasons.append(f"前日({p_date})【{norm_track_type}】差し追込バイアス(4角6番手〜複勝率{type_ana['back_rate']}%) +1.5pt")
+
+                if jockey in prior_bias.get("hot_jockeys", set()):
+                    score += 1.0
+                    reasons.append(f"前日({p_date})同会場好調騎手({jockey}) +1.0pt")
+                if stable in prior_bias.get("hot_stables", set()):
+                    score += 1.0
+                    reasons.append(f"前日({p_date})同会場好調厩舎({stable}) +1.0pt")
 
             final_score = min(100.0, max(0.0, round(score, 1)))
 

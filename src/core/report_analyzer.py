@@ -110,7 +110,7 @@ class NkReportAnalyzer:
         venue_str: str = "",
     ) -> str:
         """
-        全レース分のデータをまとめたものから当該日バイアスを解析し、Markdownを生成する（ID主体管理）
+        全レース分のデータをまとめたものから当該日バイアスを解析し、芝・ダート別に分離したMarkdownを生成する（ID主体管理）
         """
         df = prepare_flat_dataframe(all_races_data)
         if df.empty:
@@ -134,58 +134,93 @@ class NkReportAnalyzer:
         df["is_top2"] = (df["着順"].le(2)).fillna(False).astype(int)
         df["is_top3"] = (df["着順"].le(3)).fillna(False).astype(int)
 
-        # 1. 枠番・馬番別のバイアス集計
-        draw_summary_df = pd.DataFrame()
-        if "枠番" in df.columns:
-            draw_grouped = df.groupby("枠番").agg(
-                出走頭数=("着順", "count"),
-                勝利数=("is_win", "sum"),
-                連対数=("is_top2", "sum"),
-                複勝数=("is_top3", "sum"),
-            ).reset_index()
+        df["タイプ_norm"] = df["タイプ"].apply(normalize_track_type) if "タイプ" in df.columns else "不明"
 
-            draw_grouped["勝率"] = (draw_grouped["勝利数"] / draw_grouped["出走頭数"] * 100).round(1).astype(str) + "%"
-            draw_grouped["連対率"] = (draw_grouped["連対数"] / draw_grouped["出走頭数"] * 100).round(1).astype(str) + "%"
-            draw_grouped["複勝率"] = (draw_grouped["複勝数"] / draw_grouped["出走頭数"] * 100).round(1).astype(str) + "%"
-            draw_summary_df = draw_grouped[["枠番", "出走頭数", "勝利数", "勝率", "連対数", "連対率", "複勝数", "複勝率"]]
+        year = target_date[:4] if len(target_date) >= 8 else ""
+        month = target_date[4:6] if len(target_date) >= 8 else ""
+        day = target_date[6:8] if len(target_date) >= 8 else ""
 
-        # 2. 脚質・4角ポジション別の残存率集計
-        corner_summary_df = pd.DataFrame()
-        if "通過" in df.columns:
-            df["4角順位"] = df["通過"].apply(extract_last_corner_pos)
+        title_header = f"# {year}-{month}-{day}日傾向・馬場バイアス解析レポート"
+        if race_date_str or venue_str:
+            title_header = f"# 【{race_date_str} {venue_str}】傾向・馬場バイアス解析レポート"
 
-            def categorize_4th_corner(pos):
-                if pd.isna(pos):
-                    return "不明"
-                if pos == 1:
-                    return "1番手 (逃げ)"
-                elif pos <= 3:
-                    return "2〜3番手 (好位・先行)"
-                elif pos <= 5:
-                    return "4〜5番手 (中団前)"
-                else:
-                    return "6番手以降 (中団後・追込)"
+        md_parts = [title_header, "\n"]
 
-            df["4角位置帯"] = df["4角順位"].apply(categorize_4th_corner)
+        # ▼ 芝・ダート・障害ごとに分類
+        available_types = [t for t in ["芝", "ダート", "障害"] if t in df["タイプ_norm"].values]
+        if not available_types:
+            available_types = ["全種別"]
 
-            corner_grouped = df.groupby("4角位置帯").agg(
-                該当頭数=("着順", "count"),
-                勝利数=("is_win", "sum"),
-                連対数=("is_top2", "sum"),
-                複勝数=("is_top3", "sum"),
-            ).reset_index()
+        section_idx = 1
+        for t_type in available_types:
+            sub_df = df[df["タイプ_norm"] == t_type] if t_type != "全種別" else df
+            if sub_df.empty:
+                continue
 
-            corner_grouped["勝率"] = (corner_grouped["勝利数"] / corner_grouped["該当頭数"] * 100).round(1).astype(str) + "%"
-            corner_grouped["連対率"] = (corner_grouped["連対数"] / corner_grouped["該当頭数"] * 100).round(1).astype(str) + "%"
-            corner_grouped["複勝率"] = (corner_grouped["複勝数"] / corner_grouped["該当頭数"] * 100).round(1).astype(str) + "%"
+            md_parts.append(f"## {section_idx}. 🟩 【{t_type}コース】 傾向・バイアス分析\n\n")
 
-            category_order = ["1番手 (逃げ)", "2〜3番手 (好位・先行)", "4〜5番手 (中団前)", "6番手以降 (中団後・追込)", "不明"]
-            corner_grouped["sort_key"] = corner_grouped["4角位置帯"].apply(lambda x: category_order.index(x) if x in category_order else 99)
-            corner_grouped = corner_grouped.sort_values("sort_key").drop(columns=["sort_key"]).reset_index(drop=True)
+            # 1. 枠番・馬番別のバイアス集計
+            draw_summary_df = pd.DataFrame()
+            if "枠番" in sub_df.columns:
+                draw_grouped = sub_df.groupby("枠番").agg(
+                    出走頭数=("着順", "count"),
+                    勝利数=("is_win", "sum"),
+                    連対数=("is_top2", "sum"),
+                    複勝数=("is_top3", "sum"),
+                ).reset_index()
 
-            corner_summary_df = corner_grouped[["4角位置帯", "該当頭数", "勝利数", "勝率", "連対数", "連対率", "複勝数", "複勝率"]]
+                draw_grouped["勝率"] = (draw_grouped["勝利数"] / draw_grouped["出走頭数"] * 100).round(1).astype(str) + "%"
+                draw_grouped["連対率"] = (draw_grouped["連対数"] / draw_grouped["出走頭数"] * 100).round(1).astype(str) + "%"
+                draw_grouped["複勝率"] = (draw_grouped["複勝数"] / draw_grouped["出走頭数"] * 100).round(1).astype(str) + "%"
+                draw_summary_df = draw_grouped[["枠番", "出走頭数", "勝利数", "勝率", "連対数", "連対率", "複勝数", "複勝率"]]
 
-        # 3. 当日騎手・厩舎トレンド集計
+            # 2. 脚質・4角ポジション別の残存率集計
+            corner_summary_df = pd.DataFrame()
+            if "通過" in sub_df.columns:
+                sub_df = sub_df.copy()
+                sub_df["4角順位"] = sub_df["通過"].apply(extract_last_corner_pos)
+
+                def categorize_4th_corner(pos):
+                    if pd.isna(pos):
+                        return "不明"
+                    if pos == 1:
+                        return "1番手 (逃げ)"
+                    elif pos <= 3:
+                        return "2〜3番手 (好位・先行)"
+                    elif pos <= 5:
+                        return "4〜5番手 (中団前)"
+                    else:
+                        return "6番手以降 (中団後・追込)"
+
+                sub_df["4角位置帯"] = sub_df["4角順位"].apply(categorize_4th_corner)
+
+                corner_grouped = sub_df.groupby("4角位置帯").agg(
+                    該当頭数=("着順", "count"),
+                    勝利数=("is_win", "sum"),
+                    連対数=("is_top2", "sum"),
+                    複勝数=("is_top3", "sum"),
+                ).reset_index()
+
+                corner_grouped["勝率"] = (corner_grouped["勝利数"] / corner_grouped["該当頭数"] * 100).round(1).astype(str) + "%"
+                corner_grouped["連対率"] = (corner_grouped["連対数"] / corner_grouped["該当頭数"] * 100).round(1).astype(str) + "%"
+                corner_grouped["複勝率"] = (corner_grouped["複勝数"] / corner_grouped["該当頭数"] * 100).round(1).astype(str) + "%"
+
+                category_order = ["1番手 (逃げ)", "2〜3番手 (好位・先行)", "4〜5番手 (中団前)", "6番手以降 (中団後・追込)", "不明"]
+                corner_grouped["sort_key"] = corner_grouped["4角位置帯"].apply(lambda x: category_order.index(x) if x in category_order else 99)
+                corner_grouped = corner_grouped.sort_values("sort_key").drop(columns=["sort_key"]).reset_index(drop=True)
+
+                corner_summary_df = corner_grouped[["4角位置帯", "該当頭数", "勝利数", "勝率", "連対数", "連対率", "複勝数", "複勝率"]]
+
+            md_parts.extend([
+                f"### {section_idx}-1. {t_type} 枠番・馬番別バイアスサマリー\n\n",
+                dataframe_to_markdown_table(draw_summary_df),
+                f"\n\n### {section_idx}-2. {t_type} 4角ポジション別残存率サマリー\n\n",
+                dataframe_to_markdown_table(corner_summary_df),
+                "\n\n",
+            ])
+            section_idx += 1
+
+        # 3. 当日全レース横断の騎手・厩舎トレンド集計
         jockey_summary_df = pd.DataFrame()
         if "騎手ID" in df.columns:
             jockey_grouped = df.groupby("騎手ID").agg(
@@ -215,25 +250,12 @@ class NkReportAnalyzer:
             trainer_grouped = trainer_grouped.sort_values(by=["勝利数", "複勝数", "出走数"], ascending=[False, False, False]).reset_index(drop=True)
             trainer_summary_df = trainer_grouped[["厩舎ID", "厩舎", "出走数", "勝利数", "勝率", "複勝数", "複勝率"]].head(10)
 
-        year = target_date[:4] if len(target_date) >= 8 else ""
-        month = target_date[4:6] if len(target_date) >= 8 else ""
-        day = target_date[6:8] if len(target_date) >= 8 else ""
-
-        title_header = f"# {year}-{month}-{day}日傾向・馬場バイアス解析レポート"
-        if race_date_str or venue_str:
-            title_header = f"# 【{race_date_str} {venue_str}】傾向・馬場バイアス解析レポート"
-
-        md_parts = [
-            title_header,
-            "\n## 1. 枠番・馬番別バイアスサマリー\n",
-            dataframe_to_markdown_table(draw_summary_df),
-            "\n## 2. 4角ポジション別残存率サマリー\n",
-            dataframe_to_markdown_table(corner_summary_df),
-            "\n## 3. 当日好調騎手トップ10（ID管理）\n",
+        md_parts.extend([
+            f"## {section_idx}. 当日好調騎手トップ10（ID管理）\n\n",
             dataframe_to_markdown_table(jockey_summary_df),
-            "\n## 4. 当日好調厩舎トップ10（ID管理）\n",
+            f"\n\n## {section_idx + 1}. 当日好調厩舎トップ10（ID管理）\n\n",
             dataframe_to_markdown_table(trainer_summary_df),
-        ]
+        ])
 
         return "".join(md_parts)
 
