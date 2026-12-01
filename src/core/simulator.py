@@ -577,7 +577,7 @@ class RaceEvaluator:
     DEFAULT_BAD_CONDITION_STABLES = ["矢作", "木村", "堀", "手塚", "須貝"]
 
     VENUE_PROFILES = {
-        "FRONT_RUNNER_SHORT": ["浦和", "川崎", "園田", "高知", "姫路", "笠松"],
+        "FRONT_RUNNER_SHORT": ["浦和", "川崎", "園田", "高知", "姫路", "笠松", "水沢"],
         "SPEED_LONG_STRAIGHT": ["大井", "門別", "盛岡", "東京", "阪神", "京都", "新潟"],
         "STANDARD": ["金沢", "名古屋", "船橋", "佐賀", "小倉", "福島", "中京", "札幌", "函館"]
     }
@@ -1214,6 +1214,7 @@ class VenueRuleFinder:
         if not venue_races:
             return patches
 
+        # 1. 重/不良馬場 前残りブーストパッチ
         bad_condition_races = [r for r in venue_races if str(r.get("condition", "")) in ["重", "不良", "水浮"]]
         if len(bad_condition_races) >= 3:
             patches.append({
@@ -1224,7 +1225,100 @@ class VenueRuleFinder:
                 "score_delta": 6.0
             })
 
+        # 2. 浦和・水沢・園田・笠松等 小回り競馬場専用 特例パッチ
+        short_turn_venues = ["浦和", "水沢", "園田", "笠松", "高知", "姫路", "川崎", "名古屋", "佐賀"]
+        if any(sv in venue_name for sv in short_turn_venues):
+            patches.append({
+                "rule_id": f"SHORT_TRACK_INNER_FRONT_{venue_name}",
+                "title": f"【自動検出パッチ】{venue_name}・小回り内枠(1~3枠)×逃げ・先行超優位バイアス",
+                "condition": f"会場が『{venue_name}』 かつ 1〜3枠 かつ 逃げ・先行脚質",
+                "effect_description": "1角までの距離の短さと小回り急コーナーバイアスを考慮し、評価スコアに +3.5点 を自動加算",
+                "score_delta": 3.5
+            })
+
+            patches.append({
+                "rule_id": f"SHORT_TRACK_OUTER_PENALTY_{venue_name}",
+                "title": f"【自動検出パッチ】{venue_name}・小回り7・8枠外回されリスクペナルティ",
+                "condition": f"会場が『{venue_name}』 かつ 7〜8枠",
+                "effect_description": "きついコーナーで外々を回されるポジションロスを考慮し、評価スコアから -3.0点 を自動減点",
+                "score_delta": -3.0
+            })
+
+        # 3. 岩手競馬（水沢 ⇔ 盛岡）コース替わり一変パッチ
+        if "水沢" in venue_name:
+            patches.append({
+                "rule_id": "IWATE_MORIOKA_TO_MIZUSAWA_BOOST",
+                "title": "【自動検出パッチ】水沢・前走盛岡からのコース一変・小回り好転ブースト",
+                "condition": "前走が『盛岡』で大敗 かつ 今回『水沢』出走の先行馬",
+                "effect_description": "広大な盛岡から小回りの水沢へのコース適性一変を期待し、+3.0点 を自動加算",
+                "score_delta": 3.0
+            })
+
+        # 4. 盛岡競馬場 広大コース＆高低差適性パッチ
+        if "盛岡" in venue_name:
+            patches.append({
+                "rule_id": "MORIOKA_WIDE_COURSE_BOOST",
+                "title": "【自動検出パッチ】盛岡・高低差＆広大コース適性（上がり上位・広大コース実績）",
+                "condition": "会場が『盛岡』 かつ 上がり上位または広大コース(東京/阪神/大井/門別等)実績あり",
+                "effect_description": "地方唯一の芝コースおよび坂のある広大ダートへの適性を評価し、+3.0点 を自動加算",
+                "score_delta": 3.0
+            })
+
+        # 5. 地方小回り・オッズ過剰人気(単勝2.0倍未満)リスク回避買い目最適化パッチ
+        if any(sv in venue_name for sv in ["浦和", "水沢", "盛岡", "園田", "笠松", "高知"]):
+            patches.append({
+                "rule_id": f"LOW_ODDS_OVERPOPULAR_FILTER_{venue_name}",
+                "title": f"【自動検出パッチ】{venue_name}・過剰人気(単勝2.0倍未満)リスク回避・適正オッズ厳選",
+                "condition": f"会場が『{venue_name}』 かつ 単勝オッズ2.0倍未満",
+                "effect_description": "小回りトラブル時の低オッズ取りこぼしによる回収率低下を防ぐため、単勝単体購入を見送り、適正オッズ(2.5~15.0倍)馬または馬連・3連複軸へシフト",
+                "score_delta": 0.0
+            })
+
+        # 6. コース・枠順成績の自動比較パッチ
+        course_bracket_counts: Dict[str, Dict[str, List[int]]] = {}
+        for r in venue_races:
+            c_key = f"{r.get('race_type', '')} {r.get('race_distance', '')}".strip()
+            if not c_key:
+                c_key = "全コース"
+            if c_key not in course_bracket_counts:
+                course_bracket_counts[c_key] = {"inner_ranks": [], "outer_ranks": []}
+
+            for horse in r.get("results", []):
+                try:
+                    b_num = int(horse.get("bracket_num", 0))
+                    rank = int(horse.get("rank", 99))
+                except (ValueError, TypeError):
+                    continue
+
+                if 1 <= b_num <= 3:
+                    course_bracket_counts[c_key]["inner_ranks"].append(rank)
+                elif 6 <= b_num <= 8:
+                    course_bracket_counts[c_key]["outer_ranks"].append(rank)
+
+        for c_key, ranks in course_bracket_counts.items():
+            if len(ranks["outer_ranks"]) >= 5 and len(ranks["inner_ranks"]) >= 5:
+                outer_top3_rate = sum(1 for r in ranks["outer_ranks"] if r <= 3) / len(ranks["outer_ranks"])
+                inner_top3_rate = sum(1 for r in ranks["inner_ranks"] if r <= 3) / len(ranks["inner_ranks"])
+
+                if inner_top3_rate > outer_top3_rate * 2.0:
+                    patches.append({
+                        "rule_id": f"COURSE_OUTER_PENALTY_{c_key.replace(' ', '_')}",
+                        "title": f"【自動検出パッチ】{venue_name}・{c_key} 外枠被せられリスクペナルティ",
+                        "condition": f"コース条件が 『{c_key}』 かつ 7〜8枠",
+                        "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
+                        "score_delta": -5.0
+                    })
+                elif outer_top3_rate > inner_top3_rate * 2.0:
+                    patches.append({
+                        "rule_id": f"COURSE_OUTER_BOOST_{c_key.replace(' ', '_')}",
+                        "title": f"【自動検出パッチ】{venue_name}・{c_key} 外枠砂被り回避ブースト",
+                        "condition": f"コース条件が 『{c_key}』 かつ 6〜8枠",
+                        "effect_description": "砂被り回避・スムーズ差しを評価し、評価スコアに +5点 を自動加算",
+                        "score_delta": 5.0
+                    })
+
         return patches
+
 
     def analyze_all_venues(self) -> Dict[str, Dict[str, Any]]:
         all_races = self.engine.load_all_races()
