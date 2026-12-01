@@ -175,7 +175,7 @@ def run_shutuba_summary_workflow(
 
     return saved_paths
 
-def run_prediction_workflow(target_date: str, course_codes: list, race_nums: list, trials: int = 1000, is_test: bool = False):
+def run_prediction_workflow(target_date: str, course_codes: list, race_nums: list, trials: int = 0, is_test: bool = False):
     """保存済みの出馬表データから自動予想Markdown(note用)を生成する"""
     target_date = target_date or get_today_jst_str()
     results_dir = Path("data_test/results") if is_test else Path("data/results")
@@ -210,7 +210,7 @@ def run_prediction_workflow(target_date: str, course_codes: list, race_nums: lis
             if race_nums and r_num not in target_race_nums:
                 continue
 
-            pred_res = predictor.predict_race(race_data, horse_master, mc_trials=trials)
+            pred_res = predictor.predict_race(race_data, horse_master, mc_trials=0)
             if not pred_res:
                 continue
 
@@ -305,7 +305,7 @@ def run_single_race_simulation_workflow(
         note_md = predictor.generate_note_markdown(pred_res)
 
         r_date = str(race_data.get("target_date", target_date))
-        save_dir = out_dir / r_date / track
+        save_dir = out_dir / r_date / track / "mc_predictions"
         save_dir.mkdir(parents=True, exist_ok=True)
 
         formatted_num = r_num.zfill(2)

@@ -1926,7 +1926,7 @@ class RacePredictor:
             "results": horses
         }
 
-    def predict_race(self, race_json: Dict[str, Any], horse_master_dict: Dict[str, Dict[str, Any]], mc_trials: int = 1000) -> Dict[str, Any]:
+    def predict_race(self, race_json: Dict[str, Any], horse_master_dict: Dict[str, Dict[str, Any]], mc_trials: int = 0) -> Dict[str, Any]:
         evaluated = self.evaluator.evaluate_race(race_json, horse_master_dict)
         if not evaluated:
             return {}
@@ -1988,11 +1988,12 @@ class RacePredictor:
 
         # モンテカルロ・レースシミュレーションの統合
         mc_results = {}
-        try:
-            mc_sim = MonteCarloRaceSimulator(num_simulations=mc_trials)
-            mc_results = mc_sim.simulate(race_json, predictions, pace_scenarios)
-        except Exception as e:
-            logger.warning(f"モンテカルロシミュレーション実行中にエラーが発生しました: {e}")
+        if mc_trials > 0:
+            try:
+                mc_sim = MonteCarloRaceSimulator(num_simulations=mc_trials)
+                mc_results = mc_sim.simulate(race_json, predictions, pace_scenarios)
+            except Exception as e:
+                logger.warning(f"モンテカルロシミュレーション実行中にエラーが発生しました: {e}")
 
         return {
             "race_info": race_json,
