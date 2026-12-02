@@ -1,3 +1,13 @@
+
+try:
+    from src.core.pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
+except ImportError:
+    try:
+        from pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
+    except ImportError:
+        NkPaceSimulator = None
+        format_pace_simulation_markdown = None
+
 # simulator.py - Highly Optimized Racing Engine & Predictor
 import os
 import re
@@ -14,6 +24,53 @@ from datetime import datetime, timedelta
 import concurrent.futures
 
 logger = logging.getLogger(__name__)
+
+
+def extract_date_digits(date_val: Any) -> str:
+    if not date_val:
+        return ""
+    s_val = str(date_val).strip()
+    digits = "".join(filter(str.isdigit, s_val))
+    return digits[:8] if len(digits) >= 8 else digits
+
+def filter_past_history(
+    history: List[Dict[str, Any]],
+    target_date_val: str,
+    target_race_id: str = ""
+) -> List[Dict[str, Any]]:
+    if not history:
+        return []
+    target_date_norm = extract_date_digits(target_date_val)
+    target_race_id_norm = str(target_race_id).strip()
+
+    filtered = []
+    for h_row in history:
+        if not isinstance(h_row, dict):
+            continue
+        row_race_id = str(
+            h_row.get("race_id", "")
+            or h_row.get("race_id_str", "")
+            or h_row.get("RID", "")
+        ).strip()
+        if target_race_id_norm and row_race_id and row_race_id == target_race_id_norm:
+            continue
+
+        row_date_raw = (
+            h_row.get("日付")
+            or h_row.get("date")
+            or h_row.get("開催日")
+            or h_row.get("target_date")
+            or h_row.get("race_date")
+            or ""
+        )
+        row_date_norm = extract_date_digits(row_date_raw)
+
+        if len(row_date_norm) == 8 and len(target_date_norm) == 8:
+            if row_date_norm >= target_date_norm:
+                continue
+
+        filtered.append(h_row)
+    return filtered
 
 def normalize_horse_history(raw_history: List[Any]) -> List[Dict[str, Any]]:
     if not raw_history:
@@ -384,7 +441,7 @@ class TimeIndexEngine:
                 if time_sec and time_sec > 0:
                     track_h = str(h_row.get("開催", "") or h_row.get("場名", ""))
                     type_h = normalize_track_type(h_row.get("タイプ", "") or target_type)
-                    dist_str = re.sub(r"\d", "", str(h_row.get("距離", "") or str(target_distance)))
+                    dist_str = re.sub(r"\D", "", str(h_row.get("距離", "") or str(target_distance)))
                     dist_h = int(dist_str) if dist_str else target_distance
                     cls_h = str(h_row.get("レース名", "") or h_row.get("条件", ""))
                     cond_h = str(h_row.get("馬場", "") or h_row.get("馬場状態", "良"))
@@ -695,7 +752,13 @@ class RaceEvaluator:
                 or {}
             )
             raw_history = master_data.get("horse_history", [])
+
+            # ✅ 1. 先に normalize_horse_history で 2次元リストを Dict のリストに変換
             history = normalize_horse_history(raw_history)
+            # ✅ 2. 辞書化された履歴に対して filter_past_history（当日・未来データ除外）を適用
+            target_date_val = str(race_json.get("target_date", ""))
+            target_race_id_val = str(race_json.get("race_id", ""))
+            history = filter_past_history(history, target_date_val, target_race_id_val)
 
             dist_str = re.sub(r"[^0-9]", "", str(race_json.get("race_distance", "1600")))
             target_dist_int = int(dist_str) if dist_str else 1600
@@ -845,10 +908,69 @@ class RaceEvaluator:
                 "predicted_time": seconds_to_time(pred_time_sec) if pred_time_sec else "-",
                 "time_diff": time_diff_sec,
                 "max_time_index": speed_idx,
-                "reasons": reasons
+                "reasons": reasons,
+                "raw_reasons": horse.get("reasons", [])
             })
 
+        # ✅ 3. 出走全頭のスコア算出後、総合スコア順（降順）に明示的に並べ替え
         evaluated_horses.sort(key=lambda x: x["score"], reverse=True)
+
+        # ✅ 4. 展開シナリオ（NkPaceSimulator）による動的展開補正 (±1.5pt)
+        if NkPaceSimulator is not None and evaluated_horses:
+            try:
+                dist_str = str(race_json.get("race_distance", "1400"))
+                dist_match = re.search(r'\d+', dist_str)
+                dist_m = int(dist_match.group()) if dist_match else 1400
+
+                pace_sim = NkPaceSimulator(venue_name=race_track, distance_m=dist_m)
+                pace_res = pace_sim.simulate(evaluated_horses, race_json, horse_master_dict)
+
+                if pace_res:
+                    sc_a = pace_res.get("scenario_a", {})
+                    sc_b = pace_res.get("scenario_b", {})
+                    prob_high = sc_a.get("probability", 0)
+                    prob_slow = sc_b.get("probability", 0)
+
+                    if prob_high >= 40:
+                        pace_mode = "HIGH"
+                    elif prob_slow >= 40:
+                        pace_mode = "SLOW"
+                    else:
+                        pace_mode = "MID"
+
+                    if pace_mode != "MID":
+                        for h in evaluated_horses:
+                            h_id = str(h.get("horse_id", ""))
+                            master = horse_master_dict.get(h_id)
+                            tactic, _ = pace_sim._determine_tactic(h, master)
+
+                            adj = 0.0
+                            reason_msg = ""
+
+                            if pace_mode == "HIGH":
+                                if tactic == "逃げ":
+                                    adj = -1.5
+                                    reason_msg = "ハイペース想定(逃げ競合・ハナ争い負荷) -1.5pt"
+                                elif tactic in ["差し", "追込"]:
+                                    adj = 1.5
+                                    reason_msg = "ハイペース想定(前崩れ展開好機) +1.5pt"
+                            elif pace_mode == "SLOW":
+                                if tactic in ["逃げ", "先行"]:
+                                    adj = 1.5
+                                    reason_msg = "スローペース想定(単騎前残り恵まれ) +1.5pt"
+                                elif tactic == "追込":
+                                    adj = -1.0
+                                    reason_msg = "スローペース想定(後方届かず懸念) -1.0pt"
+
+                            if adj != 0.0:
+                                h["score"] = min(100.0, max(0.0, round(h["score"] + adj, 1)))
+                                h["reasons"].append(reason_msg)
+
+                        # 展開補正後の再ソート
+                        evaluated_horses.sort(key=lambda x: x["score"], reverse=True)
+            except Exception as e:
+                logger.error(f"Pace score adjustment error: {e}")
+
         return evaluated_horses
 
 class SimulationEngine:
@@ -1631,11 +1753,25 @@ class RacePredictor:
             mc_sim = MonteCarloRaceSimulator(num_simulations=mc_trials)
             mc_result = mc_sim.simulate(race_json, predictions)
 
+        pace_result = {}
+        if NkPaceSimulator is not None:
+            try:
+                dist_str = str(race_json.get("race_distance", "1400"))
+                dist_match = re.search(r'\d+', dist_str)
+                dist_m = int(dist_match.group()) if dist_match else 1400
+                track_name = str(race_json.get("race_track", ""))
+                
+                pace_sim = NkPaceSimulator(venue_name=track_name, distance_m=dist_m)
+                pace_result = pace_sim.simulate(predictions, race_json, horse_master_dict)
+            except Exception as e:
+                logger.error(f"Pace simulation error: {e}")
+
         return {
             "race_info": race_json,
             "predictions": predictions,
             "recommended_bets": bets,
             "mc_result": mc_result,
+            "pace_result": pace_result,
             "race_diagnosis": {
                 "chaos_type": chaos_type,
                 "chaos_stars": chaos_stars,
@@ -1706,6 +1842,15 @@ class RacePredictor:
             time_pred_str = f"{p_time} ({diff_str})" if p_time != "-" else "-"
             lines.append(f"| **{p['mark']}** | {p['horse_num']} | {p['bracket_num']} | **{p['horse_name']}** | {p['jockey']} | `{score_str}` | `{time_pred_str}` | `{idx_str}` | {reasons_str} |")
 
+        pace_res = prediction_result.get("pace_result", {})
+        if pace_res and format_pace_simulation_markdown:
+            pace_md = format_pace_simulation_markdown(pace_res)
+            if pace_md:
+                lines.extend([
+                    "",
+                    pace_md
+                ])
+
         mc_res = prediction_result.get("mc_result", {})
         if mc_res and mc_res.get("summary"):
             mc_sim = MonteCarloRaceSimulator()
@@ -1744,3 +1889,83 @@ class RacePredictor:
         ])
 
         return "\n".join(lines)
+
+def extract_date_digits(date_val: Any) -> str:
+    """日付オブジェクトや文字列からYYYYMMDDの8桁数字を抽出する"""
+    if not date_val:
+        return ""
+    s_val = str(date_val).strip()
+    digits = "".join(filter(str.isdigit, s_val))
+    return digits[:8] if len(digits) >= 8 else digits
+
+
+def filter_past_history(
+    history: List[Dict[str, Any]],
+    target_date_val: str,
+    target_race_id: str = ""
+) -> List[Dict[str, Any]]:
+    """
+    検証対象レースの日付 (target_date_val) および レースID (target_race_id) を用い、
+    当日および未来のレース結果を過去走履歴から遮断（データリーク防止）する
+    """
+    if not history:
+        return []
+
+    target_date_norm = extract_date_digits(target_date_val)
+    target_race_id_norm = str(target_race_id).strip()
+
+    filtered = []
+    for h_row in history:
+        if not isinstance(h_row, dict):
+            continue
+
+        row_race_id = str(
+            h_row.get("race_id", "")
+            or h_row.get("race_id_str", "")
+            or h_row.get("RID", "")
+        ).strip()
+
+        # 当日レースの自データを除外
+        if target_race_id_norm and row_race_id and row_race_id == target_race_id_norm:
+            continue
+
+        row_date_raw = (
+            h_row.get("日付")
+            or h_row.get("date")
+            or h_row.get("開催日")
+            or h_row.get("target_date")
+            or h_row.get("race_date")
+            or ""
+        )
+        row_date_norm = extract_date_digits(row_date_raw)
+
+        # 対象日当日および未来のレース結果を除外
+        if len(row_date_norm) == 8 and len(target_date_norm) == 8:
+            if row_date_norm >= target_date_norm:
+                continue
+
+        filtered.append(h_row)
+
+    return filtered
+
+
+def normalize_horse_history(raw_history: List[Any]) -> List[Dict[str, Any]]:
+    """2次元リスト形式(List[List])または辞書形式(List[Dict])の過去走データをDictのリストへ一律正規化する"""
+    if not raw_history:
+        return []
+    cleaned = []
+    # Case A: List[List] 形式（1行目がヘッダー）
+    if isinstance(raw_history, list) and len(raw_history) >= 1 and isinstance(raw_history[0], (list, tuple)):
+        header = [str(col).strip() for col in raw_history[0]]
+        for row in raw_history[1:]:
+            if isinstance(row, (list, tuple)):
+                row_dict = {}
+                for col_name, val in zip(header, row):
+                    row_dict[col_name] = str(val).strip() if val is not None else ""
+                cleaned.append(row_dict)
+    # Case B: List[Dict] 形式
+    elif isinstance(raw_history, list):
+        for h in raw_history:
+            if isinstance(h, dict):
+                cleaned.append(h)
+    return cleaned

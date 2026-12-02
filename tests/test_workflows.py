@@ -255,5 +255,147 @@ class TestVerificationWorkflow(unittest.TestCase):
             self.assertEqual(len(res), 2)  # JRA and NAR
 
 
+
+
+class TestPaceAnalyzerIntegration(unittest.TestCase):
+    """simulator.py (RacePredictor) への pace_analyzer (NkPaceSimulator) 組み込みのテスト"""
+
+    def setUp(self):
+        from src.core.simulator import SimulationConfig, RaceEvaluator, RacePredictor
+        self.evaluator = RaceEvaluator(SimulationConfig())
+        self.predictor = RacePredictor(self.evaluator)
+
+        self.sample_race = {
+            "target_date": "20261201",
+            "race_track": "浦和",
+            "race_num": "11",
+            "race_name": "テスト特別",
+            "race_type": "ダート",
+            "race_distance": "1400m",
+            "shutuba_horses": [
+                {"horse_num": "1", "bracket_num": "1", "horse_name": "逃げウマ", "jockey": "笹川", "reasons": ["逃げ", "ハナ"]},
+                {"horse_num": "2", "bracket_num": "2", "horse_name": "先行ウマ", "jockey": "矢野", "reasons": ["先行"]},
+                {"horse_num": "3", "bracket_num": "3", "horse_name": "差しウマ", "jockey": "吉原", "reasons": ["差し"]},
+                {"horse_num": "4", "bracket_num": "4", "horse_name": "追込ウマ", "jockey": "本田", "reasons": ["追込"]},
+            ]
+        }
+
+    def test_predict_race_includes_pace_result(self):
+        """predict_race の戻り値に pace_result が含まれ、3パターンのシナリオが算出されていることを検証"""
+        res = self.predictor.predict_race(self.sample_race, {})
+        self.assertIn("pace_result", res)
+        pace_res = res["pace_result"]
+        self.assertIn("scenario_a", pace_res)
+        self.assertIn("scenario_b", pace_res)
+        self.assertIn("scenario_c", pace_res)
+
+    def test_generate_note_markdown_includes_pace_section(self):
+        """generate_note_markdown の出力に Pace別展開＆隊列シミュレーション セクションが含まれることを検証"""
+        res = self.predictor.predict_race(self.sample_race, {})
+        note_md = self.predictor.generate_note_markdown(res)
+        self.assertIn("Pace", note_md)
+        self.assertIn("隊列シナリオシミュレーション", note_md)
+        self.assertIn("シナリオA", note_md)
+        self.assertIn("`[逃げ]`", note_md)
+
+
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPaceScoreAdjustment(unittest.TestCase):
+    """展開シナリオに基づく評価スコア（±1.5pt）加減点機能のユニットテスト"""
+    def setUp(self):
+        from src.core.simulator import RaceEvaluator, SimulationConfig
+        self.evaluator = RaceEvaluator(SimulationConfig())
+
+    def test_high_pace_adjustment(self):
+        race_json = {
+            'race_track': '東京', 'race_num': '11', 'race_distance': '2400m',
+            'shutuba_horses': [
+                {'horse_num': '1', 'horse_name': '逃げ1', 'reasons': ['逃げ']},
+                {'horse_num': '2', 'horse_name': '逃げ2', 'reasons': ['逃げ']},
+                {'horse_num': '3', 'horse_name': '逃げ3', 'reasons': ['逃げ']},
+                {'horse_num': '4', 'horse_name': '差し馬', 'reasons': ['差し']},
+            ]
+        }
+        res = self.evaluator.evaluate_race(race_json, {})
+        sashi = next(h for h in res if h['horse_name'] == '差し馬')
+        nige = next(h for h in res if h['horse_name'] == '逃げ1')
+        self.assertTrue(any('ハイペース想定' in r for r in sashi['reasons']), '差し馬にハイペース加点が入ること')
+        self.assertTrue(any('ハイペース想定' in r for r in nige['reasons']), '逃げ馬にハイペース減点が入ること')
+
+    def test_slow_pace_adjustment(self):
+        race_json = {
+            'race_track': '浦和', 'race_num': '10', 'race_distance': '1400m',
+            'shutuba_horses': [
+                {'horse_num': '1', 'horse_name': '逃げ1', 'reasons': ['逃げ']},
+                {'horse_num': '2', 'horse_name': '差し馬', 'reasons': ['差し']},
+            ]
+        }
+        res = self.evaluator.evaluate_race(race_json, {})
+        nige = next(h for h in res if h['horse_name'] == '逃げ1')
+        self.assertTrue(any('スローペース想定' in r for r in nige['reasons']), '逃げ馬にスローペース加点が入ること')
+
+class TestDataLeakagePrevention(unittest.TestCase):
+    """データリーク防止（評価対象日当日・未来結果の遮断）および 2次元リスト形式過去走の正常処理のユニットテスト"""
+
+    def setUp(self):
+        from src.core.simulator import RaceEvaluator, SimulationConfig
+        self.evaluator = RaceEvaluator(SimulationConfig())
+
+    def test_evaluate_race_filters_target_date_history(self):
+        """
+        過去走データ(2次元リスト形式)に当日(20261201)の1着結果が含まれている場合でも、
+        filter_past_history によって当日の結果が遮断され、過去の実績のみで正しく評価・ソートされることを検証
+        """
+        # 評価対象のレース情報（日付: 20261201）
+        race_json = {
+            "race_id": "202605010101",
+            "target_date": "20261201",
+            "race_track": "東京",
+            "race_type": "ダート",
+            "race_distance": "1600m",
+            "race_class": "1勝",
+            "condition": "良",
+            "shutuba_horses": [
+                {"horse_id": "1", "horse_num": "1", "bracket_num": "1", "horse_name": "当日の勝馬(ウマA)", "jockey": "ルメール"},
+                {"horse_id": "2", "horse_num": "2", "bracket_num": "2", "horse_name": "過去走上位(ウマB)", "jockey": "川田"}
+            ]
+        }
+
+        # 馬マスタ（2次元リスト形式 List[List] の過去走データ）
+        horse_master_dict = {
+            "1": {
+                "horse_id": "1",
+                "horse_name": "当日の勝馬(ウマA)",
+                "horse_history": [
+                    ["日付", "開催", "レース名", "着順", "タイム", "タイム差", "距離", "馬場"],
+                    ["2026/12/01", "東京", "1勝クラス", "1", "1:36.0", "0.0", "ダ1600", "良"],  # 当日データ（遮断されるべき）
+                    ["2024/05/01", "東京", "未勝利", "5", "1:38.8", "1.2", "ダ1600", "良"]       # 過去データ
+                ]
+            },
+            "2": {
+                "horse_id": "2",
+                "horse_name": "過去走上位(ウマB)",
+                "horse_history": [
+                    ["日付", "開催", "レース名", "着順", "タイム", "タイム差", "距離", "馬場"],
+                    ["2024/05/01", "東京", "1勝クラス", "1", "1:36.5", "0.0", "ダ1600", "良"],  # 過去データ1
+                    ["2024/04/01", "中山", "未勝利", "1", "1:37.0", "0.0", "ダ1600", "良"]       # 過去データ2
+                ]
+            }
+        }
+
+        # 評価を実行
+        evaluated = self.evaluator.evaluate_race(race_json, horse_master_dict)
+
+        # 検証1: 当日の勝馬(ウマA) の当日の1着結果(2026/12/01)が遮断されていること
+        uma_a = next(h for h in evaluated if h["horse_id"] == "1")
+        self.assertFalse(
+            any("2026/12/01" in r for r in uma_a.get("reasons", [])),
+            "当日の結果が評価根拠に含まれていないこと"
+        )
+
+        # 検証2: 過去走実績で優る ウマB が評価1位（本命◎）にソートされていること
+        self.assertEqual(evaluated[0]["horse_id"], "2", "過去走実績上位のウマBが1位評価されること")
+        self.assertGreater(evaluated[0]["score"], evaluated[1]["score"], "1位と2位に明確なスコア差がついていること")
