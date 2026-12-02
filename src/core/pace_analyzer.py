@@ -6,6 +6,110 @@ from typing import Dict, List, Any, Optional, Tuple
 import re
 
 
+def extract_date_digits(date_val: Any) -> str:
+    """日付オブジェクトや文字列からYYYYMMDDの8桁数字を抽出する"""
+    if not date_val:
+        return ""
+    s_val = str(date_val).strip()
+    digits = "".join(filter(str.isdigit, s_val))
+    return digits[:8] if len(digits) >= 8 else digits
+
+
+def filter_past_history(
+    history: List[Dict[str, Any]],
+    target_date_val: str,
+    target_race_id: str = ""
+) -> List[Dict[str, Any]]:
+    """
+    検証対象レースの日付 (target_date_val) および レースID (target_race_id) を用い、
+    当日および未来のレース結果を過去走履歴から遮断（データリーク防止）する
+    """
+    if not history:
+        return []
+
+    target_date_norm = extract_date_digits(target_date_val)
+    target_race_id_norm = str(target_race_id).strip()
+
+    filtered = []
+    for h_row in history:
+        if not isinstance(h_row, dict):
+            continue
+
+        row_race_id = str(
+            h_row.get("race_id", "")
+            or h_row.get("race_id_str", "")
+            or h_row.get("RID", "")
+        ).strip()
+
+        # 当日レースの自データを除外
+        if target_race_id_norm and row_race_id and row_race_id == target_race_id_norm:
+            continue
+
+        row_date_raw = (
+            h_row.get("日付")
+            or h_row.get("date")
+            or h_row.get("開催日")
+            or h_row.get("target_date")
+            or h_row.get("race_date")
+            or ""
+        )
+        row_date_norm = extract_date_digits(row_date_raw)
+
+        # 対象日当日および未来のレース結果を除外
+        if len(row_date_norm) == 8 and len(target_date_norm) == 8:
+            if row_date_norm >= target_date_norm:
+                continue
+
+        filtered.append(h_row)
+
+    return filtered
+
+def extract_date_digits(date_val: Any) -> str:
+    if not date_val:
+        return ""
+    s_val = str(date_val).strip()
+    digits = "".join(filter(str.isdigit, s_val))
+    return digits[:8] if len(digits) >= 8 else digits
+
+def filter_past_history(
+    history: List[Dict[str, Any]],
+    target_date_val: str,
+    target_race_id: str = ""
+) -> List[Dict[str, Any]]:
+    if not history:
+        return []
+    target_date_norm = extract_date_digits(target_date_val)
+    target_race_id_norm = str(target_race_id).strip()
+
+    filtered = []
+    for h_row in history:
+        if not isinstance(h_row, dict):
+            continue
+        row_race_id = str(
+            h_row.get("race_id", "")
+            or h_row.get("race_id_str", "")
+            or h_row.get("RID", "")
+        ).strip()
+        if target_race_id_norm and row_race_id and row_race_id == target_race_id_norm:
+            continue
+
+        row_date_raw = (
+            h_row.get("日付")
+            or h_row.get("date")
+            or h_row.get("開催日")
+            or h_row.get("target_date")
+            or h_row.get("race_date")
+            or ""
+        )
+        row_date_norm = extract_date_digits(row_date_raw)
+
+        if len(row_date_norm) == 8 and len(target_date_norm) == 8:
+            if row_date_norm >= target_date_norm:
+                continue
+
+        filtered.append(h_row)
+    return filtered
+
 class NkPaceSimulator:
     """レースの展開パターン（ハイ・スロー・ミドル）と隊列シナリオを自動算出・シミュレーションするクラス"""
 
@@ -26,21 +130,30 @@ class NkPaceSimulator:
     def _determine_tactic(
         self,
         horse: Dict[str, Any],
-        horse_master: Optional[Dict[str, Any]] = None
+        horse_master: Optional[Dict[str, Any]] = None,
+        target_date: str = "",
+        target_race_id: str = ""
     ) -> Tuple[str, float]:
         """
         馬の過去戦績・評価根拠から主戦脚質（逃げ/先行/差し/追込）とテンのスピードスコアを算出
         """
         passing_list = []
-        if horse_master and "past_races" in horse_master:
-            for r in horse_master["past_races"][:5]:
-                p_str = r.get("passing", "")
+        races_to_check = []
+        if horse_master:
+            if "past_races" in horse_master and isinstance(horse_master["past_races"], list):
+                races_to_check.extend(horse_master["past_races"][:5])
+            if "horse_history" in horse_master and isinstance(horse_master["horse_history"], list):
+                races_to_check.extend(horse_master["horse_history"][:5])
+
+        for r in races_to_check:
+            if isinstance(r, dict):
+                p_str = r.get("passing", "") or r.get("通過", "") or r.get("passing_order", "")
                 if p_str and isinstance(p_str, str):
-                    first_pos = p_str.split("-")[0]
+                    first_pos = p_str.split("-")[0].strip()
                     if first_pos.isdigit():
                         passing_list.append(int(first_pos))
 
-        reasons = " ".join(horse.get("reasons", []))
+        reasons = " ".join(horse.get("raw_reasons", []) + horse.get("reasons", []))
 
         if passing_list:
             avg_first_pos = sum(passing_list) / len(passing_list)
@@ -216,6 +329,85 @@ class NkPaceSimulator:
                 "insight": insight_c
             }
         }
+
+    def _determine_tactic(
+        self,
+        horse: Dict[str, Any],
+        horse_master: Optional[Dict[str, Any]] = None,
+        target_date: str = "",
+        target_race_id: str = ""
+    ) -> Tuple[str, float]:
+        """
+        馬の過去戦績・評価根拠から主戦脚質（逃げ/先行/差し/追込）とテンのスピードスコアを算出
+        2次元リスト形式(List[List])・辞書形式(List[Dict])の両方の過去走データ形式に対応
+        """
+        passing_list = []
+        races_to_check = []
+
+        if horse_master:
+            # past_races または horse_history から過去走を取得
+            raw_races = []
+            if "past_races" in horse_master and isinstance(horse_master["past_races"], list):
+                raw_races.extend(horse_master["past_races"])
+            if "horse_history" in horse_master and isinstance(horse_master["horse_history"], list):
+                raw_races.extend(horse_master["horse_history"])
+
+            # 2次元リスト形式(List[List])の場合は Dict のリストへ一律変換
+            cleaned_races = []
+            if raw_races and isinstance(raw_races[0], (list, tuple)):
+                header = [str(col).strip() for col in raw_races[0]]
+                for row in raw_races[1:]:
+                    if isinstance(row, (list, tuple)):
+                        row_dict = {col_name: str(val).strip() if val is not None else "" for col_name, val in zip(header, row)}
+                        cleaned_races.append(row_dict)
+            else:
+                cleaned_races = [r for r in raw_races if isinstance(r, dict)]
+
+            # 当日・未来データの遮断（データリーク防止）
+            if target_date or target_race_id:
+                races_to_check = filter_past_history(cleaned_races, target_date, target_race_id)[:5]
+            else:
+                races_to_check = cleaned_races[:5]
+
+        for r in races_to_check:
+            if isinstance(r, dict):
+                p_str = r.get("passing", "") or r.get("通過", "") or r.get("passing_order", "")
+                if p_str and isinstance(p_str, str):
+                    first_pos = p_str.split("-")[0].strip()
+                    if first_pos.isdigit():
+                        passing_list.append(int(first_pos))
+
+        reasons = " ".join(horse.get("raw_reasons", []) + horse.get("reasons", []))
+
+        if passing_list:
+            avg_first_pos = sum(passing_list) / len(passing_list)
+            min_first_pos = min(passing_list)
+        else:
+            # 理由コメントからの補完推定
+            if "逃げ" in reasons or "ハナ" in reasons:
+                avg_first_pos, min_first_pos = 1.5, 1
+            elif "先行" in reasons:
+                avg_first_pos, min_first_pos = 3.0, 2
+            elif "差し" in reasons:
+                avg_first_pos, min_first_pos = 6.0, 4
+            else:
+                avg_first_pos, min_first_pos = 8.0, 6
+
+        # 脚質判定とテンの速さスコア
+        if min_first_pos == 1 and avg_first_pos <= 2.5:
+            tactic = "逃げ"
+            speed_score = 10.0 - avg_first_pos
+        elif avg_first_pos <= 4.5:
+            tactic = "先行"
+            speed_score = 8.0 - avg_first_pos
+        elif avg_first_pos <= 8.0:
+            tactic = "差し"
+            speed_score = 5.0 - (avg_first_pos * 0.3)
+        else:
+            tactic = "追込"
+            speed_score = 2.0 - (avg_first_pos * 0.1)
+
+        return tactic, speed_score
 
 
 def format_pace_simulation_markdown(pace_scenarios: Dict[str, Any]) -> str:
