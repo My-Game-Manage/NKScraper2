@@ -15,13 +15,24 @@ import concurrent.futures
 
 logger = logging.getLogger(__name__)
 
-def normalize_horse_history(raw_history: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def normalize_horse_history(raw_history: List[Any]) -> List[Dict[str, Any]]:
     if not raw_history:
         return []
     cleaned = []
-    for h in raw_history:
-        if isinstance(h, dict):
-            cleaned.append(h)
+    # Case A: List[List] format (where raw_history[0] is header row)
+    if isinstance(raw_history, list) and len(raw_history) >= 1 and isinstance(raw_history[0], (list, tuple)):
+        header = [str(col).strip() for col in raw_history[0]]
+        for row in raw_history[1:]:
+            if isinstance(row, (list, tuple)):
+                row_dict = {}
+                for col_name, val in zip(header, row):
+                    row_dict[col_name] = str(val).strip() if val is not None else ""
+                cleaned.append(row_dict)
+    # Case B: List[Dict] format
+    elif isinstance(raw_history, list):
+        for h in raw_history:
+            if isinstance(h, dict):
+                cleaned.append(h)
     return cleaned
 
 def extract_last_corner_pos(passing_order: Any) -> Optional[int]:
@@ -636,7 +647,7 @@ class RaceEvaluator:
         race_json: Dict[str, Any],
         horse_master_dict: Dict[str, Dict[str, Any]]
     ) -> List[Dict[str, Any]]:
-        results = race_json.get("results", []) or race_json.get("horses", [])
+        results = race_json.get("shutuba_horses", []) or race_json.get("results", []) or race_json.get("horses", [])
         race_track = str(race_json.get("race_track", ""))
         race_type = str(race_json.get("race_type", ""))
         race_class = str(race_json.get("race_class", ""))
@@ -675,7 +686,14 @@ class RaceEvaluator:
             stable = str(horse.get("stable", ""))
             horse_weight_str = str(horse.get("horse_weight", "0"))
 
-            master_data = horse_master_dict.get(horse_id, {})
+            horse_name = str(horse.get("horse_name", "")).strip()
+            clean_h_id = re.sub(r"\D", "", horse_id)
+            master_data = (
+                horse_master_dict.get(horse_id)
+                or horse_master_dict.get(clean_h_id)
+                or horse_master_dict.get(horse_name)
+                or {}
+            )
             raw_history = master_data.get("horse_history", [])
             history = normalize_horse_history(raw_history)
 
@@ -865,16 +883,30 @@ class SimulationEngine:
                 with open(f_path, "r", encoding="utf-8") as fp:
                     data = json.load(fp)
                     h_id = data.get("horse_id") or f_path.stem
-                    return h_id, data
+                    h_name = data.get("horse_name") or ""
+                    return h_id, h_name, f_path.stem, data
             except Exception:
-                return None, None
+                return None, None, None, None
 
         max_workers = min(32, (os.cpu_count() or 4) * 4)
         with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
             results = executor.map(_load_single_json, json_files)
-            for h_id, data in results:
-                if h_id and data:
-                    horse_dict[h_id] = data
+            for h_id, h_name, stem, data in results:
+                if data:
+                    if h_id:
+                        h_id_str = str(h_id).strip()
+                        horse_dict[h_id_str] = data
+                        clean_id = re.sub(r"\D", "", h_id_str)
+                        if clean_id:
+                            horse_dict[clean_id] = data
+                    if stem:
+                        stem_str = str(stem).strip()
+                        horse_dict[stem_str] = data
+                        clean_stem = re.sub(r"\D", "", stem_str)
+                        if clean_stem:
+                            horse_dict[clean_stem] = data
+                    if h_name:
+                        horse_dict[str(h_name).strip()] = data
 
         try:
             with open(cache_file, "wb") as fp:
