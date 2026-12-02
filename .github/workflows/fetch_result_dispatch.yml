@@ -50,6 +50,7 @@ jobs:
           
           # 構築した引数で実行
           python main.py $ARGS --result
+          python main.py --verify
                 
       - name: Commit and Push
         run: |
