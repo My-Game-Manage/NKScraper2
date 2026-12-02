@@ -255,5 +255,49 @@ class TestVerificationWorkflow(unittest.TestCase):
             self.assertEqual(len(res), 2)  # JRA and NAR
 
 
+
+
+class TestPaceAnalyzerIntegration(unittest.TestCase):
+    """simulator.py (RacePredictor) への pace_analyzer (NkPaceSimulator) 組み込みのテスト"""
+
+    def setUp(self):
+        from src.core.simulator import SimulationConfig, RaceEvaluator, RacePredictor
+        self.evaluator = RaceEvaluator(SimulationConfig())
+        self.predictor = RacePredictor(self.evaluator)
+
+        self.sample_race = {
+            "target_date": "20261201",
+            "race_track": "浦和",
+            "race_num": "11",
+            "race_name": "テスト特別",
+            "race_type": "ダート",
+            "race_distance": "1400m",
+            "shutuba_horses": [
+                {"horse_num": "1", "bracket_num": "1", "horse_name": "逃げウマ", "jockey": "笹川", "reasons": ["逃げ", "ハナ"]},
+                {"horse_num": "2", "bracket_num": "2", "horse_name": "先行ウマ", "jockey": "矢野", "reasons": ["先行"]},
+                {"horse_num": "3", "bracket_num": "3", "horse_name": "差しウマ", "jockey": "吉原", "reasons": ["差し"]},
+                {"horse_num": "4", "bracket_num": "4", "horse_name": "追込ウマ", "jockey": "本田", "reasons": ["追込"]},
+            ]
+        }
+
+    def test_predict_race_includes_pace_result(self):
+        """predict_race の戻り値に pace_result が含まれ、3パターンのシナリオが算出されていることを検証"""
+        res = self.predictor.predict_race(self.sample_race, {})
+        self.assertIn("pace_result", res)
+        pace_res = res["pace_result"]
+        self.assertIn("scenario_a", pace_res)
+        self.assertIn("scenario_b", pace_res)
+        self.assertIn("scenario_c", pace_res)
+
+    def test_generate_note_markdown_includes_pace_section(self):
+        """generate_note_markdown の出力に Pace別展開＆隊列シミュレーション セクションが含まれることを検証"""
+        res = self.predictor.predict_race(self.sample_race, {})
+        note_md = self.predictor.generate_note_markdown(res)
+        self.assertIn("Pace", note_md)
+        self.assertIn("隊列シナリオシミュレーション", note_md)
+        self.assertIn("シナリオA", note_md)
+        self.assertIn("`[逃げ]`", note_md)
+
+
 if __name__ == "__main__":
     unittest.main()

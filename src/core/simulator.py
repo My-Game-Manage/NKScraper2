@@ -1,3 +1,13 @@
+
+try:
+    from src.core.pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
+except ImportError:
+    try:
+        from pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
+    except ImportError:
+        NkPaceSimulator = None
+        format_pace_simulation_markdown = None
+
 # simulator.py - Highly Optimized Racing Engine & Predictor
 import os
 import re
@@ -1631,11 +1641,25 @@ class RacePredictor:
             mc_sim = MonteCarloRaceSimulator(num_simulations=mc_trials)
             mc_result = mc_sim.simulate(race_json, predictions)
 
+        pace_result = {}
+        if NkPaceSimulator is not None:
+            try:
+                dist_str = str(race_json.get("race_distance", "1400"))
+                dist_match = re.search(r'\d+', dist_str)
+                dist_m = int(dist_match.group()) if dist_match else 1400
+                track_name = str(race_json.get("race_track", ""))
+                
+                pace_sim = NkPaceSimulator(venue_name=track_name, distance_m=dist_m)
+                pace_result = pace_sim.simulate(predictions, race_json, horse_master_dict)
+            except Exception as e:
+                logger.error(f"Pace simulation error: {e}")
+
         return {
             "race_info": race_json,
             "predictions": predictions,
             "recommended_bets": bets,
             "mc_result": mc_result,
+            "pace_result": pace_result,
             "race_diagnosis": {
                 "chaos_type": chaos_type,
                 "chaos_stars": chaos_stars,
@@ -1705,6 +1729,15 @@ class RacePredictor:
             diff_str = f"{t_diff:+.2f}s" if t_diff is not None else "-"
             time_pred_str = f"{p_time} ({diff_str})" if p_time != "-" else "-"
             lines.append(f"| **{p['mark']}** | {p['horse_num']} | {p['bracket_num']} | **{p['horse_name']}** | {p['jockey']} | `{score_str}` | `{time_pred_str}` | `{idx_str}` | {reasons_str} |")
+
+        pace_res = prediction_result.get("pace_result", {})
+        if pace_res and format_pace_simulation_markdown:
+            pace_md = format_pace_simulation_markdown(pace_res)
+            if pace_md:
+                lines.extend([
+                    "",
+                    pace_md
+                ])
 
         mc_res = prediction_result.get("mc_result", {})
         if mc_res and mc_res.get("summary"):
