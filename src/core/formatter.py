@@ -105,6 +105,16 @@ class NkFormatter:
         if not data_list:
             return "## 2. 出馬表\n\nデータなし\n"
 
+        # レース情報オブジェクトのリストが渡された場合は全レース出馬表まとめへ転送
+        if any("shutuba_horses" in item or "race_num" in item or "results" in item for item in data_list if isinstance(item, dict)):
+            target_date = ""
+            venue_name = ""
+            for item in data_list:
+                if isinstance(item, dict):
+                    target_date = target_date or str(item.get("target_date", ""))
+                    venue_name = venue_name or str(item.get("race_track", ""))
+            return self.generate_venue_shutuba_summary_markdown(target_date or "日付不明", venue_name or "会場不明", data_list)
+
         md_lines = [
             "## 2. 出馬表\n\n",
             "| 枠 | 馬番 | 馬名 | 性齢 | 斤量 | 騎手 | 厩舎 | 馬ID | 騎手ID | 厩舎ID |",
@@ -112,7 +122,11 @@ class NkFormatter:
         ]
 
         for item in data_list:
-            horse_link = f"[{item.get('horse_name', '')}]({item.get('horse_url', '')})"
+            if not isinstance(item, dict):
+                continue
+            h_name = item.get('horse_name', '')
+            h_url = item.get('horse_url', '')
+            horse_link = f"[{h_name}]({h_url})" if h_url else h_name
             row = (
                 f"| {item.get('bracket_num', '')} | {item.get('horse_num', '')} | "
                 f"{horse_link} | {item.get('horse_age', '')} | {item.get('weight_carried', '')} | "
