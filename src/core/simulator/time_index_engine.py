@@ -1,12 +1,51 @@
 """
 src/core/simulator/time_index_engine.py
-タイム指数・基準タイム計算エンジンモジュール
+タイム指数・基準タイム＆基準上がり3Fタイム計算エンジンモジュール (動的time_master.json連携対応)
 """
 
+import json
+import logging
 import re
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from .utils import normalize_track_type, seconds_to_time, time_to_seconds
+try:
+    from src.utils.utils import normalize_track_type, seconds_to_time, time_to_seconds
+except ImportError:
+    try:
+        from utils import normalize_track_type, seconds_to_time, time_to_seconds
+    except ImportError:
+        def normalize_track_type(t: Any) -> str:
+            t_str = str(t)
+            if "芝" in t_str:
+                return "芝"
+            if "ダ" in t_str or "障害" in t_str:
+                return "ダート"
+            return "ダート"
+
+        def time_to_seconds(time_val: Any) -> Optional[float]:
+            if not time_val:
+                return None
+            val_str = str(time_val).strip()
+            if ":" in val_str:
+                parts = val_str.split(":")
+                try:
+                    return float(parts[0]) * 60.0 + float(parts[1])
+                except ValueError:
+                    return None
+            try:
+                return float(val_str)
+            except ValueError:
+                return None
+
+        def seconds_to_time(seconds: Optional[float]) -> str:
+            if seconds is None or seconds <= 0:
+                return "-"
+            m = int(seconds // 60)
+            s = seconds % 60.0
+            return f"{m}:{s:04.1f}"
+
+logger = logging.getLogger(__name__)
 
 
 class TimeIndexEngine:
@@ -22,14 +61,57 @@ class TimeIndexEngine:
         "1勝": 0.2, "未勝利": 0.8, "新馬": 1.2
     }
 
-    def __init__(self, empirical_races: Optional[List[Dict[str, Any]]] = None):
+    def __init__(
+        self,
+        empirical_races: Optional[List[Dict[str, Any]]] = None,
+        results_dir: Optional[Path] = None
+    ):
         self.empirical_races = empirical_races or []
+        self.results_dir = Path(results_dir) if results_dir else Path("data/results")
+        self.time_master: Dict[str, Any] = {}
+        self._load_time_master()
+
+    def _load_time_master(self) -> None:
+        """動的タイムマスタ (time_master.json) の自動読み込み"""
+        master_paths = [
+            self.results_dir.parent / "analysis" / "time_master.json",
+            Path("data/analysis/time_master.json"),
+            Path("data_test/analysis/time_master.json")
+        ]
+        for m_path in master_paths:
+            if m_path.exists():
+                try:
+                    with open(m_path, "r", encoding="utf-8") as f:
+                        self.time_master = json.load(f)
+                    logger.debug(f"✅ time_master.json 読込成功: {m_path}")
+                    break
+                except Exception as e:
+                    logger.warning(f"time_master.json 読込エラー ({m_path}): {e}")
 
     def get_base_time(self, track: str, track_type: str, distance: int, race_class: str, cond: str) -> float:
+        """【会場 × 種別 × 距離】ごとの基準タイムを算出（time_master.json が存在する場合は優先参照）"""
         tt = normalize_track_type(track_type)
         dist_key = str(distance)
-        type_dict = self.BASE_TIMES.get(tt, self.BASE_TIMES["ダート"])
-        base = type_dict.get(dist_key, 98.0)
+        cond_str = str(cond)
+
+        dynamic_base = None
+        if self.time_master and track in self.time_master:
+            t_data = self.time_master[track].get(tt, {})
+            if dist_key in t_data:
+                entry = t_data[dist_key]
+                by_cond = entry.get("by_condition", {})
+                for c_k in [cond_str, "良", "稍重", "重", "不良"]:
+                    if c_k in by_cond and by_cond[c_k].get("base_time"):
+                        dynamic_base = by_cond[c_k]["base_time"]
+                        break
+                if dynamic_base is None and entry.get("base_time"):
+                    dynamic_base = entry["base_time"]
+
+        if dynamic_base is not None:
+            base = dynamic_base
+        else:
+            type_dict = self.BASE_TIMES.get(tt, self.BASE_TIMES["ダート"])
+            base = type_dict.get(dist_key, 98.0)
 
         offset = 0.0
         for c_kw, off in self.CLASS_OFFSETS.items():
@@ -37,15 +119,33 @@ class TimeIndexEngine:
                 offset = off
                 break
 
-        cond_str = str(cond)
-        if "重" in cond_str or "不良" in cond_str:
-            cond_offset = -0.5 if tt == "ダート" else 0.8
-        elif "稍" in cond_str:
-            cond_offset = -0.2 if tt == "ダート" else 0.3
-        else:
-            cond_offset = 0.0
+        cond_offset = 0.0
+        if dynamic_base is None:
+            if "重" in cond_str or "不良" in cond_str:
+                cond_offset = -0.5 if tt == "ダート" else 0.8
+            elif "稍" in cond_str:
+                cond_offset = -0.2 if tt == "ダート" else 0.3
 
         return base + offset + cond_offset
+
+    def get_base_last3f(self, track: str, track_type: str, distance: int, race_class: str, cond: str) -> float:
+        """【会場 × 種別 × 距離】ごとの基準上がり3Fタイムを算出"""
+        tt = normalize_track_type(track_type)
+        dist_key = str(distance)
+        cond_str = str(cond)
+
+        if self.time_master and track in self.time_master:
+            t_data = self.time_master[track].get(tt, {})
+            if dist_key in t_data:
+                entry = t_data[dist_key]
+                by_cond = entry.get("by_condition", {})
+                for c_k in [cond_str, "良", "稍重", "重", "不良"]:
+                    if c_k in by_cond and by_cond[c_k].get("base_last3f"):
+                        return by_cond[c_k]["base_last3f"]
+                if entry.get("base_last3f"):
+                    return entry["base_last3f"]
+
+        return 37.5 if tt == "芝" else 38.5
 
     def get_class_offset(self, race_class: str, track: str = "") -> float:
         for c_kw, off in self.CLASS_OFFSETS.items():

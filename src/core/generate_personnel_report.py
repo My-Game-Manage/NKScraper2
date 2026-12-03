@@ -29,6 +29,14 @@ except ImportError:
     except ImportError:
         NkReportAnalyzer = None
 
+try:
+    from generate_time_master import export_time_master_json
+except ImportError:
+    try:
+        from src.core.generate_time_master import export_time_master_json
+    except ImportError:
+        export_time_master_json = None
+
 logger = logging.getLogger(__name__)
 
 
@@ -144,7 +152,7 @@ def generate_daily_personnel_reports(target_date: str, is_test: bool = False) ->
     """
     指定した日付（YYYYMMDD形式）の保存済みJSONファイルをすべて読み込み、
     全場横断の「騎手データ」と「厩舎データ」（グレード別・道悪適性含む）のMarkdownファイル、
-    およびIDベースの動的マスタ (personnel_master.json) を生成・出力する。
+    およびIDベースの動的マスタ (personnel_master.json) & 動的基準タイムマスタ (time_master.json) を生成・出力する。
     """
     norm_date = normalize_date_format(target_date)
     if not norm_date:
@@ -157,7 +165,14 @@ def generate_daily_personnel_reports(target_date: str, is_test: bool = False) ->
     # 1. 動的陣営マスタ (personnel_master.json) の自動生成・更新
     export_personnel_master_json(base_dir, output_dir)
 
-    # 2. 対象日付の各種レポートMarkdownの生成
+    # 2. 動的基準タイムマスタ (time_master.json) の自動生成・更新
+    if export_time_master_json is not None:
+        try:
+            export_time_master_json(base_dir, output_dir)
+        except Exception as e:
+            logger.warning(f"time_master.json 生成エラー: {e}")
+
+    # 3. 対象日付の各種レポートMarkdownの生成
     year, month = extract_year_month(norm_date)
     search_dir = base_dir / year / month
 
