@@ -8,10 +8,10 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple, TYPE_CHECKING
 
-from config import SimulationConfig
-from utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
-from time_index_engine import TimeIndexEngine
-from bias_analyzer import DailyBiasAnalyzer
+from .config import SimulationConfig
+from .utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
+from .time_index_engine import TimeIndexEngine
+from .bias_analyzer import DailyBiasAnalyzer
 
 try:
     from src.core.pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
@@ -117,6 +117,7 @@ class RaceEvaluator:
 
         is_dirt = ("ダ" in race_type or "ダート" in race_type or any(v in race_track for v in ["大井", "浦和", "園田", "名古屋", "金沢", "船橋", "川崎", "門別", "高知", "佐賀", "笠松", "姫路"]))
         is_turf = ("芝" in race_type)
+        target_type_norm = "芝" if is_turf else ("ダート" if is_dirt else ("芝" if "芝" in race_type else "ダート"))
 
         target_date_val = str(race_json.get("target_date", ""))
         prior_bias = {}
@@ -162,7 +163,7 @@ class RaceEvaluator:
             pred_time_sec, time_diff_sec, speed_idx, time_comment = self.time_index_engine.calculate_predicted_time_and_index(
                 history,
                 target_track=race_track,
-                target_type=race_type,
+                target_type=target_type_norm,
                 target_distance=target_dist_int,
                 target_class=race_class,
                 target_cond=condition

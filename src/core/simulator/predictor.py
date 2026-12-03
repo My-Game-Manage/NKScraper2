@@ -7,8 +7,8 @@ import logging
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
-from evaluator import RaceEvaluator
-from monte_carlo import MonteCarloRaceSimulator
+from .evaluator import RaceEvaluator
+from .monte_carlo import MonteCarloRaceSimulator
 
 try:
   from src.core.pace_analyzer import (
@@ -17,7 +17,7 @@ try:
   )
 except ImportError:
   try:
-    from pace_analyzer import (
+    from .pace_analyzer import (
         NkPaceSimulator,
         format_pace_simulation_markdown,
     )

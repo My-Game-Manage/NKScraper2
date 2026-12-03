@@ -6,7 +6,7 @@ src/core/simulator/time_index_engine.py
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
-from utils import normalize_track_type, seconds_to_time, time_to_seconds
+from .utils import normalize_track_type, seconds_to_time, time_to_seconds
 
 
 class TimeIndexEngine:
