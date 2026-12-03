@@ -3,6 +3,7 @@ src/core/simulator/evaluator.py
 100点満点総合スコアリング評価エンジンおよび会場別ルール/パッチ自動検出モジュール
 """
 
+import json
 import logging
 import re
 from pathlib import Path
@@ -31,9 +32,20 @@ logger = logging.getLogger(__name__)
 class RaceEvaluator:
     """出走馬の各種実績・能力・陣営・枠順・バイアス等を統合し100点満点スコアリングを実施する評価クラス"""
 
-    DEFAULT_S_JOCKEYS = ["ルメール", "C.デムーロ", "モレイラ", "川田", "川田将雅", "笹川", "笹川翼", "岡部誠", "吉原寛人", "吉村智洋"]
-    DEFAULT_A_JOCKEYS = ["坂井瑠星", "坂井", "松山弘平", "松山", "武豊", "バルザローナ", "矢野", "矢野貴之", "本田", "本田正重", "今井貴大", "下原理", "藤原幹生"]
-    DEFAULT_TOP_STABLES = ["友道", "須貝", "中内田", "矢作", "池江", "杉山晴", "木村", "手塚", "国枝", "藤田", "小野", "新子", "角川"]
+    DEFAULT_S_JOCKEYS = [
+        "ルメール", "C.デムーロ", "モレイラ", "川田", "川田将雅", "笹川", "笹川翼",
+        "岡部誠", "吉原寛人", "吉原", "吉村智洋", "矢野", "矢野貴之", "御神本", "御神本訓"
+    ]
+    DEFAULT_A_JOCKEYS = [
+        "坂井瑠星", "坂井", "松山弘平", "松山", "武豊", "バルザローナ", "戸崎", "戸崎圭太",
+        "横山武", "横山武史", "本田", "本田正重", "野畑", "野畑凌", "張田昂", "和田譲",
+        "和田譲治", "今井貴大", "下原理", "藤原幹生", "赤岡修次", "宮川実"
+    ]
+    DEFAULT_TOP_STABLES = [
+        "友道", "須貝", "中内田", "矢作", "池江", "杉山晴", "木村", "手塚", "国枝",
+        "藤田", "小野", "新子", "角川", "荒山", "荒山勝徳", "小久保", "小久保智",
+        "藤田輝", "藤田輝信", "坂井英", "坂井英光", "渡辺和", "田中淳"
+    ]
 
     DEFAULT_SHINBA_JOCKEYS = ["ルメール", "川田", "川田将雅", "モレイラ", "坂井瑠星", "坂井", "戸崎", "戸崎圭太", "横山武"]
     DEFAULT_SHINBA_STABLES = ["木村", "中内田", "手塚", "須貝", "堀", "矢作"]
@@ -67,6 +79,10 @@ class RaceEvaluator:
         self.a_jockeys = set(self.DEFAULT_A_JOCKEYS)
         self.top_stables = set(self.DEFAULT_TOP_STABLES)
 
+        self.s_jockey_ids: Set[str] = set()
+        self.a_jockey_ids: Set[str] = set()
+        self.top_stable_ids: Set[str] = set()
+
         self.shinba_jockeys = set(self.DEFAULT_SHINBA_JOCKEYS)
         self.shinba_stables = set(self.DEFAULT_SHINBA_STABLES)
         self.graded_jockeys = set(self.DEFAULT_GRADED_JOCKEYS)
@@ -74,22 +90,72 @@ class RaceEvaluator:
         self.bad_condition_jockeys = set(self.DEFAULT_BAD_CONDITION_JOCKEYS)
         self.bad_condition_stables = set(self.DEFAULT_BAD_CONDITION_STABLES)
 
+        # 動的マスタ (personnel_master.json) の自動読込・統合
+        master_paths = [
+            self.results_dir.parent / "analysis" / "personnel_master.json",
+            Path("data/analysis/personnel_master.json"),
+            Path("data_test/analysis/personnel_master.json")
+        ]
+
+        for m_path in master_paths:
+            if m_path.exists():
+                try:
+                    with open(m_path, "r", encoding="utf-8") as f:
+                        m_data = json.load(f)
+                        for jid, jinfo in m_data.get("jockeys", {}).items():
+                            r_lvl = jinfo.get("rank_level", "")
+                            jname = jinfo.get("name", "")
+                            clean_jid = re.sub(r"\D", "", str(jid))
+                            if r_lvl == "S":
+                                self.s_jockey_ids.add(str(jid))
+                                if clean_jid:
+                                    self.s_jockey_ids.add(clean_jid)
+                                if jname:
+                                    self.s_jockeys.add(jname)
+                            elif r_lvl == "A":
+                                self.a_jockey_ids.add(str(jid))
+                                if clean_jid:
+                                    self.a_jockey_ids.add(clean_jid)
+                                if jname:
+                                    self.a_jockeys.add(jname)
+
+                        for sid, sinfo in m_data.get("stables", {}).items():
+                            clean_sid = re.sub(r"\D", "", str(sid))
+                            sname = sinfo.get("name", "")
+                            if sinfo.get("is_top_stable", False):
+                                self.top_stable_ids.add(str(sid))
+                                if clean_sid:
+                                    self.top_stable_ids.add(clean_sid)
+                                if sname:
+                                    self.top_stables.add(sname)
+                    break
+                except Exception as e:
+                    logger.warning(f"personnel_master.json 読み込みエラー ({m_path}): {e}")
+
         if self.jockey_profiles:
-            for j_name, prof in self.jockey_profiles.items():
+            for j_key, prof in self.jockey_profiles.items():
                 rides = prof.get("rides", 0)
                 rate = prof.get("fukusho_rate", 0.0)
+                clean_k = re.sub(r"\D", "", str(j_key))
                 if rides >= 3:
                     if rate >= 35.0:
-                        self.s_jockeys.add(j_name)
+                        self.s_jockeys.add(str(j_key))
+                        if clean_k:
+                            self.s_jockey_ids.add(clean_k)
                     elif rate >= 22.0:
-                        self.a_jockeys.add(j_name)
+                        self.a_jockeys.add(str(j_key))
+                        if clean_k:
+                            self.a_jockey_ids.add(clean_k)
 
         if self.trainer_profiles:
-            for t_name, prof in self.trainer_profiles.items():
+            for t_key, prof in self.trainer_profiles.items():
                 runs = prof.get("runs", 0)
                 rate = prof.get("fukusho_rate", 0.0)
+                clean_k = re.sub(r"\D", "", str(t_key))
                 if runs >= 3 and rate >= 28.0:
-                    self.top_stables.add(t_name)
+                    self.top_stables.add(str(t_key))
+                    if clean_k:
+                        self.top_stable_ids.add(clean_k)
 
     def get_venue_profile_type(self, venue_name: str) -> str:
         for ptype, venues in self.VENUE_PROFILES.items():
@@ -135,11 +201,18 @@ class RaceEvaluator:
             horse_id = str(horse.get("horse_id", ""))
             horse_num = str(horse.get("horse_num", ""))
             bracket_num = str(horse.get("bracket_num", ""))
-            jockey = str(horse.get("jockey", ""))
+
+            jockey_id = str(horse.get("jockey_id", "")).strip()
+            clean_j_id = re.sub(r"\D", "", jockey_id)
+            jockey = str(horse.get("jockey", "")).strip()
+
+            stable_id = str(horse.get("stable_id", "")).strip()
+            clean_s_id = re.sub(r"\D", "", stable_id)
+            stable = str(horse.get("stable", "")).strip()
+
             rank = str(horse.get("rank", ""))
             odds = str(horse.get("odds", "0"))
             popularity = str(horse.get("popularity", "0"))
-            stable = str(horse.get("stable", ""))
             horse_weight_str = str(horse.get("horse_weight", "0"))
 
             horse_name = str(horse.get("horse_name", "")).strip()
@@ -188,9 +261,12 @@ class RaceEvaluator:
                 same_course_top3 = 0
                 same_course_cnt = 0
                 min_time_diff = 99.0
+                has_graded_top5 = False
+                has_upper_class_top3 = False
 
-                for h_row in history[:5]:
+                for h_row in history[:10]:
                     r_str = str(h_row.get("着順", ""))
+                    r_val = 99
                     if r_str.isdigit():
                         r_val = int(r_str)
                         valid_ranks.append(r_val)
@@ -200,16 +276,37 @@ class RaceEvaluator:
                     h_track = str(h_row.get("開催", "") or h_row.get("場名", ""))
                     if race_track and race_track in h_track:
                         same_course_cnt += 1
-                        if r_str.isdigit() and int(r_str) <= 3:
+                        if r_val <= 3:
                             same_course_top3 += 1
 
                     td_str = str(h_row.get("着差", "") or h_row.get("タイム差", ""))
+                    td_val = 99.0
                     try:
                         td_val = float(re.sub(r"[^0-9.]", "", td_str))
                         if td_val < min_time_diff:
                             min_time_diff = td_val
                     except ValueError:
                         pass
+
+                    # 🌟 レースレベル(重賞・上級クラス)判定
+                    h_class = str(h_row.get("クラス", "") or h_row.get("条件", "") or h_row.get("race_class", ""))
+                    h_grade = str(h_row.get("グレード", "") or h_row.get("race_grade", "") or h_row.get("grade", ""))
+                    h_rname = str(h_row.get("レース名", "") or h_row.get("race_name", "") or h_row.get("R名", ""))
+
+                    is_h_graded = (
+                        any(g in h_grade.upper() for g in ["G1", "G2", "G3", "JPN1", "JPN2", "JPN3", "JG1", "JG2", "JG3"])
+                        or any(g in h_rname or g in h_class for g in ["重賞", "S1", "S2", "S3", "G1", "G2", "G3", "Jpn1", "Jpn2", "Jpn3"])
+                    )
+
+                    is_h_upper = is_h_graded or any(
+                        u in h_class or u in h_rname
+                        for u in ["オープン", "OP", "リステッド", " (L)", "（L）", "3勝", "1600万"]
+                    )
+
+                    if is_h_graded and (r_val <= 5 or td_val <= 0.5):
+                        has_graded_top5 = True
+                    if is_h_upper and (r_val <= 3 or td_val <= 0.5):
+                        has_upper_class_top3 = True
 
                 n_runs = len(valid_ranks)
                 avg_rank = (sum(valid_ranks) / n_runs) if n_runs > 0 else 99.0
@@ -245,6 +342,17 @@ class RaceEvaluator:
                     score += self.config.class_proven_score
                     reasons.append(f"同クラス1~3着実績あり +{self.config.class_proven_score:.1f}pt")
 
+                # 🌟 重賞・上級クラス実績（レースレベル）加点
+                graded_score = getattr(self.config, "graded_proven_score", 2.0)
+                upper_score = getattr(self.config, "upper_class_proven_score", 1.0)
+
+                if has_graded_top5:
+                    score += graded_score
+                    reasons.append(f"重賞・グレード競走実績あり(5着以内/接戦) +{graded_score:.1f}pt")
+                elif has_upper_class_top3:
+                    score += upper_score
+                    reasons.append(f"OP・上級クラス好走実績あり(3着以内/接戦) +{upper_score:.1f}pt")
+
             try:
                 b_num = int(bracket_num)
             except ValueError:
@@ -259,8 +367,17 @@ class RaceEvaluator:
                     score += self.config.turf_favorable_bracket_score
                     reasons.append(f"芝好走枠({b_num}枠) +{self.config.turf_favorable_bracket_score:.1f}pt")
 
-            is_s_jockey = any(sj in jockey for sj in self.s_jockeys)
-            is_a_jockey = any(aj in jockey for aj in self.a_jockeys)
+            # 🌟 ID優先 ＆ 名前フォールバック 騎手スコアリング
+            is_s_jockey = (
+                (jockey_id and jockey_id in self.s_jockey_ids)
+                or (clean_j_id and clean_j_id in self.s_jockey_ids)
+                or any(sj in jockey for sj in self.s_jockeys if sj)
+            )
+            is_a_jockey = (
+                (jockey_id and jockey_id in self.a_jockey_ids)
+                or (clean_j_id and clean_j_id in self.a_jockey_ids)
+                or any(aj in jockey for aj in self.a_jockeys if aj)
+            )
 
             if is_s_jockey:
                 score += self.config.s_jockey_score
@@ -268,6 +385,18 @@ class RaceEvaluator:
             elif is_a_jockey:
                 score += self.config.a_jockey_score
                 reasons.append(f"A評価騎手({jockey}) +{self.config.a_jockey_score:.1f}pt")
+
+            # 🌟 ID優先 ＆ 名前フォールバック 厩舎スコアリング
+            is_top_stable = (
+                (stable_id and stable_id in self.top_stable_ids)
+                or (clean_s_id and clean_s_id in self.top_stable_ids)
+                or any(st in stable for st in self.top_stables if st)
+            )
+
+            if is_top_stable:
+                top_stable_pts = getattr(self.config, "top_stable_revival_score", 1.5)
+                score += top_stable_pts
+                reasons.append(f"トップ厩舎・リーディング上位({stable}) +{top_stable_pts:.1f}pt")
 
             if prior_bias and "type_analysis" in prior_bias:
                 p_date = prior_bias.get("prior_date", "")
@@ -282,10 +411,10 @@ class RaceEvaluator:
                         score += 1.5
                         reasons.append(f"前日({p_date})【{norm_track_type}】外枠優勢バイアス(複勝率{type_ana['outer_rate']}%) +1.5pt")
 
-                if jockey in prior_bias.get("hot_jockeys", set()):
+                if (jockey and jockey in prior_bias.get("hot_jockeys", set())) or (jockey_id and jockey_id in prior_bias.get("hot_jockeys", set())):
                     score += 1.0
                     reasons.append(f"前日({p_date})同会場好調騎手({jockey}) +1.0pt")
-                if stable in prior_bias.get("hot_stables", set()):
+                if (stable and stable in prior_bias.get("hot_stables", set())) or (stable_id and stable_id in prior_bias.get("hot_stables", set())):
                     score += 1.0
                     reasons.append(f"前日({p_date})同会場好調厩舎({stable}) +1.0pt")
 

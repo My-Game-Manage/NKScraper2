@@ -41,6 +41,14 @@ except ImportError:
         run_verification_workflow,
     )
 
+try:
+    from src.core.generate_personnel_report import generate_daily_personnel_reports
+except ImportError:
+    try:
+        from generate_personnel_report import generate_daily_personnel_reports
+    except ImportError:
+        generate_daily_personnel_reports = None
+
 NAME_TO_CODE = {v: k for k, v in JYO_NAME_MAP.items()}
 
 
@@ -103,6 +111,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--update_logic", action="store_true", dest="update_logic", help="予想ロジックプロトコル更新")
     parser.set_defaults(update_logic=False)
 
+    parser.add_argument("--generate_reports", action="store_true", dest="generate_reports", help="人事分析＆動的マスタ生成")
+    parser.set_defaults(generate_reports=False)
+
     parser.add_argument("--predict", action="store_true", dest="predict", help="自動予想MD生成")
     parser.set_defaults(predict=False)
 
@@ -138,6 +149,13 @@ def main():
         if args.sync_test:
             logging.info("【データ同期モード】data/ から data_test/ へ必要データを同期します...")
             sync_data_to_test(target_date=target_date)
+
+        elif args.generate_reports:
+            logging.info("【人事レポート・動的マスタ生成モード】騎手・厩舎の分析レポートおよび動的マスタを生成します...")
+            if generate_daily_personnel_reports is not None:
+                generate_daily_personnel_reports(target_date, is_test=args.test)
+            else:
+                logging.error("generate_daily_personnel_reports モジュールが読み込めませんでした。")
 
         elif args.filter_backtest:
             logging.info("【絞り込みバックテストモード】オッズ＆軸信頼度による比較検証レポートを出力します...")
