@@ -13,6 +13,7 @@ from .config import SimulationConfig
 from .utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
 from .time_index_engine import TimeIndexEngine
 from .bias_analyzer import DailyBiasAnalyzer
+from .rating_engine import RatingEngine
 
 try:
     from src.core.pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
@@ -195,7 +196,45 @@ class RaceEvaluator:
                 all_races=self.empirical_races
             )
 
+
+        # 🌟 全出走馬の「パフォーマンス・レイティング」事前一括計算
+        dist_str_pre = re.sub(r"[^0-9]", "", str(race_json.get("race_distance", "1600")))
+        target_dist_pre = int(dist_str_pre) if dist_str_pre else 1600
+
+        horse_ratings_map = {}
+        for h_item in results:
+            h_id_tmp = str(h_item.get("horse_id", ""))
+            h_name_tmp = str(h_item.get("horse_name", "")).strip()
+            clean_h_id_tmp = re.sub(r"\D", "", h_id_tmp)
+            m_data = (
+                horse_master_dict.get(h_id_tmp)
+                or horse_master_dict.get(clean_h_id_tmp)
+                or horse_master_dict.get(h_name_tmp)
+                or {}
+            )
+            h_hist_raw = m_data.get("horse_history", [])
+            h_hist = filter_past_history(
+                normalize_horse_history(h_hist_raw),
+                target_date_val,
+                str(race_json.get("race_id", ""))
+            )
+            r_prof = RatingEngine.calculate_horse_rating_profile(h_hist)
+            key_id = h_id_tmp or h_name_tmp
+            if key_id:
+                horse_ratings_map[key_id] = r_prof
+
+        field_peaks = [prof["peak_rating"] for prof in horse_ratings_map.values()]
+        sorted_peaks = sorted(field_peaks, reverse=True) if field_peaks else [70.0]
+        max_peak = sorted_peaks[0]
+        second_peak = sorted_peaks[1] if len(sorted_peaks) > 1 else max_peak
+        peak_margin = max_peak - second_peak
+
+        field_recents = [prof["recent_rating"] for prof in horse_ratings_map.values()]
+        sorted_recents = sorted(field_recents, reverse=True) if field_recents else [70.0]
+        max_recent = sorted_recents[0]
+
         evaluated_horses = []
+
 
         for horse in results:
             horse_id = str(horse.get("horse_id", ""))
@@ -418,7 +457,91 @@ class RaceEvaluator:
                     score += 1.0
                     reasons.append(f"前日({p_date})同会場好調厩舎({stable}) +1.0pt")
 
+
+            # 🌟 客観的パフォーマンス・レイティング加点 (Rating Engine)
+            h_key = horse_id or horse_name
+            r_prof = horse_ratings_map.get(h_key, {"peak_rating": 70.0, "recent_rating": 70.0, "history_ratings": []})
+            peak_r = r_prof.get("peak_rating", 70.0)
+            recent_r = r_prof.get("recent_rating", 70.0)
+
+            # 1. 絶対レイティング水準加点
+            if peak_r >= 105.0:
+                score += 2.0
+                reasons.append(f"【G1/超抜レイティング保持(Peak:{peak_r:.1f})】 +2.0pt")
+            elif peak_r >= 95.0:
+                score += 1.5
+                reasons.append(f"【G2/G3/OP級レイティング保持(Peak:{peak_r:.1f})】 +1.5pt")
+            elif peak_r >= 88.0:
+                score += 1.0
+                reasons.append(f"【3勝/A級レイティング保持(Peak:{peak_r:.1f})】 +1.0pt")
+
+            # 2. メンバー内相対レイティング比較加点
+            if peak_r == max_peak and peak_r >= 90.0:
+                if peak_margin >= 3.0:
+                    score += 2.5
+                    reasons.append(f"【メンバー単独最上位レイティング(Peak:{peak_r:.1f} / 2位差:{peak_margin:.1f})】 +2.5pt")
+                else:
+                    score += 1.5
+                    reasons.append(f"【メンバー最高レイティング(Peak:{peak_r:.1f})】 +1.5pt")
+            elif (max_peak - peak_r <= 6.0) and peak_r >= 88.0:
+                score += 1.0
+                reasons.append(f"【メンバー上位レイティング(Peak:{peak_r:.1f})】 +1.0pt")
+
+            # 3. 近走レイティングパフォーマンス維持加点
+            if recent_r >= 95.0 or (recent_r == max_recent and recent_r >= 88.0):
+                score += 1.0
+                reasons.append(f"【近走高レイティングパフォーマンス(近走平均:{recent_r:.1f})】 +1.0pt")
+
+
+            # 🌟 自動検出 負け要因・失速リスク評価 (Automatic Loss Factor Risk Scoring)
+            # 1. 急激な距離変更リスク (過去5走平均から±400m以上増減)
+            if history and len(history) > 0:
+                past_dists = []
+                for h_row in history[:5]:
+                    d_s = re.sub(r"[^0-9]", "", str(h_row.get("距離", "0")))
+                    if d_s.isdigit() and int(d_s) > 0:
+                        past_dists.append(int(d_s))
+                if past_dists:
+                    avg_past_d = sum(past_dists) / len(past_dists)
+                    if abs(target_dist_int - avg_past_d) >= 400:
+                        dist_pen = getattr(self.config, "distance_shift_penalty", -2.0)
+                        score += dist_pen
+                        reasons.append(f"【自動検出負け要因】急激な距離変更(過去走平均{avg_past_d:.0f}m➔今回{target_dist_int}m)適応失速リスク {dist_pen:+.1f}pt")
+
+            # 2. 馬体重大幅増減リスク (±10kg以上)
+            w_diff_str = str(horse.get("weight_diff", "0"))
+            try:
+                w_diff_val = float(re.sub(r"[^0-9.-]", "", w_diff_str))
+                if abs(w_diff_val) >= 10.0:
+                    w_pen = getattr(self.config, "weight_shift_penalty", -1.5)
+                    score += w_pen
+                    reasons.append(f"【自動検出負け要因】馬体重急激増減({w_diff_val:+.0f}kg)仕上がり・体調リスク {w_pen:+.1f}pt")
+            except ValueError:
+                pass
+
+            # 3. 小回りコース大外枠被せられリスク (7〜8枠)
+            if venue_profile_type == "FRONT_RUNNER_SHORT" and b_num in [7, 8]:
+                short_outer_pen = getattr(self.config, "short_track_outer_penalty", -2.0)
+                score += short_outer_pen
+                reasons.append(f"【自動検出負け要因】小回り会場({race_track})大外枠({b_num}枠)被せられ・距離ロスリスク {short_outer_pen:+.1f}pt")
+
+            # 4. 重/不良ダート内枠キックバック・包まれ失速リスク (1〜2枠)
+            if is_dirt and is_bad_condition and b_num in [1, 2]:
+                bad_inner_pen = getattr(self.config, "bad_track_inner_penalty", -1.5)
+                score += bad_inner_pen
+                reasons.append(f"【自動検出負け要因】重/不良ダート内枠(1~2枠)キックバック・包まれ失速リスク {bad_inner_pen:+.1f}pt")
+
+            # 5. 前走大敗（10着以下）の連続不振リスク（不利言い訳なし）
+            if history and len(history) > 0:
+                prev_r_str = str(history[0].get("着順", ""))
+                if prev_r_str.isdigit() and int(prev_r_str) >= 10:
+                    if not (is_s_jockey or is_a_jockey or is_top_stable or has_graded_top5 or peak_r >= 100.0):
+                        blowout_pen = getattr(self.config, "unmitigated_blowout_penalty", -2.0)
+                        score += blowout_pen
+                        reasons.append(f"【自動検出負け要因】前走大敗({prev_r_str}着)理由なき不振継続リスク {blowout_pen:+.1f}pt")
+
             final_score = min(100.0, max(0.0, round(score, 1)))
+
 
             evaluated_horses.append({
                 "horse_id": horse_id,
@@ -435,7 +558,9 @@ class RaceEvaluator:
                 "time_diff": time_diff_sec,
                 "max_time_index": speed_idx,
                 "reasons": reasons,
-                "raw_reasons": horse.get("reasons", [])
+                "raw_reasons": horse.get("reasons", []),
+                "peak_rating": peak_r,
+                "recent_rating": recent_r
             })
 
         evaluated_horses.sort(key=lambda x: x["score"], reverse=True)
@@ -514,6 +639,155 @@ class VenueRuleFinder:
             venue_map[track].append(r)
         return venue_map
 
+
+    def detect_loss_factor_patches(
+        self,
+        venue_name: str,
+        venue_races: List[Dict[str, Any]]
+    ) -> List[Dict[str, Any]]:
+        """過去のレース結果データから、1番人気や高評価馬が4着以下に敗れた【負け要因】を統計的に自動抽出し、減点パッチとして生成する"""
+        patches = []
+        if not venue_races:
+            return patches
+
+
+
+        outer_bracket_failures = {}
+        dist_shift_failures = {"total": 0, "failed": 0}
+        weight_shift_failures = {"total": 0, "failed": 0}
+        bad_track_inner_failures = {"total": 0, "failed": 0}
+        unmitigated_blowout_failures = {"total": 0, "failed": 0}
+
+        for r in venue_races:
+            results = r.get("results", []) or r.get("shutuba_horses", []) or r.get("horses", [])
+            c_key = f"{r.get('race_type', '')} {r.get('race_distance', '')}".strip()
+            if not c_key:
+                c_key = "全コース"
+
+            is_bad_cond = str(r.get("condition", "")) in ["重", "不良", "水浮"]
+            is_dirt_race = "ダ" in str(r.get("race_type", "")) or "ダート" in str(r.get("race_type", ""))
+
+            for h in results:
+                if not isinstance(h, dict):
+                    continue
+                pop = str(h.get("popularity", "99"))
+                r_str = str(h.get("rank", "99"))
+                if not r_str.isdigit():
+                    continue
+                rank_val = int(r_str)
+
+                is_favorite = pop in ["1", "2"]
+
+                if is_favorite:
+                    b_num = 0
+                    try:
+                        b_num = int(h.get("bracket_num", 0))
+                    except (ValueError, TypeError):
+                        pass
+
+                    if b_num in [7, 8]:
+                        if c_key not in outer_bracket_failures:
+                            outer_bracket_failures[c_key] = {"total": 0, "failed": 0}
+                        outer_bracket_failures[c_key]["total"] += 1
+                        if rank_val >= 4:
+                            outer_bracket_failures[c_key]["failed"] += 1
+
+                    history = h.get("horse_history", []) or []
+                    if history:
+                        past_dists = []
+                        for h_row in history[:5]:
+                            d_s = re.sub(r"[^0-9]", "", str(h_row.get("距離", "0")))
+                            if d_s.isdigit() and int(d_s) > 0:
+                                past_dists.append(int(d_s))
+                        if past_dists:
+                            avg_past_d = sum(past_dists) / len(past_dists)
+                            cur_d_s = re.sub(r"[^0-9]", "", str(r.get("race_distance", "0")))
+                            cur_d = int(cur_d_s) if cur_d_s.isdigit() else 0
+                            if cur_d > 0 and abs(cur_d - avg_past_d) >= 400:
+                                dist_shift_failures["total"] += 1
+                                if rank_val >= 4:
+                                    dist_shift_failures["failed"] += 1
+
+                    w_diff_str = str(h.get("weight_diff", "0"))
+                    try:
+                        w_diff = float(re.sub(r"[^0-9.-]", "", w_diff_str))
+                        if abs(w_diff) >= 10.0:
+                            weight_shift_failures["total"] += 1
+                            if rank_val >= 4:
+                                weight_shift_failures["failed"] += 1
+                    except ValueError:
+                        pass
+
+                    if is_bad_cond and is_dirt_race and b_num in [1, 2]:
+                        bad_track_inner_failures["total"] += 1
+                        if rank_val >= 4:
+                            bad_track_inner_failures["failed"] += 1
+
+                    if history and len(history) > 0:
+                        prev_r_str = str(history[0].get("着順", ""))
+                        if prev_r_str.isdigit() and int(prev_r_str) >= 10:
+                            unmitigated_blowout_failures["total"] += 1
+                            if rank_val >= 4:
+                                unmitigated_blowout_failures["failed"] += 1
+
+        for c_k, stats in outer_bracket_failures.items():
+            if stats["total"] >= 3:
+                fail_rate = (stats["failed"] / stats["total"]) * 100.0
+                if fail_rate >= 60.0:
+                    patches.append({
+                        "rule_id": f"LOSS_RISK_OUTER_BRACKET_{venue_name}_{c_k.replace(' ', '_')}",
+                        "title": f"【自動検出負け要因】{venue_name}・{c_k} 外枠(7~8枠)高評価馬の取りこぼしリスク",
+                        "condition": f"会場が『{venue_name}』 かつ コース『{c_k}』 かつ 7〜8枠",
+                        "effect_description": f"過去データ解析により上位評価馬の敗戦率が {fail_rate:.0f}% ({stats['failed']}/{stats['total']}走) と高いため、評価スコアから -2.5pt 減点",
+                        "score_delta": -2.5
+                    })
+
+        if dist_shift_failures["total"] >= 3:
+            f_rate = (dist_shift_failures["failed"] / dist_shift_failures["total"]) * 100.0
+            if f_rate >= 60.0:
+                patches.append({
+                    "rule_id": f"LOSS_RISK_DISTANCE_SHIFT_{venue_name}",
+                    "title": f"【自動検出負け要因】{venue_name}・400m以上距離急変時の適応失速リスク",
+                    "condition": f"会場が『{venue_name}』 かつ 近5走平均距離からの距離増減±400m以上",
+                    "effect_description": f"過去データ解析により同条件での上位評価馬の敗戦率が {f_rate:.0f}% ({dist_shift_failures['failed']}/{dist_shift_failures['total']}走) と高いため、評価スコアから -2.0pt 減点",
+                    "score_delta": -2.0
+                })
+
+        if weight_shift_failures["total"] >= 3:
+            f_rate = (weight_shift_failures["failed"] / weight_shift_failures["total"]) * 100.0
+            if f_rate >= 60.0:
+                patches.append({
+                    "rule_id": f"LOSS_RISK_WEIGHT_SHIFT_{venue_name}",
+                    "title": f"【自動検出負け要因】{venue_name}・馬体重急激増減(±10kg以上)時の仕上がりリスク",
+                    "condition": f"会場が『{venue_name}』 かつ 馬体重増減±10kg以上",
+                    "effect_description": f"過去データ解析により馬体重急増減時の上位評価馬の敗戦率が {f_rate:.0f}% ({weight_shift_failures['failed']}/{weight_shift_failures['total']}走) を記録しているため、評価スコアから -2.0pt 減点",
+                    "score_delta": -2.0
+                })
+
+        if bad_track_inner_failures["total"] >= 3:
+            f_rate = (bad_track_inner_failures["failed"] / bad_track_inner_failures["total"]) * 100.0
+            if f_rate >= 60.0:
+                patches.append({
+                    "rule_id": f"LOSS_RISK_BAD_TRACK_INNER_{venue_name}",
+                    "title": f"【自動検出負け要因】{venue_name}・重/不良ダート内枠(1~2枠)砂被り失速リスク",
+                    "condition": f"会場が『{venue_name}』 かつ 馬場状態『重/不良』 かつ ダート1〜2枠",
+                    "effect_description": f"過去データ解析により重/不良ダート内枠での上位評価馬の敗戦率が {f_rate:.0f}% ({bad_track_inner_failures['failed']}/{bad_track_inner_failures['total']}走) と高いため、評価スコアから -2.5pt 減点",
+                    "score_delta": -2.5
+                })
+
+        if unmitigated_blowout_failures["total"] >= 3:
+            f_rate = (unmitigated_blowout_failures["failed"] / unmitigated_blowout_failures["total"]) * 100.0
+            if f_rate >= 65.0:
+                patches.append({
+                    "rule_id": f"LOSS_RISK_UNMITIGATED_BLOWOUT_{venue_name}",
+                    "title": f"【自動検出負け要因】{venue_name}・前走大敗(10着以下)馬の不振継続リスク",
+                    "condition": f"会場が『{venue_name}』 かつ 前走10着以下大敗",
+                    "effect_description": f"過去データ解析により前走大敗馬の巻き返し失敗率が {f_rate:.0f}% ({unmitigated_blowout_failures['failed']}/{unmitigated_blowout_failures['total']}走) を記録しているため、評価スコアから -2.0pt 減点",
+                    "score_delta": -2.0
+                })
+
+        return patches
+
     def detect_venue_patches(
         self,
         venue_name: str,
@@ -522,6 +796,9 @@ class VenueRuleFinder:
         patches = []
         if not venue_races:
             return patches
+
+        loss_patches = self.detect_loss_factor_patches(venue_name, venue_races)
+        patches.extend(loss_patches)
 
         bad_condition_races = [r for r in venue_races if str(r.get("condition", "")) in ["重", "不良", "水浮"]]
         if len(bad_condition_races) >= 3:
