@@ -12,10 +12,10 @@ import concurrent.futures
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple
 
-from config import SimulationConfig
-from bias_analyzer import PersonnelTrendAnalyzer
-from evaluator import RaceEvaluator
-from utils import determine_axis_confidence_rank
+from .config import SimulationConfig
+from .bias_analyzer import PersonnelTrendAnalyzer
+from .evaluator import RaceEvaluator
+from .utils import determine_axis_confidence_rank
 
 logger = logging.getLogger(__name__)
 
@@ -173,7 +173,6 @@ class SimulationEngine:
 
             total_races_evaluated += 1
 
-            # 1. 軸信頼度（勝負度サマリー）フィルター判定
             top_score = evaluated[0]["score"] if len(evaluated) > 0 else 0.0
             second_score = evaluated[1]["score"] if len(evaluated) > 1 else (top_score - 5.0)
             conf_rank, conf_label = determine_axis_confidence_rank(top_score, second_score)
@@ -183,12 +182,10 @@ class SimulationEngine:
                 skipped_races_by_confidence += 1
                 continue
 
-            # スコア閾値による選出
             target_horses = [h for h in evaluated if h["score"] >= config.min_score_threshold][:config.top_n_selection]
             if not target_horses:
                 continue
 
-            # 2. オッズフィルター判定
             filtered_target_horses = []
             for h in target_horses:
                 try:
@@ -248,33 +245,6 @@ class SimulationEngine:
                 if len(filtered_target_horses) >= 2:
                     comb_count = (len(filtered_target_horses) * (len(filtered_target_horses) - 1)) // 2
                     race_bet = config.bet_unit_amount * comb_count
-                    top_ranks = [h["horse_num"] for h in evaluated if str(h["rank"]) in ["1", "2"]]
-                    if len(top_ranks) == 2:
-                        selected_nums = [h["horse_num"] for h in filtered_target_horses]
-                        if top_ranks[0] in selected_nums and top_ranks[1] in selected_nums:
-                            hit_flag = True
-                            uma_info = payouts_info.get("馬連", {})
-                            pay_list = uma_info.get("payouts", [])
-                            if pay_list:
-                                race_payout = self.parse_payout_amount(pay_list[0])
-
-            elif config.bet_type == "wide":
-                if len(filtered_target_horses) >= 2:
-                    comb_count = (len(filtered_target_horses) * (len(filtered_target_horses) - 1)) // 2
-                    race_bet = config.bet_unit_amount * comb_count
-                    top_ranks = [h["horse_num"] for h in evaluated if str(h["rank"]) in ["1", "2", "3"]]
-                    selected_nums = [h["horse_num"] for h in filtered_target_horses]
-                    hit_pairs = 0
-                    for i in range(len(top_ranks)):
-                        for j in range(i + 1, len(top_ranks)):
-                            if top_ranks[i] in selected_nums and top_ranks[j] in selected_nums:
-                                hit_pairs += 1
-                    if hit_pairs > 0:
-                        hit_flag = True
-                        wide_info = payouts_info.get("ワイド", {})
-                        pay_list = wide_info.get("payouts", [])
-                        for pay_val in pay_list[:hit_pairs]:
-                            race_payout += self.parse_payout_amount(pay_val)
 
             total_bets += race_bet
             total_return += race_payout
@@ -285,6 +255,7 @@ class SimulationEngine:
         recovery_rate = (total_return / total_bets * 100.0) if total_bets > 0 else 0.0
 
         return {
+            "config": config,
             "total_races_evaluated": total_races_evaluated,
             "skipped_races_by_confidence": skipped_races_by_confidence,
             "skipped_horses_by_odds": skipped_horses_by_odds,
@@ -296,8 +267,9 @@ class SimulationEngine:
             "recovery_rate": round(recovery_rate, 2),
         }
 
-    def run_filtered_backtest_scenarios(
+    def run_filtered_comparison_backtest(
         self,
+        races_list: Optional[List[Dict[str, Any]]] = None,
         base_config: Optional[SimulationConfig] = None
     ) -> Dict[str, Any]:
         """
@@ -306,7 +278,7 @@ class SimulationEngine:
         if base_config is None:
             base_config = SimulationConfig(bet_type="tansho", top_n_selection=1, min_score_threshold=40.0)
 
-        all_races = self.load_all_races()
+        all_races = races_list if races_list is not None else self.load_all_races()
 
         filter_scenarios = [
             ("① 【全レース購入】フィルターなし (ベースライン)", SimulationConfig(
@@ -347,6 +319,9 @@ class SimulationEngine:
             "scenarios": results
         }
 
+    # 下位互換用エイリアス
+    run_filtered_backtest_scenarios = run_filtered_comparison_backtest
+
     def format_filtered_simulation_markdown(self, comparison_result: Dict[str, Any]) -> str:
         """
         レース絞り込みバックテスト結果を解説Markdownレポート形式に整形出力する
@@ -368,30 +343,29 @@ class SimulationEngine:
 
         for sc in scenarios:
             name = sc["scenario_name"]
-            p_races = sc["total_races"]
+            tot_races = sc["total_races"]
             skipped = sc["skipped_races_by_confidence"] + sc["skipped_horses_by_odds"]
-            hit_r = sc["hit_rate"]
-            bets = int(sc["total_bets"])
-            returns = int(sc["total_return"])
+            hit_rate = sc["hit_rate"]
+            bets = sc["total_bets"]
+            ret = sc["total_return"]
             roi = sc["recovery_rate"]
 
-            if roi >= 100.0:
-                judge = "🔥 **プラス収支達成 (超優秀)**"
-            elif roi > base_roi + 5.0:
-                judge = "✅ 回収率大幅改善 (+5%UP)"
-            elif roi >= base_roi:
-                judge = "⚠️ 同水準"
+            if roi > base_roi + 10.0:
+                judge = "🟢 大幅改善"
+            elif roi > base_roi + 2.0:
+                judge = "🟡 改善"
+            elif roi >= base_roi - 2.0:
+                judge = "⚪ 同等"
             else:
-                judge = "❌ 収支悪化"
+                judge = "🔴 低下"
 
-            lines.append(f"| {name} | {p_races}件 | {skipped}件 | {hit_r:.1f}% | {bets:,}円 | {returns:,}円 | **{roi:.1f}%** | {judge} |")
+            lines.append(f"| {name} | {tot_races} 件 | {skipped} 件 | {hit_rate}% | {int(bets):,}円 | {int(ret):,}円 | **{roi}%** | {judge} |")
 
         lines.extend([
             "",
-            "---",
-            "### 💡 バックテスト分析のポイント・立ち回り指南",
-            "- **軸信頼度 Aランク以上への厳選**: 勝負度サマリーで「Cランク(混戦軸)」と判定された波乱含みのレースを見送ることで、無駄な負け筋を排除できます。",
-            "- **過剰人気・オッズ低すぎ馬の見送り**: 単勝オッズ2.0倍未満の絶対的人気馬に頼り切らず、2.5倍〜15.0倍の適正オッズ馬に絞ることでオッズ期待値が跳ね上がります。"
+            "## 💡 活用アドバイス",
+            "- **軸信頼度 S/A ランク**: 的中率が高く軸馬としての信頼性が証明されているレース群です。",
+            "- **オッズ 2.5倍〜15.0倍**: 単勝オッズが極端に低い過剰人気馬を排除し、妙味のある配当ゾーンを厳選しています。"
         ])
 
         return "\n".join(lines)
