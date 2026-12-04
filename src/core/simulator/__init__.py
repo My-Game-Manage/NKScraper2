@@ -1,21 +1,26 @@
-# src/core/simulator/__init__.py
+"""src/core/simulator/__init__.py
+
+シミュレータパッケージ公開API (re-export)
+"""
+
+from .backtest_engine import SimulationEngine
+from .bias_analyzer import DailyBiasAnalyzer, PersonnelTrendAnalyzer
 from .config import SimulationConfig
+from .evaluator import RaceEvaluator, VenueRuleFinder
+from .monte_carlo import MonteCarloRaceSimulator, generate_rank_stack_bar
+from .predictor import RacePredictor
+from .rating_engine import RatingEngine
+from .time_index_engine import TimeIndexEngine
 from .utils import (
+    determine_axis_confidence_rank,
     extract_date_digits,
+    extract_last_corner_pos,
     filter_past_history,
     normalize_horse_history,
-    extract_last_corner_pos,
     normalize_track_type,
-    time_to_seconds,
     seconds_to_time,
-    determine_axis_confidence_rank,
+    time_to_seconds,
 )
-from .time_index_engine import TimeIndexEngine
-from .bias_analyzer import PersonnelTrendAnalyzer, DailyBiasAnalyzer
-from .evaluator import RaceEvaluator, VenueRuleFinder
-from .monte_carlo import generate_rank_stack_bar, MonteCarloRaceSimulator
-from .predictor import RacePredictor
-from .backtest_engine import SimulationEngine
 
 __all__ = [
     "SimulationConfig",
@@ -36,4 +41,5 @@ __all__ = [
     "MonteCarloRaceSimulator",
     "RacePredictor",
     "SimulationEngine",
+    "RatingEngine",
 ]
