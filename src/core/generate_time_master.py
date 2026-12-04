@@ -75,6 +75,40 @@ def compute_trimmed_mean(vals: List[float], trim_ratio: float = 0.15) -> Optiona
     return sum(trimmed) / len(trimmed)
 
 
+def normalize_race_class(race_class: str, race_grade: str = "", race_name: str = "") -> Optional[str]:
+    """
+    レース情報から統一クラスカテゴリを抽出する。
+    不明・取得不可のものは None を返し、クラス別集計から除外する。
+    """
+    combined = f"{race_class} {race_grade} {race_name}".upper().strip()
+    if not combined or combined == "不明":
+        return None
+
+    if any(g in combined for g in ["G1", "G1", "JPN1", "S1", "JG1"]):
+        return "G1"
+    if any(g in combined for g in ["G2", "G2", "JPN2", "S2", "JG2"]):
+        return "G2"
+    if any(g in combined for g in ["G3", "G3", "JPN3", "S3", "JG3", "重賞", "準重賞"]):
+        return "G3_重賞"
+    if any(u in combined for u in ["オープン", "OP", "リステッド", " (L)", "（L）"]):
+        return "OP"
+    if any(u in combined for u in ["3勝", "1600万", "A1", "A2", "A3", " A級", "A-", " A "]):
+        return "A"
+    if any(u in combined for u in ["2勝", "1000万", "B1", "B2", "B3", " B級", "B-", " B "]):
+        return "B"
+
+    # 新馬・未勝利（地方の2歳/3歳平場条件と明確に区別）
+    if any(u in combined for u in ["新馬", "未勝利"]):
+        return "新馬未勝利"
+
+    # 地方の「2歳●●」「3歳●●」および C1, C2, C3, 1勝クラスなど ➔ すべてカテゴリ C
+    if any(u in combined for u in ["1勝", "500万", "C1", "C2", "C3", " C級", "C-", " C ", "2歳", "3歳", "２歳", "３歳"]):
+        return "C"
+
+    # グレード・クラスが判別できないものは除外
+    return None
+
+
 def export_time_master_json(base_dir: Path, output_dir: Path) -> Optional[Path]:
     """
     過去すべての結果データから【会場 × トラック種別 × 距離】ごとの基準タイム＆基準上がり3Fタイム動的マスタ (time_master.json) を集計・出力する
@@ -88,7 +122,6 @@ def export_time_master_json(base_dir: Path, output_dir: Path) -> Optional[Path]:
         logger.warning(f"⚠️ マスタ生成対象のJSONファイルが見つかりません: {base_dir}")
         return None
 
-    # 集計構造: raw_data[track][track_type][dist_str] = {"times": [], "last3fs": [], "by_cond": {cond: {"times": [], "last3fs": []}}}
     raw_data: Dict[str, Dict[str, Dict[str, Dict[str, Any]]]] = {}
 
     for f_path in json_files:
@@ -111,6 +144,12 @@ def export_time_master_json(base_dir: Path, output_dir: Path) -> Optional[Path]:
                 cond = str(payload.get("condition", "") or payload.get("馬場状態", "良")).strip()
                 if not cond:
                     cond = "良"
+
+                race_class = str(payload.get("race_class", "") or payload.get("クラス", ""))
+                race_grade = str(payload.get("race_grade", "") or payload.get("グレード", ""))
+                race_name = str(payload.get("race_name", "") or payload.get("レース名", ""))
+
+                cls_cat = normalize_race_class(race_class, race_grade, race_name)
 
                 results = payload.get("results", []) or payload.get("horses", [])
                 if not isinstance(results, list):
@@ -152,6 +191,7 @@ def export_time_master_json(base_dir: Path, output_dir: Path) -> Optional[Path]:
                         raw_data[track][track_type][dist_str] = {
                             "times": [],
                             "last3fs": [],
+                            "by_class": {},
                             "by_cond": {}
                         }
 
@@ -160,6 +200,15 @@ def export_time_master_json(base_dir: Path, output_dir: Path) -> Optional[Path]:
                     if l3f_sec and 30.0 <= l3f_sec <= 50.0:
                         entry["last3fs"].append(l3f_sec)
 
+                    # 🌟 クラス格別集計（不明・取得不可のものは除外）
+                    if cls_cat is not None:
+                        if cls_cat not in entry["by_class"]:
+                            entry["by_class"][cls_cat] = {"times": [], "last3fs": []}
+                        entry["by_class"][cls_cat]["times"].append(t_sec)
+                        if l3f_sec and 30.0 <= l3f_sec <= 50.0:
+                            entry["by_class"][cls_cat]["last3fs"].append(l3f_sec)
+
+                    # 馬場状態別集計
                     if cond not in entry["by_cond"]:
                         entry["by_cond"][cond] = {"times": [], "last3fs": []}
                     entry["by_cond"][cond]["times"].append(t_sec)
@@ -184,6 +233,19 @@ def export_time_master_json(base_dir: Path, output_dir: Path) -> Optional[Path]:
                 base_time = compute_trimmed_mean(times, trim_ratio=0.15)
                 base_last3f = compute_trimmed_mean(last3fs, trim_ratio=0.15) if last3fs else None
 
+                by_class_master = {}
+                for c_cat, c_stats in stats["by_class"].items():
+                    c_times = c_stats["times"]
+                    c_l3f = c_stats["last3fs"]
+                    if c_times:
+                        c_bt = compute_trimmed_mean(c_times, trim_ratio=0.10)
+                        c_bl3f = compute_trimmed_mean(c_l3f, trim_ratio=0.10) if c_l3f else None
+                        by_class_master[c_cat] = {
+                            "base_time": round(c_bt, 2) if c_bt else None,
+                            "base_last3f": round(c_bl3f, 2) if c_bl3f else None,
+                            "sample_count": len(c_times)
+                        }
+
                 by_cond_master = {}
                 for c_name, c_stats in stats["by_cond"].items():
                     c_times = c_stats["times"]
@@ -201,6 +263,7 @@ def export_time_master_json(base_dir: Path, output_dir: Path) -> Optional[Path]:
                     "base_time": round(base_time, 2) if base_time else None,
                     "base_last3f": round(base_last3f, 2) if base_last3f else None,
                     "sample_count": len(times),
+                    "by_class": by_class_master,
                     "by_condition": by_cond_master
                 }
 
@@ -210,7 +273,7 @@ def export_time_master_json(base_dir: Path, output_dir: Path) -> Optional[Path]:
         json.dump(master_data, f, ensure_ascii=False, indent=2)
 
     logger.info(
-        f"✅ 動的基準タイムマスタ (会場・距離別) を出力しました: {master_path} "
+        f"✅ 動的基準タイムマスタ (会場・クラス・距離別) を出力しました: {master_path} "
         f"(収録会場数: {len(master_data)}件)"
     )
     return master_path

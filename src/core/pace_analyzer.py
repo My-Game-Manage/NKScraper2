@@ -4,17 +4,18 @@
 
 from typing import Dict, List, Any, Optional, Tuple
 import re
-import logging
 
 try:
-    from src.core.simulator.time_index_engine import TimeIndexEngine
+    from src.core.simulator.time_index_engine import TimeIndexEngine, normalize_race_class
 except ImportError:
     try:
-        from time_index_engine import TimeIndexEngine
+        from time_index_engine import TimeIndexEngine, normalize_race_class
     except ImportError:
-        TimeIndexEngine = None
-
-logger = logging.getLogger(__name__)
+        class TimeIndexEngine:
+            def get_base_time(self, *args, **kwargs):
+                return 86.8
+        def normalize_race_class(*args, **kwargs):
+            return None
 
 
 def extract_date_digits(date_val: Any) -> str:
@@ -52,6 +53,7 @@ def filter_past_history(
             or h_row.get("RID", "")
         ).strip()
 
+        # 当日レースの自データを除外
         if target_race_id_norm and row_race_id and row_race_id == target_race_id_norm:
             continue
 
@@ -65,6 +67,7 @@ def filter_past_history(
         )
         row_date_norm = extract_date_digits(row_date_raw)
 
+        # 対象日当日および未来のレース結果を除外
         if len(row_date_norm) == 8 and len(target_date_norm) == 8:
             if row_date_norm >= target_date_norm:
                 continue
@@ -77,6 +80,7 @@ def filter_past_history(
 class NkPaceSimulator:
     """レースの展開パターン（ハイ・スロー・ミドル）と隊列シナリオを自動算出・シミュレーションするクラス"""
 
+    # 各会場の代表的な馬場バイアス（見解自動生成用）
     VENUE_BIAS_MAP = {
         "浦和": "浦和の強烈な「逃げ馬複勝率85.7%」バイアス",
         "川崎": "川崎の「小回り・先行粘り込み」バイアス",
@@ -89,6 +93,7 @@ class NkPaceSimulator:
     def __init__(self, venue_name: str = "", distance_m: int = 1400):
         self.venue_name = venue_name
         self.distance_m = distance_m
+        self.time_engine = TimeIndexEngine()
 
     def _determine_tactic(
         self,
@@ -178,6 +183,26 @@ class NkPaceSimulator:
 
         horse_master_dict = horse_master_dict or {}
         venue = race_info.get("race_track", self.venue_name) or self.venue_name
+        race_type = str(race_info.get("race_type", "ダート"))
+        race_class = str(race_info.get("race_class", ""))
+        race_grade = str(race_info.get("race_grade", ""))
+        race_name = str(race_info.get("race_name", ""))
+        condition = str(race_info.get("condition", "良"))
+
+        dist_raw = str(race_info.get("race_distance", self.distance_m))
+        dist_match = re.search(r"\d+", dist_raw)
+        dist_m = int(dist_match.group()) if dist_match else self.distance_m
+
+        # 動的基準タイム（time_master.json ✕ クラス格）の取得
+        base_sec = self.time_engine.get_base_time(
+            track=venue,
+            track_type=race_type,
+            distance=dist_m,
+            race_class=race_class,
+            cond=condition,
+            race_grade=race_grade,
+            race_name=race_name
+        )
 
         analyzed_horses = []
         for h in predictions:
@@ -198,7 +223,6 @@ class NkPaceSimulator:
         analyzed_horses.sort(key=lambda x: x["speed_score"], reverse=True)
 
         escape_candidates = [h for h in analyzed_horses if h["tactic"] == "逃げ" or h["speed_score"] >= 7.0]
-
         num_escapes = len(escape_candidates)
         if num_escapes >= 3:
             prob_high, prob_slow, prob_mid = 45, 20, 35
@@ -207,26 +231,7 @@ class NkPaceSimulator:
         else:
             prob_high, prob_slow, prob_mid = 35, 25, 40
 
-        # 🌟 会場・コース・距離・条件に応じた動的基準タイムの算出 (time_master.json / TimeIndexEngine 連携)
-        race_type = str(race_info.get("race_type", "ダート"))
-        dist_str = re.sub(r"[^0-9]", "", str(race_info.get("race_distance", str(self.distance_m))))
-        dist_m = int(dist_str) if dist_str else self.distance_m
-        race_class = str(race_info.get("race_class", "")) or str(race_info.get("race_grade", ""))
-        condition = str(race_info.get("condition", "良"))
-
-        base_sec = None
-        if TimeIndexEngine is not None:
-            try:
-                engine = TimeIndexEngine()
-                base_sec = engine.get_base_time(venue, race_type, dist_m, race_class, condition)
-            except Exception as e:
-                logger.debug(f"TimeIndexEngine 基準タイム取得スキップ: {e}")
-
-        if not base_sec or base_sec <= 0:
-            sec_per_m = 0.059 if "芝" in race_type else 0.062
-            base_sec = dist_m * sec_per_m
-
-        # シナリオ別想定タイム (ハイペース: -0.8s, スローペース: +1.2s)
+        # 想定タイムの算出（基準タイムからハイペース/スローペースの振れ幅を計算）
         high_sec = base_sec - 0.8
         slow_sec = base_sec + 1.2
 
