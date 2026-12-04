@@ -12,29 +12,54 @@ from datetime import datetime
 from typing import List, Dict, Optional, Any, Union
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from src.core.fetcher import NkFetcher
-from src.core.writer import NkWriter
-from src.core.formatter import NkFormatter
-from src.core.analyzer import NkAnalyzer
-from src.core.report_analyzer import NkReportAnalyzer
-from src.constants.netkeibatag import JYO_NAME_MAP, EXCLUDE_COURSES, JRA_MAX_COURSE_CODE
-from src.client.all_html_dump import fetch_js_html, NkPlaywrightClient, NkPlaywrightClientManager
-from src.core.generate_personnel_report import generate_daily_personnel_reports
-from src.core.simulator import SimulationEngine, VenueRuleFinder
-from src.core.logic_generator import NkLogicGenerator
-from src.core.prediction_verifier import NkPredictionVerifier
+try:
+    from src.core.fetcher import NkFetcher
+    from src.core.writer import NkWriter
+    from src.core.formatter import NkFormatter
+    from src.core.analyzer import NkAnalyzer
+    from src.core.report_analyzer import NkReportAnalyzer
+    from src.constants.netkeibatag import JYO_NAME_MAP, EXCLUDE_COURSES, JRA_MAX_COURSE_CODE
+    from src.client.all_html_dump import fetch_js_html, NkPlaywrightClient, NkPlaywrightClientManager
+    from src.core.generate_personnel_report import generate_daily_personnel_reports
+    from src.core.simulator import SimulationEngine, VenueRuleFinder
+    from src.core.logic_generator import NkLogicGenerator
+    from src.core.prediction_verifier import NkPredictionVerifier
 
-from src.utils.date_utils import (
-    get_today_jst,
-    get_yesterday_date,
-    normalize_date_format,
-    determine_target_date,
-)
-from src.utils.text_utils import (
-    get_race_num_from_id,
-    get_course_code_from_id,
-    is_nar_race_id,
-)
+    from src.utils.date_utils import (
+        get_today_jst,
+        get_yesterday_date,
+        normalize_date_format,
+        determine_target_date,
+    )
+    from src.utils.text_utils import (
+        get_race_num_from_id,
+        get_course_code_from_id,
+        is_nar_race_id,
+    )
+except ImportError:
+    from fetcher import NkFetcher
+    from writer import NkWriter
+    from formatter import NkFormatter
+    from analyzer import NkAnalyzer
+    from report_analyzer import NkReportAnalyzer
+    from netkeibatag import JYO_NAME_MAP, EXCLUDE_COURSES, JRA_MAX_COURSE_CODE
+    from all_html_dump import fetch_js_html, NkPlaywrightClient, NkPlaywrightClientManager
+    from generate_personnel_report import generate_daily_personnel_reports
+    from simulator import SimulationEngine, VenueRuleFinder
+    from logic_generator import NkLogicGenerator
+    from prediction_verifier import NkPredictionVerifier
+
+    from date_utils import (
+        get_today_jst,
+        get_yesterday_date,
+        normalize_date_format,
+        determine_target_date,
+    )
+    from text_utils import (
+        get_race_num_from_id,
+        get_course_code_from_id,
+        is_nar_race_id,
+    )
 
 logger = logging.getLogger(__name__)
 
@@ -42,7 +67,7 @@ DEFAULT_BASE_DIR = "data"
 SELECTOR_HORSE_DB = "table.db_h_race_results"
 SELECTOR_KAISAI_HP = ".RaceList_TxtBox"
 SELECTOR_SHUTUBA_HP = ".RaceName"
-SELECTOR_RESULT_HP = ".ResultTableFrame"
+SELECTOR_RESULT_HP = ".ResultTableWrap"
 
 
 class NkScraper:
@@ -349,39 +374,78 @@ class NkScraper:
         html_contents = pw_client.fetch_js_html(target_url, SELECTOR_RESULT_HP)
         return self.fetcher.fetch_race_result(target_url, html_contents)
 
+    def _generate_target_race_ids_from_manual_id(
+        self,
+        race_id: str,
+        race_num_filter: Optional[List[Union[str, int]]] = None
+    ) -> List[str]:
+        """
+        手動指定された race_id (例: 202644120301) から 1〜12レース目までの race_id リストを自動生成する
+        """
+        clean_id = str(race_id).strip()
+        if not clean_id:
+            return []
+
+        if len(clean_id) == 12:
+            base_id = clean_id[:10]
+            start_num = int(clean_id[10:])
+        elif len(clean_id) == 10:
+            base_id = clean_id
+            start_num = 1
+        else:
+            base_id = clean_id
+            start_num = 1
+
+        if race_num_filter:
+            nums = [int(n) for n in race_num_filter if str(n).isdigit()]
+            return [f"{base_id}{n:02d}" for n in nums]
+
+        if len(clean_id) == 12 and start_num > 1:
+            return [f"{base_id}{r:02d}" for r in range(start_num, 13)]
+        else:
+            return [f"{base_id}{r:02d}" for r in range(1, 13)]
+
     def scraping_races(
         self,
         input_date: Optional[str] = None,
         course_filter: Optional[List[Union[str, int]]] = None,
         race_num_filter: Optional[List[Union[str, int]]] = None,
+        race_id: str = "",
         is_test: bool = False,
     ) -> None:
         """
-        出馬表データのスクレイピングおよびJSON保存メイン処理 (個別のMarkdownファイル出力は全廃)
+        出馬表データのスクレイピングおよびJSON保存メイン処理 (手動取得モード対応)
         5日未満のキャッシュ馬データは自動スキップして高速化
         """
         logger.info("出馬表のスクレイピングを開始します")
-        target_date = self.determine_target_date(input_date)
-        target_race_ids = self.get_target_race_ids(target_date, course_filter, race_num_filter)
+        if race_id:
+            target_race_ids = self._generate_target_race_ids_from_manual_id(race_id, race_num_filter)
+            logger.info(
+                f"🎯【手動取得モード】指定レースID ({race_id}) から {len(target_race_ids)} 件の対象レースIDを自動生成しました: {target_race_ids}"
+            )
+            target_date = self.normalize_date_format(input_date) if input_date else get_today_jst()
+        else:
+            target_date = self.determine_target_date(input_date)
+            target_race_ids = self.get_target_race_ids(target_date, course_filter, race_num_filter)
 
         logger.info(f"対象レースID ({len(target_race_ids)}件): {target_race_ids}")
 
         try:
-            for race_id in target_race_ids:
-                logger.info(f"race_id: {race_id} の解析開始")
-                race_info = self.fetch_race_info_by_id(race_id, target_date=target_date, is_test=is_test)
+            for r_id in target_race_ids:
+                logger.info(f"race_id: {r_id} の解析開始")
+                race_info = self.fetch_race_info_by_id(r_id, target_date=target_date, is_test=is_test)
                 if not race_info or not race_info.get("race_info") or not race_info.get("shutuba_horses"):
-                    logger.warning(f"race_id: {race_id} の出馬表データ取得不全のため保存をスキップします")
+                    logger.warning(f"race_id: {r_id} の出馬表データ取得不全のため保存をスキップします")
                     continue
 
                 info = race_info["race_info"]
-                race_track = info.get("race_track", self.get_jyo_name(race_id))
-                race_num = info.get("race_num", self.get_race_num_from_id(race_id))
+                race_track = info.get("race_track", self.get_jyo_name(r_id))
+                race_num = info.get("race_num", self.get_race_num_from_id(r_id))
 
                 # 出馬表データをJSON形式で保存 (data/shutuba/YYYY/MM/)
                 self.writer.save_shutuba_to_json(
                     race_info_dict=race_info,
-                    race_id=race_id,
+                    race_id=r_id,
                     race_track=race_track,
                     race_num=race_num,
                     target_date=target_date,
@@ -409,14 +473,22 @@ class NkScraper:
         input_date: Optional[str] = None,
         course_filter: Optional[List[Union[str, int]]] = None,
         race_num_filter: Optional[List[Union[str, int]]] = None,
+        race_id: str = "",
         is_test: bool = False,
     ) -> None:
         """
-        レース結果のスクレイピングおよび成果物レポート生成メイン処理 (個別の結果Markdown出力は全廃)
+        レース結果のスクレイピングおよび成果物レポート生成メイン処理 (手動取得モード対応)
         """
         logger.info("レース結果のスクレイピングを開始します")
-        target_date = self.determine_target_date(input_date) if input_date else get_yesterday_date()
-        target_race_ids = self.get_target_race_ids(target_date, course_filter, race_num_filter)
+        if race_id:
+            target_race_ids = self._generate_target_race_ids_from_manual_id(race_id, race_num_filter)
+            logger.info(
+                f"🎯【手動取得モード】指定レースID ({race_id}) から {len(target_race_ids)} 件の対象レースIDを自動生成しました: {target_race_ids}"
+            )
+            target_date = self.normalize_date_format(input_date) if input_date else get_today_jst()
+        else:
+            target_date = self.determine_target_date(input_date) if input_date else get_yesterday_date()
+            target_race_ids = self.get_target_race_ids(target_date, course_filter, race_num_filter)
 
         logger.info(f"対象レースID ({len(target_race_ids)}件): {target_race_ids}")
 
@@ -424,13 +496,17 @@ class NkScraper:
         daily_venue_results: Dict[str, List[Dict[str, Any]]] = {}
 
         try:
-            for race_id in target_race_ids:
-                result_info = self.fetch_race_result_by_id(race_id)
+            for r_id in target_race_ids:
+                result_info = self.fetch_race_result_by_id(r_id)
                 if not result_info or len(result_info) < 3:
+                    logger.warning(f"⚠️ race_id: {r_id} の結果データが取得できませんでした (タイムアウト/データなし)")
                     continue
 
-                race_track = self.get_jyo_name(race_id)
-                race_num = self.get_race_num_from_id(race_id)
+                r_info_dict = result_info[0] if isinstance(result_info[0], dict) else {}
+                race_track = r_info_dict.get("race_track") or self.get_jyo_name(r_id)
+                race_num = r_info_dict.get("race_num") or self.get_race_num_from_id(r_id)
+
+                actual_date = self.normalize_date_format(r_info_dict.get("target_date", "")) or target_date
 
                 if race_track not in results_by_venue:
                     results_by_venue[race_track] = {}
@@ -440,8 +516,8 @@ class NkScraper:
                 daily_venue_results[race_track].extend(result_info[2:])
 
                 # レース結果JSON保存 (data/results/YYYY/MM/)
-                filename = self.formatter.get_filename_from_race_result(race_id, race_track, race_num)
-                self.writer.save_race_result_to_json(result_info, race_id, race_track, race_num, target_date, filename, is_test)
+                filename = self.formatter.get_filename_from_race_result(r_id, race_track, race_num)
+                self.writer.save_race_result_to_json(result_info, r_id, race_track, race_num, actual_date, filename, is_test)
 
                 self.wait_idle_time()
 
@@ -454,7 +530,8 @@ class NkScraper:
 
             # 騎手・厩舎レポート作成
             logger.info(f"【人事レポート作成】{target_date} 全場の騎手・厩舎レポートを作成中...")
-            generate_daily_personnel_reports(target_date, is_test)
+            if generate_daily_personnel_reports is not None:
+                generate_daily_personnel_reports(target_date, is_test)
 
             # 予想検証レポート作成 (JRA / NAR 別)
             logger.info(f"【予想検証レポート作成】{target_date} の予想・結果整合性レポート(JRA/NAR別)を作成中...")
