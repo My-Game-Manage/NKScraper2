@@ -93,8 +93,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
     parser.add_argument("--date", type=str, default="", help="対象日 (YYYYMMDD)")
     parser.add_argument("--course", type=parse_list_arg, default=[], help="会場コードまたは会場名")
-    parser.add_argument("--race_num", type=parse_list_arg, default=[], help="レース番号")
-    parser.add_argument("--race_id", type=str, default="", help="対象レースID")
+    parser.add_argument("--race_num", type=parse_list_arg, default=[], help="レース番号 (例: 1 または 1,2,3)")
+    parser.add_argument("--race_id", type=str, default="", help="対象レースID (手動指定取得モード: 1レース目ID等)")
     parser.add_argument("--no-headless", action="store_false", dest="headless", help="ブラウザを表示して実行")
     parser.set_defaults(headless=True)
 
@@ -195,18 +195,26 @@ def main():
 
         elif args.result:
             scraper = NkScraper(headless=args.headless)
+            if args.race_id:
+                logging.info(f"【手動結果取得モード】指定レースID ({args.race_id}) から12レース分の結果を順次取得します...")
+            else:
+                logging.info("【自動結果取得モード】指定日付/会場のレース結果を取得します...")
             scraper.scraping_results(
                 input_date=target_date,
                 course_filter=target_course_codes,
                 race_num_filter=args.race_num,
+                race_id=args.race_id,
                 is_test=args.test,
             )
         else:
             scraper = NkScraper(headless=args.headless)
+            if args.race_id:
+                logging.info(f"【手動出馬表取得モード】指定レースID ({args.race_id}) から12レース分の出馬表を順次取得します...")
             scraper.scraping_races(
                 input_date=target_date,
                 course_filter=target_course_codes,
                 race_num_filter=args.race_num,
+                race_id=args.race_id,
                 is_test=args.test,
             )
             logging.info("【自動予想実行】出馬表取得完了に伴い、自動予想Markdownを出力します...")
