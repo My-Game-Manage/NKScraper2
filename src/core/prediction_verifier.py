@@ -1,5 +1,5 @@
 """
-prediction_verifier.py - レース結果と自動予想の整合性・的中率・回収率検証レポート生成モジュール (JRA / NAR カテゴリ別対応版)
+prediction_verifier.py - レース結果と自動予想の整合性・的中率・回収率検証レポート生成モジュール (JRA / NAR カテゴリ別・会場別詳細対応版)
 """
 
 import os
@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 class NkPredictionVerifier:
-    """レース結果と事前予想データ(Markdown/JSON)を自動照合し、note掲載用の検証レポート(JRA/NAR区分)を生成するクラス"""
+    """レース結果と事前予想データ(Markdown/JSON)を自動照合し、note掲載用の検証レポート(JRA/NAR区分・会場別詳細対応)を生成するクラス"""
 
     JRA_TRACKS = {"東京", "中山", "阪神", "京都", "小倉", "福島", "中京", "札幌", "函館", "新潟"}
 
@@ -357,7 +357,26 @@ class NkPredictionVerifier:
             "△": {"count": 0, "1st": 0, "2nd": 0, "3rd": 0, "out": 0, "rank_sum": 0},
         }
 
+        # 会場（競馬場）別集計用辞書
+        track_stats = {}
+
         for vr in verified_races:
+            track = str(vr.get("race_track", "不明"))
+            if track not in track_stats:
+                track_stats[track] = {
+                    "races": 0,
+                    "hit_races": 0,
+                    "bet": 0.0,
+                    "return": 0.0,
+                    "honmei_count": 0,
+                    "honmei_1st": 0,
+                    "honmei_2nd": 0,
+                    "honmei_3rd": 0,
+                    "honmei_out": 0,
+                }
+            t_st = track_stats[track]
+            t_st["races"] += 1
+
             race_hit = False
             for b_type, b_data in vr["bet_summary"].items():
                 bet_type_stats[b_type]["bet"] += b_data["bet"]
@@ -368,8 +387,12 @@ class NkPredictionVerifier:
                 total_bet += b_data["bet"]
                 total_return += b_data["return"]
 
+                t_st["bet"] += b_data["bet"]
+                t_st["return"] += b_data["return"]
+
             if race_hit:
                 hit_races_count += 1
+                t_st["hit_races"] += 1
 
             for mv in vr["mark_verification"]:
                 m = mv["mark"]
@@ -389,6 +412,18 @@ class NkPredictionVerifier:
                         mark_stats[m]["rank_sum"] += r
                     else:
                         mark_stats[m]["rank_sum"] += 10
+
+                if m == "◎":
+                    t_st["honmei_count"] += 1
+                    r = mv["actual_rank"]
+                    if r == 1:
+                        t_st["honmei_1st"] += 1
+                    elif r == 2:
+                        t_st["honmei_2nd"] += 1
+                    elif r == 3:
+                        t_st["honmei_3rd"] += 1
+                    else:
+                        t_st["honmei_out"] += 1
 
         overall_recovery = (total_return / total_bet * 100.0) if total_bet > 0 else 0.0
         overall_hit_rate = (hit_races_count / total_races * 100.0) if total_races > 0 else 0.0
@@ -423,9 +458,46 @@ class NkPredictionVerifier:
                 f"| **{b_type}** | {b_cnt}R | {h_cnt}回 | `{h_rate:.1f}%` | {st['bet']:,.0f}円 | {st['return']:,.0f}円 | **`{rec_rate:.1f}%`** |"
             )
 
+        # 会場毎の詳細集計セクション
         lines.extend([
             "",
-            "## 🔍 2. 印別 (◎○▲☆△) 評価整合性検証",
+            "## 🏟️ 2. 会場（競馬場）別 収支・的中率・◎成績詳細",
+            "",
+            "開催会場ごとのレース数、投資・回収額、収支、回収率、的中率および本命馬（◎）の好走実績の一覧です。",
+            "",
+            "| 会場 | 対象レース | 的中数 | レース的中率 | 投資額 | 回収額 | 収支 | 会場別回収率 | ◎勝率 | ◎複勝率 |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |"
+        ])
+
+        for track, t_st in track_stats.items():
+            t_races = t_st["races"]
+            t_hits = t_st["hit_races"]
+            t_hit_rate = (t_hits / t_races * 100.0) if t_races > 0 else 0.0
+            t_bet = t_st["bet"]
+            t_ret = t_st["return"]
+            t_balance = t_ret - t_bet
+            t_balance_str = f"{'＋' if t_balance >= 0 else ''}{t_balance:,.0f}円"
+            t_rec_rate = (t_ret / t_bet * 100.0) if t_bet > 0 else 0.0
+
+            h_cnt = t_st["honmei_count"]
+            h_win_r = (t_st["honmei_1st"] / h_cnt * 100.0) if h_cnt > 0 else 0.0
+            h_fukusho_r = ((t_st["honmei_1st"] + t_st["honmei_2nd"] + t_st["honmei_3rd"]) / h_cnt * 100.0) if h_cnt > 0 else 0.0
+
+            lines.append(
+                f"| **{track}** | {t_races}R | {t_hits}R | `{t_hit_rate:.1f}%` | {t_bet:,.0f}円 | {t_ret:,.0f}円 | `{t_balance_str}` | **`{t_rec_rate:.1f}%`** | `{h_win_r:.1f}%` | **`{h_fukusho_r:.1f}%`** |"
+            )
+
+        if len(track_stats) > 1:
+            best_t_name, best_t_st = max(track_stats.items(), key=lambda x: (x[1]["return"] / x[1]["bet"]) if x[1]["bet"] > 0 else 0.0)
+            best_t_roi = (best_t_st["return"] / best_t_st["bet"] * 100.0) if best_t_st["bet"] > 0 else 0.0
+            lines.extend([
+                "",
+                f"- 💡 **当日最高パフォーマンス会場**: **{best_t_name}**（回収率 **`{best_t_roi:.1f}%`**）"
+            ])
+
+        lines.extend([
+            "",
+            "## 🔍 3. 印別 (◎○▲☆△) 評価整合性検証",
             "",
             "本予想エンジンの100点満点スコアリングおよび各印の精度を、実際の着順結果と照合・検証した一覧です。",
             "",
@@ -464,7 +536,7 @@ class NkPredictionVerifier:
             f"- **○・▲ 相手線の適合度**: 対抗○および単穴▲は上位好走率が高い位置を維持し、軸流し買い目のベースとして機能しました。",
             f"- **☆ 特注穴馬の貢献度**: 穴馬指定☆は好走率 **`{anama_fukusho:.1f}%`** を記録し、高配当の引っかかりに寄与しています。",
             "",
-            "## 🏁 3. レース別・着順＆予想印照合一覧",
+            "## 🏁 4. レース別・着順＆予想印照合一覧",
             "",
             "| レース名 | 本命(◎)着順 | 対抗(○)着順 | 単穴(▲)着順 | 穴馬(☆)着順 | 的中状況 | 払戻金 |",
             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |"
@@ -498,7 +570,7 @@ class NkPredictionVerifier:
 
         lines.extend([
             "",
-            "## 🚀 4. 総括 ＆ 次回に向けたロジック調整方針",
+            "## 🚀 5. 総括 ＆ 次回に向けたロジック調整方針",
             "",
             "1. **評価スコアと実戦結果の相関**: 高スコア馬の掲示板入着率が高く、100点満点評価モデルの基本軸が正常に機能しています。",
             "2. **馬場・展開バイアスの適用結果**: 当日実施した展開・隊列シミュレーション（Pace別シナリオ）と照らし合わせ、展開が向いたシナリオの該当馬が順当に上位進出しました。",
