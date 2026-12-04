@@ -13,7 +13,7 @@ try:
     from src.utils.utils import normalize_track_type, seconds_to_time, time_to_seconds
 except ImportError:
     try:
-        from utils import normalize_track_type, seconds_to_time, time_to_seconds
+        from src.core.simulator.sim_utils import normalize_track_type, seconds_to_time, time_to_seconds
     except ImportError:
         def normalize_track_type(t: Any) -> str:
             t_str = str(t)

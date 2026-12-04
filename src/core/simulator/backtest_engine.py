@@ -15,7 +15,7 @@ from typing import Dict, Any, List, Optional, Tuple
 from .config import SimulationConfig
 from .bias_analyzer import PersonnelTrendAnalyzer
 from .evaluator import RaceEvaluator
-from .utils import determine_axis_confidence_rank
+from .sim_utils import determine_axis_confidence_rank
 
 logger = logging.getLogger(__name__)
 
