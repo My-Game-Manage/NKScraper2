@@ -1,26 +1,158 @@
 {
   "中京": {
-    "ダート": {
-      "1800": {
-        "base_time": 113.86,
-        "base_last3f": 38.79,
+    "芝": {
+      "1600": {
+        "base_time": 93.7,
+        "base_last3f": 33.95,
         "sample_count": 10,
         "by_class": {
           "C": {
-            "base_time": 112.54,
-            "base_last3f": 37.98,
+            "base_time": 92.6,
+            "base_last3f": 33.82,
             "sample_count": 5
           },
           "新馬未勝利": {
-            "base_time": 115.12,
-            "base_last3f": 39.64,
+            "base_time": 94.7,
+            "base_last3f": 34.08,
+            "sample_count": 5
+          }
+        },
+        "by_condition": {
+          "不明": {
+            "base_time": 93.7,
+            "base_last3f": 33.95,
+            "sample_count": 10
+          }
+        }
+      },
+      "2000": {
+        "base_time": 120.11,
+        "base_last3f": 34.72,
+        "sample_count": 20,
+        "by_class": {
+          "C": {
+            "base_time": 118.86,
+            "base_last3f": 34.6,
+            "sample_count": 5
+          },
+          "新馬未勝利": {
+            "base_time": 120.66,
+            "base_last3f": 34.75,
+            "sample_count": 15
+          }
+        },
+        "by_condition": {
+          "不明": {
+            "base_time": 120.17,
+            "base_last3f": 34.72,
+            "sample_count": 20
+          }
+        }
+      },
+      "1400": {
+        "base_time": 80.41,
+        "base_last3f": 33.92,
+        "sample_count": 30,
+        "by_class": {
+          "G3_重賞": {
+            "base_time": 80.18,
+            "base_last3f": 33.8,
+            "sample_count": 5
+          },
+          "新馬未勝利": {
+            "base_time": 81.48,
+            "base_last3f": 34.2,
+            "sample_count": 15
+          },
+          "B": {
+            "base_time": 79.76,
+            "base_last3f": 33.32,
+            "sample_count": 5
+          },
+          "A": {
+            "base_time": 79.92,
+            "base_last3f": 33.56,
+            "sample_count": 5
+          }
+        },
+        "by_condition": {
+          "不明": {
+            "base_time": 80.51,
+            "base_last3f": 33.91,
+            "sample_count": 30
+          }
+        }
+      },
+      "2200": {
+        "base_time": 131.85,
+        "base_last3f": 34.69,
+        "sample_count": 10,
+        "by_class": {
+          "B": {
+            "base_time": 132.24,
+            "base_last3f": 33.88,
+            "sample_count": 5
+          },
+          "新馬未勝利": {
+            "base_time": 131.32,
+            "base_last3f": 35.5,
+            "sample_count": 5
+          }
+        },
+        "by_condition": {
+          "不明": {
+            "base_time": 131.85,
+            "base_last3f": 34.69,
+            "sample_count": 10
+          }
+        }
+      }
+    },
+    "ダート": {
+      "1800": {
+        "base_time": 114.68,
+        "base_last3f": 38.36,
+        "sample_count": 25,
+        "by_class": {
+          "C": {
+            "base_time": 113.71,
+            "base_last3f": 37.57,
+            "sample_count": 10
+          },
+          "新馬未勝利": {
+            "base_time": 115.22,
+            "base_last3f": 39.04,
+            "sample_count": 15
+          }
+        },
+        "by_condition": {
+          "稍": {
+            "base_time": 114.64,
+            "base_last3f": 38.4,
+            "sample_count": 25
+          }
+        }
+      },
+      "1200": {
+        "base_time": 71.89,
+        "base_last3f": 36.44,
+        "sample_count": 10,
+        "by_class": {
+          "B": {
+            "base_time": 71.84,
+            "base_last3f": 36.28,
+            "sample_count": 5
+          },
+          "C": {
+            "base_time": 71.96,
+            "base_last3f": 36.72,
             "sample_count": 5
           }
         },
         "by_condition": {
           "稍": {
-            "base_time": 113.86,
-            "base_last3f": 38.79,
+            "base_time": 71.89,
+            "base_last3f": 36.44,
             "sample_count": 10
           }
         }
@@ -45,128 +177,26 @@
         }
       },
       "1400": {
-        "base_time": 85.36,
-        "base_last3f": 37.74,
-        "sample_count": 5,
-        "by_class": {
-          "新馬未勝利": {
-            "base_time": 85.36,
-            "base_last3f": 37.74,
-            "sample_count": 5
-          }
-        },
-        "by_condition": {
-          "稍": {
-            "base_time": 85.36,
-            "base_last3f": 37.74,
-            "sample_count": 5
-          }
-        }
-      },
-      "1200": {
-        "base_time": 71.96,
-        "base_last3f": 36.72,
-        "sample_count": 5,
-        "by_class": {
-          "C": {
-            "base_time": 71.96,
-            "base_last3f": 36.72,
-            "sample_count": 5
-          }
-        },
-        "by_condition": {
-          "稍": {
-            "base_time": 71.96,
-            "base_last3f": 36.72,
-            "sample_count": 5
-          }
-        }
-      }
-    },
-    "芝": {
-      "2000": {
-        "base_time": 120.47,
-        "base_last3f": 34.76,
+        "base_time": 84.88,
+        "base_last3f": 37.27,
         "sample_count": 10,
         "by_class": {
+          "新馬未勝利": {
+            "base_time": 85.36,
+            "base_last3f": 37.74,
+            "sample_count": 5
+          },
           "C": {
-            "base_time": 118.86,
-            "base_last3f": 34.6,
-            "sample_count": 5
-          },
-          "新馬未勝利": {
-            "base_time": 122.1,
-            "base_last3f": 35.0,
+            "base_time": 84.44,
+            "base_last3f": 36.86,
             "sample_count": 5
           }
         },
         "by_condition": {
-          "不明": {
-            "base_time": 120.47,
-            "base_last3f": 34.76,
+          "稍": {
+            "base_time": 84.88,
+            "base_last3f": 37.27,
             "sample_count": 10
-          }
-        }
-      },
-      "1400": {
-        "base_time": 80.38,
-        "base_last3f": 34.13,
-        "sample_count": 15,
-        "by_class": {
-          "G3_重賞": {
-            "base_time": 80.18,
-            "base_last3f": 33.8,
-            "sample_count": 5
-          },
-          "新馬未勝利": {
-            "base_time": 80.51,
-            "base_last3f": 34.24,
-            "sample_count": 10
-          }
-        },
-        "by_condition": {
-          "不明": {
-            "base_time": 80.39,
-            "base_last3f": 34.12,
-            "sample_count": 15
-          }
-        }
-      },
-      "2200": {
-        "base_time": 132.24,
-        "base_last3f": 33.88,
-        "sample_count": 5,
-        "by_class": {
-          "B": {
-            "base_time": 132.24,
-            "base_last3f": 33.88,
-            "sample_count": 5
-          }
-        },
-        "by_condition": {
-          "不明": {
-            "base_time": 132.24,
-            "base_last3f": 33.88,
-            "sample_count": 5
-          }
-        }
-      },
-      "1600": {
-        "base_time": 94.7,
-        "base_last3f": 34.08,
-        "sample_count": 5,
-        "by_class": {
-          "新馬未勝利": {
-            "base_time": 94.7,
-            "base_last3f": 34.08,
-            "sample_count": 5
-          }
-        },
-        "by_condition": {
-          "不明": {
-            "base_time": 94.7,
-            "base_last3f": 34.08,
-            "sample_count": 5
           }
         }
       }
