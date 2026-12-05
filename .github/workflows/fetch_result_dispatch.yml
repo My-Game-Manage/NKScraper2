@@ -60,16 +60,9 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add data/
-          if ! git diff --cached --quiet; then
-            git commit -m "Update race data $(date +%Y-%m-%d)"
-            for i in 1 2 3; do
-              if git pull --rebase origin main && git push; then
-                break
-              fi
-              if [ "$i" -eq 3 ]; then
-                echo "Failed to push after retries"
-                exit 1
-              fi
-              sleep 3
-            done
-          fi
+          git commit -m "Update race data & results $(date +%Y-%m-%d)" || exit 0
+          
+          # ★ここを追加：リモートの最新変更を安全に取り込む（競合を防ぐ）
+          git pull origin main --rebase || echo "No rebase needed or already up-to-date"
+
+          git push
