@@ -13,6 +13,10 @@ on:
         description: 'レース番号 (空なら全レース)'
         required: false
 
+concurrency:
+  group: nkscraper2-main-push
+  cancel-in-progress: false
+
 jobs:
   run-pipeline:
     runs-on: ubuntu-latest
@@ -56,5 +60,8 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add data/
-          git commit -m "Update race data $(date +%Y-%m-%d)" || exit 0
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Update race data $(date +%Y-%m-%d)"
+            git pull --rebase origin main
+            git push
+          fi
