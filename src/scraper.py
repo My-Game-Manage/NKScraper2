@@ -65,7 +65,7 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_BASE_DIR = "data"
 SELECTOR_HORSE_DB = "table.db_h_race_results"
-SELECTOR_KAISAI_HP = ".RaceList_TxtBox"
+SELECTOR_KAISAI_HP = ".RaceList_Body"
 SELECTOR_SHUTUBA_HP = ".RaceName"
 SELECTOR_RESULT_HP = ".ResultTableWrap"
 
