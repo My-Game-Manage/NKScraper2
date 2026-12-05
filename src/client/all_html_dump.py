@@ -104,7 +104,8 @@ class NkPlaywrightClient:
                 try:
                     page.wait_for_selector(selector, timeout=10000)
                     logger.info(f"指定要素 ({selector}) の読み込みを確認しました。")
-                    dump_debug_page(page)
+                    # DEBUG時だけ使う
+                    # dump_debug_page(page)
                 except Exception as e:
                     logger.warning(f"指定要素の読み込みを待機タイムアウトしました ({selector}): {e}")
                     dump_debug_page(page)
