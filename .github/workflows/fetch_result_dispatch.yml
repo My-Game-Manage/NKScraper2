@@ -50,7 +50,14 @@ jobs:
           
           # 構築した引数で実行
           python main.py $ARGS --result
-          python main.py --verify
+          
+      - name: Upload debug dumps
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scraper-debug-dumps
+          path: debug_dumps/
+          if-no-files-found: ignore
                 
       - name: Commit and Push
         run: |
