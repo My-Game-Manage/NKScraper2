@@ -1840,24 +1840,24 @@
   "阪神": {
     "ダート": {
       "1400": {
-        "base_time": 85.6,
-        "base_last3f": 37.61,
-        "sample_count": 70,
+        "base_time": 85.61,
+        "base_last3f": 37.51,
+        "sample_count": 85,
         "by_class": {
           "新馬未勝利": {
-            "base_time": 86.8,
-            "base_last3f": 38.48,
-            "sample_count": 30
-          },
-          "C": {
-            "base_time": 85.28,
-            "base_last3f": 37.47,
-            "sample_count": 25
+            "base_time": 86.92,
+            "base_last3f": 38.57,
+            "sample_count": 35
           },
           "B": {
-            "base_time": 84.6,
-            "base_last3f": 36.44,
-            "sample_count": 5
+            "base_time": 84.54,
+            "base_last3f": 36.3,
+            "sample_count": 10
+          },
+          "C": {
+            "base_time": 85.37,
+            "base_last3f": 37.33,
+            "sample_count": 30
           },
           "A": {
             "base_time": 83.94,
@@ -1872,9 +1872,9 @@
         },
         "by_condition": {
           "良": {
-            "base_time": 85.66,
-            "base_last3f": 37.61,
-            "sample_count": 45
+            "base_time": 85.68,
+            "base_last3f": 37.48,
+            "sample_count": 60
           },
           "稍": {
             "base_time": 85.53,
@@ -1884,9 +1884,9 @@
         }
       },
       "2000": {
-        "base_time": 125.69,
-        "base_last3f": 37.66,
-        "sample_count": 10,
+        "base_time": 126.46,
+        "base_last3f": 38.42,
+        "sample_count": 15,
         "by_class": {
           "G3_重賞": {
             "base_time": 125.42,
@@ -1897,30 +1897,35 @@
             "base_time": 126.02,
             "base_last3f": 38.78,
             "sample_count": 5
+          },
+          "C": {
+            "base_time": 128.44,
+            "base_last3f": 39.68,
+            "sample_count": 5
           }
         },
         "by_condition": {
           "良": {
-            "base_time": 125.69,
-            "base_last3f": 37.66,
-            "sample_count": 10
+            "base_time": 126.54,
+            "base_last3f": 38.38,
+            "sample_count": 15
           }
         }
       },
       "1800": {
-        "base_time": 114.87,
-        "base_last3f": 38.16,
-        "sample_count": 105,
+        "base_time": 115.03,
+        "base_last3f": 38.2,
+        "sample_count": 115,
         "by_class": {
           "C": {
-            "base_time": 113.84,
-            "base_last3f": 37.88,
-            "sample_count": 30
+            "base_time": 114.04,
+            "base_last3f": 37.86,
+            "sample_count": 35
           },
           "新馬未勝利": {
-            "base_time": 116.16,
-            "base_last3f": 38.71,
-            "sample_count": 55
+            "base_time": 116.28,
+            "base_last3f": 38.84,
+            "sample_count": 60
           },
           "B": {
             "base_time": 113.4,
@@ -1935,9 +1940,9 @@
         },
         "by_condition": {
           "良": {
-            "base_time": 114.73,
-            "base_last3f": 38.22,
-            "sample_count": 85
+            "base_time": 114.92,
+            "base_last3f": 38.29,
+            "sample_count": 95
           },
           "稍": {
             "base_time": 115.76,
@@ -2026,9 +2031,9 @@
     },
     "芝": {
       "1600": {
-        "base_time": 94.5,
-        "base_last3f": 34.06,
-        "sample_count": 70,
+        "base_time": 94.49,
+        "base_last3f": 34.09,
+        "sample_count": 75,
         "by_class": {
           "A": {
             "base_time": 93.68,
@@ -2036,9 +2041,9 @@
             "sample_count": 5
           },
           "新馬未勝利": {
-            "base_time": 95.54,
-            "base_last3f": 34.45,
-            "sample_count": 30
+            "base_time": 95.34,
+            "base_last3f": 34.44,
+            "sample_count": 35
           },
           "C": {
             "base_time": 93.2,
@@ -2058,21 +2063,26 @@
         },
         "by_condition": {
           "不明": {
-            "base_time": 94.53,
-            "base_last3f": 34.07,
-            "sample_count": 70
+            "base_time": 94.52,
+            "base_last3f": 34.09,
+            "sample_count": 75
           }
         }
       },
       "1800": {
-        "base_time": 107.33,
-        "base_last3f": 34.18,
-        "sample_count": 40,
+        "base_time": 107.34,
+        "base_last3f": 34.25,
+        "sample_count": 45,
         "by_class": {
           "C": {
             "base_time": 106.85,
             "base_last3f": 34.02,
             "sample_count": 10
+          },
+          "新馬未勝利": {
+            "base_time": 107.76,
+            "base_last3f": 34.52,
+            "sample_count": 25
           },
           "G2": {
             "base_time": 105.1,
@@ -2083,25 +2093,20 @@
             "base_time": 107.9,
             "base_last3f": 33.2,
             "sample_count": 5
-          },
-          "新馬未勝利": {
-            "base_time": 107.88,
-            "base_last3f": 34.45,
-            "sample_count": 20
           }
         },
         "by_condition": {
           "不明": {
-            "base_time": 107.3,
-            "base_last3f": 34.16,
-            "sample_count": 40
+            "base_time": 107.31,
+            "base_last3f": 34.24,
+            "sample_count": 45
           }
         }
       },
       "1200": {
-        "base_time": 68.38,
-        "base_last3f": 33.81,
-        "sample_count": 25,
+        "base_time": 68.6,
+        "base_last3f": 33.9,
+        "sample_count": 30,
         "by_class": {
           "G2": {
             "base_time": 67.18,
@@ -2124,23 +2129,23 @@
             "sample_count": 5
           },
           "新馬未勝利": {
-            "base_time": 69.84,
-            "base_last3f": 34.18,
-            "sample_count": 5
+            "base_time": 69.66,
+            "base_last3f": 34.36,
+            "sample_count": 10
           }
         },
         "by_condition": {
           "不明": {
-            "base_time": 68.4,
-            "base_last3f": 33.82,
-            "sample_count": 25
+            "base_time": 68.59,
+            "base_last3f": 33.91,
+            "sample_count": 30
           }
         }
       },
       "1400": {
-        "base_time": 81.69,
-        "base_last3f": 34.66,
-        "sample_count": 25,
+        "base_time": 81.45,
+        "base_last3f": 34.59,
+        "sample_count": 30,
         "by_class": {
           "新馬未勝利": {
             "base_time": 81.97,
@@ -2151,13 +2156,18 @@
             "base_time": 80.78,
             "base_last3f": 34.2,
             "sample_count": 5
+          },
+          "C": {
+            "base_time": 80.6,
+            "base_last3f": 34.34,
+            "sample_count": 5
           }
         },
         "by_condition": {
           "不明": {
-            "base_time": 81.72,
-            "base_last3f": 34.66,
-            "sample_count": 25
+            "base_time": 81.49,
+            "base_last3f": 34.6,
+            "sample_count": 30
           }
         }
       },
@@ -2195,35 +2205,16 @@
           }
         }
       },
-      "2400": {
-        "base_time": 147.45,
-        "base_last3f": 33.76,
-        "sample_count": 10,
+      "2200": {
+        "base_time": 132.6,
+        "base_last3f": 35.48,
+        "sample_count": 15,
         "by_class": {
-          "C": {
-            "base_time": 146.94,
-            "base_last3f": 33.8,
+          "A": {
+            "base_time": 132.54,
+            "base_last3f": 34.4,
             "sample_count": 5
           },
-          "B": {
-            "base_time": 147.98,
-            "base_last3f": 33.74,
-            "sample_count": 5
-          }
-        },
-        "by_condition": {
-          "不明": {
-            "base_time": 147.45,
-            "base_last3f": 33.76,
-            "sample_count": 10
-          }
-        }
-      },
-      "2200": {
-        "base_time": 132.64,
-        "base_last3f": 36.01,
-        "sample_count": 10,
-        "by_class": {
           "新馬未勝利": {
             "base_time": 132.7,
             "base_last3f": 36.04,
@@ -2237,9 +2228,38 @@
         },
         "by_condition": {
           "不明": {
-            "base_time": 132.64,
-            "base_last3f": 36.01,
-            "sample_count": 10
+            "base_time": 132.6,
+            "base_last3f": 35.48,
+            "sample_count": 15
+          }
+        }
+      },
+      "2400": {
+        "base_time": 146.94,
+        "base_last3f": 33.79,
+        "sample_count": 15,
+        "by_class": {
+          "C": {
+            "base_time": 146.94,
+            "base_last3f": 33.8,
+            "sample_count": 5
+          },
+          "B": {
+            "base_time": 147.98,
+            "base_last3f": 33.74,
+            "sample_count": 5
+          },
+          "G2": {
+            "base_time": 145.96,
+            "base_last3f": 33.82,
+            "sample_count": 5
+          }
+        },
+        "by_condition": {
+          "不明": {
+            "base_time": 146.95,
+            "base_last3f": 33.78,
+            "sample_count": 15
           }
         }
       }
