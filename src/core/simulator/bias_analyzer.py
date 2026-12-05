@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-from .utils import extract_last_corner_pos
+from .sim_utils import extract_last_corner_pos
 
 
 class PersonnelTrendAnalyzer:
