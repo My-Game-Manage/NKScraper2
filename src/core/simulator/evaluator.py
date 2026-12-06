@@ -1,6 +1,6 @@
 """
 src/core/simulator/evaluator.py
-100点満点総合スコアリング評価エンジンモジュール
+100点満点総合スコアリング評価エンジンモジュール (障害・平地分離対応版)
 """
 
 import json
@@ -24,15 +24,23 @@ try:
     from .sim_utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
 except ImportError:
     try:
-        from .sim_utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
+        from sim_utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
     except ImportError:
         try:
             from src.core.simulator.sim_utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
         except ImportError:
-            try:
-                from src.core.simulator.sim_utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
-            except ImportError:
-                from src.core.simulator.sim_utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
+            from src.core.simulator.utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
+
+try:
+    from .text_utils import get_track_turn_direction
+except ImportError:
+    try:
+        from src.utils.text_utils import get_track_turn_direction
+    except ImportError:
+        try:
+            from text_utils import get_track_turn_direction
+        except ImportError:
+            get_track_turn_direction = None
 
 try:
     from .time_index_engine import TimeIndexEngine
@@ -154,7 +162,6 @@ class RaceEvaluator:
         self.bad_condition_jockeys = set(self.DEFAULT_BAD_CONDITION_JOCKEYS)
         self.bad_condition_stables = set(self.DEFAULT_BAD_CONDITION_STABLES)
 
-        # 動的マスタ (personnel_master.json) の自動読込・統合
         master_paths = [
             self.results_dir.parent / "analysis" / "personnel_master.json",
             Path("data/analysis/personnel_master.json"),
@@ -240,6 +247,7 @@ class RaceEvaluator:
         race_grade = str(race_json.get("race_grade", ""))
         condition = str(race_json.get("condition", ""))
 
+        is_obstacle_target = ("障" in race_type or "障害" in race_type or "障害" in race_class)
         is_shinba_maiden = ("新馬" in race_name or "未勝利" in race_name or "新馬" in race_class or "未勝利" in race_class)
         is_graded_race = (any(g in race_grade.upper() for g in ["G1", "G2", "G3", "JG1", "JG2", "JG3"]) or "重賞" in race_name or "重賞" in race_class)
         is_bad_condition = (condition in ["重", "不", "不良", "水浮"])
@@ -247,7 +255,12 @@ class RaceEvaluator:
 
         is_dirt = ("ダ" in race_type or "ダート" in race_type or any(v in race_track for v in ["大井", "浦和", "園田", "名古屋", "金沢", "船橋", "川崎", "門別", "高知", "佐賀", "笠松", "姫路"]))
         is_turf = ("芝" in race_type)
-        target_type_norm = "芝" if is_turf else ("ダート" if is_dirt else ("芝" if "芝" in race_type else "ダート"))
+        target_type_norm = "障害" if is_obstacle_target else ("芝" if is_turf else ("ダート" if is_dirt else ("芝" if "芝" in race_type else "ダート")))
+
+        dist_str = re.sub(r"[^0-9]", "", str(race_json.get("race_distance", "1600")))
+        target_dist_int = int(dist_str) if dist_str else 1600
+
+        current_turn = get_track_turn_direction(race_track, target_dist_int) if callable(get_track_turn_direction) else None
 
         target_date_val = str(race_json.get("target_date", ""))
         prior_bias = {}
@@ -258,11 +271,6 @@ class RaceEvaluator:
                 race_track,
                 all_races=self.empirical_races
             )
-
-
-        # 🌟 全出走馬の「パフォーマンス・レイティング」事前一括計算
-        dist_str_pre = re.sub(r"[^0-9]", "", str(race_json.get("race_distance", "1600")))
-        target_dist_pre = int(dist_str_pre) if dist_str_pre else 1600
 
         horse_ratings_map = {}
         for h_item in results:
@@ -298,7 +306,6 @@ class RaceEvaluator:
 
         evaluated_horses = []
 
-
         for horse in results:
             horse_id = str(horse.get("horse_id", ""))
             horse_num = str(horse.get("horse_num", ""))
@@ -315,7 +322,6 @@ class RaceEvaluator:
             rank = str(horse.get("rank", ""))
             odds = str(horse.get("odds", "0"))
             popularity = str(horse.get("popularity", "0"))
-            horse_weight_str = str(horse.get("horse_weight", "0"))
 
             horse_name = str(horse.get("horse_name", "")).strip()
             clean_h_id = re.sub(r"\D", "", horse_id)
@@ -332,12 +338,21 @@ class RaceEvaluator:
             target_race_id_val = str(race_json.get("race_id", ""))
             history = filter_past_history(history, target_date_val, target_race_id_val)
 
-            dist_str = re.sub(r"[^0-9]", "", str(race_json.get("race_distance", "1600")))
-            target_dist_int = int(dist_str) if dist_str else 1600
+            # 🌟 障害と平地の分離フィルタリング
+            def _is_obs_row(h_row):
+                h_track = str(h_row.get("開催", "") or h_row.get("場名", "") or h_row.get("トラック", ""))
+                h_type = str(h_row.get("race_type", "") or h_row.get("種別", ""))
+                h_class = str(h_row.get("クラス", "") or h_row.get("条件", ""))
+                return "障" in h_track or "障害" in h_type or "障害" in h_class
+
+            if is_obstacle_target:
+                matching_history = [h for h in history if _is_obs_row(h)]
+            else:
+                matching_history = [h for h in history if not _is_obs_row(h)]
 
             if self.time_index_engine:
                 pred_time_sec, time_diff_sec, speed_idx, time_comment = self.time_index_engine.calculate_predicted_time_and_index(
-                    history,
+                    matching_history,
                     target_track=race_track,
                     target_type=target_type_norm,
                     target_distance=target_dist_int,
@@ -360,16 +375,20 @@ class RaceEvaluator:
                 score = getattr(self.config, "newcomer_base_ability_score", 60.0)
                 reasons.append(f"ベース能力(新馬・想定点): {score:.1f}点")
 
-            if history and len(history) > 0:
+            # 🌟 成績・好走率評価 (同種別過去走を中心に判定)
+            eval_hist = matching_history if matching_history else history
+            if eval_hist and len(eval_hist) > 0:
                 valid_ranks = []
                 top3_cnt = 0
                 same_course_top3 = 0
                 same_course_cnt = 0
+                same_turn_top3 = 0
+                same_turn_cnt = 0
                 min_time_diff = 99.0
                 has_graded_top5 = False
                 has_upper_class_top3 = False
 
-                for h_row in history[:10]:
+                for h_row in eval_hist[:10]:
                     r_str = str(h_row.get("着順", ""))
                     r_val = 99
                     if r_str.isdigit():
@@ -379,10 +398,18 @@ class RaceEvaluator:
                             top3_cnt += 1
 
                     h_track = str(h_row.get("開催", "") or h_row.get("場名", ""))
+                    h_dist = h_row.get("距離", "")
                     if race_track and race_track in h_track:
                         same_course_cnt += 1
                         if r_val <= 3:
                             same_course_top3 += 1
+
+                    if callable(get_track_turn_direction) and current_turn:
+                        past_turn = get_track_turn_direction(h_track, h_dist)
+                        if past_turn == current_turn:
+                            same_turn_cnt += 1
+                            if r_val <= 3:
+                                same_turn_top3 += 1
 
                     td_str = str(h_row.get("着差", "") or h_row.get("タイム差", ""))
                     td_val = 99.0
@@ -393,7 +420,6 @@ class RaceEvaluator:
                     except ValueError:
                         pass
 
-                    # 🌟 レースレベル(重賞・上級クラス)判定
                     h_class = str(h_row.get("クラス", "") or h_row.get("条件", "") or h_row.get("race_class", ""))
                     h_grade = str(h_row.get("グレード", "") or h_row.get("race_grade", "") or h_row.get("grade", ""))
                     h_rname = str(h_row.get("レース名", "") or h_row.get("race_name", "") or h_row.get("R名", ""))
@@ -453,12 +479,26 @@ class RaceEvaluator:
                         score += cd_mid
                         reasons.append(f"同コース適性高(複勝率{sc_rate:.0f}%) +{cd_mid:.0f}pt")
 
+                if same_turn_cnt >= 2 and current_turn:
+                    turn_rate = (same_turn_top3 / same_turn_cnt * 100.0)
+                    turn_high_sc = getattr(self.config, "turn_aptitude_high_score", 1.5)
+                    turn_mid_sc = getattr(self.config, "turn_aptitude_mid_score", 1.0)
+                    if turn_rate >= 60.0:
+                        score += turn_high_sc
+                        reasons.append(f"【{current_turn}超得意】同回り過去走(複勝率{turn_rate:.0f}% / {same_turn_top3}/{same_turn_cnt}走) +{turn_high_sc:.1f}pt")
+                    elif turn_rate >= 40.0:
+                        score += turn_mid_sc
+                        reasons.append(f"【{current_turn}適性良好】同回り過去走(複勝率{turn_rate:.0f}% / {same_turn_top3}/{same_turn_cnt}走) +{turn_mid_sc:.0f}pt")
+                elif same_turn_cnt >= 3 and same_turn_top3 == 0 and current_turn:
+                    turn_unfit_pen = getattr(self.config, "turn_unfit_penalty", -1.0)
+                    score += turn_unfit_pen
+                    reasons.append(f"【自動検出不振要因】{current_turn}コース実績乏しい(過去{same_turn_cnt}走で3着以内なし) {turn_unfit_pen:+.1f}pt")
+
                 class_proven_sc = getattr(self.config, "class_proven_score", 1.0)
                 if any(r <= 3 for r in valid_ranks):
                     score += class_proven_sc
                     reasons.append(f"同クラス1~3着実績あり +{class_proven_sc:.1f}pt")
 
-                # 🌟 重賞・上級クラス実績（レースレベル）加点
                 graded_score = getattr(self.config, "graded_proven_score", 2.0)
                 upper_score = getattr(self.config, "upper_class_proven_score", 1.0)
 
@@ -486,7 +526,6 @@ class RaceEvaluator:
                     score += turf_fav_sc
                     reasons.append(f"芝好走枠({b_num}枠) +{turf_fav_sc:.1f}pt")
 
-            # 🌟 ID優先 ＆ 名前フォールバック 騎手スコアリング
             is_s_jockey = (
                 (jockey_id and jockey_id in self.s_jockey_ids)
                 or (clean_j_id and clean_j_id in self.s_jockey_ids)
@@ -508,7 +547,6 @@ class RaceEvaluator:
                 score += a_jockey_sc
                 reasons.append(f"A評価騎手({jockey}) +{a_jockey_sc:.1f}pt")
 
-            # 🌟 ID優先 ＆ 名前フォールバック 厩舎スコアリング
             is_top_stable = (
                 (stable_id and stable_id in self.top_stable_ids)
                 or (clean_s_id and clean_s_id in self.top_stable_ids)
@@ -540,14 +578,11 @@ class RaceEvaluator:
                     score += 1.0
                     reasons.append(f"前日({p_date})同会場好調厩舎({stable}) +1.0pt")
 
-
-            # 🌟 客観的パフォーマンス・レイティング加点 (Rating Engine)
             h_key = horse_id or horse_name
             r_prof = horse_ratings_map.get(h_key, {"peak_rating": 70.0, "recent_rating": 70.0, "history_ratings": []})
             peak_r = r_prof.get("peak_rating", 70.0)
             recent_r = r_prof.get("recent_rating", 70.0)
 
-            # 1. 絶対レイティング水準加点
             if peak_r >= 105.0:
                 score += 2.0
                 reasons.append(f"【G1/超抜レイティング保持(Peak:{peak_r:.1f})】 +2.0pt")
@@ -558,7 +593,6 @@ class RaceEvaluator:
                 score += 1.0
                 reasons.append(f"【3勝/A級レイティング保持(Peak:{peak_r:.1f})】 +1.0pt")
 
-            # 2. メンバー内相対レイティング比較加点
             if peak_r == max_peak and peak_r >= 90.0:
                 if peak_margin >= 3.0:
                     score += 2.5
@@ -570,17 +604,14 @@ class RaceEvaluator:
                 score += 1.0
                 reasons.append(f"【メンバー上位レイティング(Peak:{peak_r:.1f})】 +1.0pt")
 
-            # 3. 近走レイティングパフォーマンス維持加点
             if recent_r >= 95.0 or (recent_r == max_recent and recent_r >= 88.0):
                 score += 1.0
                 reasons.append(f"【近走高レイティングパフォーマンス(近走平均:{recent_r:.1f})】 +1.0pt")
 
-
-            # 🌟 自動検出 負け要因・失速リスク評価 (Automatic Loss Factor Risk Scoring)
-            # 1. 急激な距離変更リスク (過去5走平均から±400m以上増減)
-            if history and len(history) > 0:
+            # 🌟 負け要因・失速リスク評価 (障害を除外した平地同種別履歴で計算)
+            if eval_hist and len(eval_hist) > 0:
                 past_dists = []
-                for h_row in history[:5]:
+                for h_row in eval_hist[:5]:
                     d_s = re.sub(r"[^0-9]", "", str(h_row.get("距離", "0")))
                     if d_s.isdigit() and int(d_s) > 0:
                         past_dists.append(int(d_s))
@@ -591,7 +622,6 @@ class RaceEvaluator:
                         score += dist_pen
                         reasons.append(f"【自動検出負け要因】急激な距離変更(過去走平均{avg_past_d:.0f}m➔今回{target_dist_int}m)適応失速リスク {dist_pen:+.1f}pt")
 
-            # 2. 馬体重大幅増減リスク (±10kg以上)
             w_diff_str = str(horse.get("weight_diff", "0"))
             try:
                 w_diff_val = float(re.sub(r"[^0-9.-]", "", w_diff_str))
@@ -602,21 +632,18 @@ class RaceEvaluator:
             except ValueError:
                 pass
 
-            # 3. 小回りコース大外枠被せられリスク (7〜8枠)
             if venue_profile_type == "FRONT_RUNNER_SHORT" and b_num in [7, 8]:
                 short_outer_pen = getattr(self.config, "short_track_outer_penalty", -2.0)
                 score += short_outer_pen
                 reasons.append(f"【自動検出負け要因】小回り会場({race_track})大外枠({b_num}枠)被せられ・距離ロスリスク {short_outer_pen:+.1f}pt")
 
-            # 4. 重/不良ダート内枠キックバック・包まれ失速リスク (1〜2枠)
             if is_dirt and is_bad_condition and b_num in [1, 2]:
                 bad_inner_pen = getattr(self.config, "bad_track_inner_penalty", -1.5)
                 score += bad_inner_pen
                 reasons.append(f"【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク {bad_inner_pen:+.1f}pt")
 
-            # 5. 前走大敗（10着以下）の連続不振リスク（不利言い訳なし）
-            if history and len(history) > 0:
-                prev_r_str = str(history[0].get("着順", ""))
+            if eval_hist and len(eval_hist) > 0:
+                prev_r_str = str(eval_hist[0].get("着順", ""))
                 if prev_r_str.isdigit() and int(prev_r_str) >= 10:
                     if not (is_s_jockey or is_a_jockey or is_top_stable or has_graded_top5 or peak_r >= 100.0):
                         blowout_pen = getattr(self.config, "unmitigated_blowout_penalty", -2.0)
@@ -624,7 +651,6 @@ class RaceEvaluator:
                         reasons.append(f"【自動検出負け要因】前走大敗({prev_r_str}着)理由なき不振継続リスク {blowout_pen:+.1f}pt")
 
             final_score = min(100.0, max(0.0, round(score, 1)))
-
 
             evaluated_horses.append({
                 "horse_id": horse_id,
