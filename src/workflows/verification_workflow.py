@@ -44,7 +44,7 @@ def run_filtered_backtest_workflow(is_test: bool = False) -> list:
 
 
 def run_verification_workflow(target_date: str = "", is_test: bool = False):
-    """過去予想の検証および絞り込みバックテストの実行"""
+    """過去予想の検証および絞り込みバックテストの実行 (標準検証レポート + note投稿用検証記事)"""
     base_dir = "data_test" if is_test else "data"
     if not target_date:
         results_dir = Path(base_dir) / "results"
@@ -64,15 +64,33 @@ def run_verification_workflow(target_date: str = "", is_test: bool = False):
     logging.info(f"【予想検証モード】対象日付 ({target_date}) の予想と結果の照合を開始します...")
     verifier = NkPredictionVerifier(base_dir=base_dir, test_base_dir="data_test")
     writer = NkWriter(base_dir=base_dir)
+    note_articles_dir = Path(base_dir) / "note_articles" / target_date
 
     saved_paths = []
     for cat in ["JRA", "NAR"]:
+        # 1. 標準検証レポート (テーブルあり)
         verification_md = verifier.generate_verification_report(target_date, category=cat, is_test=is_test)
         if "⚠️" not in verification_md:
             verif_filename = f"prediction_verification_{cat}_{target_date}.md"
             save_path = writer.save_as_markdown(target_date, "reports", verif_filename, verification_md, is_test=is_test)
-            logging.info(f"✅ 検証レポート({cat})を出力しました: {save_path}")
+            logging.info(f"✅ 標準検証レポート({cat})を出力しました: {save_path}")
             saved_paths.append(save_path)
+
+        # 2. note投稿用検証記事 (テーブル不使用・リスト形式)
+        if hasattr(verifier, "generate_note_verification_report"):
+            note_verification_md = verifier.generate_note_verification_report(target_date, category=cat, is_test=is_test)
+            if "⚠️" not in note_verification_md:
+                note_verif_filename = f"note_verification_{cat}_{target_date}.md"
+                # reports に保存
+                note_verif_path = writer.save_as_markdown(target_date, "reports", note_verif_filename, note_verification_md, is_test=is_test)
+                # note_articles にも別保存
+                note_articles_dir.mkdir(parents=True, exist_ok=True)
+                note_art_path = note_articles_dir / note_verif_filename
+                with open(note_art_path, "w", encoding="utf-8") as fp:
+                    fp.write(note_verification_md)
+
+                logging.info(f"📝 note投稿用検証記事({cat})を出力しました: {note_art_path}")
+                saved_paths.append(str(note_art_path))
 
     # 絞り込みバックテストレポートの自動生成も同時に実行
     try:

@@ -1,5 +1,5 @@
 """
-prediction_verifier.py - レース結果と自動予想の整合性・的中率・回収率検証レポート生成モジュール (JRA / NAR カテゴリ別・会場別詳細対応版)
+prediction_verifier.py - レース結果と自動予想の整合性・的中率・回収率検証レポート生成モジュール (JRA / NAR カテゴリ別・会場別詳細対応・note用フォーマット対応版)
 """
 
 import os
@@ -8,6 +8,14 @@ import re
 import logging
 from pathlib import Path
 from typing import Dict, List, Any, Optional, Tuple, Union
+
+try:
+    from src.core.note_generator import generate_note_verification_article
+except ImportError:
+    try:
+        from note_generator import generate_note_verification_article
+    except ImportError:
+        generate_note_verification_article = None
 
 logger = logging.getLogger(__name__)
 
@@ -261,7 +269,7 @@ class NkPredictionVerifier:
         if len(top3_actual) == 3 and honmei and len(himo_list) >= 2:
             selected_nums = [honmei["horse_num"]] + [m["horse_num"] for m in himo_list[:5]]
             combo_count = max(1, len(himo_list[:5]))
-            bet_summary["3連複"]["bet"] = unit * combo_count
+            bet_summary["3连複" if "3连複" in payouts_info else "3連複"]["bet"] = unit * combo_count
 
             if all(h in selected_nums for h in top3_actual):
                 bet_summary["3連複"]["hit"] = True
@@ -277,23 +285,14 @@ class NkPredictionVerifier:
             "bet_summary": bet_summary
         }
 
-    def generate_verification_report(self, target_date: str, category: str = "ALL", is_test: bool = False) -> str:
-        """
-        指定日付の予想と結果を照合し、note記事投稿用の検証レポートMarkdownを出力する
-        Args:
-            target_date (str): 対象日付 (YYYYMMDD)
-            category (str): カテゴリ指定 ("ALL", "JRA", "NAR")
-            is_test (bool): テスト環境フラグ
-        """
+    def _collect_verification_data(self, target_date: str, category: str = "ALL", is_test: bool = False) -> Optional[Dict[str, Any]]:
+        """予想と結果を照合し、共通の集計データを抽出する内部メソッド"""
         pred_map = self.load_predictions(target_date, is_test=is_test)
         results = self.load_results(target_date, is_test=is_test)
 
-        category_label = f" ({category})" if category in ["JRA", "NAR"] else ""
-
         if not pred_map or not results:
-            return f"# ⚠️ 【予想検証レポート{category_label}】{target_date}\n\n対象日付 ({target_date}) の予想データまたはレース結果データが見つかりませんでした。"
+            return None
 
-        # カテゴリによるフィルタリング
         filtered_results = []
         for r_json in results:
             track = str(r_json.get("race_track", ""))
@@ -305,27 +304,25 @@ class NkPredictionVerifier:
             filtered_results.append(r_json)
 
         if not filtered_results:
-            return f"# ⚠️ 【予想検証レポート{category_label}】{target_date}\n\n対象カテゴリ ({category}) のレース結果データが見つかりませんでした。"
+            return None
 
         verified_races = []
         for r_json in filtered_results:
             track = str(r_json.get("race_track", ""))
             raw_r_num = str(r_json.get("race_num", ""))
             try:
-                r_num = str(int(raw_r_num))  # ゼロ埋めを除去してキー照合（"01" -> "1"）
+                r_num = str(int(raw_r_num))
             except ValueError:
                 r_num = raw_r_num
 
             key = f"{track}_{r_num}"
-
             if key in pred_map:
                 v_res = self.verify_race(pred_map[key], r_json)
                 verified_races.append(v_res)
 
         if not verified_races:
-            return f"# ⚠️ 【予想検証レポート{category_label}】{target_date}\n\n照合可能な予想・結果ペアが見つかりませんでした。"
+            return None
 
-        # 会場名 ＞ レース番号順（数値昇順）にソート
         def get_sort_key(vr):
             t_name = str(vr.get("race_track", ""))
             r_str = str(vr.get("race_num", "0"))
@@ -357,7 +354,6 @@ class NkPredictionVerifier:
             "△": {"count": 0, "1st": 0, "2nd": 0, "3rd": 0, "out": 0, "rank_sum": 0},
         }
 
-        # 会場（競馬場）別集計用辞書
         track_stats = {}
 
         for vr in verified_races:
@@ -425,6 +421,35 @@ class NkPredictionVerifier:
                     else:
                         t_st["honmei_out"] += 1
 
+        return {
+            "verified_races": verified_races,
+            "track_stats": track_stats,
+            "bet_type_stats": bet_type_stats,
+            "mark_stats": mark_stats,
+            "total_races": total_races,
+            "total_bet": total_bet,
+            "total_return": total_return,
+            "hit_races_count": hit_races_count
+        }
+
+    def generate_verification_report(self, target_date: str, category: str = "ALL", is_test: bool = False) -> str:
+        """
+        標準検証レポート (Markdown テーブルあり) を出力する
+        """
+        category_label = f" ({category})" if category in ["JRA", "NAR"] else ""
+        data = self._collect_verification_data(target_date, category=category, is_test=is_test)
+        if not data:
+            return f"# ⚠️ 【予想検証レポート{category_label}】{target_date}\n\n対象カテゴリ ({category}) の照合可能な予想・結果ペアが見つかりませんでした。"
+
+        verified_races = data["verified_races"]
+        track_stats = data["track_stats"]
+        bet_type_stats = data["bet_type_stats"]
+        mark_stats = data["mark_stats"]
+        total_races = data["total_races"]
+        total_bet = data["total_bet"]
+        total_return = data["total_return"]
+        hit_races_count = data["hit_races_count"]
+
         overall_recovery = (total_return / total_bet * 100.0) if total_bet > 0 else 0.0
         overall_hit_rate = (hit_races_count / total_races * 100.0) if total_races > 0 else 0.0
 
@@ -458,7 +483,6 @@ class NkPredictionVerifier:
                 f"| **{b_type}** | {b_cnt}R | {h_cnt}回 | `{h_rate:.1f}%` | {st['bet']:,.0f}円 | {st['return']:,.0f}円 | **`{rec_rate:.1f}%`** |"
             )
 
-        # 会場毎の詳細集計セクション
         lines.extend([
             "",
             "## 🏟️ 2. 会場（競馬場）別 収支・的中率・◎成績詳細",
@@ -581,3 +605,28 @@ class NkPredictionVerifier:
         ])
 
         return "\n".join(lines)
+
+    def generate_note_verification_report(self, target_date: str, category: str = "ALL", is_test: bool = False) -> str:
+        """
+        note.com 投稿用検証レポート (Markdown テーブル不使用・リスト形式) を出力する
+        """
+        category_label = f" ({category})" if category in ["JRA", "NAR"] else ""
+        data = self._collect_verification_data(target_date, category=category, is_test=is_test)
+        if not data:
+            return f"# ⚠️ 【予想検証レポート{category_label}】{target_date}\n\n対象カテゴリ ({category}) の照合可能な予想・結果ペアが見つかりませんでした。"
+
+        if generate_note_verification_article is not None:
+            return generate_note_verification_article(
+                target_date=target_date,
+                category=category,
+                verified_races=data["verified_races"],
+                track_stats=data["track_stats"],
+                bet_type_stats=data["bet_type_stats"],
+                mark_stats=data["mark_stats"],
+                total_races=data["total_races"],
+                total_bet=data["total_bet"],
+                total_return=data["total_return"],
+                hit_races_count=data["hit_races_count"]
+            )
+        else:
+            return self.generate_verification_report(target_date, category=category, is_test=is_test)
