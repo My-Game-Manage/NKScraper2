@@ -117,8 +117,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--predict", action="store_true", dest="predict", help="自動予想MD生成")
     parser.set_defaults(predict=False)
 
-    parser.add_argument("--verify", action="store_true", dest="verify", help="検証レポート生成")
+    parser.add_argument("--verify", action="store_true", dest="verify", help="検証レポート生成 (標準検証 + note用検証 + 取りこぼし1番人気馬分析)")
     parser.set_defaults(verify=False)
+
+    parser.add_argument("--analyze_missed", action="store_true", dest="analyze_missed", help="取りこぼし1番人気馬（1番人気1着＆AI低評価）の要因分析レポートを生成")
+    parser.set_defaults(analyze_missed=False)
 
     parser.add_argument("--filter_backtest", action="store_true", dest="filter_backtest", help="オッズ＆勝負度サマリー絞り込みバックテスト検証レポートを生成")
     parser.set_defaults(filter_backtest=False)
@@ -165,8 +168,8 @@ def main():
             logging.info("【出馬表まとめ出力モード】出馬表まとめを出力します...")
             run_shutuba_summary_workflow(target_date, target_course_codes, args.race_num, is_test=args.test)
 
-        elif args.verify:
-            logging.info("【検証モード】検証レポートを出力します...")
+        elif args.verify or args.analyze_missed:
+            logging.info("【検証＆取りこぼし分析モード】検証レポートおよび取りこぼし1番人気馬要因分析レポートを出力します...")
             run_verification_workflow(target_date, is_test=args.test)
 
         elif args.predict:

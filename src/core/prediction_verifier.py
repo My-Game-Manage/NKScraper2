@@ -1,5 +1,5 @@
 """
-prediction_verifier.py - レース結果と自動予想の整合性・的中率・回収率検証レポート生成モジュール (JRA / NAR カテゴリ別・会場別詳細対応・note用フォーマット対応版)
+prediction_verifier.py - レース結果と自動予想の整合性・的中率・回収率検証レポート生成モジュール (JRA / NAR カテゴリ別・会場別詳細対応・note用フォーマット対応・取りこぼし1番人気馬分析対応版)
 """
 
 import os
@@ -16,6 +16,14 @@ except ImportError:
         from note_generator import generate_note_verification_article
     except ImportError:
         generate_note_verification_article = None
+
+try:
+    from src.core.missed_favorite_analyzer import MissedFavoriteAnalyzer
+except ImportError:
+    try:
+        from missed_favorite_analyzer import MissedFavoriteAnalyzer
+    except ImportError:
+        MissedFavoriteAnalyzer = None
 
 logger = logging.getLogger(__name__)
 
@@ -184,19 +192,29 @@ class NkPredictionVerifier:
                 "rank": rank,
                 "horse_name": r.get("horse_name", ""),
                 "odds": r.get("odds", "0"),
-                "pop": r.get("popularity", "0")
+                "pop": str(r.get("popularity", "0"))
             }
 
         mark_verification = []
         for p in preds:
             h_num = str(p.get("horse_num", "")).strip()
-            res = result_map.get(h_num, {"rank": 99})
+            res = result_map.get(h_num, {"rank": 99, "pop": "0", "odds": "0"})
             rank = res["rank"]
+            pop_str = res.get("pop", "0")
+
+            # 原稿からパースした理由文字列をリスト化
+            reasons_raw = p.get("reasons", "")
+            reasons_list = [r.strip() for r in str(reasons_raw).split("/") if r.strip()] if isinstance(reasons_raw, str) else p.get("reasons", [])
+
             mark_verification.append({
                 "mark": p["mark"],
                 "horse_num": h_num,
                 "horse_name": p["horse_name"],
+                "jockey": p.get("jockey", ""),
                 "score": p["score"],
+                "reasons": reasons_list,
+                "pop": pop_str,
+                "odds": res.get("odds", "0"),
                 "actual_rank": rank,
                 "is_1st": (rank == 1),
                 "is_top2": (1 <= rank <= 2),
@@ -269,7 +287,7 @@ class NkPredictionVerifier:
         if len(top3_actual) == 3 and honmei and len(himo_list) >= 2:
             selected_nums = [honmei["horse_num"]] + [m["horse_num"] for m in himo_list[:5]]
             combo_count = max(1, len(himo_list[:5]))
-            bet_summary["3连複" if "3连複" in payouts_info else "3連複"]["bet"] = unit * combo_count
+            bet_summary["3連複"]["bet"] = unit * combo_count
 
             if all(h in selected_nums for h in top3_actual):
                 bet_summary["3連複"]["hit"] = True
@@ -630,3 +648,20 @@ class NkPredictionVerifier:
             )
         else:
             return self.generate_verification_report(target_date, category=category, is_test=is_test)
+
+    def generate_missed_favorites_report(self, target_date: str, category: str = "ALL", is_test: bool = False) -> str:
+        """
+        取りこぼし1番人気馬（1番人気1着 ＆ AI判定△以下）の要因分析レポート(Markdown)を出力する
+        """
+        category_label = f" ({category})" if category in ["JRA", "NAR"] else ""
+        data = self._collect_verification_data(target_date, category=category, is_test=is_test)
+        if not data:
+            return f"# ⚠️ 【取りこぼし1番人気馬分析レポート{category_label}】{target_date}\n\n対象カテゴリ ({category}) の照合可能な予想・結果ペアが見つかりませんでした。"
+
+        verified_races = data["verified_races"]
+        if MissedFavoriteAnalyzer is not None:
+            analyzer = MissedFavoriteAnalyzer()
+            analysis_res = analyzer.analyze_missed_favorites(verified_races)
+            return analyzer.format_missed_favorites_markdown(analysis_res, target_date=target_date, category=category)
+        else:
+            return f"# ⚠️ MissedFavoriteAnalyzer モジュールが読み込めませんでした。"
