@@ -24,6 +24,9 @@ class SimulationConfig:
         course_distance_aptitude_high: float = 2.0,
         course_distance_aptitude_mid: float = 1.0,
         course_distance_aptitude_low: float = 0.5,
+        turn_aptitude_high_score: float = 1.5,
+        turn_aptitude_mid_score: float = 1.0,
+        turn_unfit_penalty: float = -1.0,
         class_proven_score: float = 1.0,
         prev_1st_score: float = 2.0,
         prev_top3_score: float = 1.0,
@@ -67,6 +70,9 @@ class SimulationConfig:
         self.course_distance_aptitude_high = course_distance_aptitude_high
         self.course_distance_aptitude_mid = course_distance_aptitude_mid
         self.course_distance_aptitude_low = course_distance_aptitude_low
+        self.turn_aptitude_high_score = turn_aptitude_high_score
+        self.turn_aptitude_mid_score = turn_aptitude_mid_score
+        self.turn_unfit_penalty = turn_unfit_penalty
         self.class_proven_score = class_proven_score
         self.prev_1st_score = prev_1st_score
         self.prev_top3_score = prev_top3_score
