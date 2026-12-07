@@ -308,6 +308,11 @@ class RaceEvaluator:
 
         for horse in results:
             horse_id = str(horse.get("horse_id", ""))
+            horse_name = str(horse.get("horse_name", "")).strip()
+            h_key = horse_id or horse_name
+            r_prof = horse_ratings_map.get(h_key, {"peak_rating": 70.0, "recent_rating": 70.0, "history_ratings": []})
+            peak_r = r_prof.get("peak_rating", 70.0)
+            recent_r = r_prof.get("recent_rating", 70.0)
             horse_num = str(horse.get("horse_num", ""))
             bracket_num = str(horse.get("bracket_num", ""))
 
@@ -457,6 +462,40 @@ class RaceEvaluator:
                     score += low_sc
                     reasons.append(f"近5走掲示板級(複勝率{place_rate:.0f}%/平均{avg_rank:.1f}位) +{low_sc:.0f}pt")
 
+                # 🌟 Item 2: 少出走・キャリア浅い高勝率/高複勝率馬の潜在能力加点
+                win_cnt = sum(1 for r in valid_ranks if r == 1)
+                win_rate = (win_cnt / n_runs * 100.0) if n_runs > 0 else 0.0
+                if 1 <= n_runs <= 4:
+                    young_pot_sc = getattr(self.config, "young_potential_score", 1.0)
+                    if win_rate >= 50.0 or place_rate >= 75.0:
+                        score += young_pot_sc
+                        reasons.append(f"【少出走・キャリア高実績】キャリア{n_runs}戦(勝率{win_rate:.0f}%/複勝率{place_rate:.0f}%)潜在能力評価 +{young_pot_sc:.1f}pt")
+
+
+                # 🌟 Item 1: 質的条件を満たす昇級初戦前走1着馬の評価 (完勝/高指数/上位人気)
+                prev_row = eval_hist[0] if len(eval_hist) > 0 else {}
+                prev_rank_str = str(prev_row.get("着順", ""))
+                prev_is_1st = (prev_rank_str == "1")
+                has_same_class_proven = any(r <= 3 for r in valid_ranks[1:]) if len(valid_ranks) > 1 else False
+
+                if prev_is_1st and not has_same_class_proven:
+                    prev_td_str = str(prev_row.get("着差", "") or prev_row.get("タイム差", ""))
+                    prev_td_val = 99.0
+                    try:
+                        prev_td_val = float(re.sub(r"[^0-9.-]", "", prev_td_str))
+                    except ValueError:
+                        pass
+                    is_decisive_win = (prev_td_val <= -0.2) or ("馬身" in prev_td_str and not any(k in prev_td_str for k in ["クビ", "ハナ", "頭"]))
+                    prev_high_index = (speed_idx is not None and speed_idx >= 60.0) or (recent_r >= 85.0)
+                    prev_pop = str(prev_row.get("人気", "") or prev_row.get("popularity", ""))
+                    prev_is_top_pop = (prev_pop in ["1", "2"])
+
+                    if is_decisive_win or prev_high_index or prev_is_top_pop:
+                        qual_stepup_sc = getattr(self.config, "qualified_stepup_score", 1.0)
+                        score += qual_stepup_sc
+                        reasons.append(f"【質的条件合致・昇級戦】前走1着(完勝/高指数/上位人気)勢い評価 +{qual_stepup_sc:.1f}pt")
+
+
                 ex_sc = getattr(self.config, "time_diff_excellent_score", 1.5)
                 gd_sc = getattr(self.config, "time_diff_good_score", 1.0)
 
@@ -603,6 +642,14 @@ class RaceEvaluator:
             elif (max_peak - peak_r <= 6.0) and peak_r >= 88.0:
                 score += 1.0
                 reasons.append(f"【メンバー上位レイティング(Peak:{peak_r:.1f})】 +1.0pt")
+
+            # 🌟 Item 3: Peak Rating メンバー上位馬のクラス実績未反映カバー
+            peak_pot_sc = getattr(self.config, "peak_rating_potential_score", 1.0)
+            if (peak_r == max_peak or (max_peak - peak_r <= 2.0)) and peak_r >= 85.0:
+                if not any(r <= 3 for r in valid_ranks) and not has_upper_class_top3:
+                    score += peak_pot_sc
+                    reasons.append(f"【ポテンシャルレイティング保証】同クラス実績未反映もメンバー最高峰レイティング保持(Peak:{peak_r:.1f}) +{peak_pot_sc:.1f}pt")
+
 
             if recent_r >= 95.0 or (recent_r == max_recent and recent_r >= 88.0):
                 score += 1.0
