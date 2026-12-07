@@ -245,7 +245,7 @@ class VenueRuleFinder:
                 "score_delta": 3.0
             })
 
-        if any(sv in venue_name for sv in ["浦和", "水沢", "盛岡", "園田", "笠松", "高知"]):
+        if any(sv in venue_name for sv in ["浦和", "水沢", "盛岡", "園田", "笠松", "高知", "佐賀"]):
             patches.append({
                 "rule_id": f"LOW_ODDS_OVERPOPULAR_FILTER_{venue_name}",
                 "title": f"【自動検出パッチ】{venue_name}・過剰人気(単勝2.0倍未満)リスク回避・適正オッズ厳選",
