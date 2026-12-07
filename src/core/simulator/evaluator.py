@@ -248,8 +248,6 @@ class RaceEvaluator:
         condition = str(race_json.get("condition", ""))
 
         is_obstacle_target = ("障" in race_type or "障害" in race_type or "障害" in race_class)
-        is_shinba_maiden = ("新馬" in race_name or "未勝利" in race_name or "新馬" in race_class or "未勝利" in race_class)
-        is_graded_race = (any(g in race_grade.upper() for g in ["G1", "G2", "G3", "JG1", "JG2", "JG3"]) or "重賞" in race_name or "重賞" in race_class)
         is_bad_condition = (condition in ["重", "不", "不良", "水浮"])
         venue_profile_type = self.get_venue_profile_type(race_track)
 
