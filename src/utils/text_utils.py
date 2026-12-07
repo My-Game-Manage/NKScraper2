@@ -6,6 +6,31 @@ from typing import Any, List, Optional
 import re
 import pandas as pd
 
+LEFT_TURN_TRACKS = {"東京", "新潟", "中京", "盛岡", "船橋", "浦和", "川崎"}
+
+
+def get_track_turn_direction(track_name: Any, distance: Any) -> str:
+    """
+    競馬場名と距離から「左回り」「右回り」を判定する
+
+    左回り:
+      - 指定7場（東京、新潟、中京、盛岡、船橋、浦和、川崎）
+      - 大井競馬場の1650m
+    右回り:
+      - 上記以外のすべてのコース（大井1650m以外を含む）
+    """
+    t_name = str(track_name or "").strip()
+    dist_str = re.sub(r"\D", "", str(distance or ""))
+    dist = int(dist_str) if dist_str else 0
+
+    if "大井" in t_name and dist == 1650:
+        return "左回り"
+
+    if any(lt in t_name for lt in LEFT_TURN_TRACKS):
+        return "左回り"
+
+    return "右回り"
+
 
 def extract_id_from_url(url: str) -> str:
     """URLの末尾パスまたはクエリパラメータからIDを抽出する
