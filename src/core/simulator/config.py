@@ -27,6 +27,9 @@ class SimulationConfig:
         turn_aptitude_high_score: float = 1.5,
         turn_aptitude_mid_score: float = 1.0,
         turn_unfit_penalty: float = -1.0,
+        young_potential_score: float = 1.0,
+        peak_rating_potential_score: float = 1.0,
+        qualified_stepup_score: float = 1.0,
         class_proven_score: float = 1.0,
         prev_1st_score: float = 2.0,
         prev_top3_score: float = 1.0,
@@ -73,6 +76,9 @@ class SimulationConfig:
         self.turn_aptitude_high_score = turn_aptitude_high_score
         self.turn_aptitude_mid_score = turn_aptitude_mid_score
         self.turn_unfit_penalty = turn_unfit_penalty
+        self.young_potential_score = young_potential_score
+        self.peak_rating_potential_score = peak_rating_potential_score
+        self.qualified_stepup_score = qualified_stepup_score
         self.class_proven_score = class_proven_score
         self.prev_1st_score = prev_1st_score
         self.prev_top3_score = prev_top3_score
