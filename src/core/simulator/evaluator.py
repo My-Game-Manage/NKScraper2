@@ -127,9 +127,9 @@ class RaceEvaluator:
     DEFAULT_BAD_CONDITION_STABLES = ["矢作", "木村", "堀", "手塚", "須貝"]
 
     VENUE_PROFILES = {
-        "FRONT_RUNNER_SHORT": ["浦和", "川崎", "園田", "高知", "姫路", "笠松", "水沢"],
+        "FRONT_RUNNER_SHORT": ["浦和", "川崎", "園田", "高知", "姫路", "笠松", "水沢", "佐賀"],
         "SPEED_LONG_STRAIGHT": ["大井", "門別", "盛岡", "東京", "阪神", "京都", "新潟"],
-        "STANDARD": ["水沢", "金沢", "名古屋", "船橋", "佐賀", "小倉", "福島", "中京", "札幌", "函館"]
+        "STANDARD": ["水沢", "金沢", "名古屋", "船橋", "小倉", "福島", "中京", "札幌", "函館"]
     }
 
     def __init__(
