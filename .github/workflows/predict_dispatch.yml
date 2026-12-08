@@ -1,0 +1,56 @@
+name: Update Prediction of Day
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '取得日 (YYYYMMDD)'
+        required: true
+
+concurrency:
+  group: nkscraper2-main-push
+  cancel-in-progress: false
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip' # pipのキャッシュを有効にして高速化
+          
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          playwright install --with-deps
+
+      # 出馬表取得（翌日分）
+      - name: Verify Data
+        run: |
+          export PYTHONPATH=$PYTHONPATH:$(pwd)/src
+          
+          # 引数を構築する変数を用意
+          ARGS=""
+          if [ -n "${{ github.event.inputs.date }}" ]; then
+            ARGS="$ARGS --date ${{ github.event.inputs.date }}"
+          fi
+          
+          # 構築した引数で実行
+          python main.py --predict $ARGS
+                          
+      - name: Commit and Push
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add data/
+          git commit -m "Update race data & results $(date +%Y-%m-%d)" || exit 0
+          
+          # ★ここを追加：リモートの最新変更を安全に取り込む（競合を防ぐ）
+          git pull origin main --rebase || echo "No rebase needed or already up-to-date"
+
+          git push
