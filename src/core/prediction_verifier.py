@@ -742,11 +742,27 @@ class NkPredictionVerifier:
             f"- **総合回収率** : **`{overall_recovery:.1f} %`**",
             f"- **レース的中率** : **`{overall_hit_rate:.1f} %`** (`{hit_races_count} / {total_races} R`)",
             "",
+        ]
+
+        try:
+            from src.core.note_generator import extract_verification_highlights
+        except ImportError:
+            try:
+                from note_generator import extract_verification_highlights
+            except ImportError:
+                extract_verification_highlights = None
+
+        if extract_verification_highlights:
+            hl = extract_verification_highlights(verified_races)
+            if hl:
+                lines.extend(hl)
+
+        lines.extend([
             "### 🎫 券種別・投資＆回収パフォーマンス内訳",
             "",
             "| 券種 | 購入レース数 | 的中数 | 的中率 | 投資額 | 回収額 | 券種別回収率 |",
             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |"
-        ]
+        ])
 
         for b_type, st in bet_type_stats.items():
             if st["bet"] == 0:
