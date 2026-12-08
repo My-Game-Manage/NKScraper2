@@ -72,21 +72,28 @@ class RacePredictor:
         venue: str,
         race_class_cat: str,
         chaos_pattern: str,
-        top_k: int = 2
+        top_k: int = 4
     ) -> Tuple[List[Tuple[str, float, float]], str]:
         """
-        会場 × レース格 × 混戦度 に基づいて最高回収率(ROI)の券種戦略と参照キーを抽出
+        多次元（会場 × レース格 × 混戦度 ➔ 各種組み合わせ）に基づいて最高回収率(ROI)の券種戦略群と参照キーを抽出
         """
         if not self.matrix_data:
             return [], ""
 
+        venue_class_chaos_key = f"{venue} × {race_class_cat} × {chaos_pattern}"
+        venue_chaos_key = f"{venue} × {chaos_pattern}"
+        class_chaos_key = f"{race_class_cat} × {chaos_pattern}"
         venue_class_key = f"{venue} × {race_class_cat}"
-        
+
+        # 参照優先順位
         check_pairs = [
+            (self.matrix_data.get("by_venue_class_chaos", {}), venue_class_chaos_key, f"{venue_class_chaos_key}"),
+            (self.matrix_data.get("by_venue_and_chaos", {}), venue_chaos_key, f"{venue_chaos_key}"),
+            (self.matrix_data.get("by_class_and_chaos", {}), class_chaos_key, f"{class_chaos_key}"),
+            (self.matrix_data.get("by_chaos_pattern", {}), chaos_pattern, f"混戦度:{chaos_pattern}"),
             (self.matrix_data.get("by_venue_and_class", {}), venue_class_key, f"{venue_class_key}"),
             (self.matrix_data.get("by_venue", {}), venue, f"会場:{venue}"),
             (self.matrix_data.get("by_race_class", {}), race_class_cat, f"条件:{race_class_cat}"),
-            (self.matrix_data.get("by_chaos_pattern", {}), chaos_pattern, f"混戦度:{chaos_pattern}"),
             (self.matrix_data, "overall", "全レース総合"),
         ]
 
@@ -103,10 +110,27 @@ class RacePredictor:
                         hit_rate = (st_stat.get("hits", 0) / races * 100.0) if races > 0 else 0.0
                         if b_amt > 0:
                             sorted_sts.append((st_name, roi, hit_rate))
-                    
+
                     if sorted_sts:
                         sorted_sts.sort(key=lambda x: x[1], reverse=True)
-                        return sorted_sts[:top_k], label
+
+                        # 🌟 可変ピックアップ (1〜4券種) ロジック
+                        roi_over_100 = [s for s in sorted_sts if s[1] >= 100.0]
+
+                        if roi_over_100:
+                            top_roi = roi_over_100[0][1]
+                            if top_roi >= 200.0:
+                                # 最高ROIが200%以上の超高回収率の場合 ➔ 上位1〜2個に厳選して資金集中
+                                num_to_pick = min(len(roi_over_100), 2)
+                            else:
+                                # 最高ROIが100%〜200%の場合 ➔ 100%超のものを最大3〜4個選出
+                                num_to_pick = min(len(roi_over_100), 4)
+                            selected_sts = roi_over_100[:num_to_pick]
+                        else:
+                            # 100%超が存在しない場合 ➔ 全体の中で上位1〜2個を厳選
+                            selected_sts = sorted_sts[:min(len(sorted_sts), 2)]
+
+                        return selected_sts, label
 
         return [], ""
 
