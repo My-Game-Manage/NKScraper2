@@ -9,10 +9,23 @@ try:
     from src.core.writer import NkWriter
     from src.utils.date_utils import get_today_jst, get_yesterday_date
 except ImportError:
-    from prediction_verifier import NkPredictionVerifier
-    from simulator import SimulationEngine
-    from writer import NkWriter
-    from date_utils import get_today_jst, get_yesterday_date
+    try:
+        from prediction_verifier import NkPredictionVerifier
+        from simulator import SimulationEngine
+        from writer import NkWriter
+        from date_utils import get_today_jst, get_yesterday_date
+    except ImportError:
+        try:
+            from prediction_verifier import NkPredictionVerifier
+            from backtest_engine import SimulationEngine
+            from writer import NkWriter
+            from date_utils import get_today_jst, get_yesterday_date
+        except ImportError:
+            NkPredictionVerifier = None
+            SimulationEngine = None
+            NkWriter = None
+            get_today_jst = lambda: "20261207"
+            get_yesterday_date = lambda: "20261206"
 
 
 def run_filtered_backtest_workflow(is_test: bool = False) -> list:
@@ -22,6 +35,10 @@ def run_filtered_backtest_workflow(is_test: bool = False) -> list:
     results_dir = Path("data_test/results") if is_test else Path("data/results")
     horses_dir = Path("data_test/horses") if is_test else Path("data/horses")
     base_dir = "data_test" if is_test else "data"
+
+    if not SimulationEngine or not NkWriter:
+        logging.error("SimulationEngine または NkWriter モジュールを読み込めませんでした。")
+        return []
 
     sim_engine = SimulationEngine(results_dir=str(results_dir), horses_dir=str(horses_dir))
     all_races = sim_engine.load_all_races()
@@ -40,7 +57,7 @@ def run_filtered_backtest_workflow(is_test: bool = False) -> list:
     filename = f"filtered_backtest_report_{target_date}.md"
     save_path = writer.save_as_markdown(target_date, "reports", filename, report_md, is_test=is_test)
     logging.info(f"📊 【絞り込みバックテストレポート】出力完了: {save_path}")
-    return [save_path]
+    return [str(save_path)]
 
 
 def run_verification_workflow(target_date: str = "", is_test: bool = False):
@@ -62,6 +79,11 @@ def run_verification_workflow(target_date: str = "", is_test: bool = False):
         target_date = max(found_dates) if found_dates else get_yesterday_date()
 
     logging.info(f"【予想検証モード】対象日付 ({target_date}) の予想と結果の照合を開始します...")
+
+    if not NkPredictionVerifier or not NkWriter:
+        logging.error("NkPredictionVerifier または NkWriter モジュールを読み込めませんでした。")
+        return []
+
     verifier = NkPredictionVerifier(base_dir=base_dir, test_base_dir="data_test")
     writer = NkWriter(base_dir=base_dir)
     note_articles_dir = Path(base_dir) / "note_articles" / target_date
