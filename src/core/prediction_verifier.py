@@ -1,5 +1,5 @@
 """
-prediction_verifier.py - レース結果と自動予想の整合性・的中率・回収率検証レポート生成モジュール (JRA / NAR カテゴリ別・会場別詳細対応・動的買い目パターン＆3連単対応版)
+prediction_verifier.py - レース結果と自動予想の整合性・的中率・回収率検証レポート生成モジュール (JRA / NAR カテゴリ別・会場別詳細対応・動的買い目パターン＆馬単・3連単対応版)
 """
 
 import os
@@ -99,6 +99,8 @@ class NkPredictionVerifier:
                 bet_str = line_str.replace("- **", "").replace("*  **", "").replace("*  ", "").replace("    *   ", "").replace("**", "").strip()
                 if "単勝" in bet_str:
                     recommended_bets["単勝"] = bet_str
+                elif "馬単" in bet_str:
+                    recommended_bets["馬単"] = bet_str
                 elif "馬連" in bet_str:
                     recommended_bets["馬連"] = bet_str
                 elif "ワイド" in bet_str:
@@ -232,6 +234,59 @@ class NkPredictionVerifier:
 
         return pairs, len(pairs)
 
+    def _parse_umatan_pairs(self, uma_str: str, honmei_num: str, himo_nums: List[str]) -> Tuple[Set[Tuple[str, str]], int]:
+        """馬単用の1着・2着順序指定ペア集合 (first, second) を抽出"""
+        pairs = set()
+        if "BOX" in uma_str:
+            nums = self._extract_horse_nums(uma_str)
+            if not nums:
+                nums = [honmei_num] + himo_nums[:3]
+            for i in range(len(nums)):
+                for j in range(len(nums)):
+                    if i != j:
+                        pairs.add((nums[i], nums[j]))
+        elif "裏表" in uma_str or "⇄" in uma_str or "折り返し" in uma_str or "/" in uma_str or "＋" in uma_str:
+            parts = re.split(r'[/＋]', uma_str)
+            for part in parts:
+                if "⇄" in part or "折り返し" in part:
+                    nums = self._extract_horse_nums(part)
+                    if len(nums) >= 2:
+                        pairs.add((nums[0], nums[1]))
+                        pairs.add((nums[1], nums[0]))
+                elif "➔" in part or "->" in part or "→" in part:
+                    sub_parts = re.split(r'➔|->|→', part)
+                    left_nums = self._extract_horse_nums(sub_parts[0])
+                    right_nums = self._extract_horse_nums(sub_parts[1]) if len(sub_parts) > 1 else []
+                    for a in left_nums:
+                        for b in right_nums:
+                            if a != b:
+                                pairs.add((a, b))
+                else:
+                    nums = self._extract_horse_nums(part)
+                    if len(nums) == 2:
+                        pairs.add((nums[0], nums[1]))
+                        pairs.add((nums[1], nums[0]))
+        elif "➔" in uma_str or "->" in uma_str or "→" in uma_str:
+            sub_parts = re.split(r'➔|->|→', uma_str)
+            left_nums = self._extract_horse_nums(sub_parts[0])
+            right_nums = self._extract_horse_nums(sub_parts[1]) if len(sub_parts) > 1 else []
+            for a in left_nums:
+                for b in right_nums:
+                    if a != b:
+                        pairs.add((a, b))
+        else:
+            nums = self._extract_horse_nums(uma_str)
+            if len(nums) >= 2:
+                for b in nums[1:]:
+                    pairs.add((nums[0], b))
+
+        if not pairs and honmei_num and himo_nums:
+            for partner in himo_nums:
+                if partner != honmei_num:
+                    pairs.add((honmei_num, partner))
+
+        return pairs, len(pairs)
+
     def _parse_sanrenfuku_trios(self, san_str: str, honmei_num: str, himo_nums: List[str]) -> Tuple[Set[Tuple[str, str, str]], int]:
         trios = set()
         if "BOX" in san_str:
@@ -325,7 +380,7 @@ class NkPredictionVerifier:
 
     def verify_race(self, pred_data: Dict[str, Any], result_json: Dict[str, Any]) -> Dict[str, Any]:
         """
-        1レース分の予想と結果を照合し、動的買い目パターン・3連単・複数買い目に連動した的中状況・払戻金を算出する
+        1レース分の予想と結果を照合し、動的買い目パターン・馬単・3連単・複数買い目に連動した的中状況・払戻金を算出する
         """
         preds = pred_data.get("predictions", [])
         actual_results = result_json.get("results", [])
@@ -388,6 +443,7 @@ class NkPredictionVerifier:
         unit = 100.0
         bet_summary = {
             "単勝": {"bet": 0.0, "return": 0.0, "hit": False},
+            "馬単": {"bet": 0.0, "return": 0.0, "hit": False},
             "馬連": {"bet": 0.0, "return": 0.0, "hit": False},
             "ワイド": {"bet": 0.0, "return": 0.0, "hit": False},
             "3連複": {"bet": 0.0, "return": 0.0, "hit": False},
@@ -418,7 +474,21 @@ class NkPredictionVerifier:
                             except ValueError:
                                 pass
 
-        # --- 2. 馬連検証 ---
+        # --- 2. 馬単検証 ---
+        umatan_text = rec_bets.get("馬単", "")
+        if umatan_text:
+            umatan_pairs, umatan_count = self._parse_umatan_pairs(umatan_text, honmei_num, himo_list)
+            if umatan_count > 0:
+                bet_summary["馬単"]["bet"] = unit * umatan_count
+                if len(top2_actual) == 2:
+                    act_ordered_pair = (top2_actual[0], top2_actual[1])
+                    if act_ordered_pair in umatan_pairs:
+                        bet_summary["馬単"]["hit"] = True
+                        umatan_pay = payouts_info.get("馬単", {}).get("payouts", [])
+                        if umatan_pay:
+                            bet_summary["馬単"]["return"] = self._parse_payout_amount(umatan_pay[0])
+
+        # --- 3. 馬連検証 ---
         uma_text = rec_bets.get("馬連", "")
         if uma_text:
             uma_pairs, uma_count = self._parse_umaren_pairs(uma_text, honmei_num, himo_list)
@@ -432,7 +502,7 @@ class NkPredictionVerifier:
                         if uma_pay:
                             bet_summary["馬連"]["return"] = self._parse_payout_amount(uma_pay[0])
 
-        # --- 3. ワイド検証 ---
+        # --- 4. ワイド検証 ---
         wide_text = rec_bets.get("ワイド", "")
         if wide_text:
             wide_pairs, wide_count = self._parse_umaren_pairs(wide_text, honmei_num, himo_list)
@@ -449,7 +519,7 @@ class NkPredictionVerifier:
                             if p_idx < len(wide_pay):
                                 bet_summary["ワイド"]["return"] += self._parse_payout_amount(wide_pay[p_idx])
 
-        # --- 4. 3連複検証 ---
+        # --- 5. 3連複検証 ---
         san_text = rec_bets.get("3連複", "")
         if san_text:
             san_trios, san_count = self._parse_sanrenfuku_trios(san_text, honmei_num, himo_list)
@@ -463,7 +533,7 @@ class NkPredictionVerifier:
                         if san_pay:
                             bet_summary["3連複"]["return"] = self._parse_payout_amount(san_pay[0])
 
-        # --- 5. 3連単検証 ---
+        # --- 6. 3連単検証 ---
         santan_text = rec_bets.get("3連単", "")
         if santan_text:
             santan_triplets, santan_count = self._parse_sanrentan_triplets(santan_text)
@@ -541,6 +611,7 @@ class NkPredictionVerifier:
 
         bet_type_stats = {
             "単勝": {"bet": 0.0, "return": 0.0, "hits": 0},
+            "馬単": {"bet": 0.0, "return": 0.0, "hits": 0},
             "馬連": {"bet": 0.0, "return": 0.0, "hits": 0},
             "ワイド": {"bet": 0.0, "return": 0.0, "hits": 0},
             "3連複": {"bet": 0.0, "return": 0.0, "hits": 0},
