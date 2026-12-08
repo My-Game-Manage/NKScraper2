@@ -487,7 +487,8 @@ def extract_verification_highlights(verified_races: List[Dict[str, Any]]) -> Lis
 
         # 2. メイン・高配当注目レース (10R〜12R または 重賞/特別戦) の的中チェック
         r_num_val = int(r_num_str) if r_num_str.isdigit() else 0
-        is_main_race = (r_num_val >= 10) or any(kw in r_name for kw in ["S", "ステークス", "カップ", "賞", "記念", "特別", "G1", "G2", "G3", "Jpn1", "Jpn2", "Jpn3"])
+        r_name_upper = r_name.upper()
+        is_main_race = (r_num_val >= 9) or any(g in r_name_upper for g in ["G1", "G2", "G3", "JPN1", "JPN2", "JPN3", "J.G1", "J.G2", "J.G3", "重賞"])
         
         if is_main_race and hit_bets and race_return > 0:
             hits_joined = "・".join(hit_bets)

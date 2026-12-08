@@ -110,8 +110,11 @@ class VenueTicketOptimizer:
             dist_cat = "中長距離(1801m~)"
 
         race_name = str(race_json.get("race_name", ""))
-        race_grade = str(race_json.get("race_grade", ""))
-        is_main = r_num >= 9 or any(g in race_grade for g in ["G1", "G2", "G3", "L", "OP"]) or "ステークス" in race_name or "カップ" in race_name or "賞" in race_name
+        race_grade = str(race_json.get("race_grade", "")).upper()
+        name_str = race_name.upper()
+
+        is_grade = any(g in race_grade for g in ["G1", "G2", "G3", "JPN1", "JPN2", "JPN3", "J.G1", "J.G2", "J.G3", "L", "OP", "重賞"]) or                    any(g in name_str for g in ["G1", "G2", "G3", "JPN1", "JPN2", "JPN3", "重賞"])
+        is_main = (r_num >= 9) or is_grade
 
         race_class_cat = "メイン・後半(9-12R)" if is_main else "平場・前半(1-8R)"
 
