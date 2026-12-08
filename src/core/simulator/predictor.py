@@ -1,14 +1,27 @@
 """
 src/core/simulator/predictor.py
-印打ち・最適買い目選出・Note投稿用Markdownレポート生成モジュール
+印打ち・最適買い目選出・Note投稿用Markdownレポート生成モジュール (指数差動的パターン＆3連単対応版)
 """
 
 import logging
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
-from .evaluator import RaceEvaluator
-from .monte_carlo import MonteCarloRaceSimulator
+try:
+    from .evaluator import RaceEvaluator
+except ImportError:
+    try:
+        from src.core.simulator.evaluator import RaceEvaluator
+    except ImportError:
+        from evaluator import RaceEvaluator
+
+try:
+    from .monte_carlo import MonteCarloRaceSimulator
+except ImportError:
+    try:
+        from src.core.simulator.monte_carlo import MonteCarloRaceSimulator
+    except ImportError:
+        from monte_carlo import MonteCarloRaceSimulator
 
 try:
     from src.core.pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
@@ -16,14 +29,17 @@ except ImportError:
     try:
         from .pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
     except ImportError:
-        NkPaceSimulator = None
-        format_pace_simulation_markdown = None
+        try:
+            from pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
+        except ImportError:
+            NkPaceSimulator = None
+            format_pace_simulation_markdown = None
 
 logger = logging.getLogger(__name__)
 
 
 class RacePredictor:
-    """レース評価結果から勝負度判定・印打ち・買い目生成・Note原稿Markdown作成を行うクラス"""
+    """レース評価結果から勝負度判定・指数差動的買い目パターン生成・Note原稿Markdown作成を行うクラス"""
 
     def __init__(self, evaluator: RaceEvaluator):
         self.evaluator = evaluator
@@ -40,42 +56,46 @@ class RacePredictor:
 
         top_score = evaluated[0]["score"] if evaluated else 60.0
         second_score = evaluated[1]["score"] if len(evaluated) >= 2 else (top_score - 5.0)
+        third_score = evaluated[2]["score"] if len(evaluated) >= 3 else (second_score - 3.0)
         fifth_score = evaluated[4]["score"] if len(evaluated) >= 5 else (top_score - 10.0)
 
-        score_gap_5 = top_score - fifth_score
-        score_gap_2 = top_score - second_score
+        score_gap_1_2 = round(top_score - second_score, 1)
+        score_gap_2_3 = round(second_score - third_score, 1)
+        score_gap_1_5 = round(top_score - fifth_score, 1)
 
-        if score_gap_5 >= 10.0:
-            chaos_type = "堅調レース (1強・上位抗争)"
+        # 🌟 指数差・混戦度による動的買い目パターンの判定
+        if score_gap_1_2 >= 3.0 or (top_score >= 75.0 and score_gap_1_2 >= 2.0):
+            bet_pattern = "DOMINANT_AXIS"
+            chaos_type = "堅調レース (1強・軸不動)"
             chaos_stars = "★☆☆☆☆ (低)"
+            axis_confidence = "【Sランク】鉄板軸 (圧倒的一強)"
+            bet_style = "【本線絞り】単勝1点＆◎1頭軸流し"
+            short_summary = "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。"
             max_delta = 2
-        elif score_gap_5 >= 5.0:
-            chaos_type = "標準レース (平穏〜中波乱)"
-            chaos_stars = "★★★☆☆ (中)"
+        elif score_gap_1_2 <= 1.5 and score_gap_2_3 >= 1.5:
+            bet_pattern = "DUO_BATTLE"
+            chaos_type = "標準〜好カード (2強・一騎討ち)"
+            chaos_stars = "★★☆☆☆ (中)"
+            axis_confidence = "【Aランク】有力2強 (◎○接戦)"
+            bet_style = "【2強押さえ】単勝2頭＆◎○2頭軸・3連単裏表フォーメーション"
+            short_summary = "◎と○の指数が拮抗している【2強・一騎討ち型】レースです。◎・○の単勝2頭押さえおよび2頭軸・3連単裏表フォーメーションで効率よく高配当を狙います。"
             max_delta = 3
-        else:
+        elif score_gap_1_2 <= 2.0 and (score_gap_2_3 < 1.5 or score_gap_1_5 <= 5.0):
+            bet_pattern = "CHAOS_BOX"
             chaos_type = "大混戦レース (波乱警戒・ヒモ荒れ)"
             chaos_stars = "★★★★★ (高)"
-            max_delta = 4
-
-        if top_score >= 75.0 and score_gap_2 >= 4.0:
-            axis_confidence = "【Sランク】鉄板軸 (圧倒的一強)"
-        elif top_score >= 65.0 or score_gap_2 >= 2.5:
-            axis_confidence = "【Aランク】有力軸 (上位堅実)"
-        elif top_score >= 55.0 and score_gap_2 >= 1.0:
-            axis_confidence = "【Bランク】標準軸 (展開次第)"
-        else:
             axis_confidence = "【Cランク】混戦軸 (軸崩れ警戒)"
-
-        if score_gap_5 >= 10.0:
-            bet_style = "【本線勝負】少点数・馬連/馬単絞り買い推奨"
-            short_summary = "上位人気の実力馬が拮抗しており堅実な展開が予想されます。本線を中心に少点数で手堅く狙うのが有効です。"
-        elif score_gap_5 >= 5.0:
-            bet_style = "【バランス重視】馬連・ワイド軸流し（紐穴警戒）"
-            short_summary = "標準的な混戦模様です。軸馬からの相手選びで穴馬の飛び込みにも配慮した資金配分が推奨されます。"
+            bet_style = "【波乱警戒】単勝2頭押さえ＆ワイド・3連複BOX/多角フォーメーション"
+            short_summary = "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよびワイド・3連複BOX/多角フォーメーションで取りこぼしを防ぎます。"
+            max_delta = 4
         else:
-            bet_style = "【高配当狙い】手広く3連複/3連単フォーメーション軸流し"
-            short_summary = "全頭のスコア差が小さく非常に難解な大混戦模様。特定展開・バイアスによる紐荒れ・高配当跳ねに警戒が必要です。"
+            bet_pattern = "STANDARD"
+            chaos_type = "標準レース (平穏〜中波乱)"
+            chaos_stars = "★★★☆☆ (中)"
+            axis_confidence = "【Bランク】標準軸 (展開次第)"
+            bet_style = "【標準バランス】単勝1点＆馬連・3連複フォーメーション軸流し"
+            short_summary = "標準的な混戦模様です。◎からの軸流しおよび展開に対応した基本馬券構成で臨みます。"
+            max_delta = 3
 
         delta_count = 0
         predictions = []
@@ -127,34 +147,113 @@ class RacePredictor:
         ]
         himo_list = himo_candidates[:5]
 
+        # 🌟 動的推奨買い目の組み立て
         bets = {}
+        bets_detail = {"bet_pattern": bet_pattern}
+
         if honmei:
-            h_num = honmei["horse_num"]
-            h_name = honmei["horse_name"]
-            bets["単勝"] = f"【単勝】 {h_num} ({h_name}) 1点"
+            h1_num = str(honmei["horse_num"]).zfill(2)
+            h1_name = honmei["horse_name"]
 
-            if himo_list:
-                himo_nums = ", ".join([h["horse_num"] for h in himo_list])
-                bets["馬連"] = f"【馬連軸流し】 {h_num} − {himo_nums} (計 {len(himo_list)} 点)"
-                bets["ワイド"] = f"【ワイド軸流し】 {h_num} − {himo_nums} (計 {len(himo_list)} 点)"
+            himo_nums_list = [str(h["horse_num"]).zfill(2) for h in himo_list]
+            himo_nums_str = ", ".join(himo_nums_list)
 
-            if taikou and tanana:
-                t_num = taikou["horse_num"]
-                a_num = tanana["horse_num"]
-                other_himos = (
-                    ", ".join([h["horse_num"] for h in predictions[3:6]])
-                    if len(predictions) >= 6
-                    else (
-                        ", ".join([h["horse_num"] for h in predictions[3:]])
-                        if len(predictions) > 3
-                        else ""
-                    )
-                )
+            if bet_pattern == "DOMINANT_AXIS":
+                bets["単勝"] = f"【単勝】 {h1_num} ({h1_name}) 1点"
+                bets_detail["単勝"] = {"type": "single", "horses": [h1_num]}
+
+                if himo_list:
+                    bets["馬連"] = f"【馬連軸流し】 {h1_num} − {himo_nums_str} (計 {len(himo_list)} 点)"
+                    bets_detail["馬連"] = {"type": "nagashi", "axis": [h1_num], "partners": himo_nums_list}
+
+                    bets["ワイド"] = f"【ワイド軸流し】 {h1_num} − {himo_nums_str} (計 {len(himo_list)} 点)"
+                    bets_detail["ワイド"] = {"type": "nagashi", "axis": [h1_num], "partners": himo_nums_list}
+
+                    n_himo = len(himo_list)
+                    trio_cnt = (n_himo * (n_himo - 1)) // 2 if n_himo >= 2 else 1
+                    bets["3連複"] = f"【3連複1頭軸流し】 {h1_num} − {himo_nums_str} (計 {trio_cnt} 点)"
+                    bets_detail["3連複"] = {"type": "nagashi_1axis", "axis": [h1_num], "partners": himo_nums_list}
+
+            elif bet_pattern == "DUO_BATTLE" and taikou:
+                h2_num = str(taikou["horse_num"]).zfill(2)
+                h2_name = taikou["horse_name"]
+                other_himos = [str(h["horse_num"]).zfill(2) for h in himo_list if str(h["horse_num"]).zfill(2) not in [h1_num, h2_num]][:4]
+                other_himos_str = ", ".join(other_himos) if other_himos else "相手候補"
+
+                bets["単勝"] = f"【単勝2頭押さえ】 {h1_num} ({h1_name}), {h2_num} ({h2_name}) 計 2 点"
+                bets_detail["単勝"] = {"type": "multiple", "horses": [h1_num, h2_num]}
+
+                bets["馬連"] = f"【馬連2頭軸流し】 本線 {h1_num} − {h2_num} / 相手 {h1_num},{h2_num} − {other_himos_str}"
+                bets_detail["馬連"] = {"type": "duo_nagashi", "axes": [h1_num, h2_num], "partners": other_himos}
+
+                bets["ワイド"] = f"【ワイド】 {h1_num} − {h2_num} 1点"
+                bets_detail["ワイド"] = {"type": "direct", "pair": [h1_num, h2_num]}
 
                 if other_himos:
-                    bets["3連複フォーメーション"] = f"【3連複フォーメーション】 1頭目: {h_num} / 2頭目: {t_num},{a_num} / 3頭目: {t_num},{a_num},{other_himos}"
+                    bets["3連複"] = f"【3連複2頭軸流し】 {h1_num}, {h2_num} − {other_himos_str} (計 {len(other_himos)} 点)"
+                    bets_detail["3連複"] = {"type": "nagashi_2axis", "axes": [h1_num, h2_num], "partners": other_himos}
+
+                    bets["3連単"] = f"【3連単フォーメーション(裏表)】 1・2着: {h1_num},{h2_num} ➔ 3着: {other_himos_str} (計 {2 * len(other_himos)} 点)"
+                    bets_detail["3連単"] = {"type": "formation", "first": [h1_num, h2_num], "second": [h1_num, h2_num], "third": other_himos}
+
+            elif bet_pattern == "CHAOS_BOX":
+                top4_himos = [str(h["horse_num"]).zfill(2) for h in predictions[:4]]
+                top5_himos = [str(h["horse_num"]).zfill(2) for h in predictions[:5] if h["mark"] in ["◎", "○", "▲", "☆", "△"]]
+                top4_str = ", ".join(top4_himos)
+                top5_str = ", ".join(top5_himos)
+
+                h2_num = str(taikou["horse_num"]).zfill(2) if taikou else ""
+                h2_name = taikou["horse_name"] if taikou else ""
+                if h2_num:
+                    bets["単勝"] = f"【単勝2頭押さえ】 {h1_num} ({h1_name}), {h2_num} ({h2_name}) 計 2 点"
+                    bets_detail["単勝"] = {"type": "multiple", "horses": [h1_num, h2_num]}
                 else:
-                    bets["3連複フォーメーション"] = f"【3連複フォーメーション】 1頭目: {h_num} / 2頭目: {t_num} / 3頭目: {a_num}"
+                    bets["単勝"] = f"【単勝】 {h1_num} ({h1_name}) 1点"
+                    bets_detail["単勝"] = {"type": "single", "horses": [h1_num]}
+
+                n_t4 = len(top4_himos)
+                box_cnt = (n_t4 * (n_t4 - 1)) // 2 if n_t4 >= 2 else 1
+                bets["馬連"] = f"【馬連BOX】 {top4_str} (計 {box_cnt} 点)"
+                bets_detail["馬連"] = {"type": "box", "horses": top4_himos}
+
+                bets["ワイド"] = f"【ワイドBOX】 {top4_str} (計 {box_cnt} 点)"
+                bets_detail["ワイド"] = {"type": "box", "horses": top4_himos}
+
+                n_t5 = len(top5_himos)
+                trio_box_cnt = (n_t5 * (n_t5 - 1) * (n_t5 - 2)) // 6 if n_t5 >= 3 else 1
+                bets["3連複"] = f"【3連複BOX】 {top5_str} (計 {trio_box_cnt} 点)"
+                bets_detail["3連複"] = {"type": "box", "horses": top5_himos}
+
+                if len(top5_himos) >= 3 and h2_num:
+                    bets["3連単"] = f"【3連単フォーメーション】 1着: {h1_num},{h2_num} / 2着: {top4_str} / 3着: {top5_str}"
+                    bets_detail["3連単"] = {"type": "formation", "first": [h1_num, h2_num], "second": top4_himos, "third": top5_himos}
+
+            else:  # STANDARD
+                bets["単勝"] = f"【単勝】 {h1_num} ({h1_name}) 1点"
+                bets_detail["単勝"] = {"type": "single", "horses": [h1_num]}
+
+                if himo_list:
+                    bets["馬連"] = f"【馬連軸流し】 {h1_num} − {himo_nums_str} (計 {len(himo_list)} 点)"
+                    bets_detail["馬連"] = {"type": "nagashi", "axis": [h1_num], "partners": himo_nums_list}
+
+                    bets["ワイド"] = f"【ワイド軸流し】 {h1_num} − {himo_nums_str} (計 {len(himo_list)} 点)"
+                    bets_detail["ワイド"] = {"type": "nagashi", "axis": [h1_num], "partners": himo_nums_list}
+
+                if taikou and tanana:
+                    t_num = str(taikou["horse_num"]).zfill(2)
+                    a_num = str(tanana["horse_num"]).zfill(2)
+                    other_himos_list = [str(h["horse_num"]).zfill(2) for h in predictions[3:] if h["mark"] in ["☆", "△"]][:3]
+                    other_himos_str = ", ".join(other_himos_list)
+
+                    second_leg = [h for h in [t_num, a_num] if h]
+                    third_leg = [h for h in [t_num, a_num] + other_himos_list if h]
+
+                    if other_himos_str:
+                        bets["3連複"] = f"【3連複フォーメーション】 1頭目: {h1_num} / 2頭目: {t_num},{a_num} / 3頭目: {t_num},{a_num},{other_himos_str}"
+                    else:
+                        bets["3連複"] = f"【3連複フォーメーション】 1頭目: {h1_num} / 2頭目: {t_num} / 3頭目: {a_num}"
+
+                    bets_detail["3連複"] = {"type": "formation", "first": [h1_num], "second": second_leg, "third": third_leg}
 
         mc_result = {}
         if mc_trials > 0:
@@ -177,12 +276,14 @@ class RacePredictor:
             "race_info": race_json,
             "predictions": predictions,
             "recommended_bets": bets,
+            "recommended_bets_detail": bets_detail,
             "mc_result": mc_result,
             "pace_result": pace_result,
             "race_diagnosis": {
                 "chaos_type": chaos_type,
                 "chaos_stars": chaos_stars,
-                "score_gap_5": round(score_gap_5, 1),
+                "score_gap_1_2": score_gap_1_2,
+                "score_gap_5": round(score_gap_1_5, 1),
                 "axis_confidence": axis_confidence,
                 "bet_style": bet_style,
                 "short_summary": short_summary,
@@ -221,7 +322,7 @@ class RacePredictor:
             f"# 【出走全頭能力評価・徹底予想】{target_date} {track}{race_num}R {race_name}",
             "",
             "## 📊 AIレース診断・勝負度サマリー",
-            f"*   **レース混戦度・波乱度**  :  **【{diag.get('chaos_type', '標準')}】 {diag.get('chaos_stars', '')}**  (上位〜5位スコア差: `{diag.get('score_gap_5', 0)}pt`)",
+            f"*   **レース混戦度・波乱度**  :  **【{diag.get('chaos_type', '標準')}】 {diag.get('chaos_stars', '')}**  (1位〜2位差: `{diag.get('score_gap_1_2', 0)}pt` / 1位〜5位差: `{diag.get('score_gap_5', 0)}pt`)",
             f"*   **軸馬信頼度 (◎)**  :  **{diag.get('axis_confidence', '標準軸')}**",
             f"*   **推奨馬券スタイル**  :  **{diag.get('bet_style', 'バランス重視')}**",
             f"*   **AIレース分析見解**  : {diag.get('short_summary', '')}",

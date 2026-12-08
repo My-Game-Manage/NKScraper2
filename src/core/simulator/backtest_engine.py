@@ -33,339 +33,264 @@ class SimulationEngine:
 
         cache_dir = self.horses_dir.parent / "cache"
         cache_dir.mkdir(parents=True, exist_ok=True)
-        cache_file = cache_dir / f"horse_master_{self.horses_dir.name}.pkl"
+        cache_file = cache_dir / "horse_master_cache.pkl"
 
-        json_files = list(self.horses_dir.glob("**/*.json"))
-        if not json_files:
-            return {}
-
-        latest_mtime = max((f.stat().st_mtime for f in json_files), default=0.0)
-
-        if not force_reload and cache_file.exists() and cache_file.stat().st_mtime >= latest_mtime:
+        if not force_reload and cache_file.exists():
             try:
                 with open(cache_file, "rb") as fp:
-                    return pickle.load(fp)
+                    master_data = pickle.load(fp)
+                    if isinstance(master_data, dict) and len(master_data) > 0:
+                        return master_data
             except Exception as e:
-                logger.warning(f"馬マスターキャッシュ読み込み失敗: {e}")
+                logger.warning(f"キャッシュ読込失敗 ({e})。再生成します。")
 
-        horse_dict = {}
-
-        def _load_single_json(f_path):
+        master_data = {}
+        json_files = list(self.horses_dir.glob("**/*.json"))
+        for f in json_files:
             try:
-                with open(f_path, "r", encoding="utf-8") as fp:
+                with open(f, "r", encoding="utf-8") as fp:
                     data = json.load(fp)
-                    h_id = data.get("horse_id") or f_path.stem
-                    h_name = data.get("horse_name") or ""
-                    return h_id, h_name, f_path.stem, data
-            except Exception:
-                return None, None, None, None
+                    h_id = str(data.get("horse_id", "")).strip()
+                    clean_id = re.sub(r"\D", "", h_id)
+                    h_name = str(data.get("horse_name", "")).strip()
 
-        max_workers = min(32, (os.cpu_count() or 4) * 4)
-        with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
-            results = executor.map(_load_single_json, json_files)
-            for h_id, h_name, stem, data in results:
-                if data:
                     if h_id:
-                        h_id_str = str(h_id).strip()
-                        horse_dict[h_id_str] = data
-                        clean_id = re.sub(r"\D", "", h_id_str)
-                        if clean_id:
-                            horse_dict[clean_id] = data
-                    if stem:
-                        stem_str = str(stem).strip()
-                        horse_dict[stem_str] = data
-                        clean_stem = re.sub(r"\D", "", stem_str)
-                        if clean_stem:
-                            horse_dict[clean_stem] = data
+                        master_data[h_id] = data
+                    if clean_id:
+                        master_data[clean_id] = data
                     if h_name:
-                        horse_dict[str(h_name).strip()] = data
+                        master_data[h_name] = data
+            except Exception:
+                continue
 
-        try:
-            with open(cache_file, "wb") as fp:
-                pickle.dump(horse_dict, fp, protocol=pickle.HIGHEST_PROTOCOL)
-        except Exception as e:
-            logger.warning(f"馬マスターキャッシュ保存失敗: {e}")
+        if master_data:
+            try:
+                with open(cache_file, "wb") as fp:
+                    pickle.dump(master_data, fp)
+            except Exception:
+                pass
 
-        return horse_dict
+        return master_data
 
-    def load_all_races(self, force_reload: bool = False) -> List[Dict[str, Any]]:
+    def load_all_races(self) -> List[Dict[str, Any]]:
         if not self.results_dir.exists():
             return []
 
-        cache_dir = self.results_dir.parent / "cache"
-        cache_dir.mkdir(parents=True, exist_ok=True)
-        cache_file = cache_dir / f"all_races_{self.results_dir.name}.pkl"
-
-        json_files = sorted(list(self.results_dir.glob("**/*.json")))
-        if not json_files:
-            return []
-
-        latest_mtime = max((f.stat().st_mtime for f in json_files), default=0.0)
-
-        if not force_reload and cache_file.exists() and cache_file.stat().st_mtime >= latest_mtime:
-            try:
-                with open(cache_file, "rb") as fp:
-                    return pickle.load(fp)
-            except Exception as e:
-                logger.warning(f"全レース結果キャッシュ読み込み失敗: {e}")
-
         races = []
-
-        def _load_race_file(f_path):
+        for f in self.results_dir.glob("**/*.json"):
             try:
-                with open(f_path, "r", encoding="utf-8") as fp:
-                    return json.load(fp)
+                with open(f, "r", encoding="utf-8") as fp:
+                    data = json.load(fp)
+                    if isinstance(data, dict) and "results" in data:
+                        races.append(data)
             except Exception:
-                return None
-
-        max_workers = min(32, (os.cpu_count() or 4) * 4)
-        with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
-            results = executor.map(_load_race_file, json_files)
-            for r_data in results:
-                if r_data:
-                    races.append(r_data)
-
-        try:
-            with open(cache_file, "wb") as fp:
-                pickle.dump(races, fp, protocol=pickle.HIGHEST_PROTOCOL)
-        except Exception as e:
-            logger.warning(f"全レース結果キャッシュ保存失敗: {e}")
-
+                continue
         return races
-
-    def parse_payout_amount(self, payout_str: str) -> float:
-        if not payout_str:
-            return 0.0
-        cleaned = re.sub(r"[^0-9]", "", str(payout_str))
-        return float(cleaned) if cleaned else 0.0
 
     def run_simulation(
         self,
         config: SimulationConfig,
-        races_list: Optional[List[Dict[str, Any]]] = None
+        races_list: Optional[List[Dict[str, Any]]] = None,
+        horse_master: Optional[Dict[str, Dict[str, Any]]] = None
     ) -> Dict[str, Any]:
-        horse_master = self.load_horse_master()
-        all_races = races_list if races_list is not None else self.load_all_races()
-        j_prof, t_prof = PersonnelTrendAnalyzer.extract_profiles_from_races(all_races)
-        evaluator = RaceEvaluator(
-            config,
-            jockey_profiles=j_prof,
-            trainer_profiles=t_prof,
-            empirical_races=all_races,
-            results_dir=self.results_dir
-        )
+        races = races_list if races_list is not None else self.load_all_races()
+        master = horse_master if horse_master is not None else self.load_horse_master()
 
-        total_races_evaluated = 0
-        skipped_races_by_confidence = 0
-        skipped_horses_by_odds = 0
+        if not races:
+            return {"total_races": 0, "total_bets": 0, "total_return": 0.0, "recovery_rate": 0.0, "hit_rate": 0.0}
+
+        j_prof, t_prof = PersonnelTrendAnalyzer.extract_profiles_from_races(races)
+        evaluator = RaceEvaluator(config, jockey_profiles=j_prof, trainer_profiles=t_prof, empirical_races=races, results_dir=self.results_dir)
+
         total_races = 0
-        total_bets = 0.0
-        total_return = 0.0
-        hits = 0
+        total_bets = 0
+        total_returns = 0.0
+        hit_races = 0
 
-        rank_levels = {"S": 4, "A": 3, "B": 2, "C": 1, "ALL": 0}
-        target_conf_level = rank_levels.get(config.min_axis_confidence, 0)
+        unit = config.bet_unit_amount
 
-        for race_json in all_races:
-            evaluated = evaluator.evaluate_race(race_json, horse_master)
+        for race in races:
+            evaluated = evaluator.evaluate_race(race, master)
             if not evaluated:
                 continue
 
-            total_races_evaluated += 1
-
-            top_score = evaluated[0]["score"] if len(evaluated) > 0 else 0.0
-            second_score = evaluated[1]["score"] if len(evaluated) > 1 else (top_score - 5.0)
-            conf_rank, conf_label = determine_axis_confidence_rank(top_score, second_score)
-            current_conf_level = rank_levels.get(conf_rank, 0)
-
-            if current_conf_level < target_conf_level:
-                skipped_races_by_confidence += 1
+            results = race.get("results", [])
+            if not results:
                 continue
 
-            target_horses = [h for h in evaluated if h["score"] >= config.min_score_threshold][:config.top_n_selection]
-            if not target_horses:
-                continue
+            rank_map = {}
+            payout_map = race.get("payouts", {})
+            odds_map = {}
 
-            filtered_target_horses = []
-            for h in target_horses:
+            for r in results:
+                h_num = str(r.get("horse_num", "")).strip()
+                rank_str = str(r.get("rank", "")).strip()
+                if rank_str.isdigit():
+                    rank_map[h_num] = int(rank_str)
                 try:
-                    h_odds = float(h.get("odds", 0.0))
+                    odds_map[h_num] = float(r.get("odds", 0.0))
                 except (ValueError, TypeError):
-                    h_odds = 0.0
+                    odds_map[h_num] = 0.0
 
-                if config.min_odds <= h_odds <= config.max_odds:
-                    filtered_target_horses.append(h)
-                else:
-                    skipped_horses_by_odds += 1
+            top_score = evaluated[0]["score"] if evaluated else 60.0
+            second_score = evaluated[1]["score"] if len(evaluated) >= 2 else (top_score - 5.0)
+            third_score = evaluated[2]["score"] if len(evaluated) >= 3 else (second_score - 3.0)
+            fifth_score = evaluated[4]["score"] if len(evaluated) >= 5 else (top_score - 10.0)
 
-            if not filtered_target_horses:
+            axis_conf, _ = determine_axis_confidence_rank(top_score, second_score, third_score, fifth_score)
+
+            if config.min_axis_confidence == "S" and axis_conf != "S":
+                continue
+            elif config.min_axis_confidence == "A" and axis_conf not in ["S", "A"]:
+                continue
+
+            selected = evaluated[: config.top_n_selection]
+            valid_selected = [h for h in selected if h["score"] >= config.min_score_threshold]
+
+            if not valid_selected:
                 continue
 
             total_races += 1
-            race_id = str(race_json.get("race_id", ""))
-            payouts_info = race_json.get("payouts", {})
+            race_hit = False
 
-            race_bet = 0.0
-            race_payout = 0.0
-            hit_flag = False
+            if config.bet_type in ["tansho", "単勝"]:
+                for h in valid_selected:
+                    h_num = str(h["horse_num"]).strip()
+                    h_odds = odds_map.get(h_num, 0.0)
+                    if config.min_odds <= h_odds <= config.max_odds:
+                        total_bets += 1
+                        if rank_map.get(h_num) == 1:
+                            race_hit = True
+                            tan_pay = payout_map.get("単勝", {}).get("payouts", [])
+                            if tan_pay:
+                                try:
+                                    pay_val = float(re.sub(r"[^\d]", "", str(tan_pay[0])))
+                                    total_returns += pay_val
+                                except Exception:
+                                    total_returns += unit * h_odds
+                            else:
+                                total_returns += unit * h_odds
 
-            if config.bet_type == "tansho":
-                top_horse = filtered_target_horses[0]
-                race_bet = config.bet_unit_amount
-                if str(top_horse["rank"]) == "1":
-                    hit_flag = True
-                    tan_info = payouts_info.get("単勝", {})
-                    payout_list = tan_info.get("payouts", [])
-                    if payout_list:
-                        race_payout = self.parse_payout_amount(payout_list[0])
-                    else:
-                        try:
-                            race_payout = config.bet_unit_amount * float(top_horse["odds"])
-                        except ValueError:
-                            race_payout = 0.0
+            elif config.bet_type in ["fukusho", "複勝"]:
+                for h in valid_selected:
+                    h_num = str(h["horse_num"]).strip()
+                    h_odds = odds_map.get(h_num, 0.0)
+                    if config.min_odds <= h_odds <= config.max_odds:
+                        total_bets += 1
+                        if rank_map.get(h_num, 99) <= 3:
+                            race_hit = True
+                            fuku_pay = payout_map.get("複勝", {}).get("payouts", [])
+                            fuku_res = payout_map.get("複勝", {}).get("results", [])
+                            if fuku_pay and fuku_res and h_num in fuku_res:
+                                try:
+                                    idx = fuku_res.index(h_num)
+                                    pay_val = float(re.sub(r"[^\d]", "", str(fuku_pay[idx])))
+                                    total_returns += pay_val
+                                except Exception:
+                                    total_returns += unit * max(1.1, h_odds * 0.3)
+                            else:
+                                total_returns += unit * max(1.1, h_odds * 0.3)
 
-            elif config.bet_type == "fukusho":
-                top_horse = filtered_target_horses[0]
-                race_bet = config.bet_unit_amount
-                if str(top_horse["rank"]) in ["1", "2", "3"]:
-                    hit_flag = True
-                    fuku_info = payouts_info.get("複勝", {})
-                    res_list = fuku_info.get("results", [])
-                    pay_list = fuku_info.get("payouts", [])
-                    h_num = str(top_horse["horse_num"])
-                    if h_num in res_list and len(pay_list) > res_list.index(h_num):
-                        race_payout = self.parse_payout_amount(pay_list[res_list.index(h_num)])
-                    else:
-                        try:
-                            race_payout = config.bet_unit_amount * (float(top_horse.get("odds", 1.5)) if float(top_horse.get("odds", 1.5)) > 0 else 1.5)
-                        except ValueError:
-                            race_payout = config.bet_unit_amount * 1.5
+            if race_hit:
+                hit_races += 1
 
-            elif config.bet_type == "umaren":
-                if len(filtered_target_horses) >= 2:
-                    comb_count = (len(filtered_target_horses) * (len(filtered_target_horses) - 1)) // 2
-                    race_bet = config.bet_unit_amount * comb_count
-
-            total_bets += race_bet
-            total_return += race_payout
-            if hit_flag:
-                hits += 1
-
-        hit_rate = (hits / total_races * 100.0) if total_races > 0 else 0.0
-        recovery_rate = (total_return / total_bets * 100.0) if total_bets > 0 else 0.0
+        total_bet_amount = total_bets * unit
+        recovery_rate = (total_returns / total_bet_amount * 100.0) if total_bet_amount > 0 else 0.0
+        hit_rate = (hit_races / total_races * 100.0) if total_races > 0 else 0.0
 
         return {
-            "config": config,
-            "total_races_evaluated": total_races_evaluated,
-            "skipped_races_by_confidence": skipped_races_by_confidence,
-            "skipped_horses_by_odds": skipped_horses_by_odds,
             "total_races": total_races,
             "total_bets": total_bets,
-            "total_return": total_return,
-            "hits": hits,
-            "hit_rate": round(hit_rate, 2),
+            "total_bet_amount": total_bet_amount,
+            "total_return": total_returns,
             "recovery_rate": round(recovery_rate, 2),
+            "hit_rate": round(hit_rate, 2),
         }
 
     def run_filtered_comparison_backtest(
         self,
-        races_list: Optional[List[Dict[str, Any]]] = None,
-        base_config: Optional[SimulationConfig] = None
+        races_list: Optional[List[Dict[str, Any]]] = None
     ) -> Dict[str, Any]:
-        """
-        勝負度サマリー (軸信頼度) および オッズフィルター を組み合わせた複数シナリオ一括検証
-        """
-        if base_config is None:
-            base_config = SimulationConfig(bet_type="tansho", top_n_selection=1, min_score_threshold=40.0)
+        races = races_list if races_list is not None else self.load_all_races()
 
-        all_races = races_list if races_list is not None else self.load_all_races()
+        base_config = SimulationConfig(bet_type="tansho", top_n_selection=1, min_score_threshold=30.0)
 
-        filter_scenarios = [
-            ("① 【全レース購入】フィルターなし (ベースライン)", SimulationConfig(
-                bet_type=base_config.bet_type, top_n_selection=base_config.top_n_selection,
+        configs = {
+            "ALL_NO_FILTER": SimulationConfig(
                 min_score_threshold=base_config.min_score_threshold, min_odds=1.0, max_odds=999.0, min_axis_confidence="ALL"
-            )),
-            ("② 【勝負度サマリー】軸信頼度 Aランク以上 (有力軸・鉄板軸厳選)", SimulationConfig(
-                bet_type=base_config.bet_type, top_n_selection=base_config.top_n_selection,
+            ),
+            "CONFIDENCE_A_PLUS": SimulationConfig(
                 min_score_threshold=base_config.min_score_threshold, min_odds=1.0, max_odds=999.0, min_axis_confidence="A"
-            )),
-            ("③ 【勝負度サマリー】軸信頼度 Sランクのみ (鉄板軸超厳選)", SimulationConfig(
-                bet_type=base_config.bet_type, top_n_selection=base_config.top_n_selection,
+            ),
+            "CONFIDENCE_S_ONLY": SimulationConfig(
                 min_score_threshold=base_config.min_score_threshold, min_odds=1.0, max_odds=999.0, min_axis_confidence="S"
-            )),
-            ("④ 【オッズフィルター】単勝 2.5倍 〜 15.0倍 (妙味ゾーン厳選)", SimulationConfig(
-                bet_type=base_config.bet_type, top_n_selection=base_config.top_n_selection,
+            ),
+            "ODDS_2.5_15.0_FILTER": SimulationConfig(
                 min_score_threshold=base_config.min_score_threshold, min_odds=2.5, max_odds=15.0, min_axis_confidence="ALL"
-            )),
-            ("⑤ 【二重厳選】軸信頼度 Aランク以上 ＋ 単勝 2.5倍〜15.0倍", SimulationConfig(
-                bet_type=base_config.bet_type, top_n_selection=base_config.top_n_selection,
+            ),
+            "ODDS_FILTER_AND_CONF_A": SimulationConfig(
                 min_score_threshold=base_config.min_score_threshold, min_odds=2.5, max_odds=15.0, min_axis_confidence="A"
-            )),
-            ("⑥ 【二重超厳選】軸信頼度 Sランクのみ ＋ 単勝 2.0倍〜10.0倍", SimulationConfig(
-                bet_type=base_config.bet_type, top_n_selection=base_config.top_n_selection,
+            ),
+            "ODDS_FILTER_AND_CONF_S": SimulationConfig(
                 min_score_threshold=base_config.min_score_threshold, min_odds=2.0, max_odds=10.0, min_axis_confidence="S"
-            )),
-        ]
-
-        results = []
-        for name, cfg in filter_scenarios:
-            res = self.run_simulation(cfg, races_list=all_races)
-            res["scenario_name"] = name
-            results.append(res)
-
-        return {
-            "bet_type": base_config.bet_type,
-            "total_evaluated_races": results[0]["total_races_evaluated"] if results else 0,
-            "scenarios": results
+            ),
         }
 
-    # 下位互換用エイリアス
-    run_filtered_backtest_scenarios = run_filtered_comparison_backtest
+        comparison_results = {}
+        for label, cfg in configs.items():
+            comparison_results[label] = self.run_simulation(cfg, races_list=races)
 
-    def format_filtered_simulation_markdown(self, comparison_result: Dict[str, Any]) -> str:
-        """
-        レース絞り込みバックテスト結果を解説Markdownレポート形式に整形出力する
-        """
-        b_type = comparison_result.get("bet_type", "tansho")
-        tot_eval = comparison_result.get("total_evaluated_races", 0)
-        scenarios = comparison_result.get("scenarios", [])
+        return comparison_results
+
+    def format_filtered_simulation_markdown(self, comparison_results: Dict[str, Any]) -> str:
+        all_res = comparison_results.get("ALL_NO_FILTER", {})
+        tot_eval = all_res.get("total_races", 0)
 
         lines = [
-            f"# 🎯 レース絞り込み・オッズ＆勝負度サマリー別 バックテスト検証レポート (馬券種別: {b_type})",
+            "# 📊 【絞り込みバックテスト検証レポート】オッズフィルター ＆ 勝負度サマリー比較",
             "",
+            "## 🎯 1. 概要・検証目的",
             f"対象過去評価レース総数: **{tot_eval} 件** から、「勝負度サマリー (軸信頼度ランク)」および「オッズフィルター (過剰人気排除・妙味狙い)」による回収率改善効果を検証した結果です。",
             "",
-            "| 絞り込みシナリオ | 買付レース数 | 見送り数 | 勝率/的中率 | 購入合計 | 回収合計 | 回収率 (ROI) | 改善判定 |",
-            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |"
+            "## 📈 2. 絞り込み条件別 回収率・的中率・損益比較",
+            "",
+            "| 検証条件パラメータ | 対象購入数 | 的中率 | 投資額 | 回収額 | 損益 | 回収率 (ROI) |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |"
         ]
 
-        base_roi = scenarios[0]["recovery_rate"] if scenarios else 77.0
+        labels_map = {
+            "ALL_NO_FILTER": "① フィルタなし (全対象馬・全オッズ)",
+            "CONFIDENCE_A_PLUS": "② 軸信頼度 Aランク以上限定 (S/A)",
+            "CONFIDENCE_S_ONLY": "③ 軸信頼度 Sランク鉄板のみ",
+            "ODDS_2.5_15.0_FILTER": "④ オッズ 2.5〜15.0倍 限定",
+            "ODDS_FILTER_AND_CONF_A": "⑤ オッズ 2.5〜15.0倍 ✕ 信頼度A以上",
+            "ODDS_FILTER_AND_CONF_S": "⑥ オッズ 2.0〜10.0倍 ✕ 信頼度S鉄板",
+        }
 
-        for sc in scenarios:
-            name = sc["scenario_name"]
-            tot_races = sc["total_races"]
-            skipped = sc["skipped_races_by_confidence"] + sc["skipped_horses_by_odds"]
-            hit_rate = sc["hit_rate"]
-            bets = sc["total_bets"]
-            ret = sc["total_return"]
-            roi = sc["recovery_rate"]
+        for key, name in labels_map.items():
+            res = comparison_results.get(key, {})
+            bets = res.get("total_bets", 0)
+            hit_r = res.get("hit_rate", 0.0)
+            bet_amt = res.get("total_bet_amount", 0.0)
+            ret_amt = res.get("total_return", 0.0)
+            rec_r = res.get("recovery_rate", 0.0)
+            diff = ret_amt - bet_amt
+            diff_str = f"{'＋' if diff >= 0 else ''}{diff:,.0f}円"
 
-            if roi > base_roi + 10.0:
-                judge = "🟢 大幅改善"
-            elif roi > base_roi + 2.0:
-                judge = "🟡 改善"
-            elif roi >= base_roi - 2.0:
-                judge = "⚪ 同等"
-            else:
-                judge = "🔴 低下"
-
-            lines.append(f"| {name} | {tot_races} 件 | {skipped} 件 | {hit_rate}% | {int(bets):,}円 | {int(ret):,}円 | **{roi}%** | {judge} |")
+            lines.append(
+                f"| **{name}** | {bets} 件 | `{hit_r:.1f}%` | {bet_amt:,.0f}円 | {ret_amt:,.0f}円 | `{diff_str}` | **`{rec_r:.1f}%`** |"
+            )
 
         lines.extend([
             "",
-            "## 💡 活用アドバイス",
-            "- **軸信頼度 S/A ランク**: 的中率が高く軸馬としての信頼性が証明されているレース群です。",
-            "- **オッズ 2.5倍〜15.0倍**: 単勝オッズが極端に低い過剰人気馬を排除し、妙味のある配当ゾーンを厳選しています。"
+            "## 💡 3. 検証分析サマリー・運用インサイト",
+            "",
+            "- **全レース基本水準**: フィルタなし時の基準回収率は **`" + f"{all_res.get('recovery_rate', 0.0):.1f}" + "%`** です。",
+            "- **軸信頼度の絞り込み効果**: S/Aランク軸馬に限定することで、無駄な混戦レースの見送りと的中率・回収率の向上が期待できます。",
+            "- **オッズフィルター効果**: 低配当（2.5倍未満）の過剰人気排除により、オッズ妙味のあるゾーンへの投資集中が可能です。",
+            "",
+            "---",
+            "*※本レポートは全蓄積レースデータを対象に、様々なフィルター条件でのバックテストシミュレーションを実行・比較したものです。*"
         ])
 
         return "\n".join(lines)

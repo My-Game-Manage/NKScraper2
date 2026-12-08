@@ -8,18 +8,31 @@ from pathlib import Path
 try:
     from src.constants.netkeibatag import JYO_NAME_MAP
 except ImportError:
-    from netkeibatag import JYO_NAME_MAP
+    try:
+        from netkeibatag import JYO_NAME_MAP
+    except ImportError:
+        JYO_NAME_MAP = {}
 
 try:
     from src.core.formatter import NkFormatter
     from src.core.writer import NkWriter
     from src.core.simulator import RacePredictor
 except ImportError:
-    from formatter import NkFormatter
-    from writer import NkWriter
-    from simulator import RacePredictor
+    try:
+        from formatter import NkFormatter
+        from writer import NkWriter
+        from simulator import RacePredictor
+    except ImportError:
+        try:
+            from formatter import NkFormatter
+            from writer import NkWriter
+            from predictor import RacePredictor
+        except ImportError:
+            NkFormatter = None
+            NkWriter = None
+            RacePredictor = None
 
-NAME_TO_CODE = {v: k for k, v in JYO_NAME_MAP.items()}
+NAME_TO_CODE = {v: k for k, v in JYO_NAME_MAP.items()} if JYO_NAME_MAP else {}
 
 
 def get_today_jst_str() -> str:
@@ -55,9 +68,10 @@ def load_shutuba_races(target_date: str, is_test: bool = False) -> list:
             try:
                 with open(f, "r", encoding="utf-8") as fp:
                     content = fp.read()
-                r_data = RacePredictor.parse_shutuba_markdown(content)
-                if r_data and r_data.get("results"):
-                    races.append(r_data)
+                if RacePredictor and hasattr(RacePredictor, "parse_shutuba_markdown"):
+                    r_data = RacePredictor.parse_shutuba_markdown(content)
+                    if r_data and r_data.get("results"):
+                        races.append(r_data)
             except Exception:
                 pass
 
@@ -93,23 +107,32 @@ def run_shutuba_summary_workflow(
             venue_races[track] = []
         venue_races[track].append(race_data)
 
-    formatter = NkFormatter()
-    writer = NkWriter(base_dir="data_test" if is_test else "data")
+    formatter = NkFormatter() if NkFormatter else None
+    writer = NkWriter(base_dir="data_test" if is_test else "data") if NkWriter else None
     saved_paths = []
+
+    if not formatter or not writer:
+        logging.error("Formatter または Writer モジュールを読み込めませんでした。")
+        return []
 
     for venue_name, r_list in venue_races.items():
         try:
             summary_md = formatter.generate_venue_shutuba_summary_markdown(target_date, venue_name, r_list)
             save_path = writer.save_shutuba_summary_markdown(target_date, venue_name, summary_md, is_test=is_test)
             logging.info(f"📋 【ハルシネーションチェック用出馬表まとめ】出力完了: {save_path}")
-            saved_paths.append(save_path)
+            saved_paths.append(str(save_path))
         except Exception as e:
             logging.error(f"出馬表まとめMarkdown生成エラー ({venue_name}): {e}")
 
     return saved_paths
 
 
-def sync_data_to_test(target_date: str = "", copy_all_history: bool = True, src_dir: str = "data", dst_dir: str = "data_test") -> int:
+def sync_data_to_test(
+    target_date: str = "",
+    copy_all_history: bool = True,
+    src_dir: str = "data",
+    dst_dir: str = "data_test"
+) -> int:
     """data/ ディレクトリから data_test/ ディレクトリへのデータ同期"""
     src_base = Path(src_dir)
     dst_base = Path(dst_dir)

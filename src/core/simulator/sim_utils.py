@@ -98,7 +98,6 @@ def extract_last_corner_pos(passing_order: Any) -> Optional[int]:
             return int(m.group(0))
         except ValueError:
             return None
-    return None
 
 
 def normalize_track_type(race_type: Any) -> str:
@@ -142,16 +141,26 @@ def seconds_to_time(sec: Any) -> Optional[str]:
         return None
 
 
-def determine_axis_confidence_rank(top_score: float, second_score: float) -> Tuple[str, str]:
+def determine_axis_confidence_rank(
+    top_score: float,
+    second_score: float,
+    third_score: Optional[float] = None,
+    fifth_score: Optional[float] = None,
+) -> Tuple[str, str]:
     """
-    1位(◎)のスコアおよび2位(○)とのスコア差から軸信頼度ランク ('S', 'A', 'B', 'C') とラベルを判定
+    1位(◎)のスコアおよび2位(○)・3位(▲)・5位とのスコア差から軸信頼度ランク ('S', 'A', 'B', 'C') とラベルを判定
     """
-    score_gap_2 = top_score - second_score
-    if top_score >= 75.0 and score_gap_2 >= 4.0:
+    score_gap_1_2 = round(top_score - second_score, 1)
+    t_score = third_score if third_score is not None else (second_score - 3.0)
+    f_score = fifth_score if fifth_score is not None else (top_score - 10.0)
+    score_gap_2_3 = round(second_score - t_score, 1)
+    score_gap_1_5 = round(top_score - f_score, 1)
+
+    if score_gap_1_2 >= 3.0 or (top_score >= 75.0 and score_gap_1_2 >= 2.0):
         return "S", "【Sランク】鉄板軸 (圧倒的一強)"
-    elif top_score >= 65.0 or score_gap_2 >= 2.5:
-        return "A", "【Aランク】有力軸 (上位堅実)"
-    elif top_score >= 55.0 and score_gap_2 >= 1.0:
-        return "B", "【Bランク】標準軸 (展開次第)"
-    else:
+    elif (score_gap_1_2 >= 1.5) or (score_gap_1_2 <= 1.5 and score_gap_2_3 >= 1.5):
+        return "A", "【Aランク】有力軸 (◎○一騎討ち/上位有力)"
+    elif score_gap_1_2 <= 2.0 and (score_gap_2_3 < 1.5 or score_gap_1_5 <= 5.0):
         return "C", "【Cランク】混戦軸 (軸崩れ警戒)"
+    else:
+        return "B", "【Bランク】標準軸 (展開次第)"
