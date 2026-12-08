@@ -1,7 +1,7 @@
 {
   "horse_id": "2017105147",
   "horse_name": "タイムモーメント",
-  "updated_at": "20261127",
+  "updated_at": "20261208",
   "horse_prof": {
     "horse_name": "タイムモーメント",
     "horse_eng_name": "Time Moment",
@@ -18,7 +18,31 @@
     "獲得賞金 (地方)": "4,693万円",
     "通算成績": "48戦12勝 [12-7-6-23]",
     "主な勝鞍": "C2一",
-    "近親馬": "スズカキンシャサ、ノーブルヴィクター"
+    "近親馬": "スズカキンシャサ、ノーブルヴィクター",
+    "sire": {
+      "name": "タイムパラドックス",
+      "url": "https://db.netkeiba.com/horse/ped/1998101683/"
+    },
+    "sire_sire": {
+      "name": "ブライアンズタイム",
+      "url": "https://db.netkeiba.com/horse/ped/000a000082/"
+    },
+    "sire_dam": {
+      "name": "ジョリーザザ",
+      "url": "https://db.netkeiba.com/horse/ped/000a0065e8/"
+    },
+    "dam": {
+      "name": "マルクプレンヌ",
+      "url": "https://db.netkeiba.com/horse/ped/2011103643/"
+    },
+    "dam_sire": {
+      "name": "シンボリクリスエス",
+      "url": "https://db.netkeiba.com/horse/ped/1999110099/"
+    },
+    "dam_dam": {
+      "name": "ハンドレッドスコア",
+      "url": "https://db.netkeiba.com/horse/ped/2003102724/"
+    }
   },
   "horse_history": [
     [
@@ -75,10 +99,10 @@
       "ダ1400",
       "",
       "良",
-      "",
+      "-11",
       "1:28.5",
       "0.9",
-      "",
+      "79",
       "",
       "",
       "",
