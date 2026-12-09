@@ -610,12 +610,12 @@ class NkPredictionVerifier:
         hit_races_count = 0
 
         bet_type_stats = {
-            "単勝": {"bet": 0.0, "return": 0.0, "hits": 0},
-            "馬単": {"bet": 0.0, "return": 0.0, "hits": 0},
-            "馬連": {"bet": 0.0, "return": 0.0, "hits": 0},
-            "ワイド": {"bet": 0.0, "return": 0.0, "hits": 0},
-            "3連複": {"bet": 0.0, "return": 0.0, "hits": 0},
-            "3連単": {"bet": 0.0, "return": 0.0, "hits": 0},
+            "単勝": {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0},
+            "馬単": {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0},
+            "馬連": {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0},
+            "ワイド": {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0},
+            "3連複": {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0},
+            "3連単": {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0},
         }
 
         mark_stats = {
@@ -648,10 +648,12 @@ class NkPredictionVerifier:
             race_hit = False
             for b_type, b_data in vr["bet_summary"].items():
                 if b_type not in bet_type_stats:
-                    bet_type_stats[b_type] = {"bet": 0.0, "return": 0.0, "hits": 0}
+                    bet_type_stats[b_type] = {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0}
                 bet_type_stats[b_type]["bet"] += b_data["bet"]
                 bet_type_stats[b_type]["return"] += b_data["return"]
-                if b_data["hit"]:
+                if b_data.get("bet", 0.0) > 0:
+                    bet_type_stats[b_type]["races"] += 1
+                if b_data.get("hit"):
                     bet_type_stats[b_type]["hits"] += 1
                     race_hit = True
                 total_bet += b_data["bet"]

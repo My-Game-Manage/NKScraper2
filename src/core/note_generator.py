@@ -621,7 +621,8 @@ def generate_note_verification_article(
         "###### ■ 券種別 的中適合率＆パフォーマンス",
     ])
 
-    for b_type in ["単勝", "馬連", "ワイド", "3連複"]:
+    all_bet_types = ["単勝", "馬単", "馬連", "ワイド", "3連複", "3連単"]
+    for b_type in all_bet_types:
         st = bet_type_stats.get(b_type, {"bet": 0.0, "return": 0.0, "hits": 0})
         b_cnt = total_races
         h_cnt = st["hits"]
