@@ -1,6 +1,6 @@
 """
 src/core/simulator/venue_ticket_optimizer.py
-条件別・最適券種マトリクス抽出ツール (会場 × 競馬場 × 距離 × レース格 × 混戦度 毎の最適買い目分析)
+条件別・最適券種マトリクス抽出ツール (会場 × 競馬場 × 距離 × レース格 × 混戦度 毎の最適買い目分析) (マルチプロセス＆高速メモイゼーション対応版)
 """
 
 import os
@@ -8,8 +8,16 @@ import re
 import json
 import sys
 import logging
+import concurrent.futures
 from pathlib import Path
 from typing import Dict, List, Any, Optional, Tuple, Set, Union
+
+# NumPy / OpenBLAS のマルチスレッド干渉によるデッドロック防止設定
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
+os.environ["NUMEXPR_NUM_THREADS"] = "1"
 
 current_dir = Path(__file__).resolve().parent
 for p_dir in [current_dir, current_dir.parent, Path('/workspace/scratch'), Path('/workspace/knowledge')]:
@@ -19,25 +27,129 @@ for p_dir in [current_dir, current_dir.parent, Path('/workspace/scratch'), Path(
 try:
     from .config import SimulationConfig
     from .evaluator import RaceEvaluator
-    from .bias_analyzer import PersonnelTrendAnalyzer
+    from .bias_analyzer import PersonnelTrendAnalyzer, DailyBiasAnalyzer
     from .sim_utils import determine_axis_confidence_rank
 except (ImportError, ValueError):
     try:
         from src.core.simulator.config import SimulationConfig
+        from src.core.simulator.bias_analyzer import PersonnelTrendAnalyzer, DailyBiasAnalyzer
         from src.core.simulator.evaluator import RaceEvaluator
-        from src.core.simulator.bias_analyzer import PersonnelTrendAnalyzer
         from src.core.simulator.sim_utils import determine_axis_confidence_rank
     except (ImportError, ModuleNotFoundError):
         from config import SimulationConfig
+        from bias_analyzer import PersonnelTrendAnalyzer, DailyBiasAnalyzer
         from evaluator import RaceEvaluator
-        from bias_analyzer import PersonnelTrendAnalyzer
         from sim_utils import determine_axis_confidence_rank
 
 logger = logging.getLogger(__name__)
 
 
+# ----------------------------------------------------------------------
+# 🌟 マルチプロセス並列化用のワーカー初期化・タスク定義
+# ----------------------------------------------------------------------
+_opt_worker_master: Optional[Dict[str, Dict[str, Any]]] = None
+_opt_worker_j_prof: Optional[Dict[str, Dict[str, Any]]] = None
+_opt_worker_t_prof: Optional[Dict[str, Dict[str, Any]]] = None
+_opt_worker_results_dir: Optional[str] = None
+_opt_worker_races: Optional[List[Dict[str, Any]]] = None
+
+
+def _init_optimizer_worker(
+    master: Dict[str, Dict[str, Any]],
+    j_prof: Dict[str, Dict[str, Any]],
+    t_prof: Dict[str, Dict[str, Any]],
+    results_dir_str: str,
+    races: Optional[List[Dict[str, Any]]] = None
+):
+    global _opt_worker_master, _opt_worker_j_prof, _opt_worker_t_prof, _opt_worker_results_dir, _opt_worker_races
+    _opt_worker_master = master
+    _opt_worker_j_prof = j_prof
+    _opt_worker_t_prof = t_prof
+    _opt_worker_results_dir = results_dir_str
+    _opt_worker_races = races
+    if DailyBiasAnalyzer and hasattr(DailyBiasAnalyzer, "clear_cache"):
+        DailyBiasAnalyzer.clear_cache()
+
+
+def _optimize_single_race_task(race: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """
+    1レース分の評価・16賭式シミュレーションをワーカープロセスで独立計算する
+    """
+    engine_cfg = SimulationConfig(bet_type="tansho", top_n_selection=1, min_score_threshold=30.0)
+    evaluator = RaceEvaluator(
+        engine_cfg,
+        jockey_profiles=_opt_worker_j_prof,
+        trainer_profiles=_opt_worker_t_prof,
+        empirical_races=_opt_worker_races,
+        results_dir=Path(_opt_worker_results_dir) if _opt_worker_results_dir else Path("data/results")
+    )
+
+    evaluated = evaluator.evaluate_race(race, _opt_worker_master or {})
+    if not evaluated or not race.get("results"):
+        return None
+
+    top_score = evaluated[0]["score"] if len(evaluated) >= 1 else 60.0
+    second_score = evaluated[1]["score"] if len(evaluated) >= 2 else (top_score - 5.0)
+    third_score = evaluated[2]["score"] if len(evaluated) >= 3 else (second_score - 3.0)
+    fifth_score = evaluated[4]["score"] if len(evaluated) >= 5 else (top_score - 10.0)
+
+    score_gap_1_2 = round(top_score - second_score, 1)
+    score_gap_2_3 = round(second_score - third_score, 1)
+    score_gap_1_5 = round(top_score - fifth_score, 1)
+
+    if score_gap_1_2 >= 3.0 or (top_score >= 75.0 and score_gap_1_2 >= 2.0):
+        chaos_pattern = "1強型 (DOMINANT)"
+    elif score_gap_1_2 <= 1.5 and score_gap_2_3 >= 1.5:
+        chaos_pattern = "2強型 (DUO_BATTLE)"
+    elif score_gap_1_2 <= 2.0 and (score_gap_2_3 < 1.5 or score_gap_1_5 <= 5.0):
+        chaos_pattern = "大混戦型 (CHAOS_BOX)"
+    else:
+        chaos_pattern = "標準型 (STANDARD)"
+
+    for idx, h in enumerate(evaluated):
+        if idx == 0:
+            mark = "◎"
+        elif idx == 1:
+            mark = "○"
+        elif idx == 2:
+            mark = "▲"
+        elif 3 <= idx <= 5:
+            mark = "☆" if idx == 3 else "△"
+        else:
+            mark = "−"
+        h["mark"] = mark
+
+    optimizer_inst = VenueTicketOptimizer()
+    conds = optimizer_inst.classify_race_conditions(race)
+    strategies = optimizer_inst.generate_strategies(evaluated)
+    if not strategies:
+        return None
+
+    payouts_info = race.get("payouts", {})
+    actual_results = race.get("results", [])
+
+    st_returns = {}
+    for st_name in optimizer_inst.STRATEGY_KEYS:
+        if st_name in strategies:
+            st_info = strategies[st_name]
+            bet_amt, ret_amt, hit = optimizer_inst.evaluate_strategy_returns(st_info, actual_results, payouts_info)
+            num_bets = int(bet_amt / 100.0)
+            st_returns[st_name] = {
+                "bet_amount": bet_amt,
+                "return_amount": ret_amt,
+                "hit": hit,
+                "num_bets": num_bets
+            }
+
+    return {
+        "conds": conds,
+        "chaos_pattern": chaos_pattern,
+        "st_returns": st_returns
+    }
+
+
 class VenueTicketOptimizer:
-    """条件別（会場・コース・距離・レース格・混戦度）に最高回収率の券種パターンを分析・抽出するクラス"""
+    """条件別（会場・コース・距離・レース格・混戦度）に最高回収率の券種パターンを分析・抽出するクラス (マルチプロセス＆キャッシュ対応)"""
 
     STRATEGY_KEYS = [
         "単勝1点 (◎)",
@@ -113,7 +225,10 @@ class VenueTicketOptimizer:
         race_grade = str(race_json.get("race_grade", "")).upper()
         name_str = race_name.upper()
 
-        is_grade = any(g in race_grade for g in ["G1", "G2", "G3", "JPN1", "JPN2", "JPN3", "J.G1", "J.G2", "J.G3", "L", "OP", "重賞"]) or                    any(g in name_str for g in ["G1", "G2", "G3", "JPN1", "JPN2", "JPN3", "重賞"])
+        is_grade = (
+            any(g in race_grade for g in ["G1", "G2", "G3", "JPN1", "JPN2", "JPN3", "J.G1", "J.G2", "J.G3", "L", "OP", "重賞"]) or
+            any(g in name_str for g in ["G1", "G2", "G3", "JPN1", "JPN2", "JPN3", "重賞"])
+        )
         is_main = (r_num >= 9) or is_grade
 
         race_class_cat = "メイン・後半(9-12R)" if is_main else "平場・前半(1-8R)"
@@ -230,7 +345,7 @@ class VenueTicketOptimizer:
         if h2 and h3:
             leg1 = [h1]
             leg2 = [h2, h3]
-            leg3 = [h2, h3] + [p for p in all_himos if p not in [h1, h2, h3]][:3]
+            leg3 = [h2, h3] + [p for p in all_himos if p not in [h2, h3]][:3]
             trios = set()
             for a in leg1:
                 for b in leg2:
@@ -254,7 +369,7 @@ class VenueTicketOptimizer:
         if h2 and h3:
             leg1 = [h1]
             leg2 = [h2, h3]
-            leg3 = [h2, h3] + [p for p in all_himos if p not in [h1, h2, h3]][:3]
+            leg3 = [h2, h3] + [p for p in all_himos if p not in [h2, h3]][:3]
             triplets = set()
             for a in leg1:
                 for b in leg2:
@@ -397,8 +512,11 @@ class VenueTicketOptimizer:
     def run_optimization_analysis(
         self,
         races_list: Optional[List[Dict[str, Any]]] = None,
-        horse_master: Optional[Dict[str, Dict[str, Any]]] = None
+        horse_master: Optional[Dict[str, Dict[str, Any]]] = None,
+        use_multiprocessing: bool = True,
+        max_workers: Optional[int] = None
     ) -> Dict[str, Any]:
+        """条件別に最高回収率の券種パターンを抽出する (マルチプロセス対応版)"""
         engine_cfg = SimulationConfig(bet_type="tansho", top_n_selection=1, min_score_threshold=30.0)
         races = races_list if races_list is not None else self.load_all_races()
 
@@ -406,7 +524,6 @@ class VenueTicketOptimizer:
             return {"total_evaluated_races": 0, "matrix_data": {}}
 
         j_prof, t_prof = PersonnelTrendAnalyzer.extract_profiles_from_races(races)
-        evaluator = RaceEvaluator(engine_cfg, jockey_profiles=j_prof, trainer_profiles=t_prof, empirical_races=races)
 
         if horse_master is None:
             horse_master = {}
@@ -417,92 +534,192 @@ class VenueTicketOptimizer:
             "by_race_class": {},
             "by_chaos_pattern": {},
             "by_venue_and_class": {},
+            "by_venue_class_chaos": {},
+            "by_venue_and_chaos": {},
+            "by_class_and_chaos": {},
             "overall": {st: {"races": 0, "bets": 0, "bet_amount": 0.0, "return_amount": 0.0, "hits": 0} for st in self.STRATEGY_KEYS}
         }
 
         evaluated_races_count = 0
+        workers = max_workers or min(os.cpu_count() or 4, 8)
 
-        for race in races:
-            conds = self.classify_race_conditions(race)
-            evaluated = evaluator.evaluate_race(race, horse_master)
-            if not evaluated or not race.get("results"):
-                continue
+        executed_parallel = False
+        if use_multiprocessing and len(races) > 10 and workers > 1:
+            try:
+                results_dir_str = str(self.base_dir / "results")
+                chunksize = max(1, len(races) // (workers * 4))
 
-            top_score = evaluated[0]["score"] if len(evaluated) >= 1 else 60.0
-            second_score = evaluated[1]["score"] if len(evaluated) >= 2 else (top_score - 5.0)
-            third_score = evaluated[2]["score"] if len(evaluated) >= 3 else (second_score - 3.0)
-            fifth_score = evaluated[4]["score"] if len(evaluated) >= 5 else (top_score - 10.0)
+                with concurrent.futures.ProcessPoolExecutor(
+                    max_workers=workers,
+                    initializer=_init_optimizer_worker,
+                    initargs=(horse_master, j_prof, t_prof, results_dir_str, races)
+                ) as executor:
+                    task_results = list(executor.map(_optimize_single_race_task, races, chunksize=chunksize))
 
-            score_gap_1_2 = round(top_score - second_score, 1)
-            score_gap_2_3 = round(second_score - third_score, 1)
-            score_gap_1_5 = round(top_score - fifth_score, 1)
+                for res in task_results:
+                    if not res:
+                        continue
+                    evaluated_races_count += 1
+                    conds = res["conds"]
+                    chaos_pattern = res["chaos_pattern"]
+                    st_returns = res["st_returns"]
 
-            if score_gap_1_2 >= 3.0 or (top_score >= 75.0 and score_gap_1_2 >= 2.0):
-                chaos_pattern = "1強型 (DOMINANT)"
-            elif score_gap_1_2 <= 1.5 and score_gap_2_3 >= 1.5:
-                chaos_pattern = "2強型 (DUO_BATTLE)"
-            elif score_gap_1_2 <= 2.0 and (score_gap_2_3 < 1.5 or score_gap_1_5 <= 5.0):
-                chaos_pattern = "大混戦型 (CHAOS_BOX)"
-            else:
-                chaos_pattern = "標準型 (STANDARD)"
+                    venue_key = conds["venue"]
+                    course_key = f"{conds['venue']}・{conds['surface']}・{conds['dist_cat']}"
+                    class_key = conds["race_class_cat"]
+                    venue_class_key = f"{conds['venue']} × {conds['race_class_cat']}"
+                    venue_class_chaos_key = f"{conds['venue']} × {conds['race_class_cat']} × {chaos_pattern}"
+                    venue_chaos_key = f"{conds['venue']} × {chaos_pattern}"
+                    class_chaos_key = f"{conds['race_class_cat']} × {chaos_pattern}"
 
-            for idx, h in enumerate(evaluated):
-                if idx == 0:
-                    mark = "◎"
-                elif idx == 1:
-                    mark = "○"
-                elif idx == 2:
-                    mark = "▲"
-                elif 3 <= idx <= 5:
-                    mark = "☆" if idx == 3 else "△"
+                    def _init_group(group_dict, key):
+                        if key not in group_dict:
+                            group_dict[key] = {st: {"races": 0, "bets": 0, "bet_amount": 0.0, "return_amount": 0.0, "hits": 0} for st in self.STRATEGY_KEYS}
+
+                    _init_group(matrix_data["by_venue"], venue_key)
+                    _init_group(matrix_data["by_course_attr"], course_key)
+                    _init_group(matrix_data["by_race_class"], class_key)
+                    _init_group(matrix_data["by_chaos_pattern"], chaos_pattern)
+                    _init_group(matrix_data["by_venue_and_class"], venue_class_key)
+                    _init_group(matrix_data["by_venue_class_chaos"], venue_class_chaos_key)
+                    _init_group(matrix_data["by_venue_and_chaos"], venue_chaos_key)
+                    _init_group(matrix_data["by_class_and_chaos"], class_chaos_key)
+
+                    for st_name, st_res in st_returns.items():
+                        num_bets = st_res["num_bets"]
+                        bet_amt = st_res["bet_amount"]
+                        ret_amt = st_res["return_amount"]
+                        hit = st_res["hit"]
+
+                        for g_dict, g_key in [
+                            (matrix_data["by_venue"], venue_key),
+                            (matrix_data["by_course_attr"], course_key),
+                            (matrix_data["by_race_class"], class_key),
+                            (matrix_data["by_chaos_pattern"], chaos_pattern),
+                            (matrix_data["by_venue_and_class"], venue_class_key),
+                            (matrix_data["by_venue_class_chaos"], venue_class_chaos_key),
+                            (matrix_data["by_venue_and_chaos"], venue_chaos_key),
+                            (matrix_data["by_class_and_chaos"], class_chaos_key),
+                            (matrix_data, "overall")
+                        ]:
+                            st_stat = g_dict[g_key][st_name]
+                            st_stat["races"] += 1
+                            st_stat["bets"] += num_bets
+                            st_stat["bet_amount"] += bet_amt
+                            st_stat["return_amount"] += ret_amt
+                            if hit:
+                                st_stat["hits"] += 1
+
+                executed_parallel = True
+            except Exception as e:
+                logger.warning(f"マルチプロセス最適化処理中にエラー ({e})。シングルプロセスにフォールバックします。")
+                evaluated_races_count = 0
+                matrix_data = {
+                    "by_venue": {},
+                    "by_course_attr": {},
+                    "by_race_class": {},
+                    "by_chaos_pattern": {},
+                    "by_venue_and_class": {},
+                    "by_venue_class_chaos": {},
+                    "by_venue_and_chaos": {},
+                    "by_class_and_chaos": {},
+                    "overall": {st: {"races": 0, "bets": 0, "bet_amount": 0.0, "return_amount": 0.0, "hits": 0} for st in self.STRATEGY_KEYS}
+                }
+
+        # シングルプロセス・順次処理 (フォールバック)
+        if not executed_parallel:
+            evaluator = RaceEvaluator(engine_cfg, jockey_profiles=j_prof, trainer_profiles=t_prof, empirical_races=races)
+
+            for race in races:
+                conds = self.classify_race_conditions(race)
+                evaluated = evaluator.evaluate_race(race, horse_master)
+                if not evaluated or not race.get("results"):
+                    continue
+
+                top_score = evaluated[0]["score"] if len(evaluated) >= 1 else 60.0
+                second_score = evaluated[1]["score"] if len(evaluated) >= 2 else (top_score - 5.0)
+                third_score = evaluated[2]["score"] if len(evaluated) >= 3 else (second_score - 3.0)
+                fifth_score = evaluated[4]["score"] if len(evaluated) >= 5 else (top_score - 10.0)
+
+                score_gap_1_2 = round(top_score - second_score, 1)
+                score_gap_2_3 = round(second_score - third_score, 1)
+                score_gap_1_5 = round(top_score - fifth_score, 1)
+
+                if score_gap_1_2 >= 3.0 or (top_score >= 75.0 and score_gap_1_2 >= 2.0):
+                    chaos_pattern = "1強型 (DOMINANT)"
+                elif score_gap_1_2 <= 1.5 and score_gap_2_3 >= 1.5:
+                    chaos_pattern = "2強型 (DUO_BATTLE)"
+                elif score_gap_1_2 <= 2.0 and (score_gap_2_3 < 1.5 or score_gap_1_5 <= 5.0):
+                    chaos_pattern = "大混戦型 (CHAOS_BOX)"
                 else:
-                    mark = "−"
-                h["mark"] = mark
+                    chaos_pattern = "標準型 (STANDARD)"
 
-            strategies = self.generate_strategies(evaluated)
-            if not strategies:
-                continue
+                for idx, h in enumerate(evaluated):
+                    if idx == 0:
+                        mark = "◎"
+                    elif idx == 1:
+                        mark = "○"
+                    elif idx == 2:
+                        mark = "▲"
+                    elif 3 <= idx <= 5:
+                        mark = "☆" if idx == 3 else "△"
+                    else:
+                        mark = "−"
+                    h["mark"] = mark
 
-            evaluated_races_count += 1
-            venue_key = conds["venue"]
-            course_key = f"{conds['venue']}・{conds['surface']}・{conds['dist_cat']}"
-            class_key = conds["race_class_cat"]
-            venue_class_key = f"{conds['venue']} × {conds['race_class_cat']}"
+                strategies = self.generate_strategies(evaluated)
+                if not strategies:
+                    continue
 
-            def _init_group(group_dict, key):
-                if key not in group_dict:
-                    group_dict[key] = {st: {"races": 0, "bets": 0, "bet_amount": 0.0, "return_amount": 0.0, "hits": 0} for st in self.STRATEGY_KEYS}
+                evaluated_races_count += 1
+                venue_key = conds["venue"]
+                course_key = f"{conds['venue']}・{conds['surface']}・{conds['dist_cat']}"
+                class_key = conds["race_class_cat"]
+                venue_class_key = f"{conds['venue']} × {conds['race_class_cat']}"
+                venue_class_chaos_key = f"{conds['venue']} × {conds['race_class_cat']} × {chaos_pattern}"
+                venue_chaos_key = f"{conds['venue']} × {chaos_pattern}"
+                class_chaos_key = f"{conds['race_class_cat']} × {chaos_pattern}"
 
-            _init_group(matrix_data["by_venue"], venue_key)
-            _init_group(matrix_data["by_course_attr"], course_key)
-            _init_group(matrix_data["by_race_class"], class_key)
-            _init_group(matrix_data["by_chaos_pattern"], chaos_pattern)
-            _init_group(matrix_data["by_venue_and_class"], venue_class_key)
+                def _init_group(group_dict, key):
+                    if key not in group_dict:
+                        group_dict[key] = {st: {"races": 0, "bets": 0, "bet_amount": 0.0, "return_amount": 0.0, "hits": 0} for st in self.STRATEGY_KEYS}
 
-            payouts_info = race.get("payouts", {})
-            actual_results = race.get("results", [])
+                _init_group(matrix_data["by_venue"], venue_key)
+                _init_group(matrix_data["by_course_attr"], course_key)
+                _init_group(matrix_data["by_race_class"], class_key)
+                _init_group(matrix_data["by_chaos_pattern"], chaos_pattern)
+                _init_group(matrix_data["by_venue_and_class"], venue_class_key)
+                _init_group(matrix_data["by_venue_class_chaos"], venue_class_chaos_key)
+                _init_group(matrix_data["by_venue_and_chaos"], venue_chaos_key)
+                _init_group(matrix_data["by_class_and_chaos"], class_chaos_key)
 
-            for st_name in self.STRATEGY_KEYS:
-                if st_name in strategies:
-                    st_info = strategies[st_name]
-                    bet_amt, ret_amt, hit = self.evaluate_strategy_returns(st_info, actual_results, payouts_info)
-                    num_bets = int(bet_amt / 100.0)
+                payouts_info = race.get("payouts", {})
+                actual_results = race.get("results", [])
 
-                    for g_dict, g_key in [
-                        (matrix_data["by_venue"], venue_key),
-                        (matrix_data["by_course_attr"], course_key),
-                        (matrix_data["by_race_class"], class_key),
-                        (matrix_data["by_chaos_pattern"], chaos_pattern),
-                        (matrix_data["by_venue_and_class"], venue_class_key),
-                        (matrix_data, "overall")
-                    ]:
-                        st_stat = g_dict[g_key][st_name]
-                        st_stat["races"] += 1
-                        st_stat["bets"] += num_bets
-                        st_stat["bet_amount"] += bet_amt
-                        st_stat["return_amount"] += ret_amt
-                        if hit:
-                            st_stat["hits"] += 1
+                for st_name in self.STRATEGY_KEYS:
+                    if st_name in strategies:
+                        st_info = strategies[st_name]
+                        bet_amt, ret_amt, hit = self.evaluate_strategy_returns(st_info, actual_results, payouts_info)
+                        num_bets = int(bet_amt / 100.0)
+
+                        for g_dict, g_key in [
+                            (matrix_data["by_venue"], venue_key),
+                            (matrix_data["by_course_attr"], course_key),
+                            (matrix_data["by_race_class"], class_key),
+                            (matrix_data["by_chaos_pattern"], chaos_pattern),
+                            (matrix_data["by_venue_and_class"], venue_class_key),
+                            (matrix_data["by_venue_class_chaos"], venue_class_chaos_key),
+                            (matrix_data["by_venue_and_chaos"], venue_chaos_key),
+                            (matrix_data["by_class_and_chaos"], class_chaos_key),
+                            (matrix_data, "overall")
+                        ]:
+                            st_stat = g_dict[g_key][st_name]
+                            st_stat["races"] += 1
+                            st_stat["bets"] += num_bets
+                            st_stat["bet_amount"] += bet_amt
+                            st_stat["return_amount"] += ret_amt
+                            if hit:
+                                st_stat["hits"] += 1
 
         return {
             "total_evaluated_races": evaluated_races_count,
@@ -618,7 +835,7 @@ class VenueTicketOptimizer:
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
     optimizer = VenueTicketOptimizer()
-    print("Executing venue ticket optimization analysis...")
+    print("Executing venue ticket optimization analysis (multiprocessing enabled)...")
     res = optimizer.run_optimization_analysis()
     j_file, m_file = optimizer.save_results(res)
     print(f"Analysis complete. Saved JSON to {j_file} and Markdown report to {m_file}.")

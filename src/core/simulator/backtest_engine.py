@@ -1,6 +1,6 @@
 """
 src/core/simulator/backtest_engine.py
-シミュレーション・過去検証・勝負度サマリー絞り込み検証エンジンモジュール
+シミュレーション・過去検証・勝負度サマリー絞り込み検証エンジンモジュール (マルチプロセス並列化 ＆ 高速メモイゼーション対応版)
 """
 
 import os
@@ -10,18 +10,165 @@ import pickle
 import logging
 import concurrent.futures
 from pathlib import Path
-from typing import Dict, Any, List, Optional, Tuple
+from typing import Dict, Any, List, Optional, Tuple, Union
 
-from .config import SimulationConfig
-from .bias_analyzer import PersonnelTrendAnalyzer
-from .evaluator import RaceEvaluator
-from .sim_utils import determine_axis_confidence_rank
+# NumPy / OpenBLAS のマルチスレッド干渉によるデッドロック防止設定
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
+os.environ["NUMEXPR_NUM_THREADS"] = "1"
+
+try:
+    from .config import SimulationConfig
+    from .bias_analyzer import PersonnelTrendAnalyzer, DailyBiasAnalyzer
+    from .evaluator import RaceEvaluator
+    from .sim_utils import determine_axis_confidence_rank
+except (ImportError, ValueError):
+    try:
+        from src.core.simulator.config import SimulationConfig
+        from src.core.simulator.bias_analyzer import PersonnelTrendAnalyzer, DailyBiasAnalyzer
+        from src.core.simulator.evaluator import RaceEvaluator
+        from src.core.simulator.sim_utils import determine_axis_confidence_rank
+    except (ImportError, ModuleNotFoundError):
+        from config import SimulationConfig
+        from bias_analyzer import PersonnelTrendAnalyzer, DailyBiasAnalyzer
+        from evaluator import RaceEvaluator
+        from sim_utils import determine_axis_confidence_rank
 
 logger = logging.getLogger(__name__)
 
 
+# ----------------------------------------------------------------------
+# 🌟 マルチプロセス並列化用のワーカー初期化・タスク定義
+# ----------------------------------------------------------------------
+_worker_master: Optional[Dict[str, Dict[str, Any]]] = None
+_worker_j_prof: Optional[Dict[str, Dict[str, Any]]] = None
+_worker_t_prof: Optional[Dict[str, Dict[str, Any]]] = None
+_worker_results_dir: Optional[str] = None
+_worker_races: Optional[List[Dict[str, Any]]] = None
+
+
+def _init_simulation_worker(
+    master: Dict[str, Dict[str, Any]],
+    j_prof: Dict[str, Dict[str, Any]],
+    t_prof: Dict[str, Dict[str, Any]],
+    results_dir_str: str,
+    races: Optional[List[Dict[str, Any]]] = None
+):
+    global _worker_master, _worker_j_prof, _worker_t_prof, _worker_results_dir, _worker_races
+    _worker_master = master
+    _worker_j_prof = j_prof
+    _worker_t_prof = t_prof
+    _worker_results_dir = results_dir_str
+    _worker_races = races
+    if DailyBiasAnalyzer and hasattr(DailyBiasAnalyzer, "clear_cache"):
+        DailyBiasAnalyzer.clear_cache()
+
+
+def _simulate_single_race_task(args: Tuple[Dict[str, Any], Any]) -> Tuple[int, int, float, bool]:
+    """
+    1レース分のシミュレーションをワーカープロセスで独立実行する
+    Returns: (is_race_evaluated (1 or 0), bets_count, total_returns, is_hit)
+    """
+    race, config = args
+
+    evaluator = RaceEvaluator(
+        config,
+        jockey_profiles=_worker_j_prof,
+        trainer_profiles=_worker_t_prof,
+        empirical_races=_worker_races,
+        results_dir=Path(_worker_results_dir) if _worker_results_dir else None
+    )
+
+    evaluated = evaluator.evaluate_race(race, _worker_master or {})
+    if not evaluated:
+        return (0, 0, 0.0, False)
+
+    results = race.get("results", [])
+    if not results:
+        return (0, 0, 0.0, False)
+
+    rank_map = {}
+    payout_map = race.get("payouts", {})
+    odds_map = {}
+
+    for r in results:
+        h_num = str(r.get("horse_num", "")).strip()
+        rank_str = str(r.get("rank", "")).strip()
+        if rank_str.isdigit():
+            rank_map[h_num] = int(rank_str)
+        try:
+            odds_map[h_num] = float(r.get("odds", 0.0))
+        except (ValueError, TypeError):
+            odds_map[h_num] = 0.0
+
+    top_score = evaluated[0]["score"] if evaluated else 60.0
+    second_score = evaluated[1]["score"] if len(evaluated) >= 2 else (top_score - 5.0)
+    third_score = evaluated[2]["score"] if len(evaluated) >= 3 else (second_score - 3.0)
+    fifth_score = evaluated[4]["score"] if len(evaluated) >= 5 else (top_score - 10.0)
+
+    axis_conf, _ = determine_axis_confidence_rank(top_score, second_score, third_score, fifth_score)
+
+    if config.min_axis_confidence == "S" and axis_conf != "S":
+        return (0, 0, 0.0, False)
+    elif config.min_axis_confidence == "A" and axis_conf not in ["S", "A"]:
+        return (0, 0, 0.0, False)
+
+    selected = evaluated[: config.top_n_selection]
+    valid_selected = [h for h in selected if h["score"] >= config.min_score_threshold]
+
+    if not valid_selected:
+        return (0, 0, 0.0, False)
+
+    total_bets = 0
+    total_returns = 0.0
+    race_hit = False
+    unit = config.bet_unit_amount
+
+    if config.bet_type in ["tansho", "単勝"]:
+        for h in valid_selected:
+            h_num = str(h["horse_num"]).strip()
+            h_odds = odds_map.get(h_num, 0.0)
+            if config.min_odds <= h_odds <= config.max_odds:
+                total_bets += 1
+                if rank_map.get(h_num) == 1:
+                    race_hit = True
+                    tan_pay = payout_map.get("単勝", {}).get("payouts", [])
+                    if tan_pay:
+                        try:
+                            pay_val = float(re.sub(r"[^\d]", "", str(tan_pay[0])))
+                            total_returns += pay_val
+                        except Exception:
+                            total_returns += unit * h_odds
+                    else:
+                        total_returns += unit * h_odds
+
+    elif config.bet_type in ["fukusho", "複勝"]:
+        for h in valid_selected:
+            h_num = str(h["horse_num"]).strip()
+            h_odds = odds_map.get(h_num, 0.0)
+            if config.min_odds <= h_odds <= config.max_odds:
+                total_bets += 1
+                if rank_map.get(h_num, 99) <= 3:
+                    race_hit = True
+                    fuku_pay = payout_map.get("複勝", {}).get("payouts", [])
+                    fuku_res = payout_map.get("複勝", {}).get("results", [])
+                    if fuku_pay and fuku_res and h_num in fuku_res:
+                        try:
+                            idx = fuku_res.index(h_num)
+                            pay_val = float(re.sub(r"[^\d]", "", str(fuku_pay[idx])))
+                            total_returns += pay_val
+                        except Exception:
+                            total_returns += unit * max(1.1, h_odds * 0.3)
+                    else:
+                        total_returns += unit * max(1.1, h_odds * 0.3)
+
+    return (1, total_bets, total_returns, race_hit)
+
+
 class SimulationEngine:
-    """過去レース結果データを用いたバックテスト・回収率検証エンジン"""
+    """過去レース結果データを用いたバックテスト・回収率検証エンジン (マルチプロセス＆キャッシュ対応)"""
 
     def __init__(self, results_dir: str = "data/results", horses_dir: str = "data/horses"):
         self.results_dir = Path(results_dir)
@@ -91,8 +238,13 @@ class SimulationEngine:
         self,
         config: SimulationConfig,
         races_list: Optional[List[Dict[str, Any]]] = None,
-        horse_master: Optional[Dict[str, Dict[str, Any]]] = None
+        horse_master: Optional[Dict[str, Dict[str, Any]]] = None,
+        use_multiprocessing: bool = True,
+        max_workers: Optional[int] = None
     ) -> Dict[str, Any]:
+        """
+        過去レース全件に対してシミュレーションを実行する (マルチプロセス並列処理対応)
+        """
         races = races_list if races_list is not None else self.load_all_races()
         master = horse_master if horse_master is not None else self.load_horse_master()
 
@@ -100,99 +252,138 @@ class SimulationEngine:
             return {"total_races": 0, "total_bets": 0, "total_return": 0.0, "recovery_rate": 0.0, "hit_rate": 0.0}
 
         j_prof, t_prof = PersonnelTrendAnalyzer.extract_profiles_from_races(races)
-        evaluator = RaceEvaluator(config, jockey_profiles=j_prof, trainer_profiles=t_prof, empirical_races=races, results_dir=self.results_dir)
 
         total_races = 0
         total_bets = 0
         total_returns = 0.0
         hit_races = 0
-
         unit = config.bet_unit_amount
 
-        for race in races:
-            evaluated = evaluator.evaluate_race(race, master)
-            if not evaluated:
-                continue
+        workers = max_workers or min(os.cpu_count() or 4, 8)
 
-            results = race.get("results", [])
-            if not results:
-                continue
+        # 🌟 マルチプロセス並列実行分岐
+        executed_parallel = False
+        if use_multiprocessing and len(races) > 10 and workers > 1:
+            try:
+                results_dir_str = str(self.results_dir)
+                task_args = [(r, config) for r in races]
+                chunksize = max(1, len(races) // (workers * 4))
 
-            rank_map = {}
-            payout_map = race.get("payouts", {})
-            odds_map = {}
+                with concurrent.futures.ProcessPoolExecutor(
+                    max_workers=workers,
+                    initializer=_init_simulation_worker,
+                    initargs=(master, j_prof, t_prof, results_dir_str, races)
+                ) as executor:
+                    res_list = list(executor.map(_simulate_single_race_task, task_args, chunksize=chunksize))
 
-            for r in results:
-                h_num = str(r.get("horse_num", "")).strip()
-                rank_str = str(r.get("rank", "")).strip()
-                if rank_str.isdigit():
-                    rank_map[h_num] = int(rank_str)
-                try:
-                    odds_map[h_num] = float(r.get("odds", 0.0))
-                except (ValueError, TypeError):
-                    odds_map[h_num] = 0.0
+                for r_eval, r_bets, r_ret, r_hit in res_list:
+                    total_races += r_eval
+                    total_bets += r_bets
+                    total_returns += r_ret
+                    if r_hit:
+                        hit_races += 1
 
-            top_score = evaluated[0]["score"] if evaluated else 60.0
-            second_score = evaluated[1]["score"] if len(evaluated) >= 2 else (top_score - 5.0)
-            third_score = evaluated[2]["score"] if len(evaluated) >= 3 else (second_score - 3.0)
-            fifth_score = evaluated[4]["score"] if len(evaluated) >= 5 else (top_score - 10.0)
+                executed_parallel = True
+            except Exception as e:
+                logger.warning(f"マルチプロセス処理中にエラー ({e})。シングルプロセスにフォールバックします。")
+                total_races = 0
+                total_bets = 0
+                total_returns = 0.0
+                hit_races = 0
 
-            axis_conf, _ = determine_axis_confidence_rank(top_score, second_score, third_score, fifth_score)
+        # シングルプロセス・順次処理 (フォールバック)
+        if not executed_parallel:
+            evaluator = RaceEvaluator(
+                config,
+                jockey_profiles=j_prof,
+                trainer_profiles=t_prof,
+                empirical_races=races,
+                results_dir=self.results_dir
+            )
+            for race in races:
+                evaluated = evaluator.evaluate_race(race, master)
+                if not evaluated:
+                    continue
 
-            if config.min_axis_confidence == "S" and axis_conf != "S":
-                continue
-            elif config.min_axis_confidence == "A" and axis_conf not in ["S", "A"]:
-                continue
+                results = race.get("results", [])
+                if not results:
+                    continue
 
-            selected = evaluated[: config.top_n_selection]
-            valid_selected = [h for h in selected if h["score"] >= config.min_score_threshold]
+                rank_map = {}
+                payout_map = race.get("payouts", {})
+                odds_map = {}
 
-            if not valid_selected:
-                continue
+                for r in results:
+                    h_num = str(r.get("horse_num", "")).strip()
+                    rank_str = str(r.get("rank", "")).strip()
+                    if rank_str.isdigit():
+                        rank_map[h_num] = int(rank_str)
+                    try:
+                        odds_map[h_num] = float(r.get("odds", 0.0))
+                    except (ValueError, TypeError):
+                        odds_map[h_num] = 0.0
 
-            total_races += 1
-            race_hit = False
+                top_score = evaluated[0]["score"] if evaluated else 60.0
+                second_score = evaluated[1]["score"] if len(evaluated) >= 2 else (top_score - 5.0)
+                third_score = evaluated[2]["score"] if len(evaluated) >= 3 else (second_score - 3.0)
+                fifth_score = evaluated[4]["score"] if len(evaluated) >= 5 else (top_score - 10.0)
 
-            if config.bet_type in ["tansho", "単勝"]:
-                for h in valid_selected:
-                    h_num = str(h["horse_num"]).strip()
-                    h_odds = odds_map.get(h_num, 0.0)
-                    if config.min_odds <= h_odds <= config.max_odds:
-                        total_bets += 1
-                        if rank_map.get(h_num) == 1:
-                            race_hit = True
-                            tan_pay = payout_map.get("単勝", {}).get("payouts", [])
-                            if tan_pay:
-                                try:
-                                    pay_val = float(re.sub(r"[^\d]", "", str(tan_pay[0])))
-                                    total_returns += pay_val
-                                except Exception:
+                axis_conf, _ = determine_axis_confidence_rank(top_score, second_score, third_score, fifth_score)
+
+                if config.min_axis_confidence == "S" and axis_conf != "S":
+                    continue
+                elif config.min_axis_confidence == "A" and axis_conf not in ["S", "A"]:
+                    continue
+
+                selected = evaluated[: config.top_n_selection]
+                valid_selected = [h for h in selected if h["score"] >= config.min_score_threshold]
+
+                if not valid_selected:
+                    continue
+
+                total_races += 1
+                race_hit = False
+
+                if config.bet_type in ["tansho", "単勝"]:
+                    for h in valid_selected:
+                        h_num = str(h["horse_num"]).strip()
+                        h_odds = odds_map.get(h_num, 0.0)
+                        if config.min_odds <= h_odds <= config.max_odds:
+                            total_bets += 1
+                            if rank_map.get(h_num) == 1:
+                                race_hit = True
+                                tan_pay = payout_map.get("単勝", {}).get("payouts", [])
+                                if tan_pay:
+                                    try:
+                                        pay_val = float(re.sub(r"[^\d]", "", str(tan_pay[0])))
+                                        total_returns += pay_val
+                                    except Exception:
+                                        total_returns += unit * h_odds
+                                else:
                                     total_returns += unit * h_odds
-                            else:
-                                total_returns += unit * h_odds
 
-            elif config.bet_type in ["fukusho", "複勝"]:
-                for h in valid_selected:
-                    h_num = str(h["horse_num"]).strip()
-                    h_odds = odds_map.get(h_num, 0.0)
-                    if config.min_odds <= h_odds <= config.max_odds:
-                        total_bets += 1
-                        if rank_map.get(h_num, 99) <= 3:
-                            race_hit = True
-                            fuku_pay = payout_map.get("複勝", {}).get("payouts", [])
-                            fuku_res = payout_map.get("複勝", {}).get("results", [])
-                            if fuku_pay and fuku_res and h_num in fuku_res:
-                                try:
-                                    idx = fuku_res.index(h_num)
-                                    pay_val = float(re.sub(r"[^\d]", "", str(fuku_pay[idx])))
-                                    total_returns += pay_val
-                                except Exception:
+                elif config.bet_type in ["fukusho", "複勝"]:
+                    for h in valid_selected:
+                        h_num = str(h["horse_num"]).strip()
+                        h_odds = odds_map.get(h_num, 0.0)
+                        if config.min_odds <= h_odds <= config.max_odds:
+                            total_bets += 1
+                            if rank_map.get(h_num, 99) <= 3:
+                                race_hit = True
+                                fuku_pay = payout_map.get("複勝", {}).get("payouts", [])
+                                fuku_res = payout_map.get("複勝", {}).get("results", [])
+                                if fuku_pay and fuku_res and h_num in fuku_res:
+                                    try:
+                                        idx = fuku_res.index(h_num)
+                                        pay_val = float(re.sub(r"[^\d]", "", str(fuku_pay[idx])))
+                                        total_returns += pay_val
+                                    except Exception:
+                                        total_returns += unit * max(1.1, h_odds * 0.3)
+                                else:
                                     total_returns += unit * max(1.1, h_odds * 0.3)
-                            else:
-                                total_returns += unit * max(1.1, h_odds * 0.3)
 
-            if race_hit:
-                hit_races += 1
+                if race_hit:
+                    hit_races += 1
 
         total_bet_amount = total_bets * unit
         recovery_rate = (total_returns / total_bet_amount * 100.0) if total_bet_amount > 0 else 0.0
@@ -209,8 +400,11 @@ class SimulationEngine:
 
     def run_filtered_comparison_backtest(
         self,
-        races_list: Optional[List[Dict[str, Any]]] = None
+        races_list: Optional[List[Dict[str, Any]]] = None,
+        use_multiprocessing: bool = True,
+        max_workers: Optional[int] = None
     ) -> Dict[str, Any]:
+        """オッズ・勝負度サマリーの比較バックテストを実行する (マルチプロセス設定引き継ぎ)"""
         races = races_list if races_list is not None else self.load_all_races()
 
         base_config = SimulationConfig(bet_type="tansho", top_n_selection=1, min_score_threshold=30.0)
@@ -238,7 +432,12 @@ class SimulationEngine:
 
         comparison_results = {}
         for label, cfg in configs.items():
-            comparison_results[label] = self.run_simulation(cfg, races_list=races)
+            comparison_results[label] = self.run_simulation(
+                cfg,
+                races_list=races,
+                use_multiprocessing=use_multiprocessing,
+                max_workers=max_workers
+            )
 
         return comparison_results
 
