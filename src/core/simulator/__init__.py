@@ -4,6 +4,7 @@
 """
 
 from .backtest_engine import SimulationEngine
+from .venue_ticket_optimizer import VenueTicketOptimizer
 from .bias_analyzer import DailyBiasAnalyzer, PersonnelTrendAnalyzer
 from .config import SimulationConfig
 from .evaluator import RaceEvaluator
@@ -25,6 +26,7 @@ from .sim_utils import (
 
 __all__ = [
     "SimulationConfig",
+    "VenueTicketOptimizer",
     "extract_date_digits",
     "filter_past_history",
     "normalize_horse_history",
