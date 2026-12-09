@@ -91,7 +91,7 @@ def run_prediction_workflow(target_date: str, course_codes: list, race_nums: lis
 
     sim_engine = SimulationEngine(results_dir=str(results_dir), horses_dir=str(horses_dir))
     all_races = sim_engine.load_all_races()
-    horse_master = sim_engine.load_horse_master()
+    horse_master = sim_engine.load_horse_master(force_reload=True)
     j_prof, t_prof = PersonnelTrendAnalyzer.extract_profiles_from_races(all_races)
 
     evaluator = RaceEvaluator(SimulationConfig(), jockey_profiles=j_prof, trainer_profiles=t_prof, empirical_races=all_races, results_dir=results_dir)
@@ -191,7 +191,7 @@ def run_single_race_simulation_workflow(
 
     sim_engine = SimulationEngine(results_dir=str(results_dir), horses_dir=str(horses_dir))
     all_races = sim_engine.load_all_races()
-    horse_master = sim_engine.load_horse_master()
+    horse_master = sim_engine.load_horse_master(force_reload=True)
     j_prof, t_prof = PersonnelTrendAnalyzer.extract_profiles_from_races(all_races)
 
     evaluator = RaceEvaluator(SimulationConfig(), jockey_profiles=j_prof, trainer_profiles=t_prof, empirical_races=all_races, results_dir=results_dir)
