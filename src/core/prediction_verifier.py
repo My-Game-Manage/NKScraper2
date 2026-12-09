@@ -610,12 +610,12 @@ class NkPredictionVerifier:
         hit_races_count = 0
 
         bet_type_stats = {
-            "単勝": {"bet": 0.0, "return": 0.0, "hits": 0},
-            "馬単": {"bet": 0.0, "return": 0.0, "hits": 0},
-            "馬連": {"bet": 0.0, "return": 0.0, "hits": 0},
-            "ワイド": {"bet": 0.0, "return": 0.0, "hits": 0},
-            "3連複": {"bet": 0.0, "return": 0.0, "hits": 0},
-            "3連単": {"bet": 0.0, "return": 0.0, "hits": 0},
+            "単勝": {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0},
+            "馬単": {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0},
+            "馬連": {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0},
+            "ワイド": {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0},
+            "3連複": {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0},
+            "3連単": {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0},
         }
 
         mark_stats = {
@@ -648,10 +648,12 @@ class NkPredictionVerifier:
             race_hit = False
             for b_type, b_data in vr["bet_summary"].items():
                 if b_type not in bet_type_stats:
-                    bet_type_stats[b_type] = {"bet": 0.0, "return": 0.0, "hits": 0}
+                    bet_type_stats[b_type] = {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0}
                 bet_type_stats[b_type]["bet"] += b_data["bet"]
                 bet_type_stats[b_type]["return"] += b_data["return"]
-                if b_data["hit"]:
+                if b_data.get("bet", 0.0) > 0:
+                    bet_type_stats[b_type]["races"] += 1
+                if b_data.get("hit"):
                     bet_type_stats[b_type]["hits"] += 1
                     race_hit = True
                 total_bet += b_data["bet"]
@@ -742,21 +744,40 @@ class NkPredictionVerifier:
             f"- **総合回収率** : **`{overall_recovery:.1f} %`**",
             f"- **レース的中率** : **`{overall_hit_rate:.1f} %`** (`{hit_races_count} / {total_races} R`)",
             "",
+        ]
+
+        try:
+            from src.core.note_generator import extract_verification_highlights
+        except ImportError:
+            try:
+                from note_generator import extract_verification_highlights
+            except ImportError:
+                extract_verification_highlights = None
+
+        if extract_verification_highlights:
+            hl = extract_verification_highlights(verified_races)
+            if hl:
+                lines.extend(hl)
+
+        lines.extend([
             "### 🎫 券種別・投資＆回収パフォーマンス内訳",
             "",
             "| 券種 | 購入レース数 | 的中数 | 的中率 | 投資額 | 回収額 | 券種別回収率 |",
             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |"
-        ]
+        ])
 
-        for b_type, st in bet_type_stats.items():
-            if st["bet"] == 0:
-                continue
-            b_cnt = total_races
-            h_cnt = st["hits"]
+        all_bet_types = ["単勝", "馬単", "馬連", "ワイド", "3連複", "3连単"]
+        for b_type in ["単勝", "馬単", "馬連", "ワイド", "3連複", "3連単"]:
+            st = bet_type_stats.get(b_type, {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0})
+            b_cnt = st.get("races", 0)
+            h_cnt = st.get("hits", 0)
+            b_amt = st.get("bet", 0.0)
+            r_amt = st.get("return", 0.0)
             h_rate = (h_cnt / b_cnt * 100.0) if b_cnt > 0 else 0.0
-            rec_rate = (st["return"] / st["bet"] * 100.0) if st["bet"] > 0 else 0.0
+            rec_rate = (r_amt / b_amt * 100.0) if b_amt > 0 else 0.0
+            rec_str = f"**`{rec_rate:.1f}%`**" if b_amt > 0 else "`-`"
             lines.append(
-                f"| **{b_type}** | {b_cnt}R | {h_cnt}回 | `{h_rate:.1f}%` | {st['bet']:,.0f}円 | {st['return']:,.0f}円 | **`{rec_rate:.1f}%`** |"
+                f"| **{b_type}** | {b_cnt}R | {h_cnt}回 | `{h_rate:.1f}%` | {b_amt:,.0f}円 | {r_amt:,.0f}円 | {rec_str} |"
             )
 
         lines.extend([

@@ -441,6 +441,82 @@ def generate_note_prediction_articles(
     return articles
 
 
+
+
+def extract_verification_highlights(verified_races: List[Dict[str, Any]]) -> List[str]:
+    """
+    検証結果から「💥 穴馬（☆/高オッズ馬）の激走実績」および「🏆 メイン・高配当注目レース的中実績」を自動抽出してハイライト表示用Markdown行を生成する
+    """
+    if not verified_races:
+        return []
+
+    anama_hits = []
+    main_hits = []
+
+    for vr in verified_races:
+        track = str(vr.get("race_track", ""))
+        r_num_str = str(vr.get("race_num", "")).zfill(2)
+        r_name = str(vr.get("race_name", ""))
+        bet_summary = vr.get("bet_summary", {})
+        mark_verif = vr.get("mark_verification", [])
+
+        # レース全体の収支・的中状況
+        hit_bets = [b_type for b_type, b_data in bet_summary.items() if b_data.get("hit")]
+        race_return = sum(b_data.get("return", 0.0) for b_data in bet_summary.values())
+
+        # 1. 穴馬 (☆ または 5番人気以下) の3着以内激走のチェック
+        for mv in mark_verif:
+            mark = mv.get("mark", "")
+            rank = mv.get("actual_rank", 99)
+            pop = str(mv.get("pop", "0"))
+            h_num = str(mv.get("horse_num", "")).zfill(2)
+            h_name = mv.get("horse_name", "")
+
+            try:
+                pop_val = int(pop)
+            except ValueError:
+                pop_val = 0
+
+            # 印が☆、または5番人気以下で3着以内の場合
+            if 1 <= rank <= 3 and (mark == "☆" or pop_val >= 5):
+                hit_info = f"（{hit_bets[0]} {race_return:,.0f}円）" if hit_bets and race_return > 0 else ""
+                pop_info = f"{pop_val}番人気 " if pop_val > 0 else ""
+                anama_hits.append(
+                    f"*   💥 **{track}{r_num_str}R {r_name}**: {pop_info}{mark} **{h_num} {h_name}** が **{rank}着** に激走！ {hit_info}".strip()
+                )
+
+        # 2. メイン・高配当注目レース (10R〜12R または 重賞/特別戦) の的中チェック
+        r_num_val = int(r_num_str) if r_num_str.isdigit() else 0
+        r_name_upper = r_name.upper()
+        is_main_race = (r_num_val >= 9) or any(g in r_name_upper for g in ["G1", "G2", "G3", "JPN1", "JPN2", "JPN3", "J.G1", "J.G2", "J.G3", "重賞"])
+        
+        if is_main_race and hit_bets and race_return > 0:
+            hits_joined = "・".join(hit_bets)
+            main_hits.append(
+                f"*   🏆 **{track}{r_num_str}R {r_name}**: 【**{hits_joined} 的中**】 払戻金 **{race_return:,.0f}円**！"
+            )
+
+    if not anama_hits and not main_hits:
+        return []
+
+    highlight_lines = [
+        "###### 🔥 本日の穴馬（☆）激走 ＆ メインレース高配当的中ハイライト",
+        ""
+    ]
+
+    if anama_hits:
+        highlight_lines.append("**【💥 穴馬（☆/高オッズ馬）の好走・爆発実績】**")
+        highlight_lines.extend(anama_hits[:5])
+        highlight_lines.append("")
+
+    if main_hits:
+        highlight_lines.append("**【🏆 メイン・高配当注目レース的中実績】**")
+        highlight_lines.extend(main_hits[:5])
+        highlight_lines.append("")
+
+    return highlight_lines
+
+
 def generate_note_verification_article(
     target_date: str,
     category: str,
@@ -494,8 +570,15 @@ def generate_note_verification_article(
         f"*   **当日の収支** : {balance_str}",
         f"*   **総合回収率** : **{overall_recovery:.1f}%**",
         "",
-        "###### ■ 予想印別の成績・適合率",
     ]
+
+    highlights = extract_verification_highlights(verified_races)
+    if highlights:
+        lines.extend(highlights)
+
+    lines.extend([
+        "###### ■ 予想印別の成績・適合率",
+    ])
 
     mark_info = [
         ("◎", "◎（本命）"),
@@ -538,9 +621,10 @@ def generate_note_verification_article(
         "###### ■ 券種別 的中適合率＆パフォーマンス",
     ])
 
-    for b_type in ["単勝", "馬連", "ワイド", "3連複"]:
-        st = bet_type_stats.get(b_type, {"bet": 0.0, "return": 0.0, "hits": 0})
-        b_cnt = total_races
+    all_bet_types = ["単勝", "馬単", "馬連", "ワイド", "3連複", "3連単"]
+    for b_type in all_bet_types:
+        st = bet_type_stats.get(b_type, {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0})
+        b_cnt = st.get("races", 0)
         h_cnt = st["hits"]
         h_rate = (h_cnt / b_cnt * 100.0) if b_cnt > 0 else 0.0
         rec_rate = (st["return"] / st["bet"] * 100.0) if st["bet"] > 0 else 0.0

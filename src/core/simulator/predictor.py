@@ -1,11 +1,13 @@
 """
 src/core/simulator/predictor.py
-印打ち・最適買い目選出・Note投稿用Markdownレポート生成モジュール (指数差動的パターン＆馬単・3連単対応版)
+印打ち・最適買い目選出・Note投稿用Markdownレポート生成モジュール (指数差動的パターン＆マトリクス連動・馬単・3連単対応・買い目スリム化版)
 """
 
 import logging
 import re
-from typing import Any, Dict, List, Optional, Tuple
+import json
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 try:
     from .evaluator import RaceEvaluator
@@ -39,10 +41,226 @@ logger = logging.getLogger(__name__)
 
 
 class RacePredictor:
-    """レース評価結果から勝負度判定・指数差動的買い目パターン生成・Note原稿Markdown作成を行うクラス"""
+    """レース評価結果から勝負度判定・最適券種マトリクス自動連動買い目パターン生成・Note原稿Markdown作成を行うクラス"""
 
-    def __init__(self, evaluator: RaceEvaluator):
+    def __init__(self, evaluator: RaceEvaluator, matrix_json_path: Optional[str] = "data/venue_ticket_matrix.json"):
         self.evaluator = evaluator
+        self.matrix_data = self._load_matrix_data(matrix_json_path)
+
+
+    def _get_strategy_category(self, st_name: str) -> str:
+        """戦略名から基準となる券種カテゴリ(単勝/馬単/馬連/ワイド/3連複/3連単)を抽出"""
+        if "単勝" in st_name:
+            return "単勝"
+        elif "馬単" in st_name:
+            return "馬単"
+        elif "馬連" in st_name:
+            return "馬連"
+        elif "ワイド" in st_name:
+            return "ワイド"
+        elif "3連複" in st_name:
+            return "3連複"
+        elif "3連単" in st_name:
+            return "3連単"
+        return st_name
+
+    def _load_matrix_data(self, json_path: Optional[str]) -> Optional[Dict[str, Any]]:
+        """venue_ticket_matrix.json を読み込み"""
+        if not json_path:
+            return None
+        p = Path(json_path)
+        if not p.exists():
+            p_scratch = Path("/workspace/scratch/data/venue_ticket_matrix.json")
+            if p_scratch.exists():
+                p = p_scratch
+            else:
+                return None
+        try:
+            with open(p, "r", encoding="utf-8") as fp:
+                data = json.load(fp)
+                logger.info(f"最適券種マトリクスデータ ({p}) の読み込みに成功しました。")
+                return data.get("matrix_data")
+        except Exception as e:
+            logger.warning(f"最適券種マトリクスデータの読み込みエラー: {e}")
+            return None
+
+    def get_best_matrix_strategies(
+        self,
+        venue: str,
+        race_class_cat: str,
+        chaos_pattern: str,
+        top_k: int = 4
+    ) -> Tuple[List[Tuple[str, float, float]], str]:
+        """
+        多次元（会場 × レース格 × 混戦度 ➔ 各種組み合わせ）に基づいて最高回収率(ROI)の券種戦略群と参照キーを抽出
+        """
+        if not self.matrix_data:
+            return [], ""
+
+        venue_class_chaos_key = f"{venue} × {race_class_cat} × {chaos_pattern}"
+        venue_chaos_key = f"{venue} × {chaos_pattern}"
+        class_chaos_key = f"{race_class_cat} × {chaos_pattern}"
+        venue_class_key = f"{venue} × {race_class_cat}"
+
+        # 参照優先順位
+        check_pairs = [
+            (self.matrix_data.get("by_venue_class_chaos", {}), venue_class_chaos_key, f"{venue_class_chaos_key}"),
+            (self.matrix_data.get("by_venue_and_chaos", {}), venue_chaos_key, f"{venue_chaos_key}"),
+            (self.matrix_data.get("by_class_and_chaos", {}), class_chaos_key, f"{class_chaos_key}"),
+            (self.matrix_data.get("by_chaos_pattern", {}), chaos_pattern, f"混戦度:{chaos_pattern}"),
+            (self.matrix_data.get("by_venue_and_class", {}), venue_class_key, f"{venue_class_key}"),
+            (self.matrix_data.get("by_venue", {}), venue, f"会場:{venue}"),
+            (self.matrix_data.get("by_race_class", {}), race_class_cat, f"条件:{race_class_cat}"),
+            (self.matrix_data, "overall", "全レース総合"),
+        ]
+
+        for group_dict, key_name, label in check_pairs:
+            if group_dict and key_name in group_dict:
+                st_dict = group_dict[key_name]
+                if isinstance(st_dict, dict) and len(st_dict) > 0:
+                    sorted_sts = []
+                    for st_name, st_stat in st_dict.items():
+                        b_amt = st_stat.get("bet_amount", 0.0)
+                        ret_amt = st_stat.get("return_amount", 0.0)
+                        races = st_stat.get("races", 0)
+                        roi = (ret_amt / b_amt * 100.0) if b_amt > 0 else 0.0
+                        hit_rate = (st_stat.get("hits", 0) / races * 100.0) if races > 0 else 0.0
+                        if b_amt > 0:
+                            sorted_sts.append((st_name, roi, hit_rate))
+
+                    if sorted_sts:
+                        sorted_sts.sort(key=lambda x: x[1], reverse=True)
+
+                        # 🌟 カテゴリ重複排除 (3連単の2重選出等を防止) ＆ 券種分散による多角選出 (1〜4券種)
+                        roi_over_100 = [s for s in sorted_sts if s[1] >= 100.0]
+
+                        selected_sts = []
+                        seen_cats = set()
+
+                        target_list = roi_over_100 if roi_over_100 else sorted_sts
+
+                        for st_item in target_list:
+                            st_name, st_roi, _ = st_item
+                            cat = self._get_strategy_category(st_name)
+                            if cat not in seen_cats:
+                                seen_cats.add(cat)
+                                selected_sts.append(st_item)
+                                if len(selected_sts) >= 4:
+                                    break
+
+                        # 最高ROIが極めて高い(250%以上)場合は超高回収率型として1〜2券種に限定、
+                        # それ以外(100%〜250%)は的中率と回収率を両立させるため最大3〜4券種を採用
+                        if selected_sts and roi_over_100:
+                            top_roi = selected_sts[0][1]
+                            if top_roi >= 250.0:
+                                selected_sts = selected_sts[:2]
+                            else:
+                                selected_sts = selected_sts[:4]
+                        else:
+                            selected_sts = selected_sts[:2]
+
+                        # 🌟 「馬単」救済・優先判定: もし選出された買い目に馬単が含まれておらず、
+                        #    かつマトリクス内で馬単系戦略のROIが120%以上ある場合は「馬単」を補填採用する
+                        has_umatan = any("馬単" in s[0] for s in selected_sts)
+                        if not has_umatan and len(selected_sts) < 4:
+                            best_umatan = next((s for s in sorted_sts if "馬単" in s[0] and s[1] >= 120.0), None)
+                            if best_umatan:
+                                selected_sts.append(best_umatan)
+
+                        return selected_sts, label
+
+        return [], ""
+
+    def _build_strategy_bet_string(self, st_name: str, predictions: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+        """
+        16種類の戦略名から、具体的な買い目文字列および詳細データを自動生成
+        """
+        honmei = next((p for p in predictions if p.get("mark") == "◎"), None)
+        taikou = next((p for p in predictions if p.get("mark") == "○"), None)
+        tanana = next((p for p in predictions if p.get("mark") == "▲"), None)
+        anama = next((p for p in predictions if p.get("mark") == "☆"), None)
+        himo_list = [p for p in predictions if p.get("mark") in ["○", "▲", "☆", "△"]]
+
+        if not honmei:
+            return None
+
+        h1 = str(honmei["horse_num"]).zfill(2)
+        h1_name = honmei["horse_name"]
+        h2 = str(taikou["horse_num"]).zfill(2) if taikou else ""
+        h2_name = taikou["horse_name"] if taikou else ""
+        h3 = str(tanana["horse_num"]).zfill(2) if tanana else ""
+
+        all_himos = [str(p["horse_num"]).zfill(2) for p in himo_list]
+        himo_str = ", ".join(all_himos)
+        top4 = [str(p["horse_num"]).zfill(2) for p in predictions[:4]]
+        top4_str = ", ".join(top4)
+        top5 = [str(p["horse_num"]).zfill(2) for p in predictions[:5] if p.get("mark") in ["◎", "○", "▲", "☆", "△"]]
+        top5_str = ", ".join(top5)
+
+        other_himos = [str(p["horse_num"]).zfill(2) for p in himo_list if str(p["horse_num"]).zfill(2) not in [h1, h2]][:3]
+        other_himos_str = ", ".join(other_himos)
+
+        if st_name == "単勝1点 (◎)":
+            return {"category": "単勝", "desc": f"【単勝 (★マトリクス推奨)】 {h1} ({h1_name}) 1点", "detail": {"type": "single", "horses": [h1]}}
+
+        elif st_name == "単勝2頭 (◎,○)" and h2:
+            return {"category": "単勝", "desc": f"【単勝2頭押さえ (★マトリクス推奨)】 {h1} ({h1_name}), {h2} ({h2_name}) 計 2点", "detail": {"type": "multiple", "horses": [h1, h2]}}
+
+        elif st_name == "馬連軸流し (◎−○▲☆△)" and all_himos:
+            return {"category": "馬連", "desc": f"【馬連軸流し (★マトリクス推奨)】 {h1} − {himo_str} (計 {len(all_himos)}点)", "detail": {"type": "nagashi", "axis": [h1], "partners": all_himos}}
+
+        elif st_name == "馬連2頭軸 (◎○−相手)" and h2:
+            return {"category": "馬連", "desc": f"【馬連2頭軸流し (★マトリクス推奨)】 本線 {h1} − {h2} / 相手 {h1},{h2} − {other_himos_str}", "detail": {"type": "duo_nagashi", "axes": [h1, h2], "partners": other_himos}}
+
+        elif st_name == "馬連BOX (上位4頭)" and len(top4) >= 2:
+            cnt = (len(top4) * (len(top4) - 1)) // 2
+            return {"category": "馬連", "desc": f"【馬連BOX (★マトリクス推奨)】 {top4_str} (計 {cnt}点)", "detail": {"type": "box", "horses": top4}}
+
+        elif st_name == "馬単1着固定 (◎➔○▲☆△)" and all_himos:
+            return {"category": "馬単", "desc": f"【馬単1着固定 (★マトリクス推奨)】 {h1} ➔ {himo_str} (計 {len(all_himos)}点)", "detail": {"type": "umatan_1axis", "axis": h1, "partners": all_himos}}
+
+        elif st_name == "馬単2頭軸裏表 (◎⇄○/◎○➔相手)" and h2:
+            pts = 2 + (2 * len(other_himos) if other_himos else 0)
+            return {"category": "馬単", "desc": f"【馬単2頭軸裏表 (★マトリクス推奨)】 本線 {h1} ⇄ {h2} (2点) ＋ 相手 {h1},{h2} ➔ {other_himos_str} (計 {pts}点)", "detail": {"type": "umatan_duo", "axes": [h1, h2], "partners": other_himos}}
+
+        elif st_name == "馬単BOX (上位4頭)" and len(top4) >= 2:
+            cnt = len(top4) * (len(top4) - 1)
+            return {"category": "馬単", "desc": f"【馬単BOX (★マトリクス推奨)】 {top4_str} (計 {cnt}点)", "detail": {"type": "box", "horses": top4}}
+
+        elif st_name == "ワイド軸流し (◎−○▲)" and all_himos:
+            w_himos = all_himos[:2]
+            return {"category": "ワイド", "desc": f"【ワイド軸流し (★マトリクス推奨)】 {h1} − {', '.join(w_himos)} (計 {len(w_himos)}点)", "detail": {"type": "nagashi", "axis": [h1], "partners": w_himos}}
+
+        elif st_name == "ワイドBOX (上位4頭)" and len(top4) >= 2:
+            cnt = (len(top4) * (len(top4) - 1)) // 2
+            return {"category": "ワイド", "desc": f"【ワイドBOX (★マトリクス推奨)】 {top4_str} (計 {cnt}点)", "detail": {"type": "box", "horses": top4}}
+
+        elif st_name == "3連複1頭軸 (◎−○▲☆△)" and len(all_himos) >= 2:
+            cnt = (len(all_himos) * (len(all_himos) - 1)) // 2
+            return {"category": "3連複", "desc": f"【3連複1頭軸流し (★マトリクス推奨)】 {h1} − {himo_str} (計 {cnt}点)", "detail": {"type": "nagashi_1axis", "axis": [h1], "partners": all_himos}}
+
+        elif st_name == "3連複2頭軸 (◎○−▲☆△)" and h2 and other_himos:
+            return {"category": "3連複", "desc": f"【3連複2頭軸流し (★マトリクス推奨)】 {h1}, {h2} − {other_himos_str} (計 {len(other_himos)}点)", "detail": {"type": "nagashi_2axis", "axes": [h1, h2], "partners": other_himos}}
+
+        elif st_name == "3連複フォーメーション (1:◎/2:○▲/3:○▲☆△)" and h2 and h3:
+            leg2 = [h2, h3]
+            leg3 = [h2, h3] + [p for p in all_himos if p not in [h2, h3]][:3]
+            return {"category": "3連複", "desc": f"【3連複フォーメーション (★マトリクス推奨)】 1頭目: {h1} / 2頭目: {','.join(leg2)} / 3頭目: {','.join(leg3)}", "detail": {"type": "formation", "first": [h1], "second": leg2, "third": leg3}}
+
+        elif st_name == "3連複BOX (上位5頭)" and len(top5) >= 3:
+            cnt = (len(top5) * (len(top5) - 1) * (len(top5) - 2)) // 6
+            return {"category": "3連複", "desc": f"【3連複BOX (★マトリクス推奨)】 {top5_str} (計 {cnt}点)", "detail": {"type": "box", "horses": top5}}
+
+        elif st_name == "3連単1着固定 (1:◎/2:○▲/3:○▲☆△)" and h2 and h3:
+            leg2 = [h2, h3]
+            leg3 = [h2, h3] + [p for p in all_himos if p not in [h2, h3]][:3]
+            return {"category": "3連単", "desc": f"【3連単1着固定フォーメーション (★マトリクス推奨)】 1着: {h1} ➔ 2着: {','.join(leg2)} ➔ 3着: {','.join(leg3)}", "detail": {"type": "formation", "first": [h1], "second": leg2, "third": leg3}}
+
+        elif st_name == "3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)" and h2 and other_himos:
+            cnt = 2 * len(other_himos)
+            return {"category": "3連単", "desc": f"【3連単裏表フォーメーション (★マトリクス推奨)】 1・2着: {h1},{h2} ➔ 3着: {other_himos_str} (計 {cnt}点)", "detail": {"type": "formation", "first": [h1, h2], "second": [h1, h2], "third": other_himos}}
+
+        return None
 
     def predict_race(
         self,
@@ -63,9 +281,28 @@ class RacePredictor:
         score_gap_2_3 = round(second_score - third_score, 1)
         score_gap_1_5 = round(top_score - fifth_score, 1)
 
+        track = str(race_json.get("race_track", "その他")).strip() or "その他"
+        raw_r_num = str(race_json.get("race_num", "1")).strip()
+        try:
+            r_num = int(re.sub(r"\D", "", raw_r_num))
+        except ValueError:
+            r_num = 1
+
+        race_name = str(race_json.get("race_name", ""))
+        race_grade = str(race_json.get("race_grade", "")).upper()
+        name_str = race_name.upper()
+
+        is_grade = (
+            any(g in race_grade for g in ["G1", "G2", "G3", "JPN1", "JPN2", "JPN3", "J.G1", "J.G2", "J.G3", "L", "OP", "重賞"]) or
+            any(g in name_str for g in ["G1", "G2", "G3", "JPN1", "JPN2", "JPN3", "重賞"])
+        )
+        is_main = (r_num >= 9) or is_grade
+        race_class_cat = "メイン・後半(9-12R)" if is_main else "平場・前半(1-8R)"
+
         # 🌟 指数差・混戦度による動的買い目パターンの判定
         if score_gap_1_2 >= 3.0 or (top_score >= 75.0 and score_gap_1_2 >= 2.0):
             bet_pattern = "DOMINANT_AXIS"
+            chaos_pattern_key = "1強型 (DOMINANT)"
             chaos_type = "堅調レース (1強・軸不動)"
             chaos_stars = "★☆☆☆☆ (低)"
             axis_confidence = "【Sランク】鉄板軸 (圧倒的一強)"
@@ -74,6 +311,7 @@ class RacePredictor:
             max_delta = 2
         elif score_gap_1_2 <= 1.5 and score_gap_2_3 >= 1.5:
             bet_pattern = "DUO_BATTLE"
+            chaos_pattern_key = "2強型 (DUO_BATTLE)"
             chaos_type = "標準〜好カード (2強・一騎討ち)"
             chaos_stars = "★★☆☆☆ (中)"
             axis_confidence = "【Aランク】有力2強 (◎○接戦)"
@@ -82,6 +320,7 @@ class RacePredictor:
             max_delta = 3
         elif score_gap_1_2 <= 2.0 and (score_gap_2_3 < 1.5 or score_gap_1_5 <= 5.0):
             bet_pattern = "CHAOS_BOX"
+            chaos_pattern_key = "大混戦型 (CHAOS_BOX)"
             chaos_type = "大混戦レース (波乱警戒・ヒモ荒れ)"
             chaos_stars = "★★★★★ (高)"
             axis_confidence = "【Cランク】混戦軸 (軸崩れ警戒)"
@@ -90,12 +329,32 @@ class RacePredictor:
             max_delta = 4
         else:
             bet_pattern = "STANDARD"
+            chaos_pattern_key = "標準型 (STANDARD)"
             chaos_type = "標準レース (平穏〜中波乱)"
             chaos_stars = "★★★☆☆ (中)"
             axis_confidence = "【Bランク】標準軸 (展開次第)"
             bet_style = "【標準バランス】単勝1点＆馬単1着固定/馬連・3連複軸流し"
             short_summary = "標準的な混戦模様です。◎からの馬単流しおよび展開に対応した基本馬券構成で臨みます。"
             max_delta = 3
+
+        # 🌟 venue_ticket_matrix.json から最適戦略をルックアップ
+        best_matrix_sts, matrix_label = self.get_best_matrix_strategies(
+            venue=track,
+            race_class_cat=race_class_cat,
+            chaos_pattern=chaos_pattern_key,
+            top_k=2
+        )
+
+        top_matrix_st_name = None
+        if best_matrix_sts:
+            top_st_name, top_roi, top_hit = best_matrix_sts[0]
+            top_matrix_st_name = top_st_name
+            bet_style = f"【最適マトリクス推奨: {top_st_name} (実績ROI:{top_roi:.1f}%)】"
+            if len(best_matrix_sts) >= 2:
+                sub_st_name, sub_roi, _ = best_matrix_sts[1]
+                short_summary += f" [過去データ検証: {matrix_label}では {top_st_name}(ROI {top_roi:.1f}%) および {sub_st_name}(ROI {sub_roi:.1f}%) が最高パフォーマンスを記録]"
+            else:
+                short_summary += f" [過去データ検証: {matrix_label}では {top_st_name}(ROI {top_roi:.1f}%) が最高パフォーマンスを記録]"
 
         delta_count = 0
         predictions = []
@@ -147,11 +406,33 @@ class RacePredictor:
         ]
         himo_list = himo_candidates[:5]
 
-        # 🌟 動的推奨買い目の組み立て
+        # 🌟 動的推奨買い目の組み立て (余計な買い目をカットしスリム化)
         bets = {}
-        bets_detail = {"bet_pattern": bet_pattern}
+        bets_detail = {"bet_pattern": bet_pattern, "matrix_label": matrix_label}
 
-        if honmei:
+        matrix_built = False
+        if honmei and best_matrix_sts:
+            m_bets = {}
+            m_detail = {"bet_pattern": bet_pattern, "matrix_label": matrix_label}
+            for st_idx, st_tuple in enumerate(best_matrix_sts):
+                st_name, st_roi, _ = st_tuple
+                b_info = self._build_strategy_bet_string(st_name, predictions)
+                if b_info:
+                    cat = b_info["category"]
+                    label_tag = "★本線推奨" if st_idx == 0 else "★押さえ推奨"
+                    desc = b_info["desc"].replace("(★マトリクス推奨)", f"({label_tag} / 実績ROI:{st_roi:.1f}%)")
+                    
+                    key_name = cat if cat not in m_bets else f"{cat}(押さえ)"
+                    m_bets[key_name] = desc
+                    m_detail[key_name] = b_info["detail"]
+            
+            if m_bets:
+                bets = m_bets
+                bets_detail = m_detail
+                matrix_built = True
+
+        # 🌟 マトリクスデータがない / マトリクス買い目が不成立の場合のフォールバック (スリム化版)
+        if honmei and not matrix_built:
             h1_num = str(honmei["horse_num"]).zfill(2)
             h1_name = honmei["horse_name"]
 
@@ -161,23 +442,17 @@ class RacePredictor:
             top2_himo_str = ", ".join(top2_himo_list)
 
             if bet_pattern == "DOMINANT_AXIS":
-                bets["単勝"] = f"【単勝】 {h1_num} ({h1_name}) 1点"
-                bets_detail["単勝"] = {"type": "single", "horses": [h1_num]}
-
                 if himo_list:
-                    bets["馬単"] = f"【馬単1頭軸流し(着順固定)】 {h1_num} ➔ {himo_nums_str} (計 {len(himo_list)} 点)"
+                    bets["馬単"] = f"【馬単1頭軸流し(本線)】 {h1_num} ➔ {himo_nums_str} (計 {len(himo_list)} 点)"
                     bets_detail["馬単"] = {"type": "umatan_1axis", "axis": h1_num, "partners": himo_nums_list}
-
-                    bets["馬連"] = f"【馬連軸流し】 {h1_num} − {himo_nums_str} (計 {len(himo_list)} 点)"
-                    bets_detail["馬連"] = {"type": "nagashi", "axis": [h1_num], "partners": himo_nums_list}
-
-                    bets["ワイド"] = f"【ワイド軸流し】 {h1_num} − {top2_himo_str} (計 {len(top2_himo_list)} 点)"
-                    bets_detail["ワイド"] = {"type": "nagashi", "axis": [h1_num], "partners": top2_himo_list}
 
                     n_himo = len(himo_list)
                     trio_cnt = (n_himo * (n_himo - 1)) // 2 if n_himo >= 2 else 1
                     bets["3連複"] = f"【3連複1頭軸流し】 {h1_num} − {himo_nums_str} (計 {trio_cnt} 点)"
                     bets_detail["3連複"] = {"type": "nagashi_1axis", "axis": [h1_num], "partners": himo_nums_list}
+                else:
+                    bets["単勝"] = f"【単勝】 {h1_num} ({h1_name}) 1点"
+                    bets_detail["単勝"] = {"type": "single", "horses": [h1_num]}
 
             elif bet_pattern == "DUO_BATTLE" and taikou:
                 h2_num = str(taikou["horse_num"]).zfill(2)
@@ -185,32 +460,19 @@ class RacePredictor:
                 other_himos = [str(h["horse_num"]).zfill(2) for h in himo_list if str(h["horse_num"]).zfill(2) not in [h1_num, h2_num]][:2]
                 other_himos_str = ", ".join(other_himos) if other_himos else ""
 
-                bets["単勝"] = f"【単勝2頭押さえ】 {h1_num} ({h1_name}), {h2_num} ({h2_name}) 計 2 点"
-                bets_detail["単勝"] = {"type": "multiple", "horses": [h1_num, h2_num]}
-
                 if other_himos:
                     umatan_pts = 2 + 2 * len(other_himos)
                     bets["馬単"] = f"【馬単2頭軸流し(裏表)】 本線 {h1_num} ⇄ {h2_num} (2点) ＋ 相手 {h1_num},{h2_num} ➔ {other_himos_str} (計 {umatan_pts} 点)"
                     bets_detail["馬単"] = {"type": "umatan_duo", "axes": [h1_num, h2_num], "partners": other_himos}
 
-                    bets["馬連"] = f"【馬連2頭軸流し】 本線 {h1_num} − {h2_num} / 相手 {h1_num},{h2_num} − {other_himos_str}"
-                    bets_detail["馬連"] = {"type": "duo_nagashi", "axes": [h1_num, h2_num], "partners": other_himos}
+                    bets["3連単"] = f"【3連単フォーメーション(裏表)】 1・2着: {h1_num},{h2_num} ➔ 3着: {other_himos_str} (計 {2 * len(other_himos)} 点)"
+                    bets_detail["3連単"] = {"type": "formation", "first": [h1_num, h2_num], "second": [h1_num, h2_num], "third": other_himos}
                 else:
                     bets["馬単"] = f"【馬単折り返し】 {h1_num} ⇄ {h2_num} (計 2 点)"
                     bets_detail["馬単"] = {"type": "umatan_duo", "axes": [h1_num, h2_num], "partners": []}
 
-                    bets["馬連"] = f"【馬連】 {h1_num} − {h2_num} 1点"
-                    bets_detail["馬連"] = {"type": "direct", "pair": [h1_num, h2_num]}
-
-                bets["ワイド"] = f"【ワイド】 {h1_num} − {h2_num} 1点"
-                bets_detail["ワイド"] = {"type": "direct", "pair": [h1_num, h2_num]}
-
-                if other_himos:
-                    bets["3連複"] = f"【3連複2頭軸流し】 {h1_num}, {h2_num} − {other_himos_str} (計 {len(other_himos)} 点)"
-                    bets_detail["3連複"] = {"type": "nagashi_2axis", "axes": [h1_num, h2_num], "partners": other_himos}
-
-                    bets["3連単"] = f"【3連単フォーメーション(裏表)】 1・2着: {h1_num},{h2_num} ➔ 3着: {other_himos_str} (計 {2 * len(other_himos)} 点)"
-                    bets_detail["3連単"] = {"type": "formation", "first": [h1_num, h2_num], "second": [h1_num, h2_num], "third": other_himos}
+                    bets["単勝"] = f"【単勝2頭押さえ】 {h1_num} ({h1_name}), {h2_num} ({h2_name}) 計 2 点"
+                    bets_detail["単勝"] = {"type": "multiple", "horses": [h1_num, h2_num]}
 
             elif bet_pattern == "CHAOS_BOX":
                 top4_himos = [str(h["horse_num"]).zfill(2) for h in predictions[:4]]
@@ -218,50 +480,20 @@ class RacePredictor:
                 top4_str = ", ".join(top4_himos)
                 top5_str = ", ".join(top5_himos)
 
-                h2_num = str(taikou["horse_num"]).zfill(2) if taikou else ""
-                h2_name = taikou["horse_name"] if taikou else ""
-                if h2_num:
-                    bets["単勝"] = f"【単勝2頭押さえ】 {h1_num} ({h1_name}), {h2_num} ({h2_name}) 計 2 点"
-                    bets_detail["単勝"] = {"type": "multiple", "horses": [h1_num, h2_num]}
-                else:
-                    bets["単勝"] = f"【単勝】 {h1_num} ({h1_name}) 1点"
-                    bets_detail["単勝"] = {"type": "single", "horses": [h1_num]}
-
                 n_t4 = len(top4_himos)
-                box_cnt = (n_t4 * (n_t4 - 1)) // 2 if n_t4 >= 2 else 1
                 umatan_box_cnt = n_t4 * (n_t4 - 1) if n_t4 >= 2 else 1
-
                 bets["馬単"] = f"【馬単BOX】 {top4_str} (計 {umatan_box_cnt} 点)"
                 bets_detail["馬単"] = {"type": "box", "horses": top4_himos}
-
-                bets["馬連"] = f"【馬連BOX】 {top4_str} (計 {box_cnt} 点)"
-                bets_detail["馬連"] = {"type": "box", "horses": top4_himos}
-
-                bets["ワイド"] = f"【ワイドBOX】 {top4_str} (計 {box_cnt} 点)"
-                bets_detail["ワイド"] = {"type": "box", "horses": top4_himos}
 
                 n_t5 = len(top5_himos)
                 trio_box_cnt = (n_t5 * (n_t5 - 1) * (n_t5 - 2)) // 6 if n_t5 >= 3 else 1
                 bets["3連複"] = f"【3連複BOX】 {top5_str} (計 {trio_box_cnt} 点)"
                 bets_detail["3連複"] = {"type": "box", "horses": top5_himos}
 
-                if len(top5_himos) >= 3 and h2_num:
-                    bets["3連単"] = f"【3連単フォーメーション】 1着: {h1_num},{h2_num} / 2着: {top4_str} / 3着: {top5_str}"
-                    bets_detail["3連単"] = {"type": "formation", "first": [h1_num, h2_num], "second": top4_himos, "third": top5_himos}
-
             else:  # STANDARD
-                bets["単勝"] = f"【単勝】 {h1_num} ({h1_name}) 1点"
-                bets_detail["単勝"] = {"type": "single", "horses": [h1_num]}
-
                 if himo_list:
                     bets["馬単"] = f"【馬単1頭軸流し(着順固定)】 {h1_num} ➔ {himo_nums_str} (計 {len(himo_list)} 点)"
                     bets_detail["馬単"] = {"type": "umatan_1axis", "axis": h1_num, "partners": himo_nums_list}
-
-                    bets["馬連"] = f"【馬連軸流し】 {h1_num} − {himo_nums_str} (計 {len(himo_list)} 点)"
-                    bets_detail["馬連"] = {"type": "nagashi", "axis": [h1_num], "partners": himo_nums_list}
-
-                    bets["ワイド"] = f"【ワイド軸流し】 {h1_num} − {top2_himo_str} (計 {len(top2_himo_list)} 点)"
-                    bets_detail["ワイド"] = {"type": "nagashi", "axis": [h1_num], "partners": top2_himo_list}
 
                 if taikou and tanana:
                     t_num = str(taikou["horse_num"]).zfill(2)
