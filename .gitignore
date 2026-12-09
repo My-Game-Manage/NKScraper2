@@ -9,6 +9,9 @@ __pycache__/
 # for test DL
 data_test/
 
+# ※キャッシュは不要、かつサイズが大きいのでローカルからプッシュ時に拒否られる
+data/cache/
+
 # Distribution / packaging
 .Python
 build/
