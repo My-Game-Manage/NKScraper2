@@ -35,7 +35,7 @@ except ImportError:
         from backtest_engine import SimulationEngine
 
 try:
-    from src.core.note_generator import generate_note_prediction_articles
+    from src.core.reporting.note_generator import generate_note_prediction_articles
 except ImportError:
     try:
         from note_generator import generate_note_prediction_articles

@@ -10,7 +10,7 @@ except ImportError:
     from netkeibatag import JYO_NAME_MAP
 
 try:
-    from src.scraper import NkScraper
+    from src.client.scraper import NkScraper
 except ImportError:
     from scraper import NkScraper
 
@@ -42,7 +42,7 @@ except ImportError:
     )
 
 try:
-    from src.core.generate_personnel_report import generate_daily_personnel_reports
+    from src.core.reporting.generate_personnel_report import generate_daily_personnel_reports
 except ImportError:
     try:
         from generate_personnel_report import generate_daily_personnel_reports

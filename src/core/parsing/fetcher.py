@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 
 from src.constants.netkeibatag import ShutubaSelector, ResultSelector
 from src.client.netkeiba_client import NkClientSoup
-from src.core.parser import NkParser
+from src.core.parsing.parser import NkParser
 
 # ロガー設定
 logger = logging.getLogger(__name__)

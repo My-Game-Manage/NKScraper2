@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 try:
-    from src.utils.utils import normalize_track_type, seconds_to_time, time_to_seconds
+    from .sim_utils import normalize_track_type, seconds_to_time, time_to_seconds
 except ImportError:
     try:
         from src.core.simulator.sim_utils import normalize_track_type, seconds_to_time, time_to_seconds

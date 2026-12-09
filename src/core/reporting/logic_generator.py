@@ -11,10 +11,10 @@ from pathlib import Path
 from typing import Dict, List, Any, Optional, Union
 
 try:
-    from simulator import SimulationConfig
+    from src.core.simulator import SimulationConfig
 except ImportError:
     try:
-        from src.core.simulator import SimulationConfig
+        from core.simulator import SimulationConfig
     except ImportError:
         class SimulationConfig:
             pass
@@ -23,7 +23,7 @@ try:
     from writer import NkWriter
 except ImportError:
     try:
-        from src.core.writer import NkWriter
+        from src.core.reporting.writer import NkWriter
     except ImportError:
         class NkWriter:
             def save_as_markdown(self, target_date, track_name, filename, contents, is_test=False):

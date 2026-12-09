@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Dict, List, Any, Optional, Tuple, Union, Set
 
 try:
-    from src.core.note_generator import generate_note_verification_article
+    from src.core.reporting.note_generator import generate_note_verification_article
 except ImportError:
     try:
         from note_generator import generate_note_verification_article
@@ -18,7 +18,7 @@ except ImportError:
         generate_note_verification_article = None
 
 try:
-    from src.core.missed_favorite_analyzer import MissedFavoriteAnalyzer
+    from src.core.verification.missed_favorite_analyzer import MissedFavoriteAnalyzer
 except ImportError:
     try:
         from missed_favorite_analyzer import MissedFavoriteAnalyzer

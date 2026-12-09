@@ -14,8 +14,8 @@ except ImportError:
         JYO_NAME_MAP = {}
 
 try:
-    from src.core.formatter import NkFormatter
-    from src.core.writer import NkWriter
+    from src.core.parsing.formatter import NkFormatter
+    from src.core.reporting.writer import NkWriter
     from src.core.simulator import RacePredictor
 except ImportError:
     try:

@@ -11,11 +11,11 @@ from typing import Any, Dict, List, Optional, Tuple
 
 try:
     from src.utils.date_utils import extract_year_month, normalize_date_format
-    from src.utils.utils import normalize_track_type, time_to_seconds, seconds_to_time
+    from src.core.simulator.sim_utils import normalize_track_type, time_to_seconds, seconds_to_time
 except ImportError:
     try:
-        from date_utils import extract_year_month, normalize_date_format
-        from utils import normalize_track_type, time_to_seconds, seconds_to_time
+        from utils.date_utils import extract_year_month, normalize_date_format
+        from core.simulator.sim_utils import normalize_track_type, time_to_seconds, seconds_to_time
     except ImportError:
         def normalize_date_format(d: Any) -> str:
             return str(d).replace("-", "").replace("/", "").strip()

@@ -26,7 +26,7 @@ except ImportError:
         from monte_carlo import MonteCarloRaceSimulator
 
 try:
-    from src.core.pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
+    from src.verification.core.pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
 except ImportError:
     try:
         from .pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown

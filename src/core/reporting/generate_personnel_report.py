@@ -12,7 +12,7 @@ try:
     from src.utils.date_utils import extract_year_month, normalize_date_format
 except ImportError:
     try:
-        from date_utils import extract_year_month, normalize_date_format
+        from utils.date_utils import extract_year_month, normalize_date_format
     except ImportError:
         def normalize_date_format(d: Any) -> str:
             return str(d).replace("-", "").replace("/", "").strip()
@@ -22,10 +22,10 @@ except ImportError:
             return norm[:4] if len(norm) >= 4 else "2026", norm[4:6] if len(norm) >= 6 else "05"
 
 try:
-    from src.core.report_analyzer import NkReportAnalyzer
+    from src.core.verification.report_analyzer import NkReportAnalyzer
 except ImportError:
     try:
-        from report_analyzer import NkReportAnalyzer
+        from core.verification.report_analyzer import NkReportAnalyzer
     except ImportError:
         NkReportAnalyzer = None
 
@@ -33,7 +33,7 @@ try:
     from generate_time_master import export_time_master_json
 except ImportError:
     try:
-        from src.core.generate_time_master import export_time_master_json
+        from src.core.reporting.generate_time_master import export_time_master_json
     except ImportError:
         export_time_master_json = None
 

@@ -79,7 +79,7 @@ try:
     from src.utils.text_utils import extract_id_from_url
 except ImportError:
     try:
-        from text_utils import extract_id_from_url
+        from utils.text_utils import extract_id_from_url
     except ImportError:
 
         def extract_id_from_url(url: str) -> str:
