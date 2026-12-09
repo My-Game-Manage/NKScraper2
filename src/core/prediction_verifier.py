@@ -766,15 +766,18 @@ class NkPredictionVerifier:
             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |"
         ])
 
-        for b_type, st in bet_type_stats.items():
-            if st["bet"] == 0:
-                continue
+        all_bet_types = ["単勝", "馬単", "馬連", "ワイド", "3連複", "3连単"]
+        for b_type in ["単勝", "馬単", "馬連", "ワイド", "3連複", "3連単"]:
+            st = bet_type_stats.get(b_type, {"bet": 0.0, "return": 0.0, "hits": 0})
             b_cnt = total_races
-            h_cnt = st["hits"]
+            h_cnt = st.get("hits", 0)
+            b_amt = st.get("bet", 0.0)
+            r_amt = st.get("return", 0.0)
             h_rate = (h_cnt / b_cnt * 100.0) if b_cnt > 0 else 0.0
-            rec_rate = (st["return"] / st["bet"] * 100.0) if st["bet"] > 0 else 0.0
+            rec_rate = (r_amt / b_amt * 100.0) if b_amt > 0 else 0.0
+            rec_str = f"**`{rec_rate:.1f}%`**" if b_amt > 0 else "`-`"
             lines.append(
-                f"| **{b_type}** | {b_cnt}R | {h_cnt}回 | `{h_rate:.1f}%` | {st['bet']:,.0f}円 | {st['return']:,.0f}円 | **`{rec_rate:.1f}%`** |"
+                f"| **{b_type}** | {b_cnt}R | {h_cnt}回 | `{h_rate:.1f}%` | {b_amt:,.0f}円 | {r_amt:,.0f}円 | {rec_str} |"
             )
 
         lines.extend([

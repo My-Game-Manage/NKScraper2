@@ -47,6 +47,23 @@ class RacePredictor:
         self.evaluator = evaluator
         self.matrix_data = self._load_matrix_data(matrix_json_path)
 
+
+    def _get_strategy_category(self, st_name: str) -> str:
+        """戦略名から基準となる券種カテゴリ(単勝/馬単/馬連/ワイド/3連複/3連単)を抽出"""
+        if "単勝" in st_name:
+            return "単勝"
+        elif "馬単" in st_name:
+            return "馬単"
+        elif "馬連" in st_name:
+            return "馬連"
+        elif "ワイド" in st_name:
+            return "ワイド"
+        elif "3連複" in st_name:
+            return "3連複"
+        elif "3連単" in st_name:
+            return "3連単"
+        return st_name
+
     def _load_matrix_data(self, json_path: Optional[str]) -> Optional[Dict[str, Any]]:
         """venue_ticket_matrix.json を読み込み"""
         if not json_path:
@@ -114,21 +131,41 @@ class RacePredictor:
                     if sorted_sts:
                         sorted_sts.sort(key=lambda x: x[1], reverse=True)
 
-                        # 🌟 可変ピックアップ (1〜4券種) ロジック
+                        # 🌟 カテゴリ重複排除 (3連単の2重選出等を防止) ＆ 券種分散による多角選出 (1〜4券種)
                         roi_over_100 = [s for s in sorted_sts if s[1] >= 100.0]
 
-                        if roi_over_100:
-                            top_roi = roi_over_100[0][1]
-                            if top_roi >= 200.0:
-                                # 最高ROIが200%以上の超高回収率の場合 ➔ 上位1〜2個に厳選して資金集中
-                                num_to_pick = min(len(roi_over_100), 2)
+                        selected_sts = []
+                        seen_cats = set()
+
+                        target_list = roi_over_100 if roi_over_100 else sorted_sts
+
+                        for st_item in target_list:
+                            st_name, st_roi, _ = st_item
+                            cat = self._get_strategy_category(st_name)
+                            if cat not in seen_cats:
+                                seen_cats.add(cat)
+                                selected_sts.append(st_item)
+                                if len(selected_sts) >= 4:
+                                    break
+
+                        # 最高ROIが極めて高い(250%以上)場合は超高回収率型として1〜2券種に限定、
+                        # それ以外(100%〜250%)は的中率と回収率を両立させるため最大3〜4券種を採用
+                        if selected_sts and roi_over_100:
+                            top_roi = selected_sts[0][1]
+                            if top_roi >= 250.0:
+                                selected_sts = selected_sts[:2]
                             else:
-                                # 最高ROIが100%〜200%の場合 ➔ 100%超のものを最大3〜4個選出
-                                num_to_pick = min(len(roi_over_100), 4)
-                            selected_sts = roi_over_100[:num_to_pick]
+                                selected_sts = selected_sts[:4]
                         else:
-                            # 100%超が存在しない場合 ➔ 全体の中で上位1〜2個を厳選
-                            selected_sts = sorted_sts[:min(len(sorted_sts), 2)]
+                            selected_sts = selected_sts[:2]
+
+                        # 🌟 「馬単」救済・優先判定: もし選出された買い目に馬単が含まれておらず、
+                        #    かつマトリクス内で馬単系戦略のROIが120%以上ある場合は「馬単」を補填採用する
+                        has_umatan = any("馬単" in s[0] for s in selected_sts)
+                        if not has_umatan and len(selected_sts) < 4:
+                            best_umatan = next((s for s in sorted_sts if "馬単" in s[0] and s[1] >= 120.0), None)
+                            if best_umatan:
+                                selected_sts.append(best_umatan)
 
                         return selected_sts, label
 
