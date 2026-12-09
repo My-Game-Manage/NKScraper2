@@ -623,8 +623,8 @@ def generate_note_verification_article(
 
     all_bet_types = ["単勝", "馬単", "馬連", "ワイド", "3連複", "3連単"]
     for b_type in all_bet_types:
-        st = bet_type_stats.get(b_type, {"bet": 0.0, "return": 0.0, "hits": 0})
-        b_cnt = total_races
+        st = bet_type_stats.get(b_type, {"bet": 0.0, "return": 0.0, "hits": 0, "races": 0})
+        b_cnt = st.get("races", 0)
         h_cnt = st["hits"]
         h_rate = (h_cnt / b_cnt * 100.0) if b_cnt > 0 else 0.0
         rec_rate = (st["return"] / st["bet"] * 100.0) if st["bet"] > 0 else 0.0
