@@ -127,7 +127,8 @@ class BetParser:
     def parse_sanrentan_triplets(santan_str: str) -> Tuple[Set[Tuple[str, str, str]], int]:
         """3連単の買い目文字列からトリプレット(着順固定)を抽出"""
         triplets: Set[Tuple[str, str, str]] = set()
-        matches = re.findall(r"(\d{1,2})[→->](\d{1,2})[→->](\d{1,2})", santan_str)
+        # [→->] を [→>\-] または [→\->] に修正
+        matches = re.findall(r"(\d{1,2})[→>\-](\d{1,2})[→>\-](\d{1,2})", santan_str)
         for m1, m2, m3 in matches:
             triplets.add((m1.zfill(2), m2.zfill(2), m3.zfill(2)))
         count = len(triplets) if triplets else 1
