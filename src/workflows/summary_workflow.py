@@ -5,32 +5,13 @@ import shutil
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-try:
-    from src.constants.netkeibatag import JYO_NAME_MAP
-except ImportError:
-    try:
-        from netkeibatag import JYO_NAME_MAP
-    except ImportError:
-        JYO_NAME_MAP = {}
+from src.constants.netkeibatag import JYO_NAME_MAP
 
-try:
-    from src.core.parsing.formatter import NkFormatter
-    from src.core.reporting.writer import NkWriter
-    from src.core.simulator import RacePredictor
-except ImportError:
-    try:
-        from formatter import NkFormatter
-        from writer import NkWriter
-        from simulator import RacePredictor
-    except ImportError:
-        try:
-            from formatter import NkFormatter
-            from writer import NkWriter
-            from predictor import RacePredictor
-        except ImportError:
-            NkFormatter = None
-            NkWriter = None
-            RacePredictor = None
+from src.core.parsing.formatter import NkFormatter
+from src.core.reporting.writer import NkWriter
+
+from src.core.simulator.predictor import RacePredictor
+
 
 NAME_TO_CODE = {v: k for k, v in JYO_NAME_MAP.items()} if JYO_NAME_MAP else {}
 
