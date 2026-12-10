@@ -9,33 +9,11 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
 
-try:
-    from .evaluator import RaceEvaluator
-except ImportError:
-    try:
-        from src.core.simulator.evaluator import RaceEvaluator
-    except ImportError:
-        from evaluator import RaceEvaluator
+from .evaluator import RaceEvaluator
+from .monte_carlo import MonteCarloRaceSimulator
 
-try:
-    from .monte_carlo import MonteCarloRaceSimulator
-except ImportError:
-    try:
-        from src.core.simulator.monte_carlo import MonteCarloRaceSimulator
-    except ImportError:
-        from monte_carlo import MonteCarloRaceSimulator
+from src.core.verification.pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
 
-try:
-    from src.core.pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
-except ImportError:
-    try:
-        from .pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
-    except ImportError:
-        try:
-            from pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
-        except ImportError:
-            NkPaceSimulator = None
-            format_pace_simulation_markdown = None
 
 logger = logging.getLogger(__name__)
 

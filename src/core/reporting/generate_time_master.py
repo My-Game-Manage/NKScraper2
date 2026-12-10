@@ -9,50 +9,8 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-try:
-    from src.utils.date_utils import extract_year_month, normalize_date_format
-    from src.utils.utils import normalize_track_type, time_to_seconds, seconds_to_time
-except ImportError:
-    try:
-        from date_utils import extract_year_month, normalize_date_format
-        from utils import normalize_track_type, time_to_seconds, seconds_to_time
-    except ImportError:
-        def normalize_date_format(d: Any) -> str:
-            return str(d).replace("-", "").replace("/", "").strip()
-
-        def extract_year_month(d: Any) -> tuple[str, str]:
-            norm = normalize_date_format(d)
-            return norm[:4] if len(norm) >= 4 else "2026", norm[4:6] if len(norm) >= 6 else "05"
-
-        def normalize_track_type(t: Any) -> str:
-            t_str = str(t)
-            if "芝" in t_str:
-                return "芝"
-            if "ダ" in t_str or "障害" in t_str:
-                return "ダート"
-            return "ダート"
-
-        def time_to_seconds(time_val: Any) -> Optional[float]:
-            if not time_val:
-                return None
-            val_str = str(time_val).strip()
-            if ":" in val_str:
-                parts = val_str.split(":")
-                try:
-                    return float(parts[0]) * 60.0 + float(parts[1])
-                except ValueError:
-                    return None
-            try:
-                return float(val_str)
-            except ValueError:
-                return None
-
-        def seconds_to_time(seconds: Optional[float]) -> str:
-            if seconds is None or seconds <= 0:
-                return "-"
-            m = int(seconds // 60)
-            s = seconds % 60.0
-            return f"{m}:{s:04.1f}"
+from src.utils.date_utils import extract_year_month, normalize_date_format
+from src.core.simulator.sim_utils import normalize_track_type, time_to_seconds, seconds_to_time
 
 logger = logging.getLogger(__name__)
 

@@ -5,47 +5,17 @@ import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-try:
-    from src.constants.netkeibatag import JYO_NAME_MAP
-except ImportError:
-    from netkeibatag import JYO_NAME_MAP
+from src.constants.netkeibatag import JYO_NAME_MAP
 
-try:
-    from src.core.simulator import (
-        PersonnelTrendAnalyzer,
-        RaceEvaluator,
-        RacePredictor,
-        SimulationConfig,
-        SimulationEngine,
-    )
-except ImportError:
-    try:
-        from simulator import (
-            PersonnelTrendAnalyzer,
-            RaceEvaluator,
-            RacePredictor,
-            SimulationConfig,
-            SimulationEngine,
-        )
-    except ImportError:
-        from bias_analyzer import PersonnelTrendAnalyzer
-        from evaluator import RaceEvaluator
-        from predictor import RacePredictor
-        from config import SimulationConfig
-        from backtest_engine import SimulationEngine
+from src.core.simulator.personnel_analyzer import PersonnelTrendAnalyzer
+from src.core.simulator.evaluator import RaceEvaluator
+from src.core.simulator.predictor import RacePredictor
+from src.core.simulator.config import SimulationConfig
+from src.core.simulator.backtest_engine import SimulationEngine
 
-try:
-    from src.core.note_generator import generate_note_prediction_articles
-except ImportError:
-    try:
-        from note_generator import generate_note_prediction_articles
-    except ImportError:
-        generate_note_prediction_articles = None
+from src.core.reporting.note_prediction_formatter import generate_note_prediction_articles
 
-try:
-    from src.workflows.summary_workflow import load_shutuba_races, run_shutuba_summary_workflow
-except ImportError:
-    from summary_workflow import load_shutuba_races, run_shutuba_summary_workflow
+from src.workflows.summary_workflow import load_shutuba_races, run_shutuba_summary_workflow
 
 NAME_TO_CODE = {v: k for k, v in JYO_NAME_MAP.items()}
 

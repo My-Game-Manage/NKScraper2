@@ -12,54 +12,32 @@ from datetime import datetime
 from typing import List, Dict, Optional, Any, Union
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-try:
-    from src.core.fetcher import NkFetcher
-    from src.core.writer import NkWriter
-    from src.core.formatter import NkFormatter
-    from src.core.analyzer import NkAnalyzer
-    from src.core.report_analyzer import NkReportAnalyzer
-    from src.constants.netkeibatag import JYO_NAME_MAP, EXCLUDE_COURSES, JRA_MAX_COURSE_CODE
-    from src.client.all_html_dump import fetch_js_html, NkPlaywrightClient, NkPlaywrightClientManager
-    from src.core.generate_personnel_report import generate_daily_personnel_reports
-    from src.core.simulator import SimulationEngine, VenueRuleFinder
-    from src.core.logic_generator import NkLogicGenerator
-    from src.core.prediction_verifier import NkPredictionVerifier
+from src.core.parsing.fetcher import NkFetcher
+from src.core.reporting.writer import NkWriter
+from src.core.parsing.formatter import NkFormatter
+from src.core.verification.analyzer import NkAnalyzer
+from src.core.verification.report_analyzer import NkReportAnalyzer
+from src.constants.netkeibatag import JYO_NAME_MAP, EXCLUDE_COURSES, JRA_MAX_COURSE_CODE
+from src.core.reporting.generate_personnel_report import generate_daily_personnel_reports
+from src.core.simulator.backtest_engine import SimulationEngine
+from src.core.simulator.venue_rule_finder import VenueRuleFinder
+from src.core.reporting.logic_generator import NkLogicGenerator
+from src.core.verification.prediction_verifier import NkPredictionVerifier
 
-    from src.utils.date_utils import (
-        get_today_jst,
-        get_yesterday_date,
-        normalize_date_format,
-        determine_target_date,
-    )
-    from src.utils.text_utils import (
-        get_race_num_from_id,
-        get_course_code_from_id,
-        is_nar_race_id,
-    )
-except ImportError:
-    from fetcher import NkFetcher
-    from writer import NkWriter
-    from formatter import NkFormatter
-    from analyzer import NkAnalyzer
-    from report_analyzer import NkReportAnalyzer
-    from netkeibatag import JYO_NAME_MAP, EXCLUDE_COURSES, JRA_MAX_COURSE_CODE
-    from all_html_dump import fetch_js_html, NkPlaywrightClient, NkPlaywrightClientManager
-    from generate_personnel_report import generate_daily_personnel_reports
-    from simulator import SimulationEngine, VenueRuleFinder
-    from logic_generator import NkLogicGenerator
-    from prediction_verifier import NkPredictionVerifier
+from .all_html_dump import fetch_js_html, NkPlaywrightClient, NkPlaywrightClientManager
 
-    from date_utils import (
-        get_today_jst,
-        get_yesterday_date,
-        normalize_date_format,
-        determine_target_date,
-    )
-    from text_utils import (
-        get_race_num_from_id,
-        get_course_code_from_id,
-        is_nar_race_id,
-    )
+
+from src.utils.date_utils import (
+    get_today_jst,
+    get_yesterday_date,
+    normalize_date_format,
+    determine_target_date,
+)
+from src.utils.text_utils import (
+    get_race_num_from_id,
+    get_course_code_from_id,
+    is_nar_race_id,
+)
 
 logger = logging.getLogger(__name__)
 

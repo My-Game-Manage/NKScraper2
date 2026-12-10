@@ -4,50 +4,25 @@ import logging
 import sys
 from datetime import datetime
 
-try:
-    from src.constants.netkeibatag import JYO_NAME_MAP
-except ImportError:
-    from netkeibatag import JYO_NAME_MAP
+from src.constants.netkeibatag import JYO_NAME_MAP
 
-try:
-    from src.scraper import NkScraper
-except ImportError:
-    from scraper import NkScraper
+from src.client.scraper import NkScraper
 
-try:
-    from src.workflows.prediction_workflow import (
-        run_prediction_workflow,
-        run_single_race_simulation_workflow,
-    )
-    from src.workflows.summary_workflow import (
-        run_shutuba_summary_workflow,
-        sync_data_to_test,
-    )
-    from src.workflows.verification_workflow import (
-        run_filtered_backtest_workflow,
-        run_verification_workflow,
-    )
-except ImportError:
-    from workflows.prediction_workflow import (
-        run_prediction_workflow,
-        run_single_race_simulation_workflow,
-    )
-    from workflows.summary_workflow import (
-        run_shutuba_summary_workflow,
-        sync_data_to_test,
-    )
-    from workflows.verification_workflow import (
-        run_filtered_backtest_workflow,
-        run_verification_workflow,
-    )
+from src.workflows.prediction_workflow import (
+    run_prediction_workflow,
+    run_single_race_simulation_workflow,
+)
+from src.workflows.summary_workflow import (
+    run_shutuba_summary_workflow,
+    sync_data_to_test,
+)
+from src.workflows.verification_workflow import (
+    run_filtered_backtest_workflow,
+    run_verification_workflow,
+)
 
-try:
-    from src.core.generate_personnel_report import generate_daily_personnel_reports
-except ImportError:
-    try:
-        from generate_personnel_report import generate_daily_personnel_reports
-    except ImportError:
-        generate_daily_personnel_reports = None
+from src.core.reporting.generate_personnel_report import generate_daily_personnel_reports
+
 
 NAME_TO_CODE = {v: k for k, v in JYO_NAME_MAP.items()}
 

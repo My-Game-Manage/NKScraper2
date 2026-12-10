@@ -12,81 +12,14 @@ from urllib.parse import parse_qs, urlparse
 
 from bs4 import BeautifulSoup
 
-try:
-    from src.constants.netkeibatag import (
-        GradeSelector,
-        HorseDBSelector,
-        ResultSelector,
-        ShutubaSelector,
-    )
-except ImportError:
-    # 依存関係読み込みフォールバック
-    try:
-        from constants.netkeibatag import (
-            GradeSelector,
-            HorseDBSelector,
-            ResultSelector,
-            ShutubaSelector,
-        )
-    except ImportError:
-        # モック/ダミー定義（独立動作・単体テスト用）
-        class ShutubaSelector:
-            RACE_NAME = ".RaceName"
-            RACE_DATA = ".RaceData01"
-            RACE_DATA02 = ".RaceData02"
-            BRACKET_NUM = ".Waku"
-            HORSE_NUM = ".Umaban"
-            HORSE_NAME = ".HorseInfo .HorseName"
-            AGE = ".Barei"
-            AGE_NAR = ".Barei"
-            WEIGHT_CARRIED = ".Kinba"
-            JOCKEY = ".Jockey"
-            STABLE = ".Trainer"
+from src.constants.netkeibatag import (
+    GradeSelector,
+    HorseDBSelector,
+    ResultSelector,
+    ShutubaSelector,
+)
 
-        class ResultSelector:
-            RANK = ".Rank"
-            BRACKET_NUM = ".Waku"
-            HORSE_NUM = ".Umaban"
-            HORSE_NUM_NAR = ".Umaban"
-            HORSE_NAME = ".HorseName"
-            AGE = ".Barei"
-            WEIGHT_CARRIED = ".Kinba"
-            JOCKEY = ".Jockey"
-            STABLE = ".Trainer"
-            TIME = ".Time"
-            MARGIN = ".Margin"
-            POPULARITY = ".Ninki"
-            ODDS = ".Odds"
-            LAST_3F = ".Last3f"
-            HORSE_WEIGHT = ".Weight"
-            PASSING_ORDER = ".PassingOrder"
-
-        class GradeSelector:
-            @staticmethod
-            def get_selectors():
-                return []
-
-            @staticmethod
-            def to_japanese(selector):
-                return ""
-
-        class HorseDBSelector:
-            LAST3F_1ST = ".last3f_1st"
-            LAST3F_2ND = ".last3f_2nd"
-            LAST3F_3RD = ".last3f_3rd"
-
-try:
-    from src.utils.text_utils import extract_id_from_url
-except ImportError:
-    try:
-        from text_utils import extract_id_from_url
-    except ImportError:
-
-        def extract_id_from_url(url: str) -> str:
-            if not url:
-                return ""
-            return url.rstrip("/").split("/")[-1]
-
+from src.utils.text_utils import extract_id_from_url
 
 logger = logging.getLogger(__name__)
 

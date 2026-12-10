@@ -9,41 +9,8 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-try:
-    from src.utils.utils import normalize_track_type, seconds_to_time, time_to_seconds
-except ImportError:
-    try:
-        from src.core.simulator.sim_utils import normalize_track_type, seconds_to_time, time_to_seconds
-    except ImportError:
-        def normalize_track_type(t: Any) -> str:
-            t_str = str(t)
-            if "芝" in t_str:
-                return "芝"
-            if "ダ" in t_str or "障害" in t_str:
-                return "ダート"
-            return "ダート"
+from .sim_utils import normalize_track_type, seconds_to_time, time_to_seconds
 
-        def time_to_seconds(time_val: Any) -> Optional[float]:
-            if not time_val:
-                return None
-            val_str = str(time_val).strip()
-            if ":" in val_str:
-                parts = val_str.split(":")
-                try:
-                    return float(parts[0]) * 60.0 + float(parts[1])
-                except ValueError:
-                    return None
-            try:
-                return float(val_str)
-            except ValueError:
-                return None
-
-        def seconds_to_time(seconds: Optional[float]) -> str:
-            if seconds is None or seconds <= 0:
-                return "-"
-            m = int(seconds // 60)
-            s = seconds % 60.0
-            return f"{m}:{s:04.1f}"
 
 logger = logging.getLogger(__name__)
 

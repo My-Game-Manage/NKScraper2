@@ -9,21 +9,11 @@ import logging
 from pathlib import Path
 from typing import Dict, List, Any, Optional, Tuple, Union, Set
 
-try:
-    from src.core.note_generator import generate_note_verification_article
-except ImportError:
-    try:
-        from note_generator import generate_note_verification_article
-    except ImportError:
-        generate_note_verification_article = None
+from .bet_parser import BetParser
+from src.core.reporting.note_verification_formatter import generate_note_verification_article
+from src.core.verification.missed_favorite_analyzer import MissedFavoriteAnalyzer
 
-try:
-    from src.core.missed_favorite_analyzer import MissedFavoriteAnalyzer
-except ImportError:
-    try:
-        from missed_favorite_analyzer import MissedFavoriteAnalyzer
-    except ImportError:
-        MissedFavoriteAnalyzer = None
+from src.core.reporting.note_verification_formatter import extract_verification_highlights
 
 logger = logging.getLogger(__name__)
 
@@ -189,195 +179,6 @@ class NkPredictionVerifier:
                 res.append(z)
         return res
 
-    def _parse_umaren_pairs(self, uma_str: str, honmei_num: str, himo_nums: List[str]) -> Tuple[Set[Tuple[str, str]], int]:
-        pairs = set()
-        if "BOX" in uma_str:
-            nums = self._extract_horse_nums(uma_str)
-            if not nums:
-                nums = [honmei_num] + himo_nums[:4]
-            for i in range(len(nums)):
-                for j in range(i + 1, len(nums)):
-                    pairs.add(tuple(sorted([nums[i], nums[j]])))
-        elif "本線" in uma_str or "2頭軸" in uma_str or "/" in uma_str:
-            parts = uma_str.split("/")
-            for part in parts:
-                if "−" in part or "-" in part:
-                    sub_parts = re.split(r'[−-]', part)
-                    left_nums = self._extract_horse_nums(sub_parts[0])
-                    right_nums = self._extract_horse_nums(sub_parts[1]) if len(sub_parts) > 1 else []
-                    for a in left_nums:
-                        for b in right_nums:
-                            if a != b:
-                                pairs.add(tuple(sorted([a, b])))
-                else:
-                    nums = self._extract_horse_nums(part)
-                    if len(nums) == 2:
-                        pairs.add(tuple(sorted([nums[0], nums[1]])))
-        elif "−" in uma_str or "-" in uma_str:
-            sub_parts = re.split(r'[−-]', uma_str)
-            left_nums = self._extract_horse_nums(sub_parts[0])
-            right_nums = self._extract_horse_nums(sub_parts[1]) if len(sub_parts) > 1 else []
-            for a in left_nums:
-                for b in right_nums:
-                    if a != b:
-                        pairs.add(tuple(sorted([a, b])))
-        else:
-            nums = self._extract_horse_nums(uma_str)
-            if len(nums) >= 2:
-                for b in nums[1:]:
-                    pairs.add(tuple(sorted([nums[0], b])))
-
-        if not pairs and honmei_num and himo_nums:
-            for partner in himo_nums:
-                if partner != honmei_num:
-                    pairs.add(tuple(sorted([honmei_num, partner])))
-
-        return pairs, len(pairs)
-
-    def _parse_umatan_pairs(self, uma_str: str, honmei_num: str, himo_nums: List[str]) -> Tuple[Set[Tuple[str, str]], int]:
-        """馬単用の1着・2着順序指定ペア集合 (first, second) を抽出"""
-        pairs = set()
-        if "BOX" in uma_str:
-            nums = self._extract_horse_nums(uma_str)
-            if not nums:
-                nums = [honmei_num] + himo_nums[:3]
-            for i in range(len(nums)):
-                for j in range(len(nums)):
-                    if i != j:
-                        pairs.add((nums[i], nums[j]))
-        elif "裏表" in uma_str or "⇄" in uma_str or "折り返し" in uma_str or "/" in uma_str or "＋" in uma_str:
-            parts = re.split(r'[/＋]', uma_str)
-            for part in parts:
-                if "⇄" in part or "折り返し" in part:
-                    nums = self._extract_horse_nums(part)
-                    if len(nums) >= 2:
-                        pairs.add((nums[0], nums[1]))
-                        pairs.add((nums[1], nums[0]))
-                elif "➔" in part or "->" in part or "→" in part:
-                    sub_parts = re.split(r'➔|->|→', part)
-                    left_nums = self._extract_horse_nums(sub_parts[0])
-                    right_nums = self._extract_horse_nums(sub_parts[1]) if len(sub_parts) > 1 else []
-                    for a in left_nums:
-                        for b in right_nums:
-                            if a != b:
-                                pairs.add((a, b))
-                else:
-                    nums = self._extract_horse_nums(part)
-                    if len(nums) == 2:
-                        pairs.add((nums[0], nums[1]))
-                        pairs.add((nums[1], nums[0]))
-        elif "➔" in uma_str or "->" in uma_str or "→" in uma_str:
-            sub_parts = re.split(r'➔|->|→', uma_str)
-            left_nums = self._extract_horse_nums(sub_parts[0])
-            right_nums = self._extract_horse_nums(sub_parts[1]) if len(sub_parts) > 1 else []
-            for a in left_nums:
-                for b in right_nums:
-                    if a != b:
-                        pairs.add((a, b))
-        else:
-            nums = self._extract_horse_nums(uma_str)
-            if len(nums) >= 2:
-                for b in nums[1:]:
-                    pairs.add((nums[0], b))
-
-        if not pairs and honmei_num and himo_nums:
-            for partner in himo_nums:
-                if partner != honmei_num:
-                    pairs.add((honmei_num, partner))
-
-        return pairs, len(pairs)
-
-    def _parse_sanrenfuku_trios(self, san_str: str, honmei_num: str, himo_nums: List[str]) -> Tuple[Set[Tuple[str, str, str]], int]:
-        trios = set()
-        if "BOX" in san_str:
-            nums = self._extract_horse_nums(san_str)
-            if not nums:
-                nums = [honmei_num] + himo_nums[:4]
-            for i in range(len(nums)):
-                for j in range(i + 1, len(nums)):
-                    for k in range(j + 1, len(nums)):
-                        trios.add(tuple(sorted([nums[i], nums[j], nums[k]])))
-        elif "2頭軸" in san_str:
-            sub_parts = re.split(r'[−-]', san_str)
-            if len(sub_parts) >= 2:
-                axes = self._extract_horse_nums(sub_parts[0])
-                partners = self._extract_horse_nums(sub_parts[1])
-                if len(axes) >= 2:
-                    a1, a2 = axes[0], axes[1]
-                    for p in partners:
-                        if p != a1 and p != a2:
-                            trios.add(tuple(sorted([a1, a2, p])))
-        elif "1頭軸" in san_str or "軸流し" in san_str:
-            sub_parts = re.split(r'[−-]', san_str)
-            if len(sub_parts) >= 2:
-                axes = self._extract_horse_nums(sub_parts[0])
-                partners = self._extract_horse_nums(sub_parts[1])
-                if len(axes) >= 1:
-                    a1 = axes[0]
-                    for i in range(len(partners)):
-                        for j in range(i + 1, len(partners)):
-                            p1, p2 = partners[i], partners[j]
-                            if p1 != a1 and p2 != a1:
-                                trios.add(tuple(sorted([a1, p1, p2])))
-        elif "フォーメーション" in san_str:
-            m1 = re.search(r'1頭目:\s*([\d,\s]+)', san_str)
-            m2 = re.search(r'2頭目:\s*([\d,\s]+)', san_str)
-            m3 = re.search(r'3頭目:\s*([\d,\s]+)', san_str)
-            if m1 and m2 and m3:
-                leg1 = self._extract_horse_nums(m1.group(1))
-                leg2 = self._extract_horse_nums(m2.group(1))
-                leg3 = self._extract_horse_nums(m3.group(1))
-                for a in leg1:
-                    for b in leg2:
-                        if a == b:
-                            continue
-                        for c in leg3:
-                            if c != a and c != b:
-                                trios.add(tuple(sorted([a, b, c])))
-
-        if not trios and honmei_num and len(himo_nums) >= 2:
-            for i in range(len(himo_nums)):
-                for j in range(i + 1, len(himo_nums)):
-                    p1, p2 = himo_nums[i], himo_nums[j]
-                    if p1 != honmei_num and p2 != honmei_num:
-                        trios.add(tuple(sorted([honmei_num, p1, p2])))
-
-        return trios, len(trios)
-
-    def _parse_sanrentan_triplets(self, santan_str: str) -> Tuple[Set[Tuple[str, str, str]], int]:
-        triplets = set()
-        m_duo = re.search(r'1・?2着:\s*([\d,\s]+)', santan_str)
-        m_3rd = re.search(r'3着:\s*([\d,\s]+)', santan_str)
-        if m_duo and m_3rd:
-            leg12 = self._extract_horse_nums(m_duo.group(1))
-            leg3 = self._extract_horse_nums(m_3rd.group(1))
-            for a in leg12:
-                for b in leg12:
-                    if a == b:
-                        continue
-                    for c in leg3:
-                        if c != a and c != b:
-                            triplets.add((a, b, c))
-            return triplets, len(triplets)
-
-        m1 = re.search(r'1着:\s*([\d,\s]+)', santan_str)
-        m2 = re.search(r'2着:\s*([\d,\s]+)', santan_str)
-        m3 = re.search(r'3着:\s*([\d,\s]+)', santan_str)
-        if m1 and m2 and m3:
-            leg1 = self._extract_horse_nums(m1.group(1))
-            leg2 = self._extract_horse_nums(m2.group(1))
-            leg3 = self._extract_horse_nums(m3.group(1))
-            for a in leg1:
-                for b in leg2:
-                    if a == b:
-                        continue
-                    for c in leg3:
-                        if c != a and c != b:
-                            triplets.add((a, b, c))
-            return triplets, len(triplets)
-
-        return triplets, len(triplets)
-
     def verify_race(self, pred_data: Dict[str, Any], result_json: Dict[str, Any]) -> Dict[str, Any]:
         """
         1レース分の予想と結果を照合し、動的買い目パターン・馬単・3連単・複数買い目に連動した的中状況・払戻金を算出する
@@ -477,7 +278,7 @@ class NkPredictionVerifier:
         # --- 2. 馬単検証 ---
         umatan_text = rec_bets.get("馬単", "")
         if umatan_text:
-            umatan_pairs, umatan_count = self._parse_umatan_pairs(umatan_text, honmei_num, himo_list)
+            umatan_pairs, umatan_count = BetParser.parse_umatan_pairs(umatan_text, honmei_num, himo_list)
             if umatan_count > 0:
                 bet_summary["馬単"]["bet"] = unit * umatan_count
                 if len(top2_actual) == 2:
@@ -491,7 +292,7 @@ class NkPredictionVerifier:
         # --- 3. 馬連検証 ---
         uma_text = rec_bets.get("馬連", "")
         if uma_text:
-            uma_pairs, uma_count = self._parse_umaren_pairs(uma_text, honmei_num, himo_list)
+            uma_pairs, uma_count = BetParser.parse_umaren_pairs(uma_text, honmei_num, himo_list)
             if uma_count > 0:
                 bet_summary["馬連"]["bet"] = unit * uma_count
                 if len(top2_actual) == 2:
@@ -505,7 +306,7 @@ class NkPredictionVerifier:
         # --- 4. ワイド検証 ---
         wide_text = rec_bets.get("ワイド", "")
         if wide_text:
-            wide_pairs, wide_count = self._parse_umaren_pairs(wide_text, honmei_num, himo_list)
+            wide_pairs, wide_count = BetParser.parse_umaren_pairs(wide_text, honmei_num, himo_list)
             if wide_count > 0:
                 bet_summary["ワイド"]["bet"] = unit * wide_count
                 wide_res = payouts_info.get("ワイド", {}).get("results", [])
@@ -522,7 +323,7 @@ class NkPredictionVerifier:
         # --- 5. 3連複検証 ---
         san_text = rec_bets.get("3連複", "")
         if san_text:
-            san_trios, san_count = self._parse_sanrenfuku_trios(san_text, honmei_num, himo_list)
+            san_trios, san_count = BetParser.parse_sanrenfuku_trios(san_text, honmei_num, himo_list)
             if san_count > 0:
                 bet_summary["3連複"]["bet"] = unit * san_count
                 if len(top3_actual) == 3:
@@ -536,7 +337,7 @@ class NkPredictionVerifier:
         # --- 6. 3連単検証 ---
         santan_text = rec_bets.get("3連単", "")
         if santan_text:
-            santan_triplets, santan_count = self._parse_sanrentan_triplets(santan_text)
+            santan_triplets, santan_count = BetParser.parse_sanrentan_triplets(santan_text)
             if santan_count > 0:
                 bet_summary["3連単"]["bet"] = unit * santan_count
                 if len(top3_actual) == 3:
@@ -745,14 +546,6 @@ class NkPredictionVerifier:
             f"- **レース的中率** : **`{overall_hit_rate:.1f} %`** (`{hit_races_count} / {total_races} R`)",
             "",
         ]
-
-        try:
-            from src.core.note_generator import extract_verification_highlights
-        except ImportError:
-            try:
-                from note_generator import extract_verification_highlights
-            except ImportError:
-                extract_verification_highlights = None
 
         if extract_verification_highlights:
             hl = extract_verification_highlights(verified_races)

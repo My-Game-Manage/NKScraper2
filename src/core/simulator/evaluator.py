@@ -9,91 +9,23 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple, TYPE_CHECKING
 
-try:
-    from .config import SimulationConfig
-except ImportError:
-    try:
-        from src.core.simulator.config import SimulationConfig
-    except ImportError:
-        try:
-            from config import SimulationConfig
-        except ImportError:
-            SimulationConfig = None
+from .evaluator_constants import (
+    DEFAULT_S_JOCKEYS, DEFAULT_A_JOCKEYS, DEFAULT_TOP_STABLES,
+    DEFAULT_SHINBA_JOCKEYS, DEFAULT_SHINBA_STABLES, DEFAULT_GRADED_JOCKEYS,
+    DEFAULT_GRADED_STABLES, DEFAULT_BAD_CONDITION_JOCKEYS, DEFAULT_BAD_CONDITION_STABLES,
+    VENUE_PROFILES
+)
 
-try:
-    from .sim_utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
-except ImportError:
-    try:
-        from sim_utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
-    except ImportError:
-        try:
-            from src.core.simulator.sim_utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
-        except ImportError:
-            from src.core.simulator.utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
+from .config import SimulationConfig
+from .sim_utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
+from .time_index_engine import TimeIndexEngine
+from .daily_bias_analyzer import DailyBiasAnalyzer
+from .rating_engine import RatingEngine
+from .venue_rule_finder import VenueRuleFinder
 
-try:
-    from .text_utils import get_track_turn_direction
-except ImportError:
-    try:
-        from src.utils.text_utils import get_track_turn_direction
-    except ImportError:
-        try:
-            from text_utils import get_track_turn_direction
-        except ImportError:
-            get_track_turn_direction = None
+from src.utils.text_utils import get_track_turn_direction
+from src.core.verification.pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
 
-try:
-    from .time_index_engine import TimeIndexEngine
-except ImportError:
-    try:
-        from src.core.simulator.time_index_engine import TimeIndexEngine
-    except ImportError:
-        try:
-            from time_index_engine import TimeIndexEngine
-        except ImportError:
-            TimeIndexEngine = None
-
-try:
-    from .bias_analyzer import DailyBiasAnalyzer
-except ImportError:
-    try:
-        from src.core.simulator.bias_analyzer import DailyBiasAnalyzer
-    except ImportError:
-        try:
-            from bias_analyzer import DailyBiasAnalyzer
-        except ImportError:
-            DailyBiasAnalyzer = None
-
-try:
-    from .rating_engine import RatingEngine
-except ImportError:
-    try:
-        from src.core.simulator.rating_engine import RatingEngine
-    except ImportError:
-        try:
-            from rating_engine import RatingEngine
-        except ImportError:
-            RatingEngine = None
-
-try:
-    from .venue_rule_finder import VenueRuleFinder
-except ImportError:
-    try:
-        from src.core.simulator.venue_rule_finder import VenueRuleFinder
-    except ImportError:
-        try:
-            from venue_rule_finder import VenueRuleFinder
-        except ImportError:
-            VenueRuleFinder = None
-
-try:
-    from src.core.pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
-except ImportError:
-    try:
-        from pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
-    except ImportError:
-        NkPaceSimulator = None
-        format_pace_simulation_markdown = None
 
 if TYPE_CHECKING:
     from backtest_engine import SimulationEngine
@@ -103,34 +35,16 @@ logger = logging.getLogger(__name__)
 
 class RaceEvaluator:
     """出走馬の各種実績・能力・陣営・枠順・バイアス等を統合し100点満点スコアリングを実施する評価クラス"""
-
-    DEFAULT_S_JOCKEYS = [
-        "ルメール", "C.デムーロ", "モレイラ", "川田", "川田将雅", "笹川", "笹川翼",
-        "岡部誠", "吉原寛人", "吉原", "吉村智洋", "矢野", "矢野貴之", "御神本", "御神本訓"
-    ]
-    DEFAULT_A_JOCKEYS = [
-        "坂井瑠星", "坂井", "松山弘平", "松山", "武豊", "バルザローナ", "戸崎", "戸崎圭太",
-        "横山武", "横山武史", "本田", "本田正重", "野畑", "野畑凌", "張田昂", "和田譲",
-        "和田譲治", "今井貴大", "下原理", "藤原幹生", "赤岡修次", "宮川実"
-    ]
-    DEFAULT_TOP_STABLES = [
-        "友道", "須貝", "中内田", "矢作", "池江", "杉山晴", "木村", "手塚", "国枝",
-        "藤田", "小野", "新子", "角川", "荒山", "荒山勝徳", "小久保", "小久保智",
-        "藤田輝", "藤田輝信", "坂井英", "坂井英光", "渡辺和", "田中淳"
-    ]
-
-    DEFAULT_SHINBA_JOCKEYS = ["ルメール", "川田", "川田将雅", "モレイラ", "坂井瑠星", "坂井", "戸崎", "戸崎圭太", "横山武"]
-    DEFAULT_SHINBA_STABLES = ["木村", "中内田", "手塚", "須貝", "堀", "矢作"]
-    DEFAULT_GRADED_JOCKEYS = ["ルメール", "モレイラ", "川田", "川田将雅", "武豊", "C.デムーロ", "坂井瑠星", "坂井", "松山"]
-    DEFAULT_GRADED_STABLES = ["矢作", "木村", "中内田", "友道", "堀", "池江", "須貝"]
-    DEFAULT_BAD_CONDITION_JOCKEYS = ["戸崎", "戸崎圭太", "ルメール", "モレイラ", "川田", "川田将雅", "横山武", "丹内"]
-    DEFAULT_BAD_CONDITION_STABLES = ["矢作", "木村", "堀", "手塚", "須貝"]
-
-    VENUE_PROFILES = {
-        "FRONT_RUNNER_SHORT": ["浦和", "川崎", "園田", "高知", "姫路", "笠松", "水沢", "佐賀"],
-        "SPEED_LONG_STRAIGHT": ["大井", "門別", "盛岡", "東京", "阪神", "京都", "新潟"],
-        "STANDARD": ["水沢", "金沢", "名古屋", "船橋", "小倉", "福島", "中京", "札幌", "函館"]
-    }
+    DEFAULT_S_JOCKEYS = DEFAULT_S_JOCKEYS
+    DEFAULT_A_JOCKEYS = DEFAULT_A_JOCKEYS
+    DEFAULT_TOP_STABLES = DEFAULT_TOP_STABLES
+    DEFAULT_SHINBA_JOCKEYS = DEFAULT_SHINBA_JOCKEYS
+    DEFAULT_SHINBA_STABLES = DEFAULT_SHINBA_STABLES
+    DEFAULT_GRADED_JOCKEYS = DEFAULT_GRADED_JOCKEYS
+    DEFAULT_GRADED_STABLES = DEFAULT_GRADED_STABLES
+    DEFAULT_BAD_CONDITION_JOCKEYS = DEFAULT_BAD_CONDITION_JOCKEYS
+    DEFAULT_BAD_CONDITION_STABLES = DEFAULT_BAD_CONDITION_STABLES
+    VENUE_PROFILES = VENUE_PROFILES
 
     def __init__(
         self,
