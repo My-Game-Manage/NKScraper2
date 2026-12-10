@@ -23,6 +23,8 @@ from src.core.simulator.backtest_engine import SimulationEngine
 from src.core.simulator.venue_rule_finder import VenueRuleFinder
 from src.core.reporting.logic_generator import NkLogicGenerator
 from src.core.verification.prediction_verifier import NkPredictionVerifier
+from src.core.simulator.daily_bias_analyzer import DailyBiasAnalyzer
+from src.workflows.verification_workflow import run_verification_workflow
 
 from .all_html_dump import fetch_js_html, NkPlaywrightClient, NkPlaywrightClientManager
 
@@ -130,16 +132,10 @@ class NkScraper:
             logger.error(f"馬データキャッシュ読み込み失敗 ({horse_file}): {e}")
             return None
 
-    def update_logic_protocols(
-        self,
-        target_date: Optional[str] = None,
-        is_test: bool = False,
-        save_latest_copy: bool = True,
-    ) -> Dict[str, Any]:
+    def update_logic_protocols(self, target_date: str = "", is_test: bool = False) -> Dict[str, Path]:
         """
-        蓄積されたレース結果JSONと馬データから会場別の最適パラメータ・特例パッチを自動抽出し、
-        日付スタンプ付き (例: logic-浦和-20261126.md) および 最新参照用 (logic-浦和-latest.md)
-        の両形式で予想プロトコルMarkdownを自動更新・保存する
+        【蓄積データ化】蓄積されたレース結果JSONと馬データから会場別の最適パラメータ・特例パッチを自動抽出し、
+        data/protocols/logic_{会場}.json として構造化JSONデータで自動更新・保存する
         """
         date_str = self.normalize_date_format(target_date) if target_date else get_today_jst()
         results_dir = "data_test/results" if is_test else "data/results"
@@ -149,43 +145,35 @@ class NkScraper:
         finder = VenueRuleFinder(sim_engine)
         venue_results = finder.analyze_all_venues()
 
-        generator = NkLogicGenerator(writer=self.writer)
         saved_paths = {}
 
         for venue_name, data in venue_results.items():
             if data.get("race_count", 0) == 0:
                 continue
 
-            md_content = generator.generate_markdown_protocol(
-                config=data["best_config"],
-                version=f"v1.8-{date_str}",
-                target_venue=venue_name,
-                backtest_stats=data["best_stats"],
-                detected_patches=data["patches"],
-            )
+            best_cfg = data.get("best_config")
+            cfg_dict = vars(best_cfg) if best_cfg and hasattr(best_cfg, "__dict__") else (best_cfg or {})
 
-            date_filename = f"logic-{venue_name}-{date_str}.md"
-            venue_dir = f"protocols/{venue_name}"
-            saved_date_path = self.writer.save_as_markdown(
-                target_date=date_str,
-                track_name=venue_dir,
-                filename=date_filename,
-                contents=md_content,
+            # 構造化プロトコルJSONデータ
+            protocol_data = {
+                "venue_name": venue_name,
+                "updated_at": date_str,
+                "version": f"v1.8-{date_str}",
+                "race_count": data.get("race_count", 0),
+                "best_config": cfg_dict,
+                "best_stats": data.get("best_stats", {}),
+                "patches": data.get("patches", [])
+            }
+
+            # data/protocols/logic_{会場}.json へ保存
+            saved_json_path = self.writer.save_protocol_json(
+                venue_name=venue_name,
+                protocol_data=protocol_data,
                 is_test=is_test,
             )
 
-            if save_latest_copy:
-                latest_filename = f"logic-{venue_name}-latest.md"
-                self.writer.save_as_markdown(
-                    target_date="latest",
-                    track_name=venue_dir,
-                    filename=latest_filename,
-                    contents=md_content,
-                    is_test=is_test,
-                )
-
-            saved_paths[venue_name] = saved_date_path
-            logger.info(f"【プロトコル更新完了】{venue_name}: {saved_date_path}")
+            saved_paths[venue_name] = saved_json_path
+            logger.info(f"【プロトコルJSON更新完了】{venue_name}: {saved_json_path}")
 
         return saved_paths
 
@@ -499,31 +487,35 @@ class NkScraper:
 
                 self.wait_idle_time()
 
-            # 当日バイアスレポートの生成 (data/{YYYYMMDD}/{会場}-results/)
-            for venue, venue_results in results_by_venue.items():
-                logger.info(f"【馬場バイアス解析】{venue} の当日傾向レポートを作成中...")
-                bias_md = self.analyzer.generate_daily_bias_markdown(target_date, venue_results, target_date, venue)
-                bias_filename = f"{target_date}-{venue}-bias.md"
-                self.writer.save_as_markdown(target_date, f"{venue}-results", bias_filename, bias_md, is_test)
+            # 1. 当日バイアス解析データの集約 ＆ JSON保存 (data/analysis/bias_{日付}_{会場}.json)
+            for venue in results_by_venue.keys():
+                logger.info(f"【馬場バイアス解析】{venue} の当日傾向データ(JSON)を作成中...")
+                bias_info = DailyBiasAnalyzer.extract_prior_bias(
+                    results_dir=Path("data_test/results" if is_test else "data/results"),
+                    target_date=target_date,
+                    target_track=venue,
+                    all_races=None
+                )
+                if bias_info:
+                    clean_bias_info = bias_info.copy()
+                    if isinstance(clean_bias_info.get("hot_jockeys"), set):
+                        clean_bias_info["hot_jockeys"] = list(clean_bias_info["hot_jockeys"])
+                    if isinstance(clean_bias_info.get("hot_stables"), set):
+                        clean_bias_info["hot_stables"] = list(clean_bias_info["hot_stables"])
 
-            # 騎手・厩舎レポート作成
-            logger.info(f"【人事レポート作成】{target_date} 全場の騎手・厩舎レポートを作成中...")
+                    self.writer.save_bias_json(target_date, venue, clean_bias_info, is_test=is_test)
+
+            # 2. 騎手・厩舎プロファイル分析の更新
+            logger.info(f"【陣営プロファイル分析】{target_date} 全場の騎手・厩舎データを更新中...")
             if generate_daily_personnel_reports is not None:
                 generate_daily_personnel_reports(target_date, is_test)
 
-            # 予想検証レポート作成 (JRA / NAR 別)
-            logger.info(f"【予想検証レポート作成】{target_date} の予想・結果整合性レポート(JRA/NAR別)を作成中...")
-            verifier = NkPredictionVerifier(base_dir=self.base_dir, test_base_dir="data_test")
+            # 3. 予想検証ワークフローの自動実行 (JSONログ蓄積 ＋ note記事出力)
+            logger.info(f"【予想検証実行】{target_date} の予想・結果整合性検証を開始...")
+            run_verification_workflow(target_date=target_date, is_test=is_test)
 
-            for cat in ["JRA", "NAR"]:
-                verification_md = verifier.generate_verification_report(target_date, category=cat, is_test=is_test)
-                if "⚠️" not in verification_md:
-                    verif_filename = f"prediction_verification_{cat}_{target_date}.md"
-                    self.writer.save_as_markdown(target_date, "reports", verif_filename, verification_md, is_test)
-                    logger.info(f"✅ 予想検証レポート({cat})を作成しました: {verif_filename}")
-
-            # 最新蓄積データに基づく会場別プロトコルの自動更新
-            logger.info("【プロトコル自動更新】最新結果データに基づく会場別プロトコルを更新中...")
+            # 4. 会場別プロトコル(JSON)の自動更新
+            logger.info("【プロトコル自動更新】最新結果データに基づく会場別プロトコル(JSON)を更新中...")
             self.update_logic_protocols(target_date=target_date, is_test=is_test)
         finally:
             self.close()
