@@ -159,7 +159,7 @@ class NkWriter:
 
     def save_race_result_to_json(
         self,
-        result_data: Dict[str, Any],
+        result_data: Union[Dict[str, Any], List[Any]],
         race_id: str,
         race_track: str,
         race_num: Any,
@@ -174,21 +174,42 @@ class NkWriter:
 
         r_num_str = str(race_num).zfill(2)
         fname = filename or f"{race_id}-result-{race_track}{r_num_str}R.json"
+
+        # 1. 不要な .md や .md.json 拡張子のクリーニング
+        if fname.endswith(".md.json"):
+            fname = fname[:-8] + ".json"
+        elif fname.endswith(".md"):
+            fname = fname[:-3] + ".json"
         if not fname.endswith(".json"):
             fname += ".json"
 
-        rel_path = Path("results") / yyyy / mm / fname
-        return self.save_json_data(result_data, rel_path, is_test=is_test)
+        # 2. List 形式 (fetch_race_result の戻り値) だった場合、標準Dict構造へ安全変換
+        if isinstance(result_data, list):
+            r_info = result_data[0] if len(result_data) > 0 and isinstance(result_data[0], dict) else {}
+            p_info = result_data[1] if len(result_data) > 1 and isinstance(result_data[1], dict) else {}
+            h_results = result_data[2:] if len(result_data) > 2 else []
 
-    def save_horse_to_json(
-        self,
-        horse_id: str,
-        horse_data: Dict[str, Any],
-        is_test: bool = False,
-    ) -> Path:
-        """【蓄積】競走馬個別マスターデータ保存"""
-        rel_path = Path("horses") / f"{horse_id}.json"
-        return self.save_json_data(horse_data, rel_path, is_test=is_test)
+            formatted_dict = {
+                "race_id": race_id or r_info.get("race_id", ""),
+                "target_date": d_str or r_info.get("target_date", ""),
+                "race_track": race_track or r_info.get("race_track", ""),
+                "race_num": str(race_num) or str(r_info.get("race_num", "")),
+                "race_name": r_info.get("race_name", ""),
+                "race_type": r_info.get("race_type", ""),
+                "race_distance": r_info.get("race_distance", ""),
+                "condition": r_info.get("condition", ""),
+                "payouts": p_info,
+                "results": h_results,
+            }
+            for k, v in r_info.items():
+                if k not in formatted_dict:
+                    formatted_dict[k] = v
+            final_data = formatted_dict
+        else:
+            final_data = result_data
+
+        rel_path = Path("results") / yyyy / mm / fname
+        return self.save_json_data(final_data, rel_path, is_test=is_test)
 
     # =========================================================================
     # 4. 後方互換用ラッパーメソッド（過渡期用）

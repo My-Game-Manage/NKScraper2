@@ -243,9 +243,9 @@ class NkFormatter:
         return f"{race_id}-{race_track}{race_num}"
 
     def get_filename_from_id_track_num(self, race_id: str, race_track: str, race_num: str) -> str:
-        """出馬表ファイル名 (例: '202654032801-中山11R.md') を生成する"""
+        """出馬表ファイル名 (例: '202654032801-中山11R.json') を生成する"""
         prefix = self.get_filename_prefix_from_id_track_num(race_id, race_track, race_num)
-        return f"{prefix}R.md"
+        return f"{prefix}R.json"
 
     def get_filename_from_race_info(self, race_info: Union[Dict[str, Any], List[Dict[str, Any]]]) -> str:
         """レース情報オブジェクトから標準ファイル名を生成する"""
@@ -255,7 +255,7 @@ class NkFormatter:
             target = race_info.get("race_info", race_info)
         else:
             logger.error(f"不正な race_info 形式: {race_info}")
-            return "no-name.md"
+            return "no-name.json"
 
         race_id = target.get("race_id", "")
         race_track = target.get("race_track", "")
@@ -263,8 +263,8 @@ class NkFormatter:
         return self.get_filename_from_id_track_num(race_id, race_track, race_num)
 
     def get_filename_from_race_result(self, race_id: str, race_track: str, race_num: str) -> str:
-        """レース結果ファイル名 (例: '202654032801-result-中山11R.md') を生成する"""
-        return f"{race_id}-result-{race_track}{race_num}R.md"
+        """レース結果ファイル名 (例: '202654032801-result-中山11R.json') を生成する"""
+        return f"{race_id}-result-{race_track}{race_num}R.json"
 
     def payout_dict_to_markdown(self, payout_data: Dict[str, Any]) -> str:
         """パースされた払い戻し辞書データ（payout_data）をMarkdown表形式に変換する"""
