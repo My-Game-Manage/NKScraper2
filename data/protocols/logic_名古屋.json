@@ -2,7 +2,7 @@
   "venue_name": "名古屋",
   "updated_at": "20261210",
   "version": "v1.8-20261210",
-  "race_count": 264,
+  "race_count": 276,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,19 +54,19 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 264,
-    "total_bets": 261,
-    "total_bet_amount": 26100.0,
-    "total_return": 26812.0,
-    "recovery_rate": 102.73,
-    "hit_rate": 54.17
+    "total_races": 276,
+    "total_bets": 273,
+    "total_bet_amount": 27300.0,
+    "total_return": 27652.0,
+    "recovery_rate": 101.29,
+    "hit_rate": 54.35
   },
   "patches": [
     {
       "rule_id": "LOSS_RISK_BAD_TRACK_INNER_名古屋",
       "title": "【自動検出負け要因】名古屋・重/不良ダート内枠(1~2枠)砂被り失速リスク",
       "condition": "会場が『名古屋』 かつ 馬場状態『重/不良』 かつ ダート1〜2枠",
-      "effect_description": "過去データ解析により重/不良ダート内枠での上位評価馬の敗戦率が 60% (6/10走) と高いため、評価スコアから -2.5pt 減点",
+      "effect_description": "過去データ解析により重/不良ダート内枠での上位評価馬の敗戦率が 62% (8/13走) と高いため、評価スコアから -2.5pt 減点",
       "score_delta": -2.5
     },
     {
