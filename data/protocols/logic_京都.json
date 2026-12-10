@@ -84,16 +84,9 @@
       "score_delta": 6.0
     },
     {
-      "rule_id": "COURSE_REAR_PENALTY_京都_ダ_1800m",
-      "title": "【自動検出負け要因】京都・ダ 1800m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 1800m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(76%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_京都_芝_1600m",
-      "title": "【自動検出負け要因】京都・芝 1600m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『芝 1600m』 かつ 4角6番手以降想定馬",
+      "rule_id": "COURSE_REAR_PENALTY_京都_ダ_1200m",
+      "title": "【自動検出負け要因】京都・ダ 1200m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 1200m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
@@ -102,55 +95,6 @@
       "title": "【自動検出負け要因】京都・ダ 1400m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『ダ 1400m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_京都_芝_1200m",
-      "title": "【自動検出負け要因】京都・芝 1200m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『芝 1200m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(81%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_京都_芝_1400m",
-      "title": "【自動検出負け要因】京都・芝 1400m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『芝 1400m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_OUTER_PENALTY_芝_3000m",
-      "title": "【自動検出パッチ】京都・芝 3000m 外枠被せられリスクペナルティ",
-      "condition": "コース条件が 『芝 3000m』 かつ 7〜8枠",
-      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
-      "score_delta": -5.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_京都_芝_3000m",
-      "title": "【自動検出負け要因】京都・芝 3000m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『芝 3000m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_京都_ダ_1200m",
-      "title": "【自動検出負け要因】京都・ダ 1200m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 1200m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_OUTER_BOOST_芝_2200m",
-      "title": "【自動検出パッチ】京都・芝 2200m 外枠砂被り回避ブースト",
-      "condition": "コース条件が 『芝 2200m』 かつ 6〜8枠",
-      "effect_description": "砂被り回避・スムーズ差しを評価し、評価スコアに +5点 を自動加算",
-      "score_delta": 5.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_京都_芝_2200m",
-      "title": "【自動検出負け要因】京都・芝 2200m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『芝 2200m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
@@ -168,10 +112,66 @@
       "score_delta": -3.0
     },
     {
+      "rule_id": "COURSE_REAR_PENALTY_京都_芝_1400m",
+      "title": "【自動検出負け要因】京都・芝 1400m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1400m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_京都_ダ_1800m",
+      "title": "【自動検出負け要因】京都・ダ 1800m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 1800m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(76%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_京都_芝_1200m",
+      "title": "【自動検出負け要因】京都・芝 1200m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1200m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(81%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_京都_芝_1600m",
+      "title": "【自動検出負け要因】京都・芝 1600m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1600m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
       "rule_id": "COURSE_REAR_PENALTY_京都_ダ_1900m",
       "title": "【自動検出負け要因】京都・ダ 1900m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『ダ 1900m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(80%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_OUTER_PENALTY_芝_3000m",
+      "title": "【自動検出パッチ】京都・芝 3000m 外枠被せられリスクペナルティ",
+      "condition": "コース条件が 『芝 3000m』 かつ 7〜8枠",
+      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
+      "score_delta": -5.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_京都_芝_3000m",
+      "title": "【自動検出負け要因】京都・芝 3000m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 3000m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_OUTER_BOOST_芝_2200m",
+      "title": "【自動検出パッチ】京都・芝 2200m 外枠砂被り回避ブースト",
+      "condition": "コース条件が 『芝 2200m』 かつ 6〜8枠",
+      "effect_description": "砂被り回避・スムーズ差しを評価し、評価スコアに +5点 を自動加算",
+      "score_delta": 5.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_京都_芝_2200m",
+      "title": "【自動検出負け要因】京都・芝 2200m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 2200m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {

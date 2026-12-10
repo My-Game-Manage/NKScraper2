@@ -84,6 +84,13 @@
       "score_delta": 0.0
     },
     {
+      "rule_id": "COURSE_OUTER_PENALTY_ダ_1700m",
+      "title": "【自動検出パッチ】金沢・ダ 1700m 外枠被せられリスクペナルティ",
+      "condition": "コース条件が 『ダ 1700m』 かつ 7〜8枠",
+      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
+      "score_delta": -5.0
+    },
+    {
       "rule_id": "COURSE_OUTER_BOOST_ダ_2600m",
       "title": "【自動検出パッチ】金沢・ダ 2600m 外枠砂被り回避ブースト",
       "condition": "コース条件が 『ダ 2600m』 かつ 6〜8枠",
@@ -96,13 +103,6 @@
       "condition": "コース条件が 『ダ 2600m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_OUTER_PENALTY_ダ_1700m",
-      "title": "【自動検出パッチ】金沢・ダ 1700m 外枠被せられリスクペナルティ",
-      "condition": "コース条件が 『ダ 1700m』 かつ 7〜8枠",
-      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
-      "score_delta": -5.0
     },
     {
       "rule_id": "COURSE_REAR_PENALTY_金沢_ダ_2100m",
