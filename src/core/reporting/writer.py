@@ -12,14 +12,7 @@ from pathlib import Path
 from typing import List, Dict, Any, Optional, Union
 
 # date_utils から年月抽出ヘルパーをインポート
-try:
-    from src.utils.date_utils import extract_year_month
-except ImportError:
-    def extract_year_month(date_val: str) -> tuple[str, str]:
-        digits = "".join(filter(str.isdigit, str(date_val)))
-        if len(digits) >= 6:
-            return digits[:4], digits[4:6]
-        return "unknown", "unknown"
+from src.utils.date_utils import extract_year_month
 
 logger = logging.getLogger(__name__)
 

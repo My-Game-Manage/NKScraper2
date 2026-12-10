@@ -8,34 +8,11 @@ import logging
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-try:
-    from src.utils.date_utils import extract_year_month, normalize_date_format
-except ImportError:
-    try:
-        from utils.date_utils import extract_year_month, normalize_date_format
-    except ImportError:
-        def normalize_date_format(d: Any) -> str:
-            return str(d).replace("-", "").replace("/", "").strip()
+from src.utils.date_utils import extract_year_month, normalize_date_format
+from src.core.verification.report_analyzer import NkReportAnalyzer
 
-        def extract_year_month(d: Any) -> tuple[str, str]:
-            norm = normalize_date_format(d)
-            return norm[:4] if len(norm) >= 4 else "2026", norm[4:6] if len(norm) >= 6 else "05"
+from .generate_time_master import export_time_master_json
 
-try:
-    from src.core.verification.report_analyzer import NkReportAnalyzer
-except ImportError:
-    try:
-        from core.verification.report_analyzer import NkReportAnalyzer
-    except ImportError:
-        NkReportAnalyzer = None
-
-try:
-    from generate_time_master import export_time_master_json
-except ImportError:
-    try:
-        from src.core.reporting.generate_time_master import export_time_master_json
-    except ImportError:
-        export_time_master_json = None
 
 logger = logging.getLogger(__name__)
 
