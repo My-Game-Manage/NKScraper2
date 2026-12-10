@@ -1,0 +1,192 @@
+{
+  "venue_name": "新潟",
+  "updated_at": "20261210",
+  "version": "v1.8-20261210",
+  "race_count": 60,
+  "best_config": {
+    "bet_type": "tansho",
+    "top_n_selection": 1,
+    "min_score_threshold": 40.0,
+    "bet_unit_amount": 100.0,
+    "default_base_score": 60.0,
+    "newcomer_base_ability_score": 60.0,
+    "ability_place_rate_high_score": 2.0,
+    "ability_place_rate_mid_score": 1.0,
+    "ability_place_rate_low_score": 0.5,
+    "time_diff_excellent_score": 1.5,
+    "time_diff_good_score": 1.0,
+    "time_diff_fair_score": 0.5,
+    "course_distance_aptitude_high": 2.0,
+    "course_distance_aptitude_mid": 1.0,
+    "course_distance_aptitude_low": 0.5,
+    "turn_aptitude_high_score": 1.5,
+    "turn_aptitude_mid_score": 1.0,
+    "turn_unfit_penalty": -1.0,
+    "young_potential_score": 1.0,
+    "peak_rating_potential_score": 1.0,
+    "qualified_stepup_score": 1.0,
+    "class_proven_score": 1.0,
+    "prev_1st_score": 2.0,
+    "prev_top3_score": 1.0,
+    "prev_4_5th_score": 0.5,
+    "prev_blowout_penalty": -2.0,
+    "prev_blowout_mitigated_penalty": -1.0,
+    "dirt_outer_bracket_score": 1.0,
+    "dirt_inner_bracket_penalty": -1.0,
+    "dirt_weight_boost": 1.0,
+    "turf_favorable_bracket_score": 1.0,
+    "s_jockey_score": 2.0,
+    "a_jockey_score": 1.0,
+    "young_jockey_score": 1.0,
+    "top_stable_revival_score": 1.0,
+    "bad_condition_jockey_score": 1.0,
+    "bad_condition_stable_score": 1.0,
+    "shinba_jockey_score": 1.0,
+    "shinba_stable_score": 1.0,
+    "graded_jockey_score": 1.0,
+    "graded_stable_score": 1.0,
+    "jra_class_upper_score": 3.0,
+    "jra_top3_score": 2.0,
+    "jra_td_fair_score": 1.0,
+    "jra_base_score": 0.5,
+    "min_odds": 1.0,
+    "max_odds": 999.0,
+    "min_axis_confidence": "ALL"
+  },
+  "best_stats": {
+    "total_races": 60,
+    "total_bets": 60,
+    "total_bet_amount": 6000.0,
+    "total_return": 8500.0,
+    "recovery_rate": 141.67,
+    "hit_rate": 21.67
+  },
+  "patches": [
+    {
+      "rule_id": "LOSS_RISK_OUTER_BRACKET_新潟_芝_1400m",
+      "title": "【自動検出負け要因】新潟・芝 1400m 外枠(7~8枠)高評価馬の取りこぼしリスク",
+      "condition": "会場が『新潟』 かつ コース『芝 1400m』 かつ 7〜8枠",
+      "effect_description": "過去データ解析により上位評価馬の敗戦率が 67% (2/3走) と高いため、評価スコアから -2.5pt 減点",
+      "score_delta": -2.5
+    },
+    {
+      "rule_id": "LOSS_RISK_OUTER_BRACKET_新潟_ダ_1200m",
+      "title": "【自動検出負け要因】新潟・ダ 1200m 外枠(7~8枠)高評価馬の取りこぼしリスク",
+      "condition": "会場が『新潟』 かつ コース『ダ 1200m』 かつ 7〜8枠",
+      "effect_description": "過去データ解析により上位評価馬の敗戦率が 75% (3/4走) と高いため、評価スコアから -2.5pt 減点",
+      "score_delta": -2.5
+    },
+    {
+      "rule_id": "LOSS_RISK_OUTER_BRACKET_新潟_芝_1600m",
+      "title": "【自動検出負け要因】新潟・芝 1600m 外枠(7~8枠)高評価馬の取りこぼしリスク",
+      "condition": "会場が『新潟』 かつ コース『芝 1600m』 かつ 7〜8枠",
+      "effect_description": "過去データ解析により上位評価馬の敗戦率が 67% (2/3走) と高いため、評価スコアから -2.5pt 減点",
+      "score_delta": -2.5
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_新潟_ダ_2500m",
+      "title": "【自動検出負け要因】新潟・ダ 2500m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 2500m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_新潟_ダ_1800m",
+      "title": "【自動検出負け要因】新潟・ダ 1800m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 1800m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(76%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_新潟_芝_2000m",
+      "title": "【自動検出負け要因】新潟・芝 2000m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 2000m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_新潟_芝_1800m",
+      "title": "【自動検出負け要因】新潟・芝 1800m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1800m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_OUTER_BOOST_芝_1000m",
+      "title": "【自動検出パッチ】新潟・芝 1000m 外枠砂被り回避ブースト",
+      "condition": "コース条件が 『芝 1000m』 かつ 6〜8枠",
+      "effect_description": "砂被り回避・スムーズ差しを評価し、評価スコアに +5点 を自動加算",
+      "score_delta": 5.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_新潟_芝_1000m",
+      "title": "【自動検出負け要因】新潟・芝 1000m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1000m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(82%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_新潟_芝_1600m",
+      "title": "【自動検出負け要因】新潟・芝 1600m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1600m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_新潟_ダ_1200m",
+      "title": "【自動検出負け要因】新潟・ダ 1200m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 1200m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_OUTER_PENALTY_芝_1400m",
+      "title": "【自動検出パッチ】新潟・芝 1400m 外枠被せられリスクペナルティ",
+      "condition": "コース条件が 『芝 1400m』 かつ 7〜8枠",
+      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
+      "score_delta": -5.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_新潟_芝_1400m",
+      "title": "【自動検出負け要因】新潟・芝 1400m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1400m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(83%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_OUTER_BOOST_芝_1200m",
+      "title": "【自動検出パッチ】新潟・芝 1200m 外枠砂被り回避ブースト",
+      "condition": "コース条件が 『芝 1200m』 かつ 6〜8枠",
+      "effect_description": "砂被り回避・スムーズ差しを評価し、評価スコアに +5点 を自動加算",
+      "score_delta": 5.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_新潟_芝_1200m",
+      "title": "【自動検出負け要因】新潟・芝 1200m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1200m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(81%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_OUTER_PENALTY_芝_2200m",
+      "title": "【自動検出パッチ】新潟・芝 2200m 外枠被せられリスクペナルティ",
+      "condition": "コース条件が 『芝 2200m』 かつ 7〜8枠",
+      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
+      "score_delta": -5.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_新潟_芝_2200m",
+      "title": "【自動検出負け要因】新潟・芝 2200m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 2200m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_新潟_障_2850m",
+      "title": "【自動検出負け要因】新潟・障 2850m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『障 2850m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    }
+  ]
+}

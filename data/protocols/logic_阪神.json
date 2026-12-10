@@ -1,0 +1,164 @@
+{
+  "venue_name": "阪神",
+  "updated_at": "20261210",
+  "version": "v1.8-20261210",
+  "race_count": 132,
+  "best_config": {
+    "bet_type": "fukusho",
+    "top_n_selection": 1,
+    "min_score_threshold": 30.0,
+    "bet_unit_amount": 100.0,
+    "default_base_score": 60.0,
+    "newcomer_base_ability_score": 60.0,
+    "ability_place_rate_high_score": 2.0,
+    "ability_place_rate_mid_score": 1.0,
+    "ability_place_rate_low_score": 0.5,
+    "time_diff_excellent_score": 1.5,
+    "time_diff_good_score": 1.0,
+    "time_diff_fair_score": 0.5,
+    "course_distance_aptitude_high": 2.0,
+    "course_distance_aptitude_mid": 1.0,
+    "course_distance_aptitude_low": 0.5,
+    "turn_aptitude_high_score": 1.5,
+    "turn_aptitude_mid_score": 1.0,
+    "turn_unfit_penalty": -1.0,
+    "young_potential_score": 1.0,
+    "peak_rating_potential_score": 1.0,
+    "qualified_stepup_score": 1.0,
+    "class_proven_score": 1.0,
+    "prev_1st_score": 2.0,
+    "prev_top3_score": 1.0,
+    "prev_4_5th_score": 0.5,
+    "prev_blowout_penalty": -2.0,
+    "prev_blowout_mitigated_penalty": -1.0,
+    "dirt_outer_bracket_score": 1.0,
+    "dirt_inner_bracket_penalty": -1.0,
+    "dirt_weight_boost": 1.0,
+    "turf_favorable_bracket_score": 1.0,
+    "s_jockey_score": 2.0,
+    "a_jockey_score": 1.0,
+    "young_jockey_score": 1.0,
+    "top_stable_revival_score": 1.0,
+    "bad_condition_jockey_score": 1.0,
+    "bad_condition_stable_score": 1.0,
+    "shinba_jockey_score": 1.0,
+    "shinba_stable_score": 1.0,
+    "graded_jockey_score": 1.0,
+    "graded_stable_score": 1.0,
+    "jra_class_upper_score": 3.0,
+    "jra_top3_score": 2.0,
+    "jra_td_fair_score": 1.0,
+    "jra_base_score": 0.5,
+    "min_odds": 1.0,
+    "max_odds": 999.0,
+    "min_axis_confidence": "ALL"
+  },
+  "best_stats": {
+    "total_races": 132,
+    "total_bets": 132,
+    "total_bet_amount": 13200.0,
+    "total_return": 14653.0,
+    "recovery_rate": 111.01,
+    "hit_rate": 52.27
+  },
+  "patches": [
+    {
+      "rule_id": "LOSS_RISK_WEIGHT_SHIFT_阪神",
+      "title": "【自動検出負け要因】阪神・馬体重急激増減(±10kg以上)時の仕上がりリスク",
+      "condition": "会場が『阪神』 かつ 馬体重増減±10kg以上",
+      "effect_description": "過去データ解析により馬体重急増減時の上位評価馬の敗戦率が 60% (15/25走) を記録しているため、評価スコアから -2.0pt 減点",
+      "score_delta": -2.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_阪神_ダ_1400m",
+      "title": "【自動検出負け要因】阪神・ダ 1400m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 1400m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_OUTER_PENALTY_芝_1600m",
+      "title": "【自動検出パッチ】阪神・芝 1600m 外枠被せられリスクペナルティ",
+      "condition": "コース条件が 『芝 1600m』 かつ 7〜8枠",
+      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
+      "score_delta": -5.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_阪神_芝_1600m",
+      "title": "【自動検出負け要因】阪神・芝 1600m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1600m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_阪神_障_3140m",
+      "title": "【自動検出負け要因】阪神・障 3140m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『障 3140m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_阪神_芝_1400m",
+      "title": "【自動検出負け要因】阪神・芝 1400m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1400m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_OUTER_PENALTY_芝_1800m",
+      "title": "【自動検出パッチ】阪神・芝 1800m 外枠被せられリスクペナルティ",
+      "condition": "コース条件が 『芝 1800m』 かつ 7〜8枠",
+      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
+      "score_delta": -5.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_阪神_芝_1200m",
+      "title": "【自動検出負け要因】阪神・芝 1200m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1200m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_OUTER_BOOST_障_2970m",
+      "title": "【自動検出パッチ】阪神・障 2970m 外枠砂被り回避ブースト",
+      "condition": "コース条件が 『障 2970m』 かつ 6〜8枠",
+      "effect_description": "砂被り回避・スムーズ差しを評価し、評価スコアに +5点 を自動加算",
+      "score_delta": 5.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_阪神_ダ_1200m",
+      "title": "【自動検出負け要因】阪神・ダ 1200m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 1200m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_阪神_ダ_2000m",
+      "title": "【自動検出負け要因】阪神・ダ 2000m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 2000m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_阪神_芝_2200m",
+      "title": "【自動検出負け要因】阪神・芝 2200m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 2200m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(80%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "VALUE_ODDS_ZONE_BOOST_阪神",
+      "title": "【自動検出パッチ】阪神・適正妙味オッズ(2.5~15.0倍)期待値バランスブースト",
+      "condition": "会場が『阪神』 かつ 単勝オッズ 2.5〜15.0倍",
+      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(40%)を評価し、+1.5点 を自動加算",
+      "score_delta": 1.5
+    },
+    {
+      "rule_id": "JOCKEY_VALUE_BOOST_阪神",
+      "title": "【自動検出パッチ】阪神・リーディング上位騎手×中穴(2~4番人気)妙味期待値ブースト",
+      "condition": "会場が『阪神』 かつ トップ騎手騎乗 かつ 2〜4番人気",
+      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(40%)の高さを評価し、+2.0点 を自動加算",
+      "score_delta": 2.0
+    }
+  ]
+}

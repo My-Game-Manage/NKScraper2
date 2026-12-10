@@ -36,14 +36,20 @@ def run_filtered_backtest_workflow(is_test: bool = False) -> list:
 
     writer = NkWriter(base_dir=base_dir)
     target_date = get_today_jst()
+
+    # 1. バックテスト数値データを JSON 保存 (蓄積データ)
+    writer.save_json_data(comp_result, f"reports/{target_date}/filtered_backtest_{target_date}.json", is_test=is_test)
+
+    # 2. 人間用レポート Markdown を note_articles に保存 (使い捨てデータ)
     filename = f"filtered_backtest_report_{target_date}.md"
-    save_path = writer.save_as_markdown(target_date, "reports", filename, report_md, is_test=is_test)
+    save_path = writer.save_note_article(target_date, filename, report_md, is_test=is_test)
+
     logging.info(f"📊 【絞り込みバックテストレポート】出力完了: {save_path}")
     return [str(save_path)]
 
 
 def run_verification_workflow(target_date: str = "", is_test: bool = False):
-    """過去予想の検証および絞り込みバックテストの実行 (標準検証レポート + note投稿用検証記事 + 取りこぼし1番人気馬分析レポート)"""
+    """過去予想の検証および絞り込みバックテストの実行 (JSON数値ログ蓄積 + note投稿用検証記事出力)"""
     base_dir = "data_test" if is_test else "data"
     if not target_date:
         results_dir = Path(base_dir) / "results"
@@ -68,57 +74,31 @@ def run_verification_workflow(target_date: str = "", is_test: bool = False):
 
     verifier = NkPredictionVerifier(base_dir=base_dir, test_base_dir="data_test")
     writer = NkWriter(base_dir=base_dir)
-    note_articles_dir = Path(base_dir) / "note_articles" / target_date
 
     saved_paths = []
     for cat in ["JRA", "NAR"]:
-        # 1. 標準検証レポート (テーブルあり)
-        verification_md = verifier.generate_verification_report(target_date, category=cat, is_test=is_test)
-        if "⚠️" not in verification_md:
-            verif_filename = f"prediction_verification_{cat}_{target_date}.md"
-            save_path = writer.save_as_markdown(target_date, "reports", verif_filename, verification_md, is_test=is_test)
-            logging.info(f"✅ 標準検証レポート({cat})を出力しました: {save_path}")
-            saved_paths.append(str(save_path))
+        # 1. 検証データ構造体の抽出 ＆ 数値データのJSON保存 (蓄積データ)
+        verif_data = verifier._collect_verification_data(target_date, category=cat, is_test=is_test)
+        if verif_data:
+            json_path = writer.save_verification_json(target_date, cat, verif_data, is_test=is_test)
+            logging.info(f"💾 検証数値ログ(JSON)を保存しました ({cat}): {json_path}")
 
-        # 2. note投稿用検証記事 (テーブル不使用・リスト形式)
+        # 2. note投稿用検証記事 (使い捨て Markdown) ➔ data/note_articles/{target_date}/ へ保存
         if hasattr(verifier, "generate_note_verification_report"):
             note_verification_md = verifier.generate_note_verification_report(target_date, category=cat, is_test=is_test)
             if "⚠️" not in note_verification_md:
                 note_verif_filename = f"note_verification_{cat}_{target_date}.md"
-                # reports に保存
-                note_verif_path = writer.save_as_markdown(target_date, "reports", note_verif_filename, note_verification_md, is_test=is_test)
-                # note_articles にも別保存
-                note_articles_dir.mkdir(parents=True, exist_ok=True)
-                note_art_path = note_articles_dir / note_verif_filename
-                with open(note_art_path, "w", encoding="utf-8") as fp:
-                    fp.write(note_verification_md)
-
+                note_art_path = writer.save_note_article(target_date, note_verif_filename, note_verification_md, is_test=is_test)
                 logging.info(f"📝 note投稿用検証記事({cat})を出力しました: {note_art_path}")
                 saved_paths.append(str(note_art_path))
 
-        # 3. 取りこぼし1番人気勝ち馬 要因分析レポート (テーブル不使用・リスト形式)
+        # 3. 取りこぼし1番人気馬 要因分析レポート (使い捨て Markdown) ➔ data/note_articles/{target_date}/ へ保存
         if hasattr(verifier, "generate_missed_favorites_report"):
             missed_md = verifier.generate_missed_favorites_report(target_date, category=cat, is_test=is_test)
             if "⚠️" not in missed_md:
                 missed_filename = f"missed_favorites_analysis_{cat}_{target_date}.md"
-                missed_path = writer.save_as_markdown(target_date, "reports", missed_filename, missed_md, is_test=is_test)
-
-                note_articles_dir.mkdir(parents=True, exist_ok=True)
-                note_missed_path = note_articles_dir / missed_filename
-                with open(note_missed_path, "w", encoding="utf-8") as fp:
-                    fp.write(missed_md)
-
-                logging.info(f"🔍 取りこぼし1番人気馬分析レポート({cat})を出力しました: {note_missed_path}")
+                note_missed_path = writer.save_note_article(target_date, missed_filename, missed_md, is_test=is_test)
+                logging.info(f"📝 1番人気不振分析レポート({cat})を出力しました: {note_missed_path}")
                 saved_paths.append(str(note_missed_path))
-
-    # 絞り込みバックテストレポートの自動生成も同時に実行
-    try:
-        filter_paths = run_filtered_backtest_workflow(is_test=is_test)
-        saved_paths.extend([str(p) for p in filter_paths])
-    except Exception as e:
-        logging.error(f"絞り込みバックテストレポート生成エラー: {e}")
-
-    if not saved_paths:
-        logging.warning(f"対象日付 ({target_date}) の検証可能データが存在しませんでした。")
 
     return saved_paths

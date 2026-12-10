@@ -110,7 +110,9 @@ class NkPredictionVerifier:
 
     def load_predictions(self, target_date: str, is_test: bool = False) -> Dict[str, Dict[str, Any]]:
         """
-        指定日付の予想Markdownを全検索し、(track+race_num) をキーにした辞書で返す
+        指定日付の予想データ (JSON / Markdown) を検索し、(track+race_num) をキーにした辞書で返す
+        ・優先: data/predictions/{target_date}/*.json (構造化JSONの直接読み込み)
+        ・フォールバック: data/predictions/{target_date}/**/*.md (Markdownテキストパース)
         """
         root_dir = self.test_base_dir if is_test else self.base_dir
         pred_dir = root_dir / "predictions" / target_date
@@ -119,21 +121,68 @@ class NkPredictionVerifier:
         if not pred_dir.exists():
             return pred_map
 
-        for md_file in pred_dir.glob("**/*_prediction.md"):
-            try:
-                with open(md_file, "r", encoding="utf-8") as fp:
-                    content = fp.read()
-                parsed = self.parse_prediction_markdown(content)
+        # ---------------------------------------------------------------------
+        # 1. 優先: 構造化 JSON ファイルからの直接読み込み (高速 & 高信頼)
+        # ---------------------------------------------------------------------
+        json_files = list(pred_dir.glob("*.json")) + list(pred_dir.glob("**/*.json"))
+        if json_files:
+            for jf in json_files:
+                try:
+                    with open(jf, "r", encoding="utf-8") as fp:
+                        jdata = json.load(fp)
 
-                filename = md_file.name
-                match = re.search(r"-(.+?)(\d+)R_prediction\.md", filename)
-                if match:
-                    track = match.group(1)
-                    r_num = str(int(match.group(2)))  # ゼロ埋めを除去した数値文字列キー
-                    key = f"{track}_{r_num}"
-                    pred_map[key] = parsed
-            except Exception as e:
-                logger.error(f"予想Markdown読込エラー ({md_file}): {e}")
+                    # 形式A: 会場集約JSON (predictions キー配下に全レースリスト)
+                    if isinstance(jdata, dict) and "predictions" in jdata and isinstance(jdata["predictions"], list):
+                        p_list = jdata["predictions"]
+                        for item in p_list:
+                            if isinstance(item, dict) and "race_info" in item:
+                                r_info = item.get("race_info", {})
+                                track = str(r_info.get("race_track", ""))
+                                raw_r = str(r_info.get("race_num", ""))
+                                try:
+                                    r_num = str(int(re.sub(r"\D", "", raw_r)))
+                                except ValueError:
+                                    r_num = raw_r
+                                if track and r_num:
+                                    key = f"{track}_{r_num}"
+                                    pred_map[key] = item
+
+                    # 形式B: 単体レースシミュレーションJSON
+                    elif isinstance(jdata, dict) and "prediction" in jdata and isinstance(jdata["prediction"], dict):
+                        item = jdata["prediction"]
+                        r_info = item.get("race_info", {})
+                        track = str(r_info.get("race_track", ""))
+                        raw_r = str(r_info.get("race_num", ""))
+                        try:
+                            r_num = str(int(re.sub(r"\D", "", raw_r)))
+                        except ValueError:
+                            r_num = raw_r
+                        if track and r_num:
+                            key = f"{track}_{r_num}"
+                            pred_map[key] = item
+
+                except Exception as e:
+                    logger.error(f"予想JSON読込エラー ({jf}): {e}")
+
+        # ---------------------------------------------------------------------
+        # 2. フォールバック: JSONが存在しない場合のみ Markdown パースを実行
+        # ---------------------------------------------------------------------
+        if not pred_map:
+            for md_file in pred_dir.glob("**/*_prediction.md"):
+                try:
+                    with open(md_file, "r", encoding="utf-8") as fp:
+                        content = fp.read()
+                    parsed = self.parse_prediction_markdown(content)
+
+                    filename = md_file.name
+                    match = re.search(r"-(.+?)(\d+)R_prediction\.md", filename)
+                    if match:
+                        track = match.group(1)
+                        r_num = str(int(match.group(2)))
+                        key = f"{track}_{r_num}"
+                        pred_map[key] = parsed
+                except Exception as e:
+                    logger.error(f"予想Markdown読込エラー ({md_file}): {e}")
 
         return pred_map
 

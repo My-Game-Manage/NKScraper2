@@ -114,7 +114,10 @@ def sync_data_to_test(
     src_dir: str = "data",
     dst_dir: str = "data_test"
 ) -> int:
-    """data/ ディレクトリから data_test/ ディレクトリへのデータ同期"""
+    """
+    新データ構造 (predictions, reports, analysis, note_articles 等) に対応した
+    data/ から data_test/ への完全データ同期処理
+    """
     src_base = Path(src_dir)
     dst_base = Path(dst_dir)
 
@@ -125,55 +128,47 @@ def sync_data_to_test(
     dst_base.mkdir(parents=True, exist_ok=True)
     copied_count = 0
 
-    src_horses = src_base / "horses"
-    dst_horses = dst_base / "horses"
-    if src_horses.exists():
-        dst_horses.mkdir(parents=True, exist_ok=True)
-        for f in src_horses.glob("**/*.json"):
+    def _copy_files_by_pattern(sub_dir_name: str, pattern: str = "**/*"):
+        """指定サブディレクトリ配下のファイルをパターン指定でコピー"""
+        nonlocal copied_count
+        src_path = src_base / sub_dir_name
+        dst_path = dst_base / sub_dir_name
+        if not src_path.exists():
+            return
+
+        dst_path.mkdir(parents=True, exist_ok=True)
+        for f in src_path.glob(pattern):
             if f.is_file():
-                rel_path = f.relative_to(src_horses)
-                target_f = dst_horses / rel_path
+                rel_path = f.relative_to(src_path)
+                target_f = dst_path / rel_path
                 target_f.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(f, target_f)
                 copied_count += 1
 
-    src_proto = src_base / "protocols"
-    dst_proto = dst_base / "protocols"
-    if src_proto.exists():
-        dst_proto.mkdir(parents=True, exist_ok=True)
-        for f in src_proto.glob("**/*"):
-            if f.is_file():
-                rel_path = f.relative_to(src_proto)
-                target_f = dst_proto / rel_path
-                target_f.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(f, target_f)
-                copied_count += 1
+    # -------------------------------------------------------------------------
+    # 1. マスター・共通設定系（常に最新データを全同期）
+    # -------------------------------------------------------------------------
+    _copy_files_by_pattern("horses", "**/*.json")
+    _copy_files_by_pattern("protocols", "**/*.json")
+    _copy_files_by_pattern("analysis", "**/*.json")
 
-    src_shutuba = src_base / "shutuba"
-    dst_shutuba = dst_base / "shutuba"
-    if src_shutuba.exists():
-        dst_shutuba.mkdir(parents=True, exist_ok=True)
-        pattern = f"**/*{target_date}*.json" if target_date else "**/*.json"
-        for f in src_shutuba.glob(pattern):
-            if f.is_file():
-                rel_path = f.relative_to(src_shutuba)
-                target_f = dst_shutuba / rel_path
-                target_f.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(f, target_f)
-                copied_count += 1
+    # -------------------------------------------------------------------------
+    # 2. 日次データ系（日付指定がある場合は該当日のデータのみ、なければ全同期）
+    # -------------------------------------------------------------------------
+    if target_date and not copy_all_history:
+        # 指定日のみ同期する場合
+        _copy_files_by_pattern("shutuba", f"**/*{target_date}*.json")
+        _copy_files_by_pattern("results", f"**/*{target_date}*.json")
+        _copy_files_by_pattern("predictions", f"**/*{target_date}*")
+        _copy_files_by_pattern("reports", f"**/*{target_date}*")
+        _copy_files_by_pattern("note_articles", f"**/*{target_date}*")
+    else:
+        # 全歴史同期
+        _copy_files_by_pattern("shutuba", "**/*.json")
+        _copy_files_by_pattern("results", "**/*.json")
+        _copy_files_by_pattern("predictions", "**/*")
+        _copy_files_by_pattern("reports", "**/*")
+        _copy_files_by_pattern("note_articles", "**/*")
 
-    src_results = src_base / "results"
-    dst_results = dst_base / "results"
-    if src_results.exists():
-        dst_results.mkdir(parents=True, exist_ok=True)
-        pattern = "**/*.json" if (copy_all_history or not target_date) else f"**/*{target_date}*.json"
-        for f in src_results.glob(pattern):
-            if f.is_file():
-                rel_path = f.relative_to(src_results)
-                target_f = dst_results / rel_path
-                target_f.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(f, target_f)
-                copied_count += 1
-
-    logging.info(f"✅ data/ から data_test/ へのデータ同期が完了しました (合計 {copied_count} ファイル)")
+    logging.info(f"✅ 新出力構成に基づき data/ から data_test/ への同期が完了しました (合計 {copied_count} ファイル)")
     return copied_count
