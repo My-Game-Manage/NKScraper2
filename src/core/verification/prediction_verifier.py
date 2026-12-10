@@ -13,6 +13,7 @@ from .bet_parser import BetParser
 from src.core.reporting.note_generator import generate_note_verification_article
 from src.core.verification.missed_favorite_analyzer import MissedFavoriteAnalyzer
 
+from src.core.reporting.note_verification_formatter import extract_verification_highlights
 
 logger = logging.getLogger(__name__)
 
@@ -545,14 +546,6 @@ class NkPredictionVerifier:
             f"- **レース的中率** : **`{overall_hit_rate:.1f} %`** (`{hit_races_count} / {total_races} R`)",
             "",
         ]
-
-        try:
-            from src.core.note_generator import extract_verification_highlights
-        except ImportError:
-            try:
-                from note_generator import extract_verification_highlights
-            except ImportError:
-                extract_verification_highlights = None
 
         if extract_verification_highlights:
             hl = extract_verification_highlights(verified_races)
