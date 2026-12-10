@@ -1,0 +1,164 @@
+{
+  "venue_name": "福島",
+  "updated_at": "20261210",
+  "version": "v1.8-20261210",
+  "race_count": 144,
+  "best_config": {
+    "bet_type": "fukusho",
+    "top_n_selection": 1,
+    "min_score_threshold": 30.0,
+    "bet_unit_amount": 100.0,
+    "default_base_score": 60.0,
+    "newcomer_base_ability_score": 60.0,
+    "ability_place_rate_high_score": 2.0,
+    "ability_place_rate_mid_score": 1.0,
+    "ability_place_rate_low_score": 0.5,
+    "time_diff_excellent_score": 1.5,
+    "time_diff_good_score": 1.0,
+    "time_diff_fair_score": 0.5,
+    "course_distance_aptitude_high": 2.0,
+    "course_distance_aptitude_mid": 1.0,
+    "course_distance_aptitude_low": 0.5,
+    "turn_aptitude_high_score": 1.5,
+    "turn_aptitude_mid_score": 1.0,
+    "turn_unfit_penalty": -1.0,
+    "young_potential_score": 1.0,
+    "peak_rating_potential_score": 1.0,
+    "qualified_stepup_score": 1.0,
+    "class_proven_score": 1.0,
+    "prev_1st_score": 2.0,
+    "prev_top3_score": 1.0,
+    "prev_4_5th_score": 0.5,
+    "prev_blowout_penalty": -2.0,
+    "prev_blowout_mitigated_penalty": -1.0,
+    "dirt_outer_bracket_score": 1.0,
+    "dirt_inner_bracket_penalty": -1.0,
+    "dirt_weight_boost": 1.0,
+    "turf_favorable_bracket_score": 1.0,
+    "s_jockey_score": 2.0,
+    "a_jockey_score": 1.0,
+    "young_jockey_score": 1.0,
+    "top_stable_revival_score": 1.0,
+    "bad_condition_jockey_score": 1.0,
+    "bad_condition_stable_score": 1.0,
+    "shinba_jockey_score": 1.0,
+    "shinba_stable_score": 1.0,
+    "graded_jockey_score": 1.0,
+    "graded_stable_score": 1.0,
+    "jra_class_upper_score": 3.0,
+    "jra_top3_score": 2.0,
+    "jra_td_fair_score": 1.0,
+    "jra_base_score": 0.5,
+    "min_odds": 1.0,
+    "max_odds": 999.0,
+    "min_axis_confidence": "ALL"
+  },
+  "best_stats": {
+    "total_races": 144,
+    "total_bets": 144,
+    "total_bet_amount": 14400.0,
+    "total_return": 14110.0,
+    "recovery_rate": 97.99,
+    "hit_rate": 49.31
+  },
+  "patches": [
+    {
+      "rule_id": "LOSS_RISK_OUTER_BRACKET_福島_芝_2600m",
+      "title": "【自動検出負け要因】福島・芝 2600m 外枠(7~8枠)高評価馬の取りこぼしリスク",
+      "condition": "会場が『福島』 かつ コース『芝 2600m』 かつ 7〜8枠",
+      "effect_description": "過去データ解析により上位評価馬の敗戦率が 60% (3/5走) と高いため、評価スコアから -2.5pt 減点",
+      "score_delta": -2.5
+    },
+    {
+      "rule_id": "LOSS_RISK_OUTER_BRACKET_福島_芝_2000m",
+      "title": "【自動検出負け要因】福島・芝 2000m 外枠(7~8枠)高評価馬の取りこぼしリスク",
+      "condition": "会場が『福島』 かつ コース『芝 2000m』 かつ 7〜8枠",
+      "effect_description": "過去データ解析により上位評価馬の敗戦率が 67% (6/9走) と高いため、評価スコアから -2.5pt 減点",
+      "score_delta": -2.5
+    },
+    {
+      "rule_id": "LOSS_RISK_OUTER_BRACKET_福島_芝_1800m",
+      "title": "【自動検出負け要因】福島・芝 1800m 外枠(7~8枠)高評価馬の取りこぼしリスク",
+      "condition": "会場が『福島』 かつ コース『芝 1800m』 かつ 7〜8枠",
+      "effect_description": "過去データ解析により上位評価馬の敗戦率が 75% (6/8走) と高いため、評価スコアから -2.5pt 減点",
+      "score_delta": -2.5
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_福島_芝_1800m",
+      "title": "【自動検出負け要因】福島・芝 1800m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1800m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_福島_芝_1200m",
+      "title": "【自動検出負け要因】福島・芝 1200m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1200m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(80%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_福島_ダ_1700m",
+      "title": "【自動検出負け要因】福島・ダ 1700m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 1700m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_福島_芝_2600m",
+      "title": "【自動検出負け要因】福島・芝 2600m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 2600m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(80%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_福島_芝_2000m",
+      "title": "【自動検出負け要因】福島・芝 2000m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 2000m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(80%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_福島_障_2770m",
+      "title": "【自動検出負け要因】福島・障 2770m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『障 2770m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_福島_障_3380m",
+      "title": "【自動検出負け要因】福島・障 3380m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『障 3380m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_福島_ダ_1150m",
+      "title": "【自動検出負け要因】福島・ダ 1150m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 1150m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(80%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_福島_ダ_2400m",
+      "title": "【自動検出負け要因】福島・ダ 2400m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 2400m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(81%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "VALUE_ODDS_ZONE_BOOST_福島",
+      "title": "【自動検出パッチ】福島・適正妙味オッズ(2.5~15.0倍)期待値バランスブースト",
+      "condition": "会場が『福島』 かつ 単勝オッズ 2.5〜15.0倍",
+      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(37%)を評価し、+1.5点 を自動加算",
+      "score_delta": 1.5
+    },
+    {
+      "rule_id": "JOCKEY_VALUE_BOOST_福島",
+      "title": "【自動検出パッチ】福島・リーディング上位騎手×中穴(2~4番人気)妙味期待値ブースト",
+      "condition": "会場が『福島』 かつ トップ騎手騎乗 かつ 2〜4番人気",
+      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(53%)の高さを評価し、+2.0点 を自動加算",
+      "score_delta": 2.0
+    }
+  ]
+}

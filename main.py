@@ -101,6 +101,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--filter_backtest", action="store_true", dest="filter_backtest", help="オッズ＆勝負度サマリー絞り込みバックテスト検証レポートを生成")
     parser.set_defaults(filter_backtest=False)
 
+    parser.add_argument("--optimize_matrix", action="store_true", dest="optimize_matrix", help="条件別・最適券種マトリクス分析＆JSON/MDレポートを自動生成")
+    parser.set_defaults(optimize_matrix=False)
+
     parser.add_argument("--sync_test", action="store_true", dest="sync_test", help="dataからdata_testへ同期")
     parser.set_defaults(sync_test=False)
 
@@ -127,6 +130,29 @@ def main():
         if args.sync_test:
             logging.info("【データ同期モード】data/ から data_test/ へ必要データを同期します...")
             sync_data_to_test(target_date=target_date)
+
+        elif args.optimize_matrix:
+            logging.info("【最適券種マトリクス分析モード】過去データから条件別最高回収率(ROI)の最適券種マトリクスを抽出生成します...")
+            from src.core.simulator.venue_ticket_optimizer import VenueTicketOptimizer
+            from src.utils.date_utils import get_today_jst
+
+            today_str = target_date or get_today_jst()
+            base_d = "data_test" if args.test else "data"
+
+            optimizer = VenueTicketOptimizer(base_dir=base_d)
+            analysis_result = optimizer.run_optimization_analysis()
+
+            # 新出力設計に合わせた保存パス指定
+            json_target = f"{base_d}/venue_ticket_matrix.json"
+            md_dir = f"{base_d}/note_articles/{today_str}" if today_str else f"{base_d}/note_articles"
+            md_target = f"{md_dir}/venue_ticket_matrix_report.md"
+
+            j_file, m_file = optimizer.save_results(
+                analysis_result,
+                json_path=json_target,
+                md_path=md_target
+            )
+            logging.info(f"✅ 最適券種マトリクス出力完了:\n  ・JSON(蓄積): {j_file}\n  ・Report(note用): {m_file}")
 
         elif args.generate_reports:
             logging.info("【人事レポート・動的マスタ生成モード】騎手・厩舎の分析レポートおよび動的マスタを生成します...")
