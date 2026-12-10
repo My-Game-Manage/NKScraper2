@@ -188,6 +188,17 @@ class NkPredictionVerifier:
         payouts_info = result_json.get("payouts", {})
         rec_bets = pred_data.get("recommended_bets", {})
 
+        # 🌟 券種テキストの自動抽出ヘルパー (3プラン並記対応)
+        def _get_bet_text(rec_bets_dict: Dict[str, str], ticket_type: str) -> str:
+            if ticket_type in rec_bets_dict:
+                return str(rec_bets_dict[ticket_type])
+            for k, v in rec_bets_dict.items():
+                val_str = str(v)
+                key_str = str(k)
+                if ticket_type in key_str or ticket_type in val_str:
+                    return val_str
+            return ""
+
         result_map = {}
         top_ranks = []
         for r in actual_results:
@@ -256,7 +267,7 @@ class NkPredictionVerifier:
         himo_list = [m["horse_num"] for m in mark_verification if m["mark"] in ["○", "▲", "☆", "△"]]
 
         # --- 1. 単勝検証 ---
-        tan_text = rec_bets.get("単勝", "")
+        tan_text = _get_bet_text(rec_bets, "単勝")
         if tan_text:
             tan_horses = self._extract_horse_nums(tan_text)
             if not tan_horses and honmei_num:
@@ -276,7 +287,7 @@ class NkPredictionVerifier:
                                 pass
 
         # --- 2. 馬単検証 ---
-        umatan_text = rec_bets.get("馬単", "")
+        umatan_text = _get_bet_text(rec_bets, "馬単")
         if umatan_text:
             umatan_pairs, umatan_count = BetParser.parse_umatan_pairs(umatan_text, honmei_num, himo_list)
             if umatan_count > 0:
@@ -290,7 +301,7 @@ class NkPredictionVerifier:
                             bet_summary["馬単"]["return"] = self._parse_payout_amount(umatan_pay[0])
 
         # --- 3. 馬連検証 ---
-        uma_text = rec_bets.get("馬連", "")
+        uma_text = _get_bet_text(rec_bets, "馬連")
         if uma_text:
             uma_pairs, uma_count = BetParser.parse_umaren_pairs(uma_text, honmei_num, himo_list)
             if uma_count > 0:
@@ -304,7 +315,7 @@ class NkPredictionVerifier:
                             bet_summary["馬連"]["return"] = self._parse_payout_amount(uma_pay[0])
 
         # --- 4. ワイド検証 ---
-        wide_text = rec_bets.get("ワイド", "")
+        wide_text = _get_bet_text(rec_bets, "ワイド")
         if wide_text:
             wide_pairs, wide_count = BetParser.parse_umaren_pairs(wide_text, honmei_num, himo_list)
             if wide_count > 0:
@@ -321,7 +332,7 @@ class NkPredictionVerifier:
                                 bet_summary["ワイド"]["return"] += self._parse_payout_amount(wide_pay[p_idx])
 
         # --- 5. 3連複検証 ---
-        san_text = rec_bets.get("3連複", "")
+        san_text = _get_bet_text(rec_bets, "3連複")
         if san_text:
             san_trios, san_count = BetParser.parse_sanrenfuku_trios(san_text, honmei_num, himo_list)
             if san_count > 0:
@@ -335,7 +346,7 @@ class NkPredictionVerifier:
                             bet_summary["3連複"]["return"] = self._parse_payout_amount(san_pay[0])
 
         # --- 6. 3連単検証 ---
-        santan_text = rec_bets.get("3連単", "")
+        santan_text = _get_bet_text(rec_bets, "3連単")
         if santan_text:
             santan_triplets, santan_count = BetParser.parse_sanrentan_triplets(santan_text)
             if santan_count > 0:
