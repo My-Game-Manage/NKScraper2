@@ -7,16 +7,7 @@ import logging
 import re
 from typing import Any, Dict, List, TYPE_CHECKING
 
-try:
-    from .config import SimulationConfig
-except ImportError:
-    try:
-        from src.core.simulator.config import SimulationConfig
-    except ImportError:
-        try:
-            from config import SimulationConfig
-        except ImportError:
-            SimulationConfig = None
+from .config import SimulationConfig
 
 if TYPE_CHECKING:
     from backtest_engine import SimulationEngine

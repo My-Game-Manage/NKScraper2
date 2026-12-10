@@ -24,22 +24,12 @@ for p_dir in [current_dir, current_dir.parent, Path('/workspace/scratch'), Path(
     if p_dir.exists() and str(p_dir) not in sys.path:
         sys.path.insert(0, str(p_dir))
 
-try:
-    from .config import SimulationConfig
-    from .evaluator import RaceEvaluator
-    from .bias_analyzer import PersonnelTrendAnalyzer, DailyBiasAnalyzer
-    from .sim_utils import determine_axis_confidence_rank
-except (ImportError, ValueError):
-    try:
-        from src.core.simulator.config import SimulationConfig
-        from src.core.simulator.bias_analyzer import PersonnelTrendAnalyzer, DailyBiasAnalyzer
-        from src.core.simulator.evaluator import RaceEvaluator
-        from src.core.simulator.sim_utils import determine_axis_confidence_rank
-    except (ImportError, ModuleNotFoundError):
-        from config import SimulationConfig
-        from bias_analyzer import PersonnelTrendAnalyzer, DailyBiasAnalyzer
-        from evaluator import RaceEvaluator
-        from sim_utils import determine_axis_confidence_rank
+from .config import SimulationConfig
+from .evaluator import RaceEvaluator
+from .personnel_analyzer import PersonnelTrendAnalyzer
+from .daily_bias_analyzer import DailyBiasAnalyzer
+from .sim_utils import determine_axis_confidence_rank
+
 
 logger = logging.getLogger(__name__)
 

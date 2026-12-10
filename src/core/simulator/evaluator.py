@@ -16,91 +16,16 @@ from .evaluator_constants import (
     VENUE_PROFILES
 )
 
-try:
-    from .config import SimulationConfig
-except ImportError:
-    try:
-        from src.core.simulator.config import SimulationConfig
-    except ImportError:
-        try:
-            from config import SimulationConfig
-        except ImportError:
-            SimulationConfig = None
+from .config import SimulationConfig
+from .sim_utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
+from .time_index_engine import TimeIndexEngine
+from .daily_bias_analyzer import DailyBiasAnalyzer
+from .rating_engine import RatingEngine
+from .venue_rule_finder import VenueRuleFinder
 
-try:
-    from .sim_utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
-except ImportError:
-    try:
-        from sim_utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
-    except ImportError:
-        try:
-            from src.core.simulator.sim_utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
-        except ImportError:
-            from src.core.simulator.utils import normalize_horse_history, filter_past_history, seconds_to_time, time_to_seconds
+from src.utils.text_utils import get_track_turn_direction
+from src.core.verification.pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
 
-try:
-    from src.utils.text_utils import get_track_turn_direction
-except ImportError:
-    try:
-        from utils.text_utils import get_track_turn_direction
-    except ImportError:
-        try:
-            from text_utils import get_track_turn_direction
-        except ImportError:
-            get_track_turn_direction = None
-
-try:
-    from .time_index_engine import TimeIndexEngine
-except ImportError:
-    try:
-        from src.core.simulator.time_index_engine import TimeIndexEngine
-    except ImportError:
-        try:
-            from time_index_engine import TimeIndexEngine
-        except ImportError:
-            TimeIndexEngine = None
-
-try:
-    from .bias_analyzer import DailyBiasAnalyzer
-except ImportError:
-    try:
-        from src.core.simulator.bias_analyzer import DailyBiasAnalyzer
-    except ImportError:
-        try:
-            from bias_analyzer import DailyBiasAnalyzer
-        except ImportError:
-            DailyBiasAnalyzer = None
-
-try:
-    from .rating_engine import RatingEngine
-except ImportError:
-    try:
-        from src.core.simulator.rating_engine import RatingEngine
-    except ImportError:
-        try:
-            from rating_engine import RatingEngine
-        except ImportError:
-            RatingEngine = None
-
-try:
-    from .venue_rule_finder import VenueRuleFinder
-except ImportError:
-    try:
-        from src.core.simulator.venue_rule_finder import VenueRuleFinder
-    except ImportError:
-        try:
-            from venue_rule_finder import VenueRuleFinder
-        except ImportError:
-            VenueRuleFinder = None
-
-try:
-    from src.core.verification.pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
-except ImportError:
-    try:
-        from pace_analyzer import NkPaceSimulator, format_pace_simulation_markdown
-    except ImportError:
-        NkPaceSimulator = None
-        format_pace_simulation_markdown = None
 
 if TYPE_CHECKING:
     from backtest_engine import SimulationEngine

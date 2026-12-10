@@ -19,22 +19,12 @@ os.environ["MKL_NUM_THREADS"] = "1"
 os.environ["VECLIB_MAXIMUM_THREADS"] = "1"
 os.environ["NUMEXPR_NUM_THREADS"] = "1"
 
-try:
-    from .config import SimulationConfig
-    from .bias_analyzer import PersonnelTrendAnalyzer, DailyBiasAnalyzer
-    from .evaluator import RaceEvaluator
-    from .sim_utils import determine_axis_confidence_rank
-except (ImportError, ValueError):
-    try:
-        from src.core.simulator.config import SimulationConfig
-        from src.core.simulator.bias_analyzer import PersonnelTrendAnalyzer, DailyBiasAnalyzer
-        from src.core.simulator.evaluator import RaceEvaluator
-        from src.core.simulator.sim_utils import determine_axis_confidence_rank
-    except (ImportError, ModuleNotFoundError):
-        from config import SimulationConfig
-        from bias_analyzer import PersonnelTrendAnalyzer, DailyBiasAnalyzer
-        from evaluator import RaceEvaluator
-        from sim_utils import determine_axis_confidence_rank
+from .config import SimulationConfig
+from .personnel_analyzer import PersonnelTrendAnalyzer
+from .daily_bias_analyzer import DailyBiasAnalyzer
+from .evaluator import RaceEvaluator
+from .sim_utils import determine_axis_confidence_rank
+
 
 logger = logging.getLogger(__name__)
 
