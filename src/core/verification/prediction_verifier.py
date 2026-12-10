@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Dict, List, Any, Optional, Tuple, Union, Set
 
 from .bet_parser import BetParser
-from src.core.reporting.note_generator import generate_note_verification_article
+from src.core.reporting.note_verification_formatter import generate_note_verification_article
 from src.core.verification.missed_favorite_analyzer import MissedFavoriteAnalyzer
 
 from src.core.reporting.note_verification_formatter import extract_verification_highlights
