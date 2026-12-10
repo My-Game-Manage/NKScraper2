@@ -5,17 +5,7 @@
 from typing import Dict, List, Any, Optional, Tuple
 import re
 
-try:
-    from src.core.simulator.time_index_engine import TimeIndexEngine, normalize_race_class
-except ImportError:
-    try:
-        from time_index_engine import TimeIndexEngine, normalize_race_class
-    except ImportError:
-        class TimeIndexEngine:
-            def get_base_time(self, *args, **kwargs):
-                return 86.8
-        def normalize_race_class(*args, **kwargs):
-            return None
+from src.core.simulator.time_index_engine import TimeIndexEngine, normalize_race_class
 
 
 def extract_date_digits(date_val: Any) -> str:

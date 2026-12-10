@@ -10,22 +10,9 @@ from pathlib import Path
 from typing import Dict, List, Any, Optional, Tuple, Union, Set
 
 from .bet_parser import BetParser
+from src.core.reporting.note_generator import generate_note_verification_article
+from src.core.verification.missed_favorite_analyzer import MissedFavoriteAnalyzer
 
-try:
-    from src.core.reporting.note_generator import generate_note_verification_article
-except ImportError:
-    try:
-        from note_generator import generate_note_verification_article
-    except ImportError:
-        generate_note_verification_article = None
-
-try:
-    from src.core.verification.missed_favorite_analyzer import MissedFavoriteAnalyzer
-except ImportError:
-    try:
-        from missed_favorite_analyzer import MissedFavoriteAnalyzer
-    except ImportError:
-        MissedFavoriteAnalyzer = None
 
 logger = logging.getLogger(__name__)
 
