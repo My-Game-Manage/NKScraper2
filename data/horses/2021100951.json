@@ -1,7 +1,6 @@
 {
   "horse_id": "2021100951",
   "horse_name": "メイプルドレフォン",
-  "updated_at": "20261127",
   "horse_prof": {
     "horse_name": "メイプルドレフォン",
     "horse_eng_name": "Maple Drefong",
@@ -14,11 +13,36 @@
     "産地": "浦河町",
     "セリ取引価格": "462万円(2022年 北海道セプテンバーセール)",
     "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "409万円",
+    "獲得賞金 (地方)": "415万円",
     "通算成績": "57戦2勝 [2-2-9-44]",
     "主な勝鞍": "C3二",
-    "近親馬": "トップマジェスティ、ジオロジー"
+    "近親馬": "トップマジェスティ、ジオロジー",
+    "sire": {
+      "name": "ドレフォン",
+      "url": "https://db.netkeiba.com/horse/ped/000a013b82/"
+    },
+    "sire_sire": {
+      "name": "Gio Ponti",
+      "url": "https://db.netkeiba.com/horse/ped/000a011a7e/"
+    },
+    "sire_dam": {
+      "name": "Eltimaas",
+      "url": "https://db.netkeiba.com/horse/ped/000a013b81/"
+    },
+    "dam": {
+      "name": "ヘラルドスクエア",
+      "url": "https://db.netkeiba.com/horse/ped/2013105453/"
+    },
+    "dam_sire": {
+      "name": "キングカメハメハ",
+      "url": "https://db.netkeiba.com/horse/ped/2001103460/"
+    },
+    "dam_dam": {
+      "name": "コロンバスサークル",
+      "url": "https://db.netkeiba.com/horse/ped/2006103088/"
+    }
   },
+  "is_freshly_scraped": true,
   "horse_history": [
     [
       "日付",
@@ -74,10 +98,10 @@
       "ダ1400",
       "",
       "稍",
-      "",
+      "-10",
       "1:35.9",
       "1.7",
-      "",
+      "-4",
       "",
       "",
       "",
