@@ -136,6 +136,9 @@ class NkFetcher:
                 jockey_url = self.parser.get_jockey_url(row)
                 stable_url = self.parser.get_stable_url(row)
 
+                # 馬体重・増減の取得
+                w_info = getattr(self.parser, "get_horse_weight_and_diff_from_shutuba", lambda r: {})(row)
+
                 data = {
                     "bracket_num": self.parser.get_bracket_num(row),
                     "horse_num": self.parser.get_horse_num(row),
@@ -148,6 +151,8 @@ class NkFetcher:
                     "stable_id": self.parser.conv_stable_id_from_url(stable_url),
                     "horse_id": self.parser.conv_horse_id_from_url(horse_url),
                     "horse_url": horse_url,
+                    "horse_weight": w_info.get("horse_weight", ""),
+                    "weight_diff": w_info.get("weight_diff", "0"),
                 }
                 results.append(data)
         

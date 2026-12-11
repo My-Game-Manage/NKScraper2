@@ -645,3 +645,118 @@ class NkScraper:
     def wait_idle_time(self) -> None:
         sleep_time = random.uniform(2.5, 5.0)
         time.sleep(sleep_time)
+
+    def update_shutuba_races(
+        self,
+        input_date: Optional[str] = None,
+        course_filter: Optional[List[Union[str, int]]] = None,
+        race_num_filter: Optional[List[Union[str, int]]] = None,
+        race_id: str = "",
+        is_test: bool = False,
+    ) -> List[str]:
+        """
+        【当日直前データ更新モード】
+        馬ページへのアクセスを一切行わず、出馬表ページ(1アクセス/R)のみを再スクレイピング。
+        既存の data/shutuba/YYYY/MM/*.json の動的項目(天候、馬場状態、馬体重、体重増減、騎手・斤量、取消フラグ)を上書き更新する。
+        """
+        logger.info("⚡【当日直前データ更新】出馬表の直前情報（天候・馬場・馬体重等）の更新処理を開始します")
+
+        if race_id:
+            target_race_ids = self._generate_target_race_ids_from_manual_id(race_id, race_num_filter)
+            target_date = self.normalize_date_format(input_date) if input_date else get_today_jst()
+        else:
+            target_date = self.determine_target_date(input_date)
+            target_race_ids = self.get_target_race_ids(target_date, course_filter, race_num_filter)
+
+        logger.info(f"更新対象レースID ({len(target_race_ids)}件): {target_race_ids}")
+        updated_paths = []
+
+        try:
+            for r_id in target_race_ids:
+                logger.info(f"race_id: {r_id} の直前データ再取得中...")
+
+                # 1. 出馬表ページ (1アクセス/レース) のみを取得
+                is_nar = self.is_nar_race_id(r_id)
+                target_url = self.race_url_from_race_id(r_id, is_nar)
+                pw_client = self.pw_mgr.get_client()
+                html_contents = pw_client.fetch_js_html(target_url, SELECTOR_SHUTUBA_HP)
+
+                latest_race_info = self.fetcher.fetch_race_info(target_url, html_contents)
+                latest_shutuba_horses = self.fetcher.fetch_shutuba_horse_info(target_url, html_contents)
+
+                if not latest_race_info or not latest_shutuba_horses:
+                    logger.warning(f"race_id: {r_id} の最新出馬表が取得できなかったためスキップします")
+                    continue
+
+                race_track = latest_race_info.get("race_track", self.get_jyo_name(r_id))
+                race_num = latest_race_info.get("race_num", self.get_race_num_from_id(r_id))
+                d_str = str(target_date).replace("-", "")
+
+                # 2. 既存の出馬表JSONを読み込み
+                base_dir = Path("data_test/shutuba") if is_test else Path("data/shutuba")
+                yyyy = d_str[:4] if len(d_str) >= 4 else "2026"
+                mm = d_str[4:6] if len(d_str) >= 6 else "01"
+                r_num_str = str(race_num).zfill(2)
+                existing_json_path = base_dir / yyyy / mm / f"{d_str}-{race_track}{r_num_str}R.json"
+
+                existing_data = {}
+                if existing_json_path.exists():
+                    try:
+                        with open(existing_json_path, "r", encoding="utf-8") as fp:
+                            existing_data = json.load(fp)
+                    except Exception as e:
+                        logger.warning(f"既存JSON読み込みエラー ({existing_json_path}): {e}")
+
+                # 3. 動的変化項目の上書きマージ
+                # A. レース環境情報 (天候, 馬場状態, 発走時刻)
+                r_info = existing_data.get("race_info", {}) if isinstance(existing_data.get("race_info"), dict) else {}
+                r_info["weather"] = latest_race_info.get("weather") or r_info.get("weather", "晴")
+                r_info["condition"] = latest_race_info.get("condition") or r_info.get("condition", "良")
+                if latest_race_info.get("start_time"):
+                    r_info["start_time"] = latest_race_info["start_time"]
+
+                existing_data["race_info"] = r_info
+                existing_data["weather"] = r_info["weather"]
+                existing_data["condition"] = r_info["condition"]
+
+                # B. 出走馬の動的情報 (馬体重, 体重増減, 斤量, 騎手)
+                latest_horse_map = {
+                    str(h.get("horse_num", "")).zfill(2): h
+                    for h in latest_shutuba_horses if isinstance(h, dict)
+                }
+
+                ex_horses = existing_data.get("shutuba_horses", [])
+                if ex_horses and isinstance(ex_horses, list):
+                    for ex_h in ex_horses:
+                        if not isinstance(ex_h, dict):
+                            continue
+                        h_num = str(ex_h.get("horse_num", "")).zfill(2)
+                        if h_num in latest_horse_map:
+                            new_h = latest_horse_map[h_num]
+                            for field in ["horse_weight", "weight_diff", "jockey", "jockey_id", "weight_carried"]:
+                                if field in new_h and new_h[field] != "":
+                                    ex_h[field] = new_h[field]
+                else:
+                    existing_data["shutuba_horses"] = latest_shutuba_horses
+
+                # 4. JSONの上書き保存
+                saved_path = self.writer.save_shutuba_to_json(
+                    race_data=existing_data,
+                    race_id=r_id,
+                    race_track=race_track,
+                    race_num=race_num,
+                    target_date=target_date,
+                    is_test=is_test,
+                )
+                logger.info(
+                    f"🔄 【直前データ更新完了】{race_track}{r_num_str}R "
+                    f"(天候:{r_info['weather']} / 馬場:{r_info['condition']}): {saved_path}"
+                )
+                updated_paths.append(str(saved_path))
+
+                self.wait_idle_time()
+
+        finally:
+            self.close()
+
+        return updated_paths
