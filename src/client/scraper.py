@@ -207,22 +207,14 @@ class NkScraper:
                 if not horse_html:
                     raise ValueError("HTMLの取得結果が空です")
 
+                # 🌟 軽量化: 純構造化データのみを保持
                 data: Dict[str, Any] = {
                     "horse_id": horse_id,
                     "horse_name": horse_name,
                     "horse_prof": self.fetcher.fetch_horse_profile(horse_html),
+                    "horse_history": self.fetcher.fetch_horse_history(horse_html),
                     "is_freshly_scraped": True
                 }
-
-                history = self.fetcher.fetch_horse_history(horse_html)
-                data["horse_history"] = history
-
-                if history:
-                    data["analyzed_data"] = self.analyzer.analyze_horse_history(history)
-                    data["refine_history"] = self.analyzer.refine_data_horse_history(history)
-                else:
-                    data["analyzed_data"] = "- 戦績データがない、または新馬です。\n\n"
-                    data["refine_history"] = "> データなし\n\n"
 
                 # 正常取得後のマナーウェイト (1.5〜2.5秒の間隔制御)
                 time.sleep(random.uniform(1.5, 2.5))
@@ -257,8 +249,6 @@ class NkScraper:
             "horse_name": horse_name,
             "horse_prof": {},
             "horse_history": [],
-            "analyzed_data": "> データ取得不可 (出馬表情報のみ適用)\n\n",
-            "refine_history": "> データなし\n\n"
         }
 
     def fetch_race_info_by_id(

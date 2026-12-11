@@ -45,6 +45,11 @@
     }
   },
   "horse_history": [],
-  "analyzed_data": "- 戦績データがない、または新馬です。\n\n",
-  "refine_history": "> データなし\n\n"
+  "missing_fields": [
+    "bms",
+    "birth_date",
+    "trainer",
+    "owner",
+    "breeder"
+  ]
 }
