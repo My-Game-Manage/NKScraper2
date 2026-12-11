@@ -1,7 +1,6 @@
 {
   "horse_id": "2023103236",
   "horse_name": "エナノムスメ",
-  "updated_at": "20261127",
   "horse_prof": {
     "horse_name": "エナノムスメ",
     "horse_eng_name": "Enano Musume",
@@ -17,8 +16,33 @@
     "獲得賞金 (地方)": "0万円",
     "通算成績": "7戦0勝 [0-0-0-7]",
     "主な勝鞍": "",
-    "近親馬": "セルバーグ、ギーロカスタル"
+    "近親馬": "セルバーグ、ギーロカスタル",
+    "sire": {
+      "name": "サトノダイヤモンド",
+      "url": "https://db.netkeiba.com/horse/ped/2013106101/"
+    },
+    "sire_sire": {
+      "name": "ディープインパクト",
+      "url": "https://db.netkeiba.com/horse/ped/2002100816/"
+    },
+    "sire_dam": {
+      "name": "マルペンサ",
+      "url": "https://db.netkeiba.com/horse/ped/000a011cdc/"
+    },
+    "dam": {
+      "name": "エナチャン",
+      "url": "https://db.netkeiba.com/horse/ped/2012104566/"
+    },
+    "dam_sire": {
+      "name": "キンシャサノキセキ",
+      "url": "https://db.netkeiba.com/horse/ped/2003110212/"
+    },
+    "dam_dam": {
+      "name": "エンジェルシード",
+      "url": "https://db.netkeiba.com/horse/ped/2001110022/"
+    }
   },
+  "is_freshly_scraped": true,
   "horse_history": [
     [
       "日付",
@@ -74,10 +98,10 @@
       "ダ1400",
       "",
       "稍",
-      "",
+      "-10",
       "1:34.2",
       "1.6",
-      "",
+      "15",
       "",
       "",
       "",
