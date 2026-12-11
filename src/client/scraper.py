@@ -499,6 +499,9 @@ class NkScraper:
                 filename = self.formatter.get_filename_from_race_result(r_id, race_track, race_num)
                 self.writer.save_race_result_to_json(result_info, r_id, race_track, race_num, actual_date, filename, is_test)
 
+                # 🌟 出走馬のローカルマスター(data/horses/*.json)へ最新戦績・所属を自動追記
+                self.append_race_results_to_horse_masters(result_info, r_id, actual_date, is_test)
+
                 self.wait_idle_time()
 
             # 1. 当日バイアス解析データの集約 ＆ JSON保存 (data/analysis/bias_{日付}_{会場}.json)
@@ -750,3 +753,134 @@ class NkScraper:
             self.close()
 
         return updated_paths
+
+    def append_race_results_to_horse_masters(
+        self,
+        result_info: List[Any],
+        race_id: str,
+        target_date: str,
+        is_test: bool = False
+    ) -> int:
+        """
+        【ステップ4】確定レース結果データから、出走全馬のローカルマスター(data/horses/{horse_id}.json)へ
+        最新戦績(1走分)および所属・馬主の変更を自動追記・更新する
+        """
+        if not result_info or len(result_info) < 3:
+            return 0
+
+        r_info = result_info[0] if isinstance(result_info[0], dict) else {}
+        horse_results = result_info[2:]
+
+        d_str = str(target_date or r_info.get("target_date", "")).replace("-", "")
+        race_track = str(r_info.get("race_track", ""))
+        race_num = str(r_info.get("race_num", ""))
+        race_name = str(r_info.get("race_name", ""))
+        race_type = str(r_info.get("race_type", ""))
+        race_distance = str(r_info.get("race_distance", ""))
+        condition = str(r_info.get("condition", ""))
+        weather = str(r_info.get("weather", "晴"))
+        num_horses = len(horse_results)
+
+        updated_count = 0
+
+        for h_res in horse_results:
+            if not isinstance(h_res, dict):
+                continue
+
+            h_id = str(h_res.get("horse_id", "")).strip()
+            h_name = str(h_res.get("horse_name", "")).strip()
+            if not h_id:
+                continue
+
+            # 1. ローカルの馬マスターを読み込み (存在しない場合は骨組みを作成)
+            cached_horse = self.load_cached_horse_data(h_id, is_test=is_test) or {
+                "horse_id": h_id,
+                "horse_name": h_name,
+                "horse_prof": {},
+                "horse_history": []
+            }
+
+            # 2. 最新1走分の戦績データ(Dict)を作成
+            w_str = ""
+            if h_res.get("horse_weight"):
+                diff = str(h_res.get("weight_diff", "0"))
+                diff_str = f"({diff})" if not diff.startswith("(") else diff
+                w_str = f"{h_res.get('horse_weight')}{diff_str}"
+
+            new_hist_row = {
+                "日付": d_str,
+                "開催": race_track,
+                "天気": weather,
+                "R": race_num,
+                "レース名": race_name,
+                "頭数": str(num_horses),
+                "枠番": str(h_res.get("bracket_num", "")),
+                "馬番": str(h_res.get("horse_num", "")),
+                "オッズ": str(h_res.get("odds", "")),
+                "人気": str(h_res.get("popularity", "")),
+                "着順": str(h_res.get("rank", "")),
+                "騎手": str(h_res.get("jockey", "")),
+                "斤量": str(h_res.get("weight_carried", "")),
+                "距離": f"{race_type}{race_distance}",
+                "馬場": condition,
+                "タイム": str(h_res.get("time", "")),
+                "着差": str(h_res.get("margin", "")),
+                "通過": str(h_res.get("passing_order", "")),
+                "上り": str(h_res.get("last3f", "")),
+                "馬体重": w_str,
+                "race_id": race_id,
+                "target_date": d_str,
+                "race_track": race_track,
+                "race_num": race_num,
+            }
+
+            # 3. 戦績リスト (horse_history) への追記 (重複チェック)
+            history = cached_horse.get("horse_history", [])
+            if not isinstance(history, list):
+                history = []
+
+            already_exists = False
+            for h_item in history:
+                if isinstance(h_item, dict):
+                    h_date = str(h_item.get("日付", "") or h_item.get("target_date", "")).replace("-", "")
+                    h_r = str(h_item.get("R", "") or h_item.get("race_num", ""))
+                    h_tr = str(h_item.get("開催", "") or h_item.get("race_track", ""))
+                    if h_date == d_str and (h_item.get("race_id") == race_id or (h_tr == race_track and h_r == race_num)):
+                        already_exists = True
+                        break
+
+            if not already_exists:
+                # 配列の先頭（最新）に追加
+                history.insert(0, new_hist_row)
+                cached_horse["horse_history"] = history
+
+            # 4. プロフィール (調教師・馬主等) の最新動向反映・転厩の自動検知
+            prof = cached_horse.get("horse_prof", {})
+            if not isinstance(prof, dict):
+                prof = {}
+
+            if h_res.get("stable"):
+                old_trainer = prof.get("trainer", "")
+                new_trainer = h_res["stable"]
+                if old_trainer and old_trainer != new_trainer:
+                    logger.info(f"🔄 【転厩・所属変更検知】{h_name} ({h_id}): {old_trainer} ➔ {new_trainer}")
+                prof["trainer"] = new_trainer
+                if h_res.get("stable_id"):
+                    prof["stable_id"] = h_res["stable_id"]
+
+            if h_res.get("owner"):
+                prof["owner"] = h_res["owner"]
+
+            cached_horse["horse_prof"] = prof
+
+            # 5. writer 経由で保存 (updated_at と missing_fields が自動更新)
+            self.writer.save_horse_to_json(
+                horse_id=h_id,
+                horse_data=cached_horse,
+                target_date=target_date,
+                is_test=is_test
+            )
+            updated_count += 1
+
+        logger.info(f"💾 race_id: {race_id} 出走 {updated_count} 頭のローカル馬マスター(戦績・所属)を追記・更新しました")
+        return updated_count
