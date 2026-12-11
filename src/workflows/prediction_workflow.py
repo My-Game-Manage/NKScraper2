@@ -73,8 +73,9 @@ def run_prediction_workflow(target_date: str, course_codes: list, race_nums: lis
     filtered_races = []
 
     for race_data in shutuba_races:
-        track = str(race_data.get("race_track", ""))
-        r_num = str(race_data.get("race_num", ""))
+        r_info = race_data.get("race_info", {}) if isinstance(race_data.get("race_info"), dict) else {}
+        track = str(race_data.get("race_track") or r_info.get("race_track", ""))
+        r_num = str(race_data.get("race_num") or r_info.get("race_num", ""))
 
         if course_codes:
             track_code = NAME_TO_CODE.get(track, "")

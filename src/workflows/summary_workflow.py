@@ -36,28 +36,24 @@ def load_shutuba_races(target_date: str, is_test: bool = False) -> list:
         try:
             with open(f, "r", encoding="utf-8") as fp:
                 j_data = json.load(fp)
-                if str(j_data.get("target_date", "")) == date_str or not target_date:
+                if not isinstance(j_data, dict):
+                    continue
+
+                # race_info 内のデータも探索してトップレベルへ補填・平坦化
+                r_info = j_data.get("race_info", {}) if isinstance(j_data.get("race_info"), dict) else {}
+                r_date = str(j_data.get("target_date") or r_info.get("target_date", ""))
+
+                if r_date == date_str or not target_date:
+                    # トップレベルに欠けている主要メタデータを自動展開
+                    for key in ["target_date", "race_track", "race_num", "race_name", "race_type", "race_distance", "condition", "race_id"]:
+                        if key not in j_data and key in r_info:
+                            j_data[key] = r_info[key]
+
                     races.append(j_data)
         except Exception as e:
             logging.error(f"出馬表JSONパースエラー ({f}): {e}")
 
-    if not races:
-        md_base = Path("data_test") if is_test else Path("data")
-        date_dir = md_base / date_str
-        md_files = list(date_dir.glob("**/*00_race_overview.md")) if date_dir.exists() else []
-        for f in sorted(md_files):
-            try:
-                with open(f, "r", encoding="utf-8") as fp:
-                    content = fp.read()
-                if RacePredictor and hasattr(RacePredictor, "parse_shutuba_markdown"):
-                    r_data = RacePredictor.parse_shutuba_markdown(content)
-                    if r_data and r_data.get("results"):
-                        races.append(r_data)
-            except Exception:
-                pass
-
     return races
-
 
 def run_shutuba_summary_workflow(
     target_date: str,

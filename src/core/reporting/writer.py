@@ -157,7 +157,7 @@ class NkWriter:
 
         rel_path = Path("horses") / f"{h_id}.json"
         return self.save_json_data(horse_data, rel_path, is_test=is_test)
-    
+
     def save_shutuba_to_json(
         self,
         race_data: Optional[Dict[str, Any]] = None,
@@ -170,16 +170,28 @@ class NkWriter:
         **kwargs,
     ) -> Path:
         """【蓄積】原典出馬表JSONデータ保存 (data/shutuba/YYYY/MM/)"""
-        data = race_data if race_data is not None else race_info_dict
-        if data is None:
-            data = {}
+        raw_data = race_data if race_data is not None else race_info_dict
+        if raw_data is None:
+            raw_data = {}
 
-        d_str = str(target_date).replace("-", "")
+        # 辞書のコピーを作成し、race_info のキーをトップレベルへ補填
+        data = dict(raw_data)
+        r_info = data.get("race_info", {}) if isinstance(data.get("race_info"), dict) else {}
+
+        d_str = str(target_date or data.get("target_date") or r_info.get("target_date", "")).replace("-", "")
         yyyy = d_str[:4] if len(d_str) >= 4 else "2026"
         mm = d_str[4:6] if len(d_str) >= 6 else "01"
 
-        r_num_str = str(race_num).zfill(2)
-        rel_path = Path("shutuba") / yyyy / mm / f"{d_str}-{race_track}{r_num_str}R.json"
+        track_str = race_track or data.get("race_track") or r_info.get("race_track", "")
+        r_num_str = str(race_num or data.get("race_num") or r_info.get("race_num", "")).zfill(2)
+
+        # トップレベル属性の平坦化（どのモジュールから読んでもエラーにならないようにする）
+        data["target_date"] = d_str
+        data["race_track"] = track_str
+        data["race_num"] = r_num_str
+        data["race_id"] = race_id or data.get("race_id") or r_info.get("race_id", "")
+
+        rel_path = Path("shutuba") / yyyy / mm / f"{d_str}-{track_str}{r_num_str}R.json"
         return self.save_json_data(data, rel_path, is_test=is_test)
     
     def save_race_result_to_json(
