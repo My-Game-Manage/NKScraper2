@@ -250,12 +250,12 @@ class NkScraper:
         race_id: str,
         target_date: str = "",
         is_test: bool = False,
-        max_workers: int = 2
+        max_workers: int = 1
     ) -> Dict[str, Any]:
         """
         1レース分の出馬表および出走馬データを取得・抽出する。
         5日未満のキャッシュ馬データは自動スキップ。
-        未キャッシュ馬は安全な2スレッド並列処理（リトライ＆ウェイト制御付き）で取得。
+        未キャッシュ馬は安全な1スレッド並列処理（リトライ＆ウェイト制御付き）で取得。
         """
         results: Dict[str, Any] = {}
         is_nar = self.is_nar_race_id(race_id)
@@ -299,24 +299,23 @@ class NkScraper:
 
         scraped_count = len(uncached_rows)
 
-        # 🌟【2スレッド並列処理の実行】
+        # 🌟【1スレッド直列取得処理への変更】
         if uncached_rows:
-            logger.info(f"🚀 未キャッシュの {scraped_count} 頭の馬データを {max_workers} スレッド並列取得開始...")
+            logger.info(f"🐢 未キャッシュの {scraped_count} 頭の馬データを 1スレッドで順次取得中...")
 
-            with ThreadPoolExecutor(max_workers=max_workers) as executor:
-                future_to_id = {
-                    executor.submit(self._fetch_single_horse, row): row.get("horse_id", "")
-                    for row in uncached_rows
-                }
-
-                for future in as_completed(future_to_id):
-                    h_id = future_to_id[future]
-                    try:
-                        h_data = future.result()
-                        if h_data and h_data.get("horse_id"):
-                            horses_data_map[h_id] = h_data
-                    except Exception as e:
-                        logger.error(f"スレッド実行中に予期せぬエラーが発生しました (horse_id={h_id}): {e}")
+            for idx, row in enumerate(uncached_rows, start=1):
+                h_id = row.get("horse_id", "")
+                h_name = row.get("horse_name", "")
+                try:
+                    logger.info(f"🌐 [{idx}/{scraped_count}] 馬データ取得中: {h_name} ({h_id})")
+                    h_data = self._fetch_single_horse(row)
+                    if h_data and h_data.get("horse_id"):
+                        horses_data_map[h_id] = h_data
+                    
+                    # アクセス間隔の確保（マナーウェイト）
+                    self.wait_idle_time()
+                except Exception as e:
+                    logger.error(f"馬データ取得中にエラーが発生しました (horse_id={h_id}): {e}")
 
         # 出走順 (shutuba_horses の順序) に再整列して集計結果を構築
         ordered_horses_data = []
