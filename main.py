@@ -80,6 +80,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--result", action="store_true", dest="result", help="レース結果取得")
     parser.set_defaults(result=False)
 
+    # 🌟 追加: 出馬表のみ軽量取得モード
+    parser.add_argument("--shutuba_only", action="store_true", dest="shutuba_only", help="馬詳細のWeb取得を行わず、出馬表のみを高速取得")
+    parser.set_defaults(shutuba_only=False)
+
     parser.add_argument("--shutuba_md", action="store_true", dest="shutuba_md", help="出馬表まとめMD出力")
     parser.set_defaults(shutuba_md=False)
 
@@ -220,6 +224,7 @@ def main():
                 race_num_filter=args.race_num,
                 race_id=args.race_id,
                 is_test=args.test,
+                shutuba_only=args.shutuba_only,  # 🌟 追加
             )
             logging.info("【自動予想実行】出馬表取得完了に伴い、自動予想Markdownを出力します...")
             trials = args.trials if args.trials is not None else 0

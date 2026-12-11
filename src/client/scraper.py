@@ -63,6 +63,7 @@ class NkScraper:
         self.analyzer = NkAnalyzer()
         self.headless = headless
         self.base_dir = base_dir
+        self.block_detected = False  # 🌟 403/400検知用サーキットブレーカー
         
         # 🌟 マルチスレッド対応 Playwright マネージャーを保持
         self.pw_mgr = NkPlaywrightClientManager(headless=self.headless)
@@ -185,6 +186,10 @@ class NkScraper:
         """
         1頭分の馬データをWebからスクレイピング取得（自動リトライ＆段階的バックオフ、マナーウェイト付き）
         """
+        # 1. 🌟 [最優先チェック] すでにアクセス制限を検知している場合はリトライすら行わず即スキップ
+        if self.block_detected:
+            return {}
+        
         horse_id = horse_row.get("horse_id", "")
         horse_url = horse_row.get("horse_url", "")
         horse_name = horse_row.get("horse_name", "")
@@ -224,25 +229,36 @@ class NkScraper:
                 return data
 
             except Exception as e:
+                err_str = str(e)
+
+                # 2. 🌟 [403/400/アクセス制限の判定] リトライせずに即時停止
+                if any(code in err_str for code in ["403", "400", "Forbidden", "Bad Request", "Access Denied"]):
+                    logger.warning(
+                        f"🚨 netkeibaからアクセス制限 ({err_str}) を検知しました。"
+                        f"リトライを中止し、以降の全馬詳細取得をスキップ（出馬表のみモードへフォールバック）します。"
+                    )
+                    self.block_detected = True  # サーキットブレーカー作動
+                    break  # 🌟 リトライループを即座に脱出
+
+                # 3. 🌟 [通常のエラー] 従来通りリトライを続行
                 logger.warning(
                     f"⚠️ [リトライ {attempt}/{max_retries}] 馬データ取得エラー ({horse_name} / {horse_id}): {e}"
                 )
                 if attempt < max_retries:
-                    # 段階的バックオフ (5.0〜10.0秒待機してから再試行)
                     backoff = random.uniform(5.0, 10.0)
                     logger.info(f"⏳ {backoff:.1f}秒間一時停止してから再試行します...")
                     time.sleep(backoff)
                 else:
                     logger.error(f"❌ 規定回数のリトライ失敗: {horse_name} ({horse_id})")
 
+        # 失敗時または403/400検知時の基本情報返却
         return {
             "horse_id": horse_id,
             "horse_name": horse_name,
             "horse_prof": {},
             "horse_history": [],
-            "analyzed_data": "- データ取得に失敗しました。\n\n",
-            "refine_history": "> データなし\n\n",
-            "is_freshly_scraped": False
+            "analyzed_data": "> データ取得不可 (出馬表情報のみ適用)\n\n",
+            "refine_history": "> データなし\n\n"
         }
 
     def fetch_race_info_by_id(
@@ -250,7 +266,8 @@ class NkScraper:
         race_id: str,
         target_date: str = "",
         is_test: bool = False,
-        max_workers: int = 1
+        max_workers: int = 1,
+        shutuba_only: bool = False,  # 🌟 追加
     ) -> Dict[str, Any]:
         """
         1レース分の出馬表および出走馬データを取得・抽出する。
@@ -273,6 +290,13 @@ class NkScraper:
             return {}
 
         results["shutuba_horses"] = shutuba_horses
+
+        # 🌟 shutuba_only モード または アクセス制限検知時 は 馬詳細取得をスキップ
+        if shutuba_only or self.block_detected:
+            if shutuba_only:
+                logger.info(f"⚡ [出馬表のみモード] race_id: {race_id} 馬詳細取得をスキップします")
+            results["horse_infos"] = []
+            return results
 
         horses_data_map: Dict[str, Dict[str, Any]] = {}
         uncached_rows: List[Dict[str, Any]] = []
@@ -377,6 +401,7 @@ class NkScraper:
         race_num_filter: Optional[List[Union[str, int]]] = None,
         race_id: str = "",
         is_test: bool = False,
+        shutuba_only: bool = False,  # 🌟 追加
     ) -> None:
         """
         出馬表データのスクレイピングおよびJSON保存メイン処理 (手動取得モード対応)
@@ -398,7 +423,7 @@ class NkScraper:
         try:
             for r_id in target_race_ids:
                 logger.info(f"race_id: {r_id} の解析開始")
-                race_info = self.fetch_race_info_by_id(r_id, target_date=target_date, is_test=is_test)
+                race_info = self.fetch_race_info_by_id(r_id, target_date=target_date, is_test=is_test, shutuba_only=shutuba_only)
                 if not race_info or not race_info.get("race_info") or not race_info.get("shutuba_horses"):
                     logger.warning(f"race_id: {r_id} の出馬表データ取得不全のため保存をスキップします")
                     continue
