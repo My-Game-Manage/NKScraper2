@@ -138,25 +138,50 @@ class NkWriter:
     # =========================================================================
     # 3. 生データ蓄積系メソッド（既存の処理）
     # =========================================================================
+    def save_horse_to_json(
+        self,
+        horse_id: str = "",
+        horse_data: Optional[Dict[str, Any]] = None,
+        target_date: str = "",
+        is_test: bool = False,
+        **kwargs,
+    ) -> Path:
+        """【蓄積】競走馬個別マスターデータ保存 (data/horses/{horse_id}.json)"""
+        if horse_data is None:
+            horse_data = {}
+        
+        # 馬IDの補正
+        h_id = horse_id or kwargs.get("h_id", "")
+        if not h_id and isinstance(horse_data, dict):
+            h_id = horse_data.get("horse_id", "")
 
+        rel_path = Path("horses") / f"{h_id}.json"
+        return self.save_json_data(horse_data, rel_path, is_test=is_test)
+    
     def save_shutuba_to_json(
         self,
-        race_data: Dict[str, Any],
-        race_id: str,
-        race_track: str,
-        race_num: Any,
-        target_date: str,
+        race_data: Optional[Dict[str, Any]] = None,
+        race_id: str = "",
+        race_track: str = "",
+        race_num: Any = "",
+        target_date: str = "",
         is_test: bool = False,
+        race_info_dict: Optional[Dict[str, Any]] = None,
+        **kwargs,
     ) -> Path:
-        """【蓄積】原典出馬表JSONデータ保存"""
+        """【蓄積】原典出馬表JSONデータ保存 (data/shutuba/YYYY/MM/)"""
+        data = race_data if race_data is not None else race_info_dict
+        if data is None:
+            data = {}
+
         d_str = str(target_date).replace("-", "")
         yyyy = d_str[:4] if len(d_str) >= 4 else "2026"
         mm = d_str[4:6] if len(d_str) >= 6 else "01"
 
         r_num_str = str(race_num).zfill(2)
         rel_path = Path("shutuba") / yyyy / mm / f"{d_str}-{race_track}{r_num_str}R.json"
-        return self.save_json_data(race_data, rel_path, is_test=is_test)
-
+        return self.save_json_data(data, rel_path, is_test=is_test)
+    
     def save_race_result_to_json(
         self,
         result_data: Union[Dict[str, Any], List[Any]],
