@@ -13,19 +13,64 @@ from typing import Any, Dict, List, Optional, Union
 
 logger = logging.getLogger(__name__)
 
+# キーの同義語マッピング定義
+FIELD_ALIASES = {
+    "sire": ["sire", "父"],
+    "dam": ["dam", "母"],
+    "bms": ["bms", "dam_sire", "母父", "母の父"],
+    "birth_date": ["birth_date", "生年月日"],
+    "trainer": ["trainer", "調教師"],
+    "owner": ["owner", "馬主"],
+    "breeder": ["breeder", "生産者"],
+}
+
+def get_profile_value(horse_prof: Dict[str, Any], field_name: str) -> str:
+    """日本語キー・英語キーの双方から値を取り出すヘルパー"""
+    aliases = FIELD_ALIASES.get(field_name, [field_name])
+    for key in aliases:
+        if key in horse_prof and horse_prof[key]:
+            val = horse_prof[key]
+            # 血統データが辞書形式 {"name": "マクフィ", "url": "..."} の場合
+            if isinstance(val, dict):
+                return str(val.get("name", "")).strip()
+            return str(val).strip()
+    return ""
+
+def normalize_horse_prof_keys(horse_prof: Dict[str, Any]) -> Dict[str, Any]:
+    """日本語キーを標準英字キーへ正規化・補填する"""
+    normalized = dict(horse_prof)
+    
+    mapping = {
+        "生年月日": "birth_date",
+        "調教師": "trainer",
+        "馬主": "owner",
+        "生産者": "breeder",
+        "dam_sire": "bms",
+    }
+    
+    for jp_key, en_key in mapping.items():
+        if jp_key in normalized and en_key not in normalized:
+            val = normalized[jp_key]
+            if isinstance(val, dict) and "name" in val:
+                normalized[en_key] = val["name"]
+            else:
+                normalized[en_key] = val
+                
+    return normalized
+
 def get_now_jst_iso() -> str:
     """現在時刻(JST)をISO8601形式文字列で取得"""
     return datetime.now(timezone(timedelta(hours=9), 'JST')).isoformat(timespec='seconds')
 
 
 def detect_missing_fields(horse_prof: Dict[str, Any]) -> List[str]:
-    """プロフィールデータから未取得・欠損している重要項目キーを判定"""
+    """プロフィールデータから未取得・欠損している重要項目キーを正確に判定"""
     target_fields = ["sire", "dam", "bms", "birth_date", "trainer", "owner", "breeder"]
     missing = []
     
     for field in target_fields:
-        val = str(horse_prof.get(field, "")).strip()
-        if not val or val in ["-", "データなし", "不明", "None", "NoneNone"]:
+        val_str = get_profile_value(horse_prof, field)
+        if not val_str or val_str in ["-", "データなし", "不明", "None", "NoneNone"]:
             missing.append(field)
             
     return missing
@@ -192,10 +237,14 @@ class NkWriter:
             existing_data.pop(legacy_key, None)
 
         # 3. プロフィール情報（血統・所属等）の差分マージ
-        ex_prof = existing_data.get("horse_prof", {}) if isinstance(existing_data.get("horse_prof"), dict) else {}
-        new_prof = horse_data.get("horse_prof", {}) if isinstance(horse_data.get("horse_prof"), dict) else {}
-        merged_prof = dict(ex_prof)
+        raw_ex_prof = existing_data.get("horse_prof", {}) if isinstance(existing_data.get("horse_prof"), dict) else {}
+        raw_new_prof = horse_data.get("horse_prof", {}) if isinstance(horse_data.get("horse_prof"), dict) else {}
 
+        # 日本語キー（「生年月日」等）を標準英字キー（"birth_date"等）へ変換
+        ex_prof = normalize_horse_prof_keys(raw_ex_prof)
+        new_prof = normalize_horse_prof_keys(raw_new_prof)
+        
+        merged_prof = dict(ex_prof)
         is_updated = False
 
         # 新データで非空の値が得られていれば、欠損していた（あるいは古い）値を更新
