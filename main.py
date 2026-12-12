@@ -80,8 +80,16 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--result", action="store_true", dest="result", help="レース結果取得")
     parser.set_defaults(result=False)
 
+    # 🌟 追加: 出馬表のみ軽量取得モード
+    parser.add_argument("--shutuba_only", action="store_true", dest="shutuba_only", help="馬詳細のWeb取得を行わず、出馬表のみを高速取得")
+    parser.set_defaults(shutuba_only=False)
+
     parser.add_argument("--shutuba_md", action="store_true", dest="shutuba_md", help="出馬表まとめMD出力")
     parser.set_defaults(shutuba_md=False)
+
+    # 当日直前データ更新モード
+    parser.add_argument("--update_shutuba", action="store_true", dest="update_shutuba", help="出馬表の直前情報（天候・馬場・馬体重・増減等）のみを上書き更新")
+    parser.set_defaults(update_shutuba=False)
 
     parser.add_argument("--update_logic", action="store_true", dest="update_logic", help="予想ロジックプロトコル更新")
     parser.set_defaults(update_logic=False)
@@ -169,6 +177,21 @@ def main():
             logging.info("【出馬表まとめ出力モード】出馬表まとめを出力します...")
             run_shutuba_summary_workflow(target_date, target_course_codes, args.race_num, is_test=args.test)
 
+        elif args.update_shutuba:
+            scraper = NkScraper(headless=args.headless)
+            if args.race_id:
+                logging.info(f"【手動直前データ更新モード】指定レースID ({args.race_id}) の出馬表（天候・馬場・馬体重）を更新します...")
+            else:
+                logging.info("【自動直前データ更新モード】指定日付/会場の出馬表（天候・馬場・馬体重）を更新します...")
+
+            scraper.update_shutuba_races(
+                input_date=target_date,
+                course_filter=target_course_codes,
+                race_num_filter=args.race_num,
+                race_id=args.race_id,
+                is_test=args.test,
+            )
+
         elif args.verify or args.analyze_missed:
             logging.info("【検証＆取りこぼし分析モード】検証レポートおよび取りこぼし1番人気馬要因分析レポートを出力します...")
             run_verification_workflow(target_date, is_test=args.test)
@@ -220,6 +243,7 @@ def main():
                 race_num_filter=args.race_num,
                 race_id=args.race_id,
                 is_test=args.test,
+                shutuba_only=args.shutuba_only,  # 🌟 追加
             )
             logging.info("【自動予想実行】出馬表取得完了に伴い、自動予想Markdownを出力します...")
             trials = args.trials if args.trials is not None else 0

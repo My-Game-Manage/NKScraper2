@@ -160,6 +160,20 @@ class NkParser:
         r_tag = row.select(ResultSelector.RANK)
         return bool(h_tag and r_tag)
 
+    def get_horse_weight_and_diff_from_shutuba(self, row: Any) -> Dict[str, str]:
+        """出馬表：馬体重および増減の分解取得"""
+        weight_text = self._get_cell_text(row, ShutubaSelector.HORSE_WEIGHT)
+        if not weight_text:
+            return {"horse_weight": "", "weight_diff": "0"}
+
+        match = re.search(r"^(\d+)(?:\s*\\(([+-]?\d+)\\))?$", weight_text)
+        if match:
+            return {
+                "horse_weight": match.group(1),
+                "weight_diff": match.group(2) if match.group(2) is not None else "0",
+            }
+        return {"horse_weight": weight_text, "weight_diff": "0"}
+
     # ----------------------------------------------------------------------
     # URL・ID抽出（text_utils 一元化）
     # ----------------------------------------------------------------------

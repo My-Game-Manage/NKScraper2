@@ -63,6 +63,7 @@ class NkScraper:
         self.analyzer = NkAnalyzer()
         self.headless = headless
         self.base_dir = base_dir
+        self.block_detected = False  # 🌟 403/400検知用サーキットブレーカー
         
         # 🌟 マルチスレッド対応 Playwright マネージャーを保持
         self.pw_mgr = NkPlaywrightClientManager(headless=self.headless)
@@ -185,6 +186,10 @@ class NkScraper:
         """
         1頭分の馬データをWebからスクレイピング取得（自動リトライ＆段階的バックオフ、マナーウェイト付き）
         """
+        # 1. 🌟 [最優先チェック] すでにアクセス制限を検知している場合はリトライすら行わず即スキップ
+        if self.block_detected:
+            return {}
+        
         horse_id = horse_row.get("horse_id", "")
         horse_url = horse_row.get("horse_url", "")
         horse_name = horse_row.get("horse_name", "")
@@ -202,47 +207,48 @@ class NkScraper:
                 if not horse_html:
                     raise ValueError("HTMLの取得結果が空です")
 
+                # 🌟 軽量化: 純構造化データのみを保持
                 data: Dict[str, Any] = {
                     "horse_id": horse_id,
                     "horse_name": horse_name,
                     "horse_prof": self.fetcher.fetch_horse_profile(horse_html),
+                    "horse_history": self.fetcher.fetch_horse_history(horse_html),
                     "is_freshly_scraped": True
                 }
-
-                history = self.fetcher.fetch_horse_history(horse_html)
-                data["horse_history"] = history
-
-                if history:
-                    data["analyzed_data"] = self.analyzer.analyze_horse_history(history)
-                    data["refine_history"] = self.analyzer.refine_data_horse_history(history)
-                else:
-                    data["analyzed_data"] = "- 戦績データがない、または新馬です。\n\n"
-                    data["refine_history"] = "> データなし\n\n"
 
                 # 正常取得後のマナーウェイト (1.5〜2.5秒の間隔制御)
                 time.sleep(random.uniform(1.5, 2.5))
                 return data
 
             except Exception as e:
+                err_str = str(e)
+
+                # 2. 🌟 [403/400/アクセス制限の判定] リトライせずに即時停止
+                if any(code in err_str for code in ["403", "400", "Forbidden", "Bad Request", "Access Denied"]):
+                    logger.warning(
+                        f"🚨 netkeibaからアクセス制限 ({err_str}) を検知しました。"
+                        f"リトライを中止し、以降の全馬詳細取得をスキップ（出馬表のみモードへフォールバック）します。"
+                    )
+                    self.block_detected = True  # サーキットブレーカー作動
+                    break  # 🌟 リトライループを即座に脱出
+
+                # 3. 🌟 [通常のエラー] 従来通りリトライを続行
                 logger.warning(
                     f"⚠️ [リトライ {attempt}/{max_retries}] 馬データ取得エラー ({horse_name} / {horse_id}): {e}"
                 )
                 if attempt < max_retries:
-                    # 段階的バックオフ (5.0〜10.0秒待機してから再試行)
                     backoff = random.uniform(5.0, 10.0)
                     logger.info(f"⏳ {backoff:.1f}秒間一時停止してから再試行します...")
                     time.sleep(backoff)
                 else:
                     logger.error(f"❌ 規定回数のリトライ失敗: {horse_name} ({horse_id})")
 
+        # 失敗時または403/400検知時の基本情報返却
         return {
             "horse_id": horse_id,
             "horse_name": horse_name,
             "horse_prof": {},
             "horse_history": [],
-            "analyzed_data": "- データ取得に失敗しました。\n\n",
-            "refine_history": "> データなし\n\n",
-            "is_freshly_scraped": False
         }
 
     def fetch_race_info_by_id(
@@ -250,12 +256,13 @@ class NkScraper:
         race_id: str,
         target_date: str = "",
         is_test: bool = False,
-        max_workers: int = 2
+        max_workers: int = 1,
+        shutuba_only: bool = False,  # 🌟 追加
     ) -> Dict[str, Any]:
         """
         1レース分の出馬表および出走馬データを取得・抽出する。
         5日未満のキャッシュ馬データは自動スキップ。
-        未キャッシュ馬は安全な2スレッド並列処理（リトライ＆ウェイト制御付き）で取得。
+        未キャッシュ馬は安全な1スレッド並列処理（リトライ＆ウェイト制御付き）で取得。
         """
         results: Dict[str, Any] = {}
         is_nar = self.is_nar_race_id(race_id)
@@ -273,6 +280,13 @@ class NkScraper:
             return {}
 
         results["shutuba_horses"] = shutuba_horses
+
+        # 🌟 shutuba_only モード または アクセス制限検知時 は 馬詳細取得をスキップ
+        if shutuba_only or self.block_detected:
+            if shutuba_only:
+                logger.info(f"⚡ [出馬表のみモード] race_id: {race_id} 馬詳細取得をスキップします")
+            results["horse_infos"] = []
+            return results
 
         horses_data_map: Dict[str, Dict[str, Any]] = {}
         uncached_rows: List[Dict[str, Any]] = []
@@ -299,24 +313,23 @@ class NkScraper:
 
         scraped_count = len(uncached_rows)
 
-        # 🌟【2スレッド並列処理の実行】
+        # 🌟【1スレッド直列取得処理への変更】
         if uncached_rows:
-            logger.info(f"🚀 未キャッシュの {scraped_count} 頭の馬データを {max_workers} スレッド並列取得開始...")
+            logger.info(f"🐢 未キャッシュの {scraped_count} 頭の馬データを 1スレッドで順次取得中...")
 
-            with ThreadPoolExecutor(max_workers=max_workers) as executor:
-                future_to_id = {
-                    executor.submit(self._fetch_single_horse, row): row.get("horse_id", "")
-                    for row in uncached_rows
-                }
-
-                for future in as_completed(future_to_id):
-                    h_id = future_to_id[future]
-                    try:
-                        h_data = future.result()
-                        if h_data and h_data.get("horse_id"):
-                            horses_data_map[h_id] = h_data
-                    except Exception as e:
-                        logger.error(f"スレッド実行中に予期せぬエラーが発生しました (horse_id={h_id}): {e}")
+            for idx, row in enumerate(uncached_rows, start=1):
+                h_id = row.get("horse_id", "")
+                h_name = row.get("horse_name", "")
+                try:
+                    logger.info(f"🌐 [{idx}/{scraped_count}] 馬データ取得中: {h_name} ({h_id})")
+                    h_data = self._fetch_single_horse(row)
+                    if h_data and h_data.get("horse_id"):
+                        horses_data_map[h_id] = h_data
+                    
+                    # アクセス間隔の確保（マナーウェイト）
+                    self.wait_idle_time()
+                except Exception as e:
+                    logger.error(f"馬データ取得中にエラーが発生しました (horse_id={h_id}): {e}")
 
         # 出走順 (shutuba_horses の順序) に再整列して集計結果を構築
         ordered_horses_data = []
@@ -378,6 +391,7 @@ class NkScraper:
         race_num_filter: Optional[List[Union[str, int]]] = None,
         race_id: str = "",
         is_test: bool = False,
+        shutuba_only: bool = False,  # 🌟 追加
     ) -> None:
         """
         出馬表データのスクレイピングおよびJSON保存メイン処理 (手動取得モード対応)
@@ -399,7 +413,7 @@ class NkScraper:
         try:
             for r_id in target_race_ids:
                 logger.info(f"race_id: {r_id} の解析開始")
-                race_info = self.fetch_race_info_by_id(r_id, target_date=target_date, is_test=is_test)
+                race_info = self.fetch_race_info_by_id(r_id, target_date=target_date, is_test=is_test, shutuba_only=shutuba_only)
                 if not race_info or not race_info.get("race_info") or not race_info.get("shutuba_horses"):
                     logger.warning(f"race_id: {r_id} の出馬表データ取得不全のため保存をスキップします")
                     continue
@@ -484,6 +498,9 @@ class NkScraper:
                 # レース結果JSON保存 (data/results/YYYY/MM/)
                 filename = self.formatter.get_filename_from_race_result(r_id, race_track, race_num)
                 self.writer.save_race_result_to_json(result_info, r_id, race_track, race_num, actual_date, filename, is_test)
+
+                # 🌟 出走馬のローカルマスター(data/horses/*.json)へ最新戦績・所属を自動追記
+                self.append_race_results_to_horse_masters(result_info, r_id, actual_date, is_test)
 
                 self.wait_idle_time()
 
@@ -621,3 +638,249 @@ class NkScraper:
     def wait_idle_time(self) -> None:
         sleep_time = random.uniform(2.5, 5.0)
         time.sleep(sleep_time)
+
+    def update_shutuba_races(
+        self,
+        input_date: Optional[str] = None,
+        course_filter: Optional[List[Union[str, int]]] = None,
+        race_num_filter: Optional[List[Union[str, int]]] = None,
+        race_id: str = "",
+        is_test: bool = False,
+    ) -> List[str]:
+        """
+        【当日直前データ更新モード】
+        馬ページへのアクセスを一切行わず、出馬表ページ(1アクセス/R)のみを再スクレイピング。
+        既存の data/shutuba/YYYY/MM/*.json の動的項目(天候、馬場状態、馬体重、体重増減、騎手・斤量、取消フラグ)を上書き更新する。
+        """
+        logger.info("⚡【当日直前データ更新】出馬表の直前情報（天候・馬場・馬体重等）の更新処理を開始します")
+
+        if race_id:
+            target_race_ids = self._generate_target_race_ids_from_manual_id(race_id, race_num_filter)
+            target_date = self.normalize_date_format(input_date) if input_date else get_today_jst()
+        else:
+            target_date = self.determine_target_date(input_date)
+            target_race_ids = self.get_target_race_ids(target_date, course_filter, race_num_filter)
+
+        logger.info(f"更新対象レースID ({len(target_race_ids)}件): {target_race_ids}")
+        updated_paths = []
+
+        try:
+            for r_id in target_race_ids:
+                logger.info(f"race_id: {r_id} の直前データ再取得中...")
+
+                # 1. 出馬表ページ (1アクセス/レース) のみを取得
+                is_nar = self.is_nar_race_id(r_id)
+                target_url = self.race_url_from_race_id(r_id, is_nar)
+                pw_client = self.pw_mgr.get_client()
+                html_contents = pw_client.fetch_js_html(target_url, SELECTOR_SHUTUBA_HP)
+
+                latest_race_info = self.fetcher.fetch_race_info(target_url, html_contents)
+                latest_shutuba_horses = self.fetcher.fetch_shutuba_horse_info(target_url, html_contents)
+
+                if not latest_race_info or not latest_shutuba_horses:
+                    logger.warning(f"race_id: {r_id} の最新出馬表が取得できなかったためスキップします")
+                    continue
+
+                race_track = latest_race_info.get("race_track", self.get_jyo_name(r_id))
+                race_num = latest_race_info.get("race_num", self.get_race_num_from_id(r_id))
+                d_str = str(target_date).replace("-", "")
+
+                # 2. 既存の出馬表JSONを読み込み
+                base_dir = Path("data_test/shutuba") if is_test else Path("data/shutuba")
+                yyyy = d_str[:4] if len(d_str) >= 4 else "2026"
+                mm = d_str[4:6] if len(d_str) >= 6 else "01"
+                r_num_str = str(race_num).zfill(2)
+                existing_json_path = base_dir / yyyy / mm / f"{d_str}-{race_track}{r_num_str}R.json"
+
+                existing_data = {}
+                if existing_json_path.exists():
+                    try:
+                        with open(existing_json_path, "r", encoding="utf-8") as fp:
+                            existing_data = json.load(fp)
+                    except Exception as e:
+                        logger.warning(f"既存JSON読み込みエラー ({existing_json_path}): {e}")
+
+                # 3. 動的変化項目の上書きマージ
+                # A. レース環境情報 (天候, 馬場状態, 発走時刻)
+                r_info = existing_data.get("race_info", {}) if isinstance(existing_data.get("race_info"), dict) else {}
+                r_info["weather"] = latest_race_info.get("weather") or r_info.get("weather", "晴")
+                r_info["condition"] = latest_race_info.get("condition") or r_info.get("condition", "良")
+                if latest_race_info.get("start_time"):
+                    r_info["start_time"] = latest_race_info["start_time"]
+
+                existing_data["race_info"] = r_info
+                existing_data["weather"] = r_info["weather"]
+                existing_data["condition"] = r_info["condition"]
+
+                # B. 出走馬の動的情報 (馬体重, 体重増減, 斤量, 騎手)
+                latest_horse_map = {
+                    str(h.get("horse_num", "")).zfill(2): h
+                    for h in latest_shutuba_horses if isinstance(h, dict)
+                }
+
+                ex_horses = existing_data.get("shutuba_horses", [])
+                if ex_horses and isinstance(ex_horses, list):
+                    for ex_h in ex_horses:
+                        if not isinstance(ex_h, dict):
+                            continue
+                        h_num = str(ex_h.get("horse_num", "")).zfill(2)
+                        if h_num in latest_horse_map:
+                            new_h = latest_horse_map[h_num]
+                            for field in ["horse_weight", "weight_diff", "jockey", "jockey_id", "weight_carried"]:
+                                if field in new_h and new_h[field] != "":
+                                    ex_h[field] = new_h[field]
+                else:
+                    existing_data["shutuba_horses"] = latest_shutuba_horses
+
+                # 4. JSONの上書き保存
+                saved_path = self.writer.save_shutuba_to_json(
+                    race_data=existing_data,
+                    race_id=r_id,
+                    race_track=race_track,
+                    race_num=race_num,
+                    target_date=target_date,
+                    is_test=is_test,
+                )
+                logger.info(
+                    f"🔄 【直前データ更新完了】{race_track}{r_num_str}R "
+                    f"(天候:{r_info['weather']} / 馬場:{r_info['condition']}): {saved_path}"
+                )
+                updated_paths.append(str(saved_path))
+
+                self.wait_idle_time()
+
+        finally:
+            self.close()
+
+        return updated_paths
+
+    def append_race_results_to_horse_masters(
+        self,
+        result_info: List[Any],
+        race_id: str,
+        target_date: str,
+        is_test: bool = False
+    ) -> int:
+        """
+        【ステップ4】確定レース結果データから、出走全馬のローカルマスター(data/horses/{horse_id}.json)へ
+        最新戦績(1走分)および所属・馬主の変更を自動追記・更新する
+        """
+        if not result_info or len(result_info) < 3:
+            return 0
+
+        r_info = result_info[0] if isinstance(result_info[0], dict) else {}
+        horse_results = result_info[2:]
+
+        d_str = str(target_date or r_info.get("target_date", "")).replace("-", "")
+        race_track = str(r_info.get("race_track", ""))
+        race_num = str(r_info.get("race_num", ""))
+        race_name = str(r_info.get("race_name", ""))
+        race_type = str(r_info.get("race_type", ""))
+        race_distance = str(r_info.get("race_distance", ""))
+        condition = str(r_info.get("condition", ""))
+        weather = str(r_info.get("weather", "晴"))
+        num_horses = len(horse_results)
+
+        updated_count = 0
+
+        for h_res in horse_results:
+            if not isinstance(h_res, dict):
+                continue
+
+            h_id = str(h_res.get("horse_id", "")).strip()
+            h_name = str(h_res.get("horse_name", "")).strip()
+            if not h_id:
+                continue
+
+            # 1. ローカルの馬マスターを読み込み (存在しない場合は骨組みを作成)
+            cached_horse = self.load_cached_horse_data(h_id, is_test=is_test) or {
+                "horse_id": h_id,
+                "horse_name": h_name,
+                "horse_prof": {},
+                "horse_history": []
+            }
+
+            # 2. 最新1走分の戦績データ(Dict)を作成
+            w_str = ""
+            if h_res.get("horse_weight"):
+                diff = str(h_res.get("weight_diff", "0"))
+                diff_str = f"({diff})" if not diff.startswith("(") else diff
+                w_str = f"{h_res.get('horse_weight')}{diff_str}"
+
+            new_hist_row = {
+                "日付": d_str,
+                "開催": race_track,
+                "天気": weather,
+                "R": race_num,
+                "レース名": race_name,
+                "頭数": str(num_horses),
+                "枠番": str(h_res.get("bracket_num", "")),
+                "馬番": str(h_res.get("horse_num", "")),
+                "オッズ": str(h_res.get("odds", "")),
+                "人気": str(h_res.get("popularity", "")),
+                "着順": str(h_res.get("rank", "")),
+                "騎手": str(h_res.get("jockey", "")),
+                "斤量": str(h_res.get("weight_carried", "")),
+                "距離": f"{race_type}{race_distance}",
+                "馬場": condition,
+                "タイム": str(h_res.get("time", "")),
+                "着差": str(h_res.get("margin", "")),
+                "通過": str(h_res.get("passing_order", "")),
+                "上り": str(h_res.get("last3f", "")),
+                "馬体重": w_str,
+                "race_id": race_id,
+                "target_date": d_str,
+                "race_track": race_track,
+                "race_num": race_num,
+            }
+
+            # 3. 戦績リスト (horse_history) への追記 (重複チェック)
+            history = cached_horse.get("horse_history", [])
+            if not isinstance(history, list):
+                history = []
+
+            already_exists = False
+            for h_item in history:
+                if isinstance(h_item, dict):
+                    h_date = str(h_item.get("日付", "") or h_item.get("target_date", "")).replace("-", "")
+                    h_r = str(h_item.get("R", "") or h_item.get("race_num", ""))
+                    h_tr = str(h_item.get("開催", "") or h_item.get("race_track", ""))
+                    if h_date == d_str and (h_item.get("race_id") == race_id or (h_tr == race_track and h_r == race_num)):
+                        already_exists = True
+                        break
+
+            if not already_exists:
+                # 配列の先頭（最新）に追加
+                history.insert(0, new_hist_row)
+                cached_horse["horse_history"] = history
+
+            # 4. プロフィール (調教師・馬主等) の最新動向反映・転厩の自動検知
+            prof = cached_horse.get("horse_prof", {})
+            if not isinstance(prof, dict):
+                prof = {}
+
+            if h_res.get("stable"):
+                old_trainer = prof.get("trainer", "")
+                new_trainer = h_res["stable"]
+                if old_trainer and old_trainer != new_trainer:
+                    logger.info(f"🔄 【転厩・所属変更検知】{h_name} ({h_id}): {old_trainer} ➔ {new_trainer}")
+                prof["trainer"] = new_trainer
+                if h_res.get("stable_id"):
+                    prof["stable_id"] = h_res["stable_id"]
+
+            if h_res.get("owner"):
+                prof["owner"] = h_res["owner"]
+
+            cached_horse["horse_prof"] = prof
+
+            # 5. writer 経由で保存 (updated_at と missing_fields が自動更新)
+            self.writer.save_horse_to_json(
+                horse_id=h_id,
+                horse_data=cached_horse,
+                target_date=target_date,
+                is_test=is_test
+            )
+            updated_count += 1
+
+        logger.info(f"💾 race_id: {race_id} 出走 {updated_count} 頭のローカル馬マスター(戦績・所属)を追記・更新しました")
+        return updated_count

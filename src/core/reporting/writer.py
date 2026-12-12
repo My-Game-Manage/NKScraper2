@@ -7,11 +7,28 @@ src/core/reporting/writer.py
 
 import json
 import logging
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
 logger = logging.getLogger(__name__)
 
+def get_now_jst_iso() -> str:
+    """現在時刻(JST)をISO8601形式文字列で取得"""
+    return datetime.now(timezone(timedelta(hours=9), 'JST')).isoformat(timespec='seconds')
+
+
+def detect_missing_fields(horse_prof: Dict[str, Any]) -> List[str]:
+    """プロフィールデータから未取得・欠損している重要項目キーを判定"""
+    target_fields = ["sire", "dam", "bms", "birth_date", "trainer", "owner", "breeder"]
+    missing = []
+    
+    for field in target_fields:
+        val = str(horse_prof.get(field, "")).strip()
+        if not val or val in ["-", "データなし", "不明", "None", "NoneNone"]:
+            missing.append(field)
+            
+    return missing
 
 class NkWriter:
     """ファイル書き込みおよびディレクトリパス管理クラス"""
@@ -146,18 +163,76 @@ class NkWriter:
         is_test: bool = False,
         **kwargs,
     ) -> Path:
-        """【蓄積】競走馬個別マスターデータ保存 (data/horses/{horse_id}.json)"""
+        """
+        【蓄積】競走馬個別マスターデータ保存 
+        (旧LLMテキスト削除 / 欠損補填マージ / updated_at・missing_fields自動管理)
+        """
         if horse_data is None:
             horse_data = {}
+
+        h_id = horse_id or kwargs.get("h_id", "") or horse_data.get("horse_id", "")
+        if not h_id:
+            return Path()
+
+        base_dir = Path("data_test") if is_test else Path("data")
+        file_path = base_dir / "horses" / f"{h_id}.json"
+
+        # 1. 既存データのロード
+        existing_data = {}
+        if file_path.exists():
+            try:
+                with open(file_path, "r", encoding="utf-8") as fp:
+                    existing_data = json.load(fp)
+            except Exception:
+                existing_data = {}
+
+        # 2. 不要な旧LLM用テキストフィールドの除去
+        for legacy_key in ["analyzed_data", "refine_history"]:
+            horse_data.pop(legacy_key, None)
+            existing_data.pop(legacy_key, None)
+
+        # 3. プロフィール情報（血統・所属等）の差分マージ
+        ex_prof = existing_data.get("horse_prof", {}) if isinstance(existing_data.get("horse_prof"), dict) else {}
+        new_prof = horse_data.get("horse_prof", {}) if isinstance(horse_data.get("horse_prof"), dict) else {}
+        merged_prof = dict(ex_prof)
+
+        is_updated = False
+
+        # 新データで非空の値が得られていれば、欠損していた（あるいは古い）値を更新
+        for k, new_v in new_prof.items():
+            new_v_str = str(new_v).strip()
+            old_v_str = str(ex_prof.get(k, "")).strip()
+
+            if new_v_str and new_v_str not in ["-", "データなし", "不明", "None"]:
+                if not old_v_str or old_v_str in ["-", "データなし", "不明", "None"] or old_v_str != new_v_str:
+                    merged_prof[k] = new_v
+                    is_updated = True
+
+        # 4. 過去戦績 (horse_history) の統合
+        ex_history = existing_data.get("horse_history", []) if isinstance(existing_data.get("horse_history"), list) else []
+        new_history = horse_data.get("horse_history", []) if isinstance(horse_data.get("horse_history"), list) else []
         
-        # 馬IDの補正
-        h_id = horse_id or kwargs.get("h_id", "")
-        if not h_id and isinstance(horse_data, dict):
-            h_id = horse_data.get("horse_id", "")
+        merged_history = new_history if new_history else ex_history
+        if new_history and new_history != ex_history:
+            is_updated = True
 
-        rel_path = Path("horses") / f"{h_id}.json"
-        return self.save_json_data(horse_data, rel_path, is_test=is_test)
+        # 5. 欠損項目の再判定
+        missing_list = detect_missing_fields(merged_prof)
 
+        # 6. 統合オブジェクト作成
+        now_iso = get_now_jst_iso()
+        final_horse_data = {
+            "horse_id": h_id,
+            "horse_name": horse_data.get("horse_name") or existing_data.get("horse_name", ""),
+            "updated_at": now_iso if (is_updated or not file_path.exists()) else existing_data.get("updated_at", now_iso),
+            "missing_fields": missing_list,
+            "horse_prof": merged_prof,
+            "horse_history": merged_history,
+        }
+
+        # 7. JSON保存
+        return self.save_json_data(final_horse_data, Path("horses") / f"{h_id}.json", is_test=is_test)
+    
     def save_shutuba_to_json(
         self,
         race_data: Optional[Dict[str, Any]] = None,
