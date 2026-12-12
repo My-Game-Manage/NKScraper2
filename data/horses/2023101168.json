@@ -2,22 +2,12 @@
   "horse_id": "2023101168",
   "horse_name": "タビニュ",
   "updated_at": "20261204",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年4月26日",
-    "調教師": "松尾卓哉(美浦)",
-    "馬主": "ゴドルフィン",
-    "生産者": "ダーレー・ジャパン・ファーム",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "476万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "8戦0勝 [0-0-2-6]",
-    "主な勝鞍": "",
-    "近親馬": "ボストンコモン、イズジョーレイナス",
     "sire": {
       "name": "バゴ",
       "url": "https://db.netkeiba.com/horse/ped/2001190004/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "ストロベリーフェア",
       "url": "https://db.netkeiba.com/horse/ped/000a010aae/"
+    },
+    "birth_date": "2023年4月26日",
+    "trainer": "松尾卓哉(美浦)",
+    "owner": "ゴドルフィン",
+    "breeder": "ダーレー・ジャパン・ファーム",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "476万円",
+    "prize_money_local": "0万円",
+    "career_record": "8戦0勝 [0-0-2-6]",
+    "major_wins": "",
+    "close_relatives": "ボストンコモン、イズジョーレイナス",
+    "bms": {
+      "name": "ディープインパクト",
+      "url": "https://db.netkeiba.com/horse/ped/2002100816/"
     }
   },
   "horse_history": [
@@ -368,12 +373,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

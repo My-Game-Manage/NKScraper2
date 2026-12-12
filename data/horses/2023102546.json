@@ -2,22 +2,12 @@
   "horse_id": "2023102546",
   "horse_name": "キヨタリート",
   "updated_at": "20261204",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年4月12日",
-    "調教師": "小崎憲(栗東)",
-    "馬主": "キヨタケ牧場",
-    "生産者": "キヨタケ牧場",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "4戦0勝 [0-0-0-4]",
-    "主な勝鞍": "",
-    "近親馬": "パートオブワールド、ニコーズステージの2020",
     "sire": {
       "name": "キズナ",
       "url": "https://db.netkeiba.com/horse/ped/2010105827/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "ディキシーランドジェム",
       "url": "https://db.netkeiba.com/horse/ped/000a01115f/"
+    },
+    "birth_date": "2023年4月12日",
+    "trainer": "小崎憲(栗東)",
+    "owner": "キヨタケ牧場",
+    "breeder": "キヨタケ牧場",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "4戦0勝 [0-0-0-4]",
+    "major_wins": "",
+    "close_relatives": "パートオブワールド、ニコーズステージの2020",
+    "bms": {
+      "name": "エンパイアメーカー",
+      "url": "https://db.netkeiba.com/horse/ped/000a010542/"
     }
   },
   "horse_history": [
@@ -224,12 +229,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

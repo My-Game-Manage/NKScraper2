@@ -2,22 +2,12 @@
   "horse_id": "2023104280",
   "horse_name": "サラン",
   "updated_at": "20261203",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "サラン",
     "horse_eng_name": "Sarang",
     "horse_age": "牝3歳",
     "horse_type": "鹿毛",
-    "生年月日": "2023年4月13日",
-    "調教師": "佐々木洋(大井)",
-    "馬主": "豊島愛子",
-    "生産者": "中地義次",
-    "産地": "新冠町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "168万円",
-    "通算成績": "19戦2勝 [2-3-2-12]",
-    "主な勝鞍": "25'2歳未勝利(未勝利)",
-    "近親馬": "リューノス、バラライカ",
     "sire": {
       "name": "クリエイターII",
       "url": "https://db.netkeiba.com/horse/ped/000a013630/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "シルクシャープネス",
       "url": "https://db.netkeiba.com/horse/ped/2003107282/"
+    },
+    "birth_date": "2023年4月13日",
+    "trainer": "佐々木洋(大井)",
+    "owner": "豊島愛子",
+    "breeder": "中地義次",
+    "birthplace": "新冠町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "168万円",
+    "career_record": "19戦2勝 [2-3-2-12]",
+    "major_wins": "25'2歳未勝利(未勝利)",
+    "close_relatives": "リューノス、バラライカ",
+    "bms": {
+      "name": "トランセンド",
+      "url": "https://db.netkeiba.com/horse/ped/2006104736/"
     }
   },
   "horse_history": [
@@ -764,12 +769,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

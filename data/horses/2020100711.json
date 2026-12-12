@@ -2,22 +2,27 @@
   "horse_id": "2020100711",
   "horse_name": "リョウタスペシャル",
   "updated_at": "20261127",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "リョウタスペシャル",
     "horse_eng_name": "Ryota Special",
     "horse_age": "牡6歳",
     "horse_type": "栗毛",
-    "生年月日": "2020年5月25日",
-    "調教師": "小沢宏次(浦和)",
-    "馬主": "トーケンサービス",
-    "生産者": "高昭牧場",
-    "産地": "浦河町",
-    "セリ取引価格": "902万円(2021年 北海道セプテンバーセール)",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "3,215万円",
-    "通算成績": "46戦7勝 [7-10-4-25]",
-    "主な勝鞍": "22'日高町プチプチ!いくら賞()",
-    "近親馬": "バーンザワールド、ジューンポンポン"
+    "birth_date": "2020年5月25日",
+    "trainer": "小沢宏次(浦和)",
+    "owner": "トーケンサービス",
+    "breeder": "高昭牧場",
+    "birthplace": "浦河町",
+    "auction_price": "902万円(2021年 北海道セプテンバーセール)",
+    "prize_money_central": "0万円",
+    "prize_money_local": "3,215万円",
+    "career_record": "46戦7勝 [7-10-4-25]",
+    "major_wins": "22'日高町プチプチ!いくら賞()",
+    "close_relatives": "バーンザワールド、ジューンポンポン"
   },
   "horse_history": [
     [
@@ -1748,14 +1753,5 @@
       "30.8",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

@@ -2,22 +2,27 @@
   "horse_id": "2022101620",
   "horse_name": "トラストモアリズム",
   "updated_at": "20261128",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2022年5月13日",
-    "調教師": "高橋文雅(美浦)",
-    "馬主": "菅波雅巳",
-    "生産者": "ダーレー・ジャパン・ファーム",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "680万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "11戦1勝 [1-0-0-10]",
-    "主な勝鞍": "25'3歳未勝利",
-    "近親馬": "フラッシュフリーズ、プリズンブレイク"
+    "birth_date": "2022年5月13日",
+    "trainer": "高橋文雅(美浦)",
+    "owner": "菅波雅巳",
+    "breeder": "ダーレー・ジャパン・ファーム",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "680万円",
+    "prize_money_local": "0万円",
+    "career_record": "11戦1勝 [1-0-0-10]",
+    "major_wins": "25'3歳未勝利",
+    "close_relatives": "フラッシュフリーズ、プリズンブレイク"
   },
   "horse_history": [
     [
@@ -452,14 +457,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

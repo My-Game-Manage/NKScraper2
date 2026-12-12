@@ -2,22 +2,27 @@
   "horse_id": "2024105183",
   "horse_name": "ユリア",
   "updated_at": "20261129",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2024年2月8日",
-    "調教師": "久保田貴(美浦)",
-    "馬主": "中西純穂",
-    "生産者": "沖田博志",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "440万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "3戦0勝 [0-1-1-1]",
-    "主な勝鞍": "",
-    "近親馬": "ヴーレヴー、シルバーニース"
+    "birth_date": "2024年2月8日",
+    "trainer": "久保田貴(美浦)",
+    "owner": "中西純穂",
+    "breeder": "沖田博志",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "440万円",
+    "prize_money_local": "0万円",
+    "career_record": "3戦0勝 [0-1-1-1]",
+    "major_wins": "",
+    "close_relatives": "ヴーレヴー、シルバーニース"
   },
   "horse_history": [
     [
@@ -164,14 +169,5 @@
       "200.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

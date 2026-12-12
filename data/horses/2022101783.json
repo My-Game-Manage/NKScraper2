@@ -2,22 +2,27 @@
   "horse_id": "2022101783",
   "horse_name": "プレミアシップ",
   "updated_at": "20261127",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "プレミアシップ",
     "horse_eng_name": "Premier Ship",
     "horse_age": "牡4歳",
     "horse_type": "黒鹿毛",
-    "生年月日": "2022年3月23日",
-    "調教師": "井手上慎(愛知)",
-    "馬主": "江津和人",
-    "生産者": "出口牧場",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "1,130万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "16戦1勝 [1-1-2-12]",
-    "主な勝鞍": "25'3歳未勝利",
-    "近親馬": "ウィズユアドリーム、シートゥサミット"
+    "birth_date": "2022年3月23日",
+    "trainer": "井手上慎(愛知)",
+    "owner": "江津和人",
+    "breeder": "出口牧場",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "1,130万円",
+    "prize_money_local": "0万円",
+    "career_record": "16戦1勝 [1-1-2-12]",
+    "major_wins": "25'3歳未勝利",
+    "close_relatives": "ウィズユアドリーム、シートゥサミット"
   },
   "horse_history": [
     [
@@ -704,14 +709,5 @@
       "290.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

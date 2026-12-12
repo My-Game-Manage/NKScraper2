@@ -2,22 +2,27 @@
   "horse_id": "2022103800",
   "horse_name": "キックス",
   "updated_at": "20261126",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "キックス",
     "horse_eng_name": "Kicks",
     "horse_age": "牝4歳",
     "horse_type": "栗毛",
-    "生年月日": "2022年4月16日",
-    "調教師": "鹿沼良和(浦和)",
-    "馬主": "内山和樹",
-    "生産者": "今牧場",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "743万円",
-    "通算成績": "14戦3勝 [3-0-2-9]",
-    "主な勝鞍": "ドリームチャレンジ",
-    "近親馬": "フレンドパル、ローレンスペクター"
+    "birth_date": "2022年4月16日",
+    "trainer": "鹿沼良和(浦和)",
+    "owner": "内山和樹",
+    "breeder": "今牧場",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "743万円",
+    "career_record": "14戦3勝 [3-0-2-9]",
+    "major_wins": "ドリームチャレンジ",
+    "close_relatives": "フレンドパル、ローレンスペクター"
   },
   "horse_history": [
     [
@@ -560,14 +565,5 @@
       "400.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

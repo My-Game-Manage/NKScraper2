@@ -2,22 +2,12 @@
   "horse_id": "2022105288",
   "horse_name": "ダングラール",
   "updated_at": "20261205",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2022年2月28日",
-    "調教師": "加藤和宏(美浦)",
-    "馬主": "盛学志",
-    "生産者": "社台ファーム",
-    "産地": "千歳市",
-    "セリ取引価格": "5,500万円(2022年 セレクトセール)",
-    "獲得賞金 (中央)": "525万円",
-    "獲得賞金 (地方)": "181万円",
-    "通算成績": "35戦3勝 [3-2-1-29]",
-    "主な勝鞍": "C8組",
-    "近親馬": "ランランガール、アイノカタマリ",
     "sire": {
       "name": "ダイワメジャー",
       "url": "https://db.netkeiba.com/horse/ped/2001103114/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "カンビーナ",
       "url": "https://db.netkeiba.com/horse/ped/000a0124c6/"
+    },
+    "birth_date": "2022年2月28日",
+    "trainer": "加藤和宏(美浦)",
+    "owner": "盛学志",
+    "breeder": "社台ファーム",
+    "birthplace": "千歳市",
+    "auction_price": "5,500万円(2022年 セレクトセール)",
+    "prize_money_central": "525万円",
+    "prize_money_local": "181万円",
+    "career_record": "35戦3勝 [3-2-1-29]",
+    "major_wins": "C8組",
+    "close_relatives": "ランランガール、アイノカタマリ",
+    "bms": {
+      "name": "Exchange Rate",
+      "url": "https://db.netkeiba.com/horse/ped/000a011433/"
     }
   },
   "horse_history": [
@@ -1376,12 +1381,5 @@
       "110.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

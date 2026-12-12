@@ -2,22 +2,12 @@
   "horse_id": "2023103247",
   "horse_name": "フルールジェンヌ",
   "updated_at": "20261205",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年3月4日",
-    "調教師": "鈴木孝志(栗東)",
-    "馬主": "吉田智",
-    "生産者": "前谷牧場",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "1,234万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "9戦1勝 [1-0-1-7]",
-    "主な勝鞍": "25'2歳新馬",
-    "近親馬": "コパノリッチマン、ネイビーブルー",
     "sire": {
       "name": "ミッキーアイル",
       "url": "https://db.netkeiba.com/horse/ped/2011103916/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "タイトーク",
       "url": "https://db.netkeiba.com/horse/ped/000a0105ca/"
+    },
+    "birth_date": "2023年3月4日",
+    "trainer": "鈴木孝志(栗東)",
+    "owner": "吉田智",
+    "breeder": "前谷牧場",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "1,234万円",
+    "prize_money_local": "0万円",
+    "career_record": "9戦1勝 [1-0-1-7]",
+    "major_wins": "25'2歳新馬",
+    "close_relatives": "コパノリッチマン、ネイビーブルー",
+    "bms": {
+      "name": "キングカメハメハ",
+      "url": "https://db.netkeiba.com/horse/ped/2001103460/"
     }
   },
   "horse_history": [
@@ -404,12 +409,5 @@
       "750.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

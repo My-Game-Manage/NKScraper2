@@ -2,22 +2,12 @@
   "horse_id": "2023105805",
   "horse_name": "ロールスワン",
   "updated_at": "20261130",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "ロールスワン",
     "horse_eng_name": "Role Swan",
     "horse_age": "牡3歳",
     "horse_type": "鹿毛",
-    "生年月日": "2023年3月9日",
-    "調教師": "菅原勲(岩手)",
-    "馬主": "中村伊三美",
-    "生産者": "ケイアイファーム",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "87万円",
-    "獲得賞金 (地方)": "30万円",
-    "通算成績": "5戦0勝 [0-2-0-3]",
-    "主な勝鞍": "",
-    "近親馬": "ライトスタッフ、グレイスワン",
     "sire": {
       "name": "ダノンプレミアム",
       "url": "https://db.netkeiba.com/horse/ped/2015102367/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "Theann",
       "url": "https://db.netkeiba.com/horse/ped/000a013609/"
+    },
+    "birth_date": "2023年3月9日",
+    "trainer": "菅原勲(岩手)",
+    "owner": "中村伊三美",
+    "breeder": "ケイアイファーム",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "87万円",
+    "prize_money_local": "30万円",
+    "career_record": "5戦0勝 [0-2-0-3]",
+    "major_wins": "",
+    "close_relatives": "ライトスタッフ、グレイスワン",
+    "bms": {
+      "name": "Australia",
+      "url": "https://db.netkeiba.com/horse/ped/000a012499/"
     }
   },
   "horse_history": [
@@ -260,12 +265,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

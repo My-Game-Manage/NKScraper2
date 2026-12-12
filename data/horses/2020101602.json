@@ -2,22 +2,12 @@
   "horse_id": "2020101602",
   "horse_name": "アフタービート",
   "updated_at": "20261208",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "アフタービート",
     "horse_eng_name": "After Beat",
     "horse_age": "牡6歳",
     "horse_type": "鹿毛",
-    "生年月日": "2020年4月17日",
-    "調教師": "菅原右吉(岩手)",
-    "馬主": "後藤順男",
-    "生産者": "下河辺牧場",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "465万円",
-    "通算成績": "88戦4勝 [4-4-9-71]",
-    "主な勝鞍": "C1",
-    "近親馬": "スカイパッション、クロガネ",
     "sire": {
       "name": "グレーターロンドン",
       "url": "https://db.netkeiba.com/horse/ped/2012101402/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "エスカニア",
       "url": "https://db.netkeiba.com/horse/ped/000a00fe4a/"
+    },
+    "birth_date": "2020年4月17日",
+    "trainer": "菅原右吉(岩手)",
+    "owner": "後藤順男",
+    "breeder": "下河辺牧場",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "465万円",
+    "career_record": "88戦4勝 [4-4-9-71]",
+    "major_wins": "C1",
+    "close_relatives": "スカイパッション、クロガネ",
+    "bms": {
+      "name": "ロックオブジブラルタル",
+      "url": "https://db.netkeiba.com/horse/ped/000a00fd4c/"
     }
   },
   "horse_history": [
@@ -3392,12 +3397,5 @@
       "35.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

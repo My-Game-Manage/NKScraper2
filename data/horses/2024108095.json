@@ -2,22 +2,27 @@
   "horse_id": "2024108095",
   "horse_name": "シナノエレガンス",
   "updated_at": "20261128",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "シナノエレガンス",
     "horse_eng_name": "Shinano Elegance",
     "horse_age": "牝2歳",
     "horse_type": "芦毛",
-    "生年月日": "2024年2月2日",
-    "調教師": "北村欣也(佐賀)",
-    "馬主": "小林和義",
-    "生産者": "吉永彩乃",
-    "産地": "鹿児島県",
-    "セリ取引価格": "352万円(2025年 九州1歳市場)",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "80万円",
-    "通算成績": "10戦0勝 [0-2-2-6]",
-    "主な勝鞍": "",
-    "近親馬": "シナノビクターの2025"
+    "birth_date": "2024年2月2日",
+    "trainer": "北村欣也(佐賀)",
+    "owner": "小林和義",
+    "breeder": "吉永彩乃",
+    "birthplace": "鹿児島県",
+    "auction_price": "352万円(2025年 九州1歳市場)",
+    "prize_money_central": "0万円",
+    "prize_money_local": "80万円",
+    "career_record": "10戦0勝 [0-2-2-6]",
+    "major_wins": "",
+    "close_relatives": "シナノビクターの2025"
   },
   "horse_history": [
     [
@@ -416,14 +421,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

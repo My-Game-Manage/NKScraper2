@@ -2,22 +2,12 @@
   "horse_id": "2023105273",
   "horse_name": "フォーゲル",
   "updated_at": "20261129",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年2月19日",
-    "調教師": "斉藤崇史(栗東)",
-    "馬主": "林正道",
-    "生産者": "ノーザンファーム",
-    "産地": "安平町",
-    "セリ取引価格": "3,300万円(2023年 セレクトセール)",
-    "獲得賞金 (中央)": "7,402万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "12戦4勝 [4-2-1-5]",
-    "主な勝鞍": "26'白秋S()",
-    "近親馬": "ヒナノタイガー、エリカポンシャンの2025",
     "sire": {
       "name": "アルアイン",
       "url": "https://db.netkeiba.com/horse/ped/2014106046/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "シャンドランジュ",
       "url": "https://db.netkeiba.com/horse/ped/2013106008/"
+    },
+    "birth_date": "2023年2月19日",
+    "trainer": "斉藤崇史(栗東)",
+    "owner": "林正道",
+    "breeder": "ノーザンファーム",
+    "birthplace": "安平町",
+    "auction_price": "3,300万円(2023年 セレクトセール)",
+    "prize_money_central": "7,402万円",
+    "prize_money_local": "0万円",
+    "career_record": "12戦4勝 [4-2-1-5]",
+    "major_wins": "26'白秋S()",
+    "close_relatives": "ヒナノタイガー、エリカポンシャンの2025",
+    "bms": {
+      "name": "ロードカナロア",
+      "url": "https://db.netkeiba.com/horse/ped/2008103552/"
     }
   },
   "horse_history": [
@@ -512,12 +517,5 @@
       "110.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

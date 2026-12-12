@@ -2,22 +2,12 @@
   "horse_id": "2022101022",
   "horse_name": "ジルクン",
   "updated_at": "20261204",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "ジルクン",
     "horse_eng_name": "Zil Kun",
     "horse_age": "牡4歳",
     "horse_type": "栗毛",
-    "生年月日": "2022年4月19日",
-    "調教師": "月岡健二(大井)",
-    "馬主": "鈴木昌樹",
-    "生産者": "レースホース牧場",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "195万円",
-    "獲得賞金 (地方)": "519万円",
-    "通算成績": "25戦1勝 [1-3-4-17]",
-    "主な勝鞍": "ミカド賞",
-    "近親馬": "ラフストリーム、エントシュピール",
     "sire": {
       "name": "オルフェーヴル",
       "url": "https://db.netkeiba.com/horse/ped/2008102636/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "One West",
       "url": "https://db.netkeiba.com/horse/ped/000a011eb5/"
+    },
+    "birth_date": "2022年4月19日",
+    "trainer": "月岡健二(大井)",
+    "owner": "鈴木昌樹",
+    "breeder": "レースホース牧場",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "195万円",
+    "prize_money_local": "519万円",
+    "career_record": "25戦1勝 [1-3-4-17]",
+    "major_wins": "ミカド賞",
+    "close_relatives": "ラフストリーム、エントシュピール",
+    "bms": {
+      "name": "Stormy Atlantic",
+      "url": "https://db.netkeiba.com/horse/ped/000a010b85/"
     }
   },
   "horse_history": [
@@ -980,12 +985,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

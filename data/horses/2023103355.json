@@ -2,22 +2,12 @@
   "horse_id": "2023103355",
   "horse_name": "クリエープキー",
   "updated_at": "20261206",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年4月6日",
-    "調教師": "牧光二(美浦)",
-    "馬主": "中平和宏",
-    "生産者": "社台ファーム",
-    "産地": "千歳市",
-    "セリ取引価格": "3,080万円(2024年 セレクトセール)",
-    "獲得賞金 (中央)": "3,971万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "14戦3勝 [3-0-1-10]",
-    "主な勝鞍": "26'湯の川温泉特別(2勝クラス)",
-    "近親馬": "ミクニサンシャイン、ミッキーウィン",
     "sire": {
       "name": "ミッキーアイル",
       "url": "https://db.netkeiba.com/horse/ped/2011103916/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "Class a Fair",
       "url": "https://db.netkeiba.com/horse/ped/000a0123aa/"
+    },
+    "birth_date": "2023年4月6日",
+    "trainer": "牧光二(美浦)",
+    "owner": "中平和宏",
+    "breeder": "社台ファーム",
+    "birthplace": "千歳市",
+    "auction_price": "3,080万円(2024年 セレクトセール)",
+    "prize_money_central": "3,971万円",
+    "prize_money_local": "0万円",
+    "career_record": "14戦3勝 [3-0-1-10]",
+    "major_wins": "26'湯の川温泉特別(2勝クラス)",
+    "close_relatives": "ミクニサンシャイン、ミッキーウィン",
+    "bms": {
+      "name": "Spirit One",
+      "url": "https://db.netkeiba.com/horse/ped/000a012399/"
     }
   },
   "horse_history": [
@@ -584,12 +589,5 @@
       "110.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

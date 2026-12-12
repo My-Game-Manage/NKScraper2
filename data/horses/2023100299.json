@@ -2,22 +2,27 @@
   "horse_id": "2023100299",
   "horse_name": "ココア",
   "updated_at": "20261126",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "ココア",
     "horse_eng_name": "Cocoa",
     "horse_age": "牝3歳",
     "horse_type": "栗毛",
-    "生年月日": "2023年4月7日",
-    "調教師": "田嶋弘幸(金沢)",
-    "馬主": "栗山英樹",
-    "生産者": "幌村牧場",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "186万円",
-    "通算成績": "15戦0勝 [0-1-0-14]",
-    "主な勝鞍": "",
-    "近親馬": "カプチーノ、クリゲノレディ"
+    "birth_date": "2023年4月7日",
+    "trainer": "田嶋弘幸(金沢)",
+    "owner": "栗山英樹",
+    "breeder": "幌村牧場",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "186万円",
+    "career_record": "15戦0勝 [0-1-0-14]",
+    "major_wins": "",
+    "close_relatives": "カプチーノ、クリゲノレディ"
   },
   "horse_history": [
     [
@@ -596,14 +601,5 @@
       "42.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

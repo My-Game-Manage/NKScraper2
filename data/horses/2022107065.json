@@ -2,22 +2,12 @@
   "horse_id": "2022107065",
   "horse_name": "マイキー",
   "updated_at": "20261210",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "マイキー",
     "horse_eng_name": "Mikey",
     "horse_age": "牡4歳",
     "horse_type": "鹿毛",
-    "生年月日": "2022年3月28日",
-    "調教師": "岩崎真樹(船橋)",
-    "馬主": "増田和啓",
-    "生産者": "村田牧場",
-    "産地": "新冠町",
-    "セリ取引価格": "2,750万円(2023年 北海道セレクションセール)",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "914万円",
-    "通算成績": "14戦2勝 [2-1-1-10]",
-    "主な勝鞍": "24'2歳 新馬(新馬)",
-    "近親馬": "インテグレイト、ウインドエラ",
     "sire": {
       "name": "ヘニーヒューズ",
       "url": "https://db.netkeiba.com/horse/ped/000a011155/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "Bala",
       "url": "https://db.netkeiba.com/horse/ped/000a006933/"
+    },
+    "birth_date": "2022年3月28日",
+    "trainer": "岩崎真樹(船橋)",
+    "owner": "増田和啓",
+    "breeder": "村田牧場",
+    "birthplace": "新冠町",
+    "auction_price": "2,750万円(2023年 北海道セレクションセール)",
+    "prize_money_central": "0万円",
+    "prize_money_local": "914万円",
+    "career_record": "14戦2勝 [2-1-1-10]",
+    "major_wins": "24'2歳 新馬(新馬)",
+    "close_relatives": "インテグレイト、ウインドエラ",
+    "bms": {
+      "name": "Kitten's Joy",
+      "url": "https://db.netkeiba.com/horse/ped/000a0119b3/"
     }
   },
   "horse_history": [
@@ -584,12 +589,5 @@
       "450.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

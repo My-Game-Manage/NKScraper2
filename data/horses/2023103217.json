@@ -2,22 +2,12 @@
   "horse_id": "2023103217",
   "horse_name": "ベベル",
   "updated_at": "20261203",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "ベベル",
     "horse_eng_name": "Bevel",
     "horse_age": "牝3歳",
     "horse_type": "栗毛",
-    "生年月日": "2023年3月8日",
-    "調教師": "西川進也(兵庫)",
-    "馬主": "共田義夫",
-    "生産者": "北洋牧場",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "125万円",
-    "通算成績": "9戦0勝 [0-1-0-8]",
-    "主な勝鞍": "",
-    "近親馬": "ブラックリバー、レッドウッド",
     "sire": {
       "name": "タワーオブロンドン",
       "url": "https://db.netkeiba.com/horse/ped/2015101621/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "アシュフォードクロス",
       "url": "https://db.netkeiba.com/horse/ped/000a012513/"
+    },
+    "birth_date": "2023年3月8日",
+    "trainer": "西川進也(兵庫)",
+    "owner": "共田義夫",
+    "breeder": "北洋牧場",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "125万円",
+    "career_record": "9戦0勝 [0-1-0-8]",
+    "major_wins": "",
+    "close_relatives": "ブラックリバー、レッドウッド",
+    "bms": {
+      "name": "ハーツクライ",
+      "url": "https://db.netkeiba.com/horse/ped/2001103038/"
     }
   },
   "horse_history": [
@@ -404,12 +409,5 @@
       "100.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

@@ -2,22 +2,12 @@
   "horse_id": "2023101135",
   "horse_name": "ファイアリービート",
   "updated_at": "20261130",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年4月12日",
-    "調教師": "鈴木慎太(美浦)",
-    "馬主": "ゴドルフィン",
-    "生産者": "ダーレー・ジャパン・ファーム",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "1,126万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "10戦1勝 [1-0-2-7]",
-    "主な勝鞍": "26'3歳未勝利",
-    "近親馬": "ロンデシャッセ、リードヴォーカル",
     "sire": {
       "name": "パイロ",
       "url": "https://db.netkeiba.com/horse/ped/000a01176a/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "リズミック",
       "url": "https://db.netkeiba.com/horse/ped/000a012801/"
+    },
+    "birth_date": "2023年4月12日",
+    "trainer": "鈴木慎太(美浦)",
+    "owner": "ゴドルフィン",
+    "breeder": "ダーレー・ジャパン・ファーム",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "1,126万円",
+    "prize_money_local": "0万円",
+    "career_record": "10戦1勝 [1-0-2-7]",
+    "major_wins": "26'3歳未勝利",
+    "close_relatives": "ロンデシャッセ、リードヴォーカル",
+    "bms": {
+      "name": "ダイワメジャー",
+      "url": "https://db.netkeiba.com/horse/ped/2001103114/"
     }
   },
   "horse_history": [
@@ -440,12 +445,5 @@
       "110.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

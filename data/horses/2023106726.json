@@ -2,22 +2,27 @@
   "horse_id": "2023106726",
   "horse_name": "フェンリル",
   "updated_at": "20261127",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "フェンリル",
     "horse_eng_name": "Fenrir",
     "horse_age": "牡3歳",
     "horse_type": "鹿毛",
-    "生年月日": "2023年4月29日",
-    "調教師": "橋本忠明(兵庫)",
-    "馬主": "ラ・メール",
-    "生産者": "日高大洋牧場",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "17万円",
-    "通算成績": "8戦0勝 [0-0-1-7]",
-    "主な勝鞍": "",
-    "近親馬": "チャリオット、ミアパシオーネ"
+    "birth_date": "2023年4月29日",
+    "trainer": "橋本忠明(兵庫)",
+    "owner": "ラ・メール",
+    "breeder": "日高大洋牧場",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "17万円",
+    "career_record": "8戦0勝 [0-0-1-7]",
+    "major_wins": "",
+    "close_relatives": "チャリオット、ミアパシオーネ"
   },
   "horse_history": [
     [
@@ -344,14 +349,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

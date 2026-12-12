@@ -2,22 +2,12 @@
   "horse_id": "2022100200",
   "horse_name": "ワンダーイロネ",
   "updated_at": "20261129",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2022年4月28日",
-    "調教師": "渡辺薫彦(栗東)",
-    "馬主": "山本能成",
-    "生産者": "高昭牧場",
-    "産地": "浦河町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "782万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "10戦1勝 [1-0-0-9]",
-    "主な勝鞍": "25'3歳新馬",
-    "近親馬": "メイショウヨシテル、ハッピーハッピー",
     "sire": {
       "name": "カリフォルニアクローム",
       "url": "https://db.netkeiba.com/horse/ped/000a012602/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "ウイングドキャット",
       "url": "https://db.netkeiba.com/horse/ped/000a010560/"
+    },
+    "birth_date": "2022年4月28日",
+    "trainer": "渡辺薫彦(栗東)",
+    "owner": "山本能成",
+    "breeder": "高昭牧場",
+    "birthplace": "浦河町",
+    "auction_price": "-",
+    "prize_money_central": "782万円",
+    "prize_money_local": "0万円",
+    "career_record": "10戦1勝 [1-0-0-9]",
+    "major_wins": "25'3歳新馬",
+    "close_relatives": "メイショウヨシテル、ハッピーハッピー",
+    "bms": {
+      "name": "アグネスタキオン",
+      "url": "https://db.netkeiba.com/horse/ped/1998101516/"
     }
   },
   "horse_history": [
@@ -440,12 +445,5 @@
       "620.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

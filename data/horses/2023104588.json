@@ -2,22 +2,12 @@
   "horse_id": "2023104588",
   "horse_name": "マイチバイ",
   "updated_at": "20261210",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "マイチバイ",
     "horse_eng_name": "Meitschi Bein",
     "horse_age": "牝3歳",
     "horse_type": "青毛",
-    "生年月日": "2023年4月3日",
-    "調教師": "平松徳彦(兵庫)",
-    "馬主": "柴原栄",
-    "生産者": "マリオステーブル",
-    "産地": "新冠町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "10戦0勝 [0-0-0-10]",
-    "主な勝鞍": "",
-    "近親馬": "ミニョンルミエール、リカード",
     "sire": {
       "name": "シルバーステート",
       "url": "https://db.netkeiba.com/horse/ped/2013105903/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "トーヨーサンバ",
       "url": "https://db.netkeiba.com/horse/ped/1998106207/"
+    },
+    "birth_date": "2023年4月3日",
+    "trainer": "平松徳彦(兵庫)",
+    "owner": "柴原栄",
+    "breeder": "マリオステーブル",
+    "birthplace": "新冠町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "10戦0勝 [0-0-0-10]",
+    "major_wins": "",
+    "close_relatives": "ミニョンルミエール、リカード",
+    "bms": {
+      "name": "パイロ",
+      "url": "https://db.netkeiba.com/horse/ped/000a01176a/"
     }
   },
   "horse_history": [
@@ -440,12 +445,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

@@ -2,22 +2,27 @@
   "horse_id": "2018100752",
   "horse_name": "タンジェントアーク",
   "updated_at": "20261130",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "タンジェントアーク",
     "horse_eng_name": "Tangent Arc",
     "horse_age": "セ8歳",
     "horse_type": "黒鹿毛",
-    "生年月日": "2018年2月10日",
-    "調教師": "吉井一良(金沢)",
-    "馬主": "川添裕起",
-    "生産者": "ディアレストクラブ",
-    "産地": "浦河町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "2,717万円",
-    "獲得賞金 (地方)": "106万円",
-    "通算成績": "41戦2勝 [2-3-5-31]",
-    "主な勝鞍": "22'障害3歳以上未勝利",
-    "近親馬": "ハイラント、ロギッシュ"
+    "birth_date": "2018年2月10日",
+    "trainer": "吉井一良(金沢)",
+    "owner": "川添裕起",
+    "breeder": "ディアレストクラブ",
+    "birthplace": "浦河町",
+    "auction_price": "-",
+    "prize_money_central": "2,717万円",
+    "prize_money_local": "106万円",
+    "career_record": "41戦2勝 [2-3-5-31]",
+    "major_wins": "22'障害3歳以上未勝利",
+    "close_relatives": "ハイラント、ロギッシュ"
   },
   "horse_history": [
     [
@@ -1532,14 +1537,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

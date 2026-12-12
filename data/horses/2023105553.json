@@ -2,22 +2,12 @@
   "horse_id": "2023105553",
   "horse_name": "ヘイマー",
   "updated_at": "20261130",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年3月14日",
-    "調教師": "伊藤伸一(美浦)",
-    "馬主": "田頭勇貴",
-    "生産者": "那須野",
-    "産地": "新冠町",
-    "セリ取引価格": "165万円(2024年 北海道サマーセール)",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "10万円",
-    "通算成績": "16戦0勝 [0-0-0-16]",
-    "主な勝鞍": "",
-    "近親馬": "エデリー、ヴァイタリティ",
     "sire": {
       "name": "アドマイヤムーン",
       "url": "https://db.netkeiba.com/horse/ped/2003102991/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "マンデラ",
       "url": "https://db.netkeiba.com/horse/ped/000a011190/"
+    },
+    "birth_date": "2023年3月14日",
+    "trainer": "伊藤伸一(美浦)",
+    "owner": "田頭勇貴",
+    "breeder": "那須野",
+    "birthplace": "新冠町",
+    "auction_price": "165万円(2024年 北海道サマーセール)",
+    "prize_money_central": "0万円",
+    "prize_money_local": "10万円",
+    "career_record": "16戦0勝 [0-0-0-16]",
+    "major_wins": "",
+    "close_relatives": "エデリー、ヴァイタリティ",
+    "bms": {
+      "name": "Dynaformer",
+      "url": "https://db.netkeiba.com/horse/ped/000a001dd9/"
     }
   },
   "horse_history": [
@@ -656,12 +661,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

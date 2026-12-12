@@ -2,22 +2,12 @@
   "horse_id": "2022101286",
   "horse_name": "クラウンアールシー",
   "updated_at": "20261205",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2022年4月15日",
-    "調教師": "水野貴広(美浦)",
-    "馬主": "矢野恭裕",
-    "生産者": "クラウン日高牧場",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "666万円",
-    "獲得賞金 (地方)": "185万円",
-    "通算成績": "16戦3勝 [3-1-1-11]",
-    "主な勝鞍": "クンシラン特別",
-    "近親馬": "クラウングスタフ、クラウンハヴィ",
     "sire": {
       "name": "ブリックスアンドモルタル",
       "url": "https://db.netkeiba.com/horse/ped/000a014377/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "ヒシアスカ",
       "url": "https://db.netkeiba.com/horse/ped/1999103691/"
+    },
+    "birth_date": "2022年4月15日",
+    "trainer": "水野貴広(美浦)",
+    "owner": "矢野恭裕",
+    "breeder": "クラウン日高牧場",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "666万円",
+    "prize_money_local": "185万円",
+    "career_record": "16戦3勝 [3-1-1-11]",
+    "major_wins": "クンシラン特別",
+    "close_relatives": "クラウングスタフ、クラウンハヴィ",
+    "bms": {
+      "name": "ロサード",
+      "url": "https://db.netkeiba.com/horse/ped/1996107429/"
     }
   },
   "horse_history": [
@@ -692,12 +697,5 @@
       "110.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

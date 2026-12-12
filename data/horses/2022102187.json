@@ -2,22 +2,12 @@
   "horse_id": "2022102187",
   "horse_name": "アラウズ",
   "updated_at": "20261207",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "アラウズ",
     "horse_eng_name": "Arouse",
     "horse_age": "セ4歳",
     "horse_type": "黒鹿毛",
-    "生年月日": "2022年2月27日",
-    "調教師": "山田義人(佐賀)",
-    "馬主": "古澤暢央",
-    "生産者": "ヤナガワ牧場",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "191万円",
-    "通算成績": "25戦1勝 [1-6-3-15]",
-    "主な勝鞍": "C25組",
-    "近親馬": "アリアファブラ",
     "sire": {
       "name": "ナダル",
       "url": "https://db.netkeiba.com/horse/ped/000a016e99/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "クィーンズバーン",
       "url": "https://db.netkeiba.com/horse/ped/2008103175/"
+    },
+    "birth_date": "2022年2月27日",
+    "trainer": "山田義人(佐賀)",
+    "owner": "古澤暢央",
+    "breeder": "ヤナガワ牧場",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "191万円",
+    "career_record": "25戦1勝 [1-6-3-15]",
+    "major_wins": "C25組",
+    "close_relatives": "アリアファブラ",
+    "bms": {
+      "name": "ロードカナロア",
+      "url": "https://db.netkeiba.com/horse/ped/2008103552/"
     }
   },
   "horse_history": [
@@ -980,12 +985,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

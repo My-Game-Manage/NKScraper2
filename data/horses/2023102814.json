@@ -2,22 +2,12 @@
   "horse_id": "2023102814",
   "horse_name": "イージーライダー",
   "updated_at": "20261206",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年3月6日",
-    "調教師": "杉山晴紀(栗東)",
-    "馬主": "エムズレーシング",
-    "生産者": "高橋フアーム",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "1,815万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "8戦2勝 [2-1-1-4]",
-    "主な勝鞍": "26'3歳以上1勝クラス",
-    "近親馬": "ショウナンアレクサ、トワイライトシティ",
     "sire": {
       "name": "キズナ",
       "url": "https://db.netkeiba.com/horse/ped/2010105827/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "Mythie",
       "url": "https://db.netkeiba.com/horse/ped/000a0128a9/"
+    },
+    "birth_date": "2023年3月6日",
+    "trainer": "杉山晴紀(栗東)",
+    "owner": "エムズレーシング",
+    "breeder": "高橋フアーム",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "1,815万円",
+    "prize_money_local": "0万円",
+    "career_record": "8戦2勝 [2-1-1-4]",
+    "major_wins": "26'3歳以上1勝クラス",
+    "close_relatives": "ショウナンアレクサ、トワイライトシティ",
+    "bms": {
+      "name": "Oratorio",
+      "url": "https://db.netkeiba.com/horse/ped/000a010d4e/"
     }
   },
   "horse_history": [
@@ -368,12 +373,5 @@
       "75.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

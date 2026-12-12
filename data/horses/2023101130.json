@@ -2,22 +2,12 @@
   "horse_id": "2023101130",
   "horse_name": "ハルイチバン",
   "updated_at": "20261130",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "ハルイチバン",
     "horse_eng_name": "Haru Ichiban",
     "horse_age": "牡3歳",
     "horse_type": "黒鹿毛",
-    "生年月日": "2023年5月3日",
-    "調教師": "小野寺晋(大井)",
-    "馬主": "北村祐人",
-    "生産者": "ダーレー・ジャパン・ファーム",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "110万円",
-    "獲得賞金 (地方)": "322万円",
-    "通算成績": "12戦2勝 [2-0-0-10]",
-    "主な勝鞍": "3歳九 十",
-    "近親馬": "バルミーウェザー、セイバートゥース",
     "sire": {
       "name": "パイロ",
       "url": "https://db.netkeiba.com/horse/ped/000a01176a/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "ヒントオブスプリング",
       "url": "https://db.netkeiba.com/horse/ped/000a0116cd/"
+    },
+    "birth_date": "2023年5月3日",
+    "trainer": "小野寺晋(大井)",
+    "owner": "北村祐人",
+    "breeder": "ダーレー・ジャパン・ファーム",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "110万円",
+    "prize_money_local": "322万円",
+    "career_record": "12戦2勝 [2-0-0-10]",
+    "major_wins": "3歳九 十",
+    "close_relatives": "バルミーウェザー、セイバートゥース",
+    "bms": {
+      "name": "ストリートセンス",
+      "url": "https://db.netkeiba.com/horse/ped/000a0113a2/"
     }
   },
   "horse_history": [
@@ -548,12 +553,5 @@
       "110.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

@@ -2,22 +2,12 @@
   "horse_id": "2022100305",
   "horse_name": "グランピクニック",
   "updated_at": "20261208",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "グランピクニック",
     "horse_eng_name": "Grand Picnic",
     "horse_age": "牡4歳",
     "horse_type": "鹿毛",
-    "生年月日": "2022年5月8日",
-    "調教師": "渡邊貴光(船橋)",
-    "馬主": "飯田訓大",
-    "生産者": "高松牧場",
-    "産地": "浦河町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "1,177万円",
-    "通算成績": "16戦2勝 [2-6-3-5]",
-    "主な勝鞍": "西瓜特別",
-    "近親馬": "リゼレインボー、リゼルージュセリエ",
     "sire": {
       "name": "シルバーステート",
       "url": "https://db.netkeiba.com/horse/ped/2013105903/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "Spree",
       "url": "https://db.netkeiba.com/horse/ped/000a011635/"
+    },
+    "birth_date": "2022年5月8日",
+    "trainer": "渡邊貴光(船橋)",
+    "owner": "飯田訓大",
+    "breeder": "高松牧場",
+    "birthplace": "浦河町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "1,177万円",
+    "career_record": "16戦2勝 [2-6-3-5]",
+    "major_wins": "西瓜特別",
+    "close_relatives": "リゼレインボー、リゼルージュセリエ",
+    "bms": {
+      "name": "Fusaichi Pegasus",
+      "url": "https://db.netkeiba.com/horse/ped/000a0022cf/"
     }
   },
   "horse_history": [
@@ -656,12 +661,5 @@
       "102.5",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

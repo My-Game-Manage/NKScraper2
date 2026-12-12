@@ -2,22 +2,27 @@
   "horse_id": "2022106323",
   "horse_name": "ランワールドワン",
   "updated_at": "20261126",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "ランワールドワン",
     "horse_eng_name": "Run World One",
     "horse_age": "牡4歳",
     "horse_type": "黒鹿毛",
-    "生年月日": "2022年2月6日",
-    "調教師": "藪口一麻(浦和)",
-    "馬主": "（有）総武開発",
-    "生産者": "須崎牧場",
-    "産地": "新冠町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "305万円",
-    "通算成績": "22戦2勝 [2-1-5-14]",
-    "主な勝鞍": "あなたの心に立直一発!新弐あむ誕生日記念",
-    "近親馬": "ランウインディ、ソルヴァン"
+    "birth_date": "2022年2月6日",
+    "trainer": "藪口一麻(浦和)",
+    "owner": "（有）総武開発",
+    "breeder": "須崎牧場",
+    "birthplace": "新冠町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "305万円",
+    "career_record": "22戦2勝 [2-1-5-14]",
+    "major_wins": "あなたの心に立直一発!新弐あむ誕生日記念",
+    "close_relatives": "ランウインディ、ソルヴァン"
   },
   "horse_history": [
     [
@@ -884,14 +889,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

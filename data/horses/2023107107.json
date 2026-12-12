@@ -2,22 +2,12 @@
   "horse_id": "2023107107",
   "horse_name": "ガローファノ",
   "updated_at": "20261128",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年2月21日",
-    "調教師": "黒岩陽一(美浦)",
-    "馬主": "吉田勝己",
-    "生産者": "ノーザンファーム",
-    "産地": "安平町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "1,153万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "4戦1勝 [1-0-1-2]",
-    "主な勝鞍": "25'2歳新馬",
-    "近親馬": "サトノグランツ、ダイアナブライト",
     "sire": {
       "name": "キタサンブラック",
       "url": "https://db.netkeiba.com/horse/ped/2012102013/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "Holy Moon",
       "url": "https://db.netkeiba.com/horse/ped/000a01209d/"
+    },
+    "birth_date": "2023年2月21日",
+    "trainer": "黒岩陽一(美浦)",
+    "owner": "吉田勝己",
+    "breeder": "ノーザンファーム",
+    "birthplace": "安平町",
+    "auction_price": "-",
+    "prize_money_central": "1,153万円",
+    "prize_money_local": "0万円",
+    "career_record": "4戦1勝 [1-0-1-2]",
+    "major_wins": "25'2歳新馬",
+    "close_relatives": "サトノグランツ、ダイアナブライト",
+    "bms": {
+      "name": "Oratorio",
+      "url": "https://db.netkeiba.com/horse/ped/000a010d4e/"
     }
   },
   "horse_history": [
@@ -224,12 +229,5 @@
       "750.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

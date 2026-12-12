@@ -2,22 +2,27 @@
   "horse_id": "2022105278",
   "horse_name": "アリアルブラック",
   "updated_at": "20261129",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "アリアルブラック",
     "horse_eng_name": "Arial Black",
     "horse_age": "牡4歳",
     "horse_type": "黒鹿毛",
-    "生年月日": "2022年4月23日",
-    "調教師": "西山裕貴(高知)",
-    "馬主": "織田隆寛",
-    "生産者": "社台ファーム",
-    "産地": "千歳市",
-    "セリ取引価格": "4,290万円(2023年 セレクトセール)",
-    "獲得賞金 (中央)": "512万円",
-    "獲得賞金 (地方)": "585万円",
-    "通算成績": "36戦2勝 [2-8-3-23]",
-    "主な勝鞍": "C3ー6",
-    "近親馬": "ラブリイユアアイズ、ワイドアウェイク"
+    "birth_date": "2022年4月23日",
+    "trainer": "西山裕貴(高知)",
+    "owner": "織田隆寛",
+    "breeder": "社台ファーム",
+    "birthplace": "千歳市",
+    "auction_price": "4,290万円(2023年 セレクトセール)",
+    "prize_money_central": "512万円",
+    "prize_money_local": "585万円",
+    "career_record": "36戦2勝 [2-8-3-23]",
+    "major_wins": "C3ー6",
+    "close_relatives": "ラブリイユアアイズ、ワイドアウェイク"
   },
   "horse_history": [
     [
@@ -1352,14 +1357,5 @@
       "180.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

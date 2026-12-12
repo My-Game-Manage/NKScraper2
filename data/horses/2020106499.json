@@ -2,22 +2,12 @@
   "horse_id": "2020106499",
   "horse_name": "ジコン",
   "updated_at": "20261201",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "ジコン",
     "horse_eng_name": "Jikon",
     "horse_age": "牡6歳",
     "horse_type": "黒鹿毛",
-    "生年月日": "2020年3月30日",
-    "調教師": "森下淳平(大井)",
-    "馬主": "大里隆史",
-    "生産者": "千里ファーム",
-    "産地": "浦河町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "720万円",
-    "通算成績": "17戦4勝 [4-2-3-8]",
-    "主な勝鞍": "2歳 60万円",
-    "近親馬": "リュウオウ、オゾナイザー",
     "sire": {
       "name": "ダノンレジェンド",
       "url": "https://db.netkeiba.com/horse/ped/2010110102/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "Gioconda",
       "url": "https://db.netkeiba.com/horse/ped/000a00a47a/"
+    },
+    "birth_date": "2020年3月30日",
+    "trainer": "森下淳平(大井)",
+    "owner": "大里隆史",
+    "breeder": "千里ファーム",
+    "birthplace": "浦河町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "720万円",
+    "career_record": "17戦4勝 [4-2-3-8]",
+    "major_wins": "2歳 60万円",
+    "close_relatives": "リュウオウ、オゾナイザー",
+    "bms": {
+      "name": "Unbridled",
+      "url": "https://db.netkeiba.com/horse/ped/000a001cd0/"
     }
   },
   "horse_history": [
@@ -728,12 +733,5 @@
       "36.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

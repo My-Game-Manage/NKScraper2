@@ -2,22 +2,12 @@
   "horse_id": "2022101062",
   "horse_name": "インディゴ",
   "updated_at": "20261205",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2022年4月3日",
-    "調教師": "野中賢二(栗東)",
-    "馬主": "カナヤマホールディングス",
-    "生産者": "天羽禮治",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "902万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "11戦1勝 [1-0-1-9]",
-    "主な勝鞍": "25'3歳新馬",
-    "近親馬": "アルジェンタム、マーヴィン",
     "sire": {
       "name": "Tiz the Law",
       "url": "https://db.netkeiba.com/horse/ped/000a016e93/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "Silver Colors",
       "url": "https://db.netkeiba.com/horse/ped/000a014f5a/"
+    },
+    "birth_date": "2022年4月3日",
+    "trainer": "野中賢二(栗東)",
+    "owner": "カナヤマホールディングス",
+    "breeder": "天羽禮治",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "902万円",
+    "prize_money_local": "0万円",
+    "career_record": "11戦1勝 [1-0-1-9]",
+    "major_wins": "25'3歳新馬",
+    "close_relatives": "アルジェンタム、マーヴィン",
+    "bms": {
+      "name": "Union Rags",
+      "url": "https://db.netkeiba.com/horse/ped/000a012d4c/"
     }
   },
   "horse_history": [
@@ -476,12 +481,5 @@
       "620.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

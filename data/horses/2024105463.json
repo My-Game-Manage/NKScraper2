@@ -2,22 +2,15 @@
   "horse_id": "2024105463",
   "horse_name": "ジャスミンフルール",
   "updated_at": "20261203",
+  "missing_fields": [
+    "trainer",
+    "owner"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2024年5月31日",
-    "調教師": "",
-    "馬主": "",
-    "生産者": "ナカハシファーム",
-    "産地": "新ひだか町",
-    "セリ取引価格": "484万円(2025年 北海道サマーセール)",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "0戦0勝 [0-0-0-0]",
-    "主な勝鞍": "",
-    "近親馬": "ハンメルフェスト、メイショウノブカ",
     "sire": {
       "name": "アジアエクスプレス",
       "url": "https://db.netkeiba.com/horse/ped/2011110091/"
@@ -41,14 +34,22 @@
     "dam_dam": {
       "name": "Elizabeth Bay",
       "url": "https://db.netkeiba.com/horse/ped/000a01136c/"
+    },
+    "birth_date": "2024年5月31日",
+    "trainer": "",
+    "owner": "",
+    "breeder": "ナカハシファーム",
+    "birthplace": "新ひだか町",
+    "auction_price": "484万円(2025年 北海道サマーセール)",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "0戦0勝 [0-0-0-0]",
+    "major_wins": "",
+    "close_relatives": "ハンメルフェスト、メイショウノブカ",
+    "bms": {
+      "name": "Red Ransom",
+      "url": "https://db.netkeiba.com/horse/ped/000a001c68/"
     }
   },
-  "horse_history": [],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
-  ]
+  "horse_history": []
 }

@@ -1,22 +1,13 @@
 {
   "horse_id": "2018101217",
   "horse_name": "リコーリュウセイ",
+  "updated_at": "2026-12-11T15:59:14+09:00",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "リコーリュウセイ",
     "horse_eng_name": "Riko Ryusei",
     "horse_age": "牡8歳",
     "horse_type": "黒鹿毛",
-    "生年月日": "2018年2月8日",
-    "調教師": "西村守幸(兵庫)",
-    "馬主": "ファーストビジョン",
-    "生産者": "リコーファーム",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "2,185万円",
-    "通算成績": "82戦8勝 [8-4-4-66]",
-    "主な勝鞍": "20'JRA認定フレッシュチャレンジ(新馬)",
-    "近親馬": "ローレルリーベ、ケイアイキャンサー",
     "sire": {
       "name": "パイロ",
       "url": "https://db.netkeiba.com/horse/ped/000a01176a/"
@@ -40,6 +31,21 @@
     "dam_dam": {
       "name": "ブリーダーズフライト",
       "url": "https://db.netkeiba.com/horse/ped/000a0063a9/"
+    },
+    "birth_date": "2018年2月8日",
+    "trainer": "西村守幸(兵庫)",
+    "owner": "ファーストビジョン",
+    "breeder": "リコーファーム",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "2,185万円",
+    "career_record": "82戦8勝 [8-4-4-66]",
+    "major_wins": "20'JRA認定フレッシュチャレンジ(新馬)",
+    "close_relatives": "ローレルリーベ、ケイアイキャンサー",
+    "bms": {
+      "name": "エンドスウィープ",
+      "url": "https://db.netkeiba.com/horse/ped/000a00010f/"
     }
   },
   "is_freshly_scraped": true,
@@ -3104,13 +3110,5 @@
       "200.0",
       ""
     ]
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

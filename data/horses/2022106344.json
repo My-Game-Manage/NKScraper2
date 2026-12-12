@@ -2,22 +2,12 @@
   "horse_id": "2022106344",
   "horse_name": "エテルニータ",
   "updated_at": "20261128",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2022年3月9日",
-    "調教師": "稲垣幸雄(美浦)",
-    "馬主": "大塚亮一",
-    "生産者": "隆栄牧場",
-    "産地": "新冠町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "1,114万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "6戦1勝 [1-1-0-4]",
-    "主な勝鞍": "25'3歳未勝利",
-    "近親馬": "アパショナード、バンディート",
     "sire": {
       "name": "イスラボニータ",
       "url": "https://db.netkeiba.com/horse/ped/2011103565/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "Cumin",
       "url": "https://db.netkeiba.com/horse/ped/000a01271e/"
+    },
+    "birth_date": "2022年3月9日",
+    "trainer": "稲垣幸雄(美浦)",
+    "owner": "大塚亮一",
+    "breeder": "隆栄牧場",
+    "birthplace": "新冠町",
+    "auction_price": "-",
+    "prize_money_central": "1,114万円",
+    "prize_money_local": "0万円",
+    "career_record": "6戦1勝 [1-1-0-4]",
+    "major_wins": "25'3歳未勝利",
+    "close_relatives": "アパショナード、バンディート",
+    "bms": {
+      "name": "Sea The Stars",
+      "url": "https://db.netkeiba.com/horse/ped/000a011c78/"
     }
   },
   "horse_history": [
@@ -296,12 +301,5 @@
       "560.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

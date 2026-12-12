@@ -2,22 +2,27 @@
   "horse_id": "2021100836",
   "horse_name": "レアンダー",
   "updated_at": "20261129",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2021年3月31日",
-    "調教師": "大根田裕(栗東)",
-    "馬主": "奥雅哉",
-    "生産者": "高岸順一",
-    "産地": "浦河町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "5,206万円",
-    "獲得賞金 (地方)": "110万円",
-    "通算成績": "21戦4勝 [4-0-0-17]",
-    "主な勝鞍": "25'宮崎S()",
-    "近親馬": "バレル、ドリームメッセージ"
+    "birth_date": "2021年3月31日",
+    "trainer": "大根田裕(栗東)",
+    "owner": "奥雅哉",
+    "breeder": "高岸順一",
+    "birthplace": "浦河町",
+    "auction_price": "-",
+    "prize_money_central": "5,206万円",
+    "prize_money_local": "110万円",
+    "career_record": "21戦4勝 [4-0-0-17]",
+    "major_wins": "25'宮崎S()",
+    "close_relatives": "バレル、ドリームメッセージ"
   },
   "horse_history": [
     [
@@ -812,14 +817,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

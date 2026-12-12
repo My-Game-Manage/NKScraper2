@@ -2,22 +2,27 @@
   "horse_id": "2021102154",
   "horse_name": "アスクアイルビゼア",
   "updated_at": "20261129",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2021年4月14日",
-    "調教師": "矢作芳人(栗東)",
-    "馬主": "廣崎利洋ＨＤ",
-    "生産者": "モリナガファーム",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "9,201万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "22戦4勝 [4-5-2-11]",
-    "主な勝鞍": "26'桂川S()",
-    "近親馬": "キムケンリアン、リヤンドール"
+    "birth_date": "2021年4月14日",
+    "trainer": "矢作芳人(栗東)",
+    "owner": "廣崎利洋ＨＤ",
+    "breeder": "モリナガファーム",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "9,201万円",
+    "prize_money_local": "0万円",
+    "career_record": "22戦4勝 [4-5-2-11]",
+    "major_wins": "26'桂川S()",
+    "close_relatives": "キムケンリアン、リヤンドール"
   },
   "horse_history": [
     [
@@ -884,14 +889,5 @@
       "720.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

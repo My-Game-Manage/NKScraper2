@@ -2,22 +2,27 @@
   "horse_id": "2020100620",
   "horse_name": "シロノクミキョク",
   "updated_at": "20261126",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "シロノクミキョク",
     "horse_eng_name": "Shirono Kumikyoku",
     "horse_age": "牝6歳",
     "horse_type": "芦毛",
-    "生年月日": "2020年4月28日",
-    "調教師": "山元博徳(兵庫)",
-    "馬主": "ファーストビジョン",
-    "生産者": "荻伏三好ファーム",
-    "産地": "浦河町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "992万円",
-    "獲得賞金 (地方)": "84万円",
-    "通算成績": "55戦1勝 [1-2-1-51]",
-    "主な勝鞍": "23'3歳未勝利",
-    "近親馬": "ポルタフォルトゥナ、マイネルルティレ"
+    "birth_date": "2020年4月28日",
+    "trainer": "山元博徳(兵庫)",
+    "owner": "ファーストビジョン",
+    "breeder": "荻伏三好ファーム",
+    "birthplace": "浦河町",
+    "auction_price": "-",
+    "prize_money_central": "992万円",
+    "prize_money_local": "84万円",
+    "career_record": "55戦1勝 [1-2-1-51]",
+    "major_wins": "23'3歳未勝利",
+    "close_relatives": "ポルタフォルトゥナ、マイネルルティレ"
   },
   "horse_history": [
     [
@@ -2072,14 +2077,5 @@
       "280.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

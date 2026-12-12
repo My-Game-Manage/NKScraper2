@@ -2,22 +2,27 @@
   "horse_id": "2024100865",
   "horse_name": "フラワーホープエス",
   "updated_at": "20261128",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "フラワーホープエス",
     "horse_eng_name": "Flower Hope S",
     "horse_age": "牡2歳",
     "horse_type": "黒鹿毛",
-    "生年月日": "2024年4月26日",
-    "調教師": "打越勇児(高知)",
-    "馬主": "吉川朋宏",
-    "生産者": "日西牧場",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "176万円",
-    "通算成績": "4戦0勝 [0-3-0-1]",
-    "主な勝鞍": "",
-    "近親馬": "フラワーキングエス、エフティレーヴの2025"
+    "birth_date": "2024年4月26日",
+    "trainer": "打越勇児(高知)",
+    "owner": "吉川朋宏",
+    "breeder": "日西牧場",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "176万円",
+    "career_record": "4戦0勝 [0-3-0-1]",
+    "major_wins": "",
+    "close_relatives": "フラワーキングエス、エフティレーヴの2025"
   },
   "horse_history": [
     [
@@ -236,14 +241,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

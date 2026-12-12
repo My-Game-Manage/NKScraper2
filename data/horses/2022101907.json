@@ -2,22 +2,27 @@
   "horse_id": "2022101907",
   "horse_name": "オニアシ",
   "updated_at": "20261127",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "オニアシ",
     "horse_eng_name": "Oniashi",
     "horse_age": "牡4歳",
     "horse_type": "鹿毛",
-    "生年月日": "2022年4月24日",
-    "調教師": "藤原智行(浦和)",
-    "馬主": "（株）オリオンファー",
-    "生産者": "春木ファーム",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "2,429万円",
-    "通算成績": "24戦4勝 [4-5-4-11]",
-    "主な勝鞍": "ドリームチャレンジ",
-    "近親馬": "フジゴウキャク、シュシュメジェール"
+    "birth_date": "2022年4月24日",
+    "trainer": "藤原智行(浦和)",
+    "owner": "（株）オリオンファー",
+    "breeder": "春木ファーム",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "2,429万円",
+    "career_record": "24戦4勝 [4-5-4-11]",
+    "major_wins": "ドリームチャレンジ",
+    "close_relatives": "フジゴウキャク、シュシュメジェール"
   },
   "horse_history": [
     [
@@ -956,14 +961,5 @@
       "420.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

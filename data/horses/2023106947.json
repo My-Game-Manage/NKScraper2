@@ -2,22 +2,27 @@
   "horse_id": "2023106947",
   "horse_name": "ミッキーダムール",
   "updated_at": "20261128",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年3月24日",
-    "調教師": "堀宣行(美浦)",
-    "馬主": "野田みづき",
-    "生産者": "ノーザンファーム",
-    "産地": "安平町",
-    "セリ取引価格": "1億6,500万円(2024年 セレクトセール)",
-    "獲得賞金 (中央)": "1,490万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "3戦2勝 [2-0-0-1]",
-    "主な勝鞍": "26'3歳以上1勝クラス",
-    "近親馬": "エスポワールエール、リーゼダムール"
+    "birth_date": "2023年3月24日",
+    "trainer": "堀宣行(美浦)",
+    "owner": "野田みづき",
+    "breeder": "ノーザンファーム",
+    "birthplace": "安平町",
+    "auction_price": "1億6,500万円(2024年 セレクトセール)",
+    "prize_money_central": "1,490万円",
+    "prize_money_local": "0万円",
+    "career_record": "3戦2勝 [2-0-0-1]",
+    "major_wins": "26'3歳以上1勝クラス",
+    "close_relatives": "エスポワールエール、リーゼダムール"
   },
   "horse_history": [
     [
@@ -164,14 +169,5 @@
       "110.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

@@ -2,22 +2,27 @@
   "horse_id": "2021102087",
   "horse_name": "タマエスポワール",
   "updated_at": "20261205",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "タマエスポワール",
     "horse_eng_name": "Tama Espoir",
     "horse_age": "牡5歳",
     "horse_type": "鹿毛",
-    "生年月日": "2021年3月10日",
-    "調教師": "松島壽(佐賀)",
-    "馬主": "森田耕",
-    "生産者": "本間牧場",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "608万円",
-    "獲得賞金 (地方)": "318万円",
-    "通算成績": "39戦3勝 [3-6-7-23]",
-    "主な勝鞍": "C級セレクション",
-    "近親馬": "タマブラックホール、タマダイヤモンド"
+    "birth_date": "2021年3月10日",
+    "trainer": "松島壽(佐賀)",
+    "owner": "森田耕",
+    "breeder": "本間牧場",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "608万円",
+    "prize_money_local": "318万円",
+    "career_record": "39戦3勝 [3-6-7-23]",
+    "major_wins": "C級セレクション",
+    "close_relatives": "タマブラックホール、タマダイヤモンド"
   },
   "horse_history": [
     [
@@ -1460,14 +1465,5 @@
       "110.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

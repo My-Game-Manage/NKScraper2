@@ -2,22 +2,12 @@
   "horse_id": "2023106626",
   "horse_name": "ノボリフジ",
   "updated_at": "20261130",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年4月5日",
-    "調教師": "伊藤伸一(美浦)",
-    "馬主": "柳橋俊昭",
-    "生産者": "村上牧場",
-    "産地": "新冠町",
-    "セリ取引価格": "770万円(2025年 北海道トレーニングセール)",
-    "獲得賞金 (中央)": "650万円",
-    "獲得賞金 (地方)": "70万円",
-    "通算成績": "10戦1勝 [1-1-1-7]",
-    "主な勝鞍": "河渡宿特別",
-    "近親馬": "メン、ボールドロイ",
     "sire": {
       "name": "ミッキーグローリー",
       "url": "https://db.netkeiba.com/horse/ped/2013103999/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "アドベンチャーオン",
       "url": "https://db.netkeiba.com/horse/ped/000a0065a3/"
+    },
+    "birth_date": "2023年4月5日",
+    "trainer": "伊藤伸一(美浦)",
+    "owner": "柳橋俊昭",
+    "breeder": "村上牧場",
+    "birthplace": "新冠町",
+    "auction_price": "770万円(2025年 北海道トレーニングセール)",
+    "prize_money_central": "650万円",
+    "prize_money_local": "70万円",
+    "career_record": "10戦1勝 [1-1-1-7]",
+    "major_wins": "河渡宿特別",
+    "close_relatives": "メン、ボールドロイ",
+    "bms": {
+      "name": "スウェプトオーヴァーボード",
+      "url": "https://db.netkeiba.com/horse/ped/000a00fa34/"
     }
   },
   "horse_history": [
@@ -440,12 +445,5 @@
       "110.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

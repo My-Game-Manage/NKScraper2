@@ -2,22 +2,14 @@
   "horse_id": "2023104351",
   "horse_name": "フィレルレーヴ",
   "updated_at": "20261201",
+  "missing_fields": [
+    "owner"
+  ],
   "horse_prof": {
     "horse_name": "フィレルレーヴ",
     "horse_eng_name": "Filet le Reve",
     "horse_age": "牝3歳",
     "horse_type": "黒鹿毛",
-    "生年月日": "2023年1月15日",
-    "調教師": "千葉幸喜(岩手)",
-    "馬主": "",
-    "生産者": "新冠橋本牧場",
-    "産地": "新冠町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "75万円",
-    "通算成績": "7戦1勝 [1-2-0-4]",
-    "主な勝鞍": "C2九組",
-    "近親馬": "レガルレオン",
     "sire": {
       "name": "ドレフォン",
       "url": "https://db.netkeiba.com/horse/ped/000a013b82/"
@@ -41,6 +33,21 @@
     "dam_dam": {
       "name": "メジロシャレード",
       "url": "https://db.netkeiba.com/horse/ped/2006102673/"
+    },
+    "birth_date": "2023年1月15日",
+    "trainer": "千葉幸喜(岩手)",
+    "owner": "",
+    "breeder": "新冠橋本牧場",
+    "birthplace": "新冠町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "75万円",
+    "career_record": "7戦1勝 [1-2-0-4]",
+    "major_wins": "C2九組",
+    "close_relatives": "レガルレオン",
+    "bms": {
+      "name": "エピファネイア",
+      "url": "https://db.netkeiba.com/horse/ped/2010104155/"
     }
   },
   "horse_history": [
@@ -332,12 +339,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

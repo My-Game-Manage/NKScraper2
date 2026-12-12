@@ -2,22 +2,12 @@
   "horse_id": "2023100855",
   "horse_name": "ガラード",
   "updated_at": "20261203",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "ガラード",
     "horse_eng_name": "Garrard",
     "horse_age": "牡3歳",
     "horse_type": "鹿毛",
-    "生年月日": "2023年5月13日",
-    "調教師": "加藤幸保(笠松)",
-    "馬主": "小野島大騎",
-    "生産者": "小西章",
-    "産地": "日高町",
-    "セリ取引価格": "935万円(2024年 北海道オータムセール)",
-    "獲得賞金 (中央)": "98万円",
-    "獲得賞金 (地方)": "50万円",
-    "通算成績": "9戦1勝 [1-0-0-8]",
-    "主な勝鞍": "C13組",
-    "近親馬": "",
     "sire": {
       "name": "ルヴァンスレーヴ",
       "url": "https://db.netkeiba.com/horse/ped/2015104189/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "グッドゲーム",
       "url": "https://db.netkeiba.com/horse/ped/000a010634/"
+    },
+    "birth_date": "2023年5月13日",
+    "trainer": "加藤幸保(笠松)",
+    "owner": "小野島大騎",
+    "breeder": "小西章",
+    "birthplace": "日高町",
+    "auction_price": "935万円(2024年 北海道オータムセール)",
+    "prize_money_central": "98万円",
+    "prize_money_local": "50万円",
+    "career_record": "9戦1勝 [1-0-0-8]",
+    "major_wins": "C13組",
+    "close_relatives": "",
+    "bms": {
+      "name": "ダノンシャンティ",
+      "url": "https://db.netkeiba.com/horse/ped/2007105709/"
     }
   },
   "horse_history": [
@@ -404,12 +409,5 @@
       "98.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

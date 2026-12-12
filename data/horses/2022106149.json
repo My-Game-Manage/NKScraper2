@@ -2,22 +2,27 @@
   "horse_id": "2022106149",
   "horse_name": "ハバナローズ",
   "updated_at": "20261128",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "ハバナローズ",
     "horse_eng_name": "Havana Rose",
     "horse_age": "牝4歳",
     "horse_type": "栗毛",
-    "生年月日": "2022年4月2日",
-    "調教師": "細川忠義(高知)",
-    "馬主": "西森正樹",
-    "生産者": "カミイスタット",
-    "産地": "新冠町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "338万円",
-    "通算成績": "31戦3勝 [3-3-3-22]",
-    "主な勝鞍": "一発逆転ファイナルレース×SAGAリベン",
-    "近親馬": "タガノヒルクライム、オータムルーチェ"
+    "birth_date": "2022年4月2日",
+    "trainer": "細川忠義(高知)",
+    "owner": "西森正樹",
+    "breeder": "カミイスタット",
+    "birthplace": "新冠町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "338万円",
+    "career_record": "31戦3勝 [3-3-3-22]",
+    "major_wins": "一発逆転ファイナルレース×SAGAリベン",
+    "close_relatives": "タガノヒルクライム、オータムルーチェ"
   },
   "horse_history": [
     [
@@ -1172,14 +1177,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

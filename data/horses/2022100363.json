@@ -2,22 +2,12 @@
   "horse_id": "2022100363",
   "horse_name": "トリクシー",
   "updated_at": "20261204",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "トリクシー",
     "horse_eng_name": "Trixi",
     "horse_age": "牝4歳",
     "horse_type": "鹿毛",
-    "生年月日": "2022年4月6日",
-    "調教師": "森山英雄(笠松)",
-    "馬主": "岩崎伸道",
-    "生産者": "バンブー牧場",
-    "産地": "浦河町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "170万円",
-    "通算成績": "24戦0勝 [0-6-4-14]",
-    "主な勝鞍": "",
-    "近親馬": "フライングブレード、ギンレイ",
     "sire": {
       "name": "ビッグアーサー",
       "url": "https://db.netkeiba.com/horse/ped/2011103328/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "ルージュバンブー",
       "url": "https://db.netkeiba.com/horse/ped/2006100557/"
+    },
+    "birth_date": "2022年4月6日",
+    "trainer": "森山英雄(笠松)",
+    "owner": "岩崎伸道",
+    "breeder": "バンブー牧場",
+    "birthplace": "浦河町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "170万円",
+    "career_record": "24戦0勝 [0-6-4-14]",
+    "major_wins": "",
+    "close_relatives": "フライングブレード、ギンレイ",
+    "bms": {
+      "name": "キングズベスト",
+      "url": "https://db.netkeiba.com/horse/ped/000a0022d2/"
     }
   },
   "horse_history": [
@@ -944,12 +949,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

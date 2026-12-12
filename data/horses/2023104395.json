@@ -2,22 +2,12 @@
   "horse_id": "2023104395",
   "horse_name": "レッドホット",
   "updated_at": "20261205",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年4月8日",
-    "調教師": "河嶋宏樹(栗東)",
-    "馬主": "ノースヒルズ",
-    "生産者": "ノースヒルズ",
-    "産地": "新冠町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "730万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "7戦1勝 [1-0-1-5]",
-    "主な勝鞍": "26'3歳未勝利",
-    "近親馬": "スパイクナード、ペルフィカ",
     "sire": {
       "name": "キズナ",
       "url": "https://db.netkeiba.com/horse/ped/2010105827/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "Seewillo",
       "url": "https://db.netkeiba.com/horse/ped/000a00a4bb/"
+    },
+    "birth_date": "2023年4月8日",
+    "trainer": "河嶋宏樹(栗東)",
+    "owner": "ノースヒルズ",
+    "breeder": "ノースヒルズ",
+    "birthplace": "新冠町",
+    "auction_price": "-",
+    "prize_money_central": "730万円",
+    "prize_money_local": "0万円",
+    "career_record": "7戦1勝 [1-0-1-5]",
+    "major_wins": "26'3歳未勝利",
+    "close_relatives": "スパイクナード、ペルフィカ",
+    "bms": {
+      "name": "Sky Mesa",
+      "url": "https://db.netkeiba.com/horse/ped/000a010a66/"
     }
   },
   "horse_history": [
@@ -332,12 +337,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

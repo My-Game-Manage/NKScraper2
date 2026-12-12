@@ -2,22 +2,12 @@
   "horse_id": "2023103096",
   "horse_name": "アイアン",
   "updated_at": "20261209",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "アイアン",
     "horse_eng_name": "Iron",
     "horse_age": "牡3歳",
     "horse_type": "黒鹿毛",
-    "生年月日": "2023年2月26日",
-    "調教師": "榎屋充(愛知)",
-    "馬主": "薫田芳史",
-    "生産者": "服部牧場",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "77万円",
-    "通算成績": "8戦1勝 [1-0-1-6]",
-    "主な勝鞍": "3歳16組",
-    "近親馬": "バレリーナ、アイルトンバローズ",
     "sire": {
       "name": "レイデオロ",
       "url": "https://db.netkeiba.com/horse/ped/2014106201/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "Genovefa",
       "url": "https://db.netkeiba.com/horse/ped/000a00b426/"
+    },
+    "birth_date": "2023年2月26日",
+    "trainer": "榎屋充(愛知)",
+    "owner": "薫田芳史",
+    "breeder": "服部牧場",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "77万円",
+    "career_record": "8戦1勝 [1-0-1-6]",
+    "major_wins": "3歳16組",
+    "close_relatives": "バレリーナ、アイルトンバローズ",
+    "bms": {
+      "name": "Manduro",
+      "url": "https://db.netkeiba.com/horse/ped/000a0114b8/"
     }
   },
   "horse_history": [
@@ -368,12 +373,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

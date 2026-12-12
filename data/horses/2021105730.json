@@ -2,22 +2,12 @@
   "horse_id": "2021105730",
   "horse_name": "コッレヴェッキオ",
   "updated_at": "20261130",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2021年3月16日",
-    "調教師": "高橋文雅(美浦)",
-    "馬主": "吉田勝己",
-    "生産者": "ノーザンファーム",
-    "産地": "安平町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "1,850万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "15戦1勝 [1-2-2-10]",
-    "主な勝鞍": "24'3歳未勝利",
-    "近親馬": "ピーチバウム、デモリションマン",
     "sire": {
       "name": "モーリス",
       "url": "https://db.netkeiba.com/horse/ped/2011100655/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "スカーレットベル",
       "url": "https://db.netkeiba.com/horse/ped/2001103365/"
+    },
+    "birth_date": "2021年3月16日",
+    "trainer": "高橋文雅(美浦)",
+    "owner": "吉田勝己",
+    "breeder": "ノーザンファーム",
+    "birthplace": "安平町",
+    "auction_price": "-",
+    "prize_money_central": "1,850万円",
+    "prize_money_local": "0万円",
+    "career_record": "15戦1勝 [1-2-2-10]",
+    "major_wins": "24'3歳未勝利",
+    "close_relatives": "ピーチバウム、デモリションマン",
+    "bms": {
+      "name": "クロフネ",
+      "url": "https://db.netkeiba.com/horse/ped/1998110135/"
     }
   },
   "horse_history": [
@@ -620,12 +625,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

@@ -6,7 +6,7 @@ src/core/simulator/backtest_engine.py
 import os
 import re
 import json
-import pickle
+import pickle  # 注意: 自前生成したキャッシュのみ読むこと。外部由来pickleは任意コード実行の危険があるため読み込まない
 import logging
 import concurrent.futures
 from pathlib import Path

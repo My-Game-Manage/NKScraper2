@@ -2,22 +2,12 @@
   "horse_id": "2022104089",
   "horse_name": "サクラパステル",
   "updated_at": "20261206",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2022年3月5日",
-    "調教師": "田島俊明(美浦)",
-    "馬主": "さくらコマース",
-    "生産者": "谷岡牧場",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "644万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "7戦1勝 [1-0-0-6]",
-    "主な勝鞍": "25'3歳未勝利",
-    "近親馬": "サクラオーラ、サクラドール",
     "sire": {
       "name": "シニスターミニスター",
       "url": "https://db.netkeiba.com/horse/ped/000a011099/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "サクラプリファー",
       "url": "https://db.netkeiba.com/horse/ped/2000102260/"
+    },
+    "birth_date": "2022年3月5日",
+    "trainer": "田島俊明(美浦)",
+    "owner": "さくらコマース",
+    "breeder": "谷岡牧場",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "644万円",
+    "prize_money_local": "0万円",
+    "career_record": "7戦1勝 [1-0-0-6]",
+    "major_wins": "25'3歳未勝利",
+    "close_relatives": "サクラオーラ、サクラドール",
+    "bms": {
+      "name": "サウスヴィグラス",
+      "url": "https://db.netkeiba.com/horse/ped/1996110138/"
     }
   },
   "horse_history": [
@@ -332,12 +337,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

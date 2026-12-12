@@ -2,23 +2,28 @@
   "horse_id": "2022105421",
   "horse_name": "コンフォルツァ",
   "updated_at": "20261129",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2022年2月25日",
-    "調教師": "松永幹夫(栗東)",
-    "馬主": "ライオンレースホース",
-    "募集情報": "1口:4.8万円/1000口",
-    "生産者": "社台ファーム",
-    "産地": "千歳市",
-    "セリ取引価格": "3,850万円(2022年 セレクトセール)",
-    "獲得賞金 (中央)": "4,414万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "14戦2勝 [2-3-3-6]",
-    "主な勝鞍": "25'3歳以上1勝クラス",
-    "近親馬": "デルマエウロパ、ニューロスパーク"
+    "birth_date": "2022年2月25日",
+    "trainer": "松永幹夫(栗東)",
+    "owner": "ライオンレースホース",
+    "breeder": "社台ファーム",
+    "birthplace": "千歳市",
+    "auction_price": "3,850万円(2022年 セレクトセール)",
+    "recruitment_info": "1口:4.8万円/1000口",
+    "prize_money_central": "4,414万円",
+    "prize_money_local": "0万円",
+    "career_record": "14戦2勝 [2-3-3-6]",
+    "major_wins": "25'3歳以上1勝クラス",
+    "close_relatives": "デルマエウロパ、ニューロスパーク"
   },
   "horse_history": [
     [
@@ -561,14 +566,5 @@
       "180.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

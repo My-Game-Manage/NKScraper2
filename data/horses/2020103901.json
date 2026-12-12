@@ -2,22 +2,12 @@
   "horse_id": "2020103901",
   "horse_name": "ウインドワンピース",
   "updated_at": "20261205",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2020年4月10日",
-    "調教師": "新開幸一(美浦)",
-    "馬主": "福原正博",
-    "生産者": "岡田スタツド",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "753万円",
-    "獲得賞金 (地方)": "68万円",
-    "通算成績": "30戦1勝 [1-0-1-28]",
-    "主な勝鞍": "23'3歳未勝利",
-    "近親馬": "マイエール、アローロ",
     "sire": {
       "name": "ヴァンセンヌ",
       "url": "https://db.netkeiba.com/horse/ped/2009106525/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "グリーンヒルマック",
       "url": "https://db.netkeiba.com/horse/ped/1999104317/"
+    },
+    "birth_date": "2020年4月10日",
+    "trainer": "新開幸一(美浦)",
+    "owner": "福原正博",
+    "breeder": "岡田スタツド",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "753万円",
+    "prize_money_local": "68万円",
+    "career_record": "30戦1勝 [1-0-1-28]",
+    "major_wins": "23'3歳未勝利",
+    "close_relatives": "マイエール、アローロ",
+    "bms": {
+      "name": "ヘニーヒューズ",
+      "url": "https://db.netkeiba.com/horse/ped/000a011155/"
     }
   },
   "horse_history": [
@@ -1160,12 +1165,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

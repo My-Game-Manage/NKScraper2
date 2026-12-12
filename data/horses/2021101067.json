@@ -2,22 +2,27 @@
   "horse_id": "2021101067",
   "horse_name": "クィーンミツコ",
   "updated_at": "20261127",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "クィーンミツコ",
     "horse_eng_name": "Queen Mitsuko",
     "horse_age": "牝5歳",
     "horse_type": "芦毛",
-    "生年月日": "2021年3月30日",
-    "調教師": "井手上慎(愛知)",
-    "馬主": "山口謙太郎",
-    "生産者": "新井昭二牧場",
-    "産地": "日高町",
-    "セリ取引価格": "935万円(2023年 北海道トレーニングセール)",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "331万円",
-    "通算成績": "53戦2勝 [2-5-5-41]",
-    "主な勝鞍": "C11組",
-    "近親馬": "コスモルシオ、グラナダローズ"
+    "birth_date": "2021年3月30日",
+    "trainer": "井手上慎(愛知)",
+    "owner": "山口謙太郎",
+    "breeder": "新井昭二牧場",
+    "birthplace": "日高町",
+    "auction_price": "935万円(2023年 北海道トレーニングセール)",
+    "prize_money_central": "0万円",
+    "prize_money_local": "331万円",
+    "career_record": "53戦2勝 [2-5-5-41]",
+    "major_wins": "C11組",
+    "close_relatives": "コスモルシオ、グラナダローズ"
   },
   "horse_history": [
     [
@@ -1964,14 +1969,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

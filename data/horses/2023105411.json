@@ -2,22 +2,27 @@
   "horse_id": "2023105411",
   "horse_name": "リアルパラダイス",
   "updated_at": "20261205",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "リアルパラダイス",
     "horse_eng_name": "Real Paradise",
     "horse_age": "牡3歳",
     "horse_type": "鹿毛",
-    "生年月日": "2023年3月20日",
-    "調教師": "工藤真司(高知)",
-    "馬主": "（株）ＫＹＮステーブ",
-    "生産者": "三木田牧場",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "126万円",
-    "通算成績": "9戦1勝 [1-2-0-6]",
-    "主な勝鞍": "C3ー19",
-    "近親馬": "サードウインド、パラダイスグリーン"
+    "birth_date": "2023年3月20日",
+    "trainer": "工藤真司(高知)",
+    "owner": "（株）ＫＹＮステーブ",
+    "breeder": "三木田牧場",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "126万円",
+    "career_record": "9戦1勝 [1-2-0-6]",
+    "major_wins": "C3ー19",
+    "close_relatives": "サードウインド、パラダイスグリーン"
   },
   "horse_history": [
     [
@@ -380,14 +385,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

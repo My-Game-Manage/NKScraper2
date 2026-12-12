@@ -2,22 +2,12 @@
   "horse_id": "2023105698",
   "horse_name": "イッツユー",
   "updated_at": "20261202",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年2月20日",
-    "調教師": "後藤正義(笠松)",
-    "馬主": "川上和彦",
-    "生産者": "北島牧場",
-    "産地": "平取町",
-    "セリ取引価格": "330万円(2025年 JRAブリーズアップセール)",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "39万円",
-    "通算成績": "24戦0勝 [0-0-3-21]",
-    "主な勝鞍": "",
-    "近親馬": "オオイチョウ、ベルウッドディープ",
     "sire": {
       "name": "ダノンスマッシュ",
       "url": "https://db.netkeiba.com/horse/ped/2015102377/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "カシマフラワー",
       "url": "https://db.netkeiba.com/horse/ped/2002107034/"
+    },
+    "birth_date": "2023年2月20日",
+    "trainer": "後藤正義(笠松)",
+    "owner": "川上和彦",
+    "breeder": "北島牧場",
+    "birthplace": "平取町",
+    "auction_price": "330万円(2025年 JRAブリーズアップセール)",
+    "prize_money_central": "0万円",
+    "prize_money_local": "39万円",
+    "career_record": "24戦0勝 [0-0-3-21]",
+    "major_wins": "",
+    "close_relatives": "オオイチョウ、ベルウッドディープ",
+    "bms": {
+      "name": "ディープインパクト",
+      "url": "https://db.netkeiba.com/horse/ped/2002100816/"
     }
   },
   "horse_history": [
@@ -944,12 +949,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

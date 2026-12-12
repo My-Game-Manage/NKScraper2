@@ -2,22 +2,12 @@
   "horse_id": "2022103111",
   "horse_name": "クイーンズグリーン",
   "updated_at": "20261204",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2022年3月13日",
-    "調教師": "後藤正義(笠松)",
-    "馬主": "伊藤弘泰",
-    "生産者": "日本中央競馬会日高育成牧場",
-    "産地": "浦河町",
-    "セリ取引価格": "352万円(2024年 JRAブリーズアップセール)",
-    "獲得賞金 (中央)": "55万円",
-    "獲得賞金 (地方)": "151万円",
-    "通算成績": "42戦1勝 [1-1-4-36]",
-    "主な勝鞍": "C級セレクション",
-    "近親馬": "テルケンレンジョイ、クワスタッキー",
     "sire": {
       "name": "エスケンデレヤ",
       "url": "https://db.netkeiba.com/horse/ped/000a012cc0/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "ジョイオブフライト",
       "url": "https://db.netkeiba.com/horse/ped/000a0066cd/"
+    },
+    "birth_date": "2022年3月13日",
+    "trainer": "後藤正義(笠松)",
+    "owner": "伊藤弘泰",
+    "breeder": "日本中央競馬会日高育成牧場",
+    "birthplace": "浦河町",
+    "auction_price": "352万円(2024年 JRAブリーズアップセール)",
+    "prize_money_central": "55万円",
+    "prize_money_local": "151万円",
+    "career_record": "42戦1勝 [1-1-4-36]",
+    "major_wins": "C級セレクション",
+    "close_relatives": "テルケンレンジョイ、クワスタッキー",
+    "bms": {
+      "name": "アイルハヴアナザー",
+      "url": "https://db.netkeiba.com/horse/ped/000a011ed3/"
     }
   },
   "horse_history": [
@@ -1592,12 +1597,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

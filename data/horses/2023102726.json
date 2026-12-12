@@ -2,22 +2,12 @@
   "horse_id": "2023102726",
   "horse_name": "タロ",
   "updated_at": "20261204",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "タロ",
     "horse_eng_name": "Taro",
     "horse_age": "牡3歳",
     "horse_type": "黒鹿毛",
-    "生年月日": "2023年4月15日",
-    "調教師": "安部幸夫(愛知)",
-    "馬主": "西村健",
-    "生産者": "静内ファーム",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "887万円",
-    "獲得賞金 (地方)": "512万円",
-    "通算成績": "11戦0勝 [0-4-1-6]",
-    "主な勝鞍": "",
-    "近親馬": "エンゲージプライド、プリンセスベル",
     "sire": {
       "name": "リーチザクラウン",
       "url": "https://db.netkeiba.com/horse/ped/2006102923/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "エミーズスマイル",
       "url": "https://db.netkeiba.com/horse/ped/2004103142/"
+    },
+    "birth_date": "2023年4月15日",
+    "trainer": "安部幸夫(愛知)",
+    "owner": "西村健",
+    "breeder": "静内ファーム",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "887万円",
+    "prize_money_local": "512万円",
+    "career_record": "11戦0勝 [0-4-1-6]",
+    "major_wins": "",
+    "close_relatives": "エンゲージプライド、プリンセスベル",
+    "bms": {
+      "name": "シンボリクリスエス",
+      "url": "https://db.netkeiba.com/horse/ped/1999110099/"
     }
   },
   "horse_history": [
@@ -476,12 +481,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

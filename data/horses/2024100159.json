@@ -2,22 +2,27 @@
   "horse_id": "2024100159",
   "horse_name": "ベストガーデン",
   "updated_at": "20261127",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "ベストガーデン",
     "horse_eng_name": "Best Garden",
     "horse_age": "牝2歳",
     "horse_type": "鹿毛",
-    "生年月日": "2024年4月11日",
-    "調教師": "藤ケ崎一(愛知)",
-    "馬主": "北原大史",
-    "生産者": "沖田牧場",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "29万円",
-    "通算成績": "11戦0勝 [0-1-1-9]",
-    "主な勝鞍": "",
-    "近親馬": "シャークスポット、アットアブラスト"
+    "birth_date": "2024年4月11日",
+    "trainer": "藤ケ崎一(愛知)",
+    "owner": "北原大史",
+    "breeder": "沖田牧場",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "29万円",
+    "career_record": "11戦0勝 [0-1-1-9]",
+    "major_wins": "",
+    "close_relatives": "シャークスポット、アットアブラスト"
   },
   "horse_history": [
     [
@@ -452,14 +457,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

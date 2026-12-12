@@ -2,22 +2,12 @@
   "horse_id": "2023102370",
   "horse_name": "ブキティンギ",
   "updated_at": "20261206",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年4月17日",
-    "調教師": "頼本盛行(佐賀)",
-    "馬主": "遠藤喜和",
-    "生産者": "岡田スタッド",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "110万円",
-    "通算成績": "18戦1勝 [1-1-1-15]",
-    "主な勝鞍": "3歳未勝利",
-    "近親馬": "リゼ、キャットリング",
     "sire": {
       "name": "ノヴェリスト",
       "url": "https://db.netkeiba.com/horse/ped/000a012230/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "バイザキャット",
       "url": "https://db.netkeiba.com/horse/ped/000a010e97/"
+    },
+    "birth_date": "2023年4月17日",
+    "trainer": "頼本盛行(佐賀)",
+    "owner": "遠藤喜和",
+    "breeder": "岡田スタッド",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "110万円",
+    "career_record": "18戦1勝 [1-1-1-15]",
+    "major_wins": "3歳未勝利",
+    "close_relatives": "リゼ、キャットリング",
+    "bms": {
+      "name": "ネオユニヴァース",
+      "url": "https://db.netkeiba.com/horse/ped/2000101426/"
     }
   },
   "horse_history": [
@@ -728,12 +733,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

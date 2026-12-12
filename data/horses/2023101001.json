@@ -2,22 +2,12 @@
   "horse_id": "2023101001",
   "horse_name": "ボッチョ",
   "updated_at": "20261204",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "ボッチョ",
     "horse_eng_name": "Boccio",
     "horse_age": "牝3歳",
     "horse_type": "栗毛",
-    "生年月日": "2023年2月23日",
-    "調教師": "川嶋弘吉(笠松)",
-    "馬主": "小阪優友",
-    "生産者": "白井牧場",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "56万円",
-    "通算成績": "9戦1勝 [1-0-1-7]",
-    "主な勝鞍": "好きです笠松競馬",
-    "近親馬": "クモヒトツナイ、スーパーユタカ",
     "sire": {
       "name": "オルフェーヴル",
       "url": "https://db.netkeiba.com/horse/ped/2008102636/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "レディオブヴェニス",
       "url": "https://db.netkeiba.com/horse/ped/000a011565/"
+    },
+    "birth_date": "2023年2月23日",
+    "trainer": "川嶋弘吉(笠松)",
+    "owner": "小阪優友",
+    "breeder": "白井牧場",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "56万円",
+    "career_record": "9戦1勝 [1-0-1-7]",
+    "major_wins": "好きです笠松競馬",
+    "close_relatives": "クモヒトツナイ、スーパーユタカ",
+    "bms": {
+      "name": "キングカメハメハ",
+      "url": "https://db.netkeiba.com/horse/ped/2001103460/"
     }
   },
   "horse_history": [
@@ -404,12 +409,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

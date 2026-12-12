@@ -2,22 +2,12 @@
   "horse_id": "2021103074",
   "horse_name": "グレイストーム",
   "updated_at": "20261207",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "グレイストーム",
     "horse_eng_name": "Gray Storm",
     "horse_age": "牡5歳",
     "horse_type": "芦毛",
-    "生年月日": "2021年5月23日",
-    "調教師": "渡辺博文(佐賀)",
-    "馬主": "桑原一樹",
-    "生産者": "富田牧場",
-    "産地": "浦河町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "775万円",
-    "通算成績": "33戦7勝 [7-2-5-19]",
-    "主な勝鞍": "ファイナルレース",
-    "近親馬": "シンメアスター、デンノウガール",
     "sire": {
       "name": "エイシンヒカリ",
       "url": "https://db.netkeiba.com/horse/ped/2011101273/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "イグジビットワン",
       "url": "https://db.netkeiba.com/horse/ped/000a011944/"
+    },
+    "birth_date": "2021年5月23日",
+    "trainer": "渡辺博文(佐賀)",
+    "owner": "桑原一樹",
+    "breeder": "富田牧場",
+    "birthplace": "浦河町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "775万円",
+    "career_record": "33戦7勝 [7-2-5-19]",
+    "major_wins": "ファイナルレース",
+    "close_relatives": "シンメアスター、デンノウガール",
+    "bms": {
+      "name": "ハーツクライ",
+      "url": "https://db.netkeiba.com/horse/ped/2001103038/"
     }
   },
   "horse_history": [
@@ -1340,12 +1345,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

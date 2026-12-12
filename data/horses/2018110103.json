@@ -1,22 +1,13 @@
 {
   "horse_id": "2018110103",
   "horse_name": "ハイレジリエンス",
+  "updated_at": "2026-12-11T15:59:14+09:00",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "ハイレジリエンス",
     "horse_eng_name": "High Resilience",
     "horse_age": "牡8歳",
     "horse_type": "鹿毛",
-    "生年月日": "2018年5月31日",
-    "調教師": "尾林幸二(兵庫)",
-    "馬主": "曽和栄司",
-    "生産者": "Cheveley Park Stud Ltd",
-    "産地": "英",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "238万円",
-    "獲得賞金 (地方)": "1,284万円",
-    "通算成績": "89戦6勝 [6-8-12-63]",
-    "主な勝鞍": "C2九 十",
-    "近親馬": "",
     "sire": {
       "name": "Kingman",
       "url": "https://db.netkeiba.com/horse/ped/000a0124ab/"
@@ -40,6 +31,21 @@
     "dam_dam": {
       "name": "Hill Hopper",
       "url": "https://db.netkeiba.com/horse/ped/000a014bea/"
+    },
+    "birth_date": "2018年5月31日",
+    "trainer": "尾林幸二(兵庫)",
+    "owner": "曽和栄司",
+    "breeder": "Cheveley Park Stud Ltd",
+    "birthplace": "英",
+    "auction_price": "-",
+    "prize_money_central": "238万円",
+    "prize_money_local": "1,284万円",
+    "career_record": "89戦6勝 [6-8-12-63]",
+    "major_wins": "C2九 十",
+    "close_relatives": "",
+    "bms": {
+      "name": "Medicean",
+      "url": "https://db.netkeiba.com/horse/ped/000a010a19/"
     }
   },
   "is_freshly_scraped": true,
@@ -3320,13 +3326,5 @@
       "110.0",
       ""
     ]
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

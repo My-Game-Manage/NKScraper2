@@ -2,22 +2,12 @@
   "horse_id": "2023100316",
   "horse_name": "リック",
   "updated_at": "20261204",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "リック",
     "horse_eng_name": "Rick",
     "horse_age": "牝3歳",
     "horse_type": "鹿毛",
-    "生年月日": "2023年3月3日",
-    "調教師": "市村誠(大井)",
-    "馬主": "泉山眞行",
-    "生産者": "本桐牧場",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "1,323万円",
-    "通算成績": "16戦3勝 [3-0-3-10]",
-    "主な勝鞍": "2歳三 四",
-    "近親馬": "トーセンジェイク、ドラゴンバスター",
     "sire": {
       "name": "ゴールドドリーム",
       "url": "https://db.netkeiba.com/horse/ped/2013106119/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "サンデースマイルII",
       "url": "https://db.netkeiba.com/horse/ped/000a01165a/"
+    },
+    "birth_date": "2023年3月3日",
+    "trainer": "市村誠(大井)",
+    "owner": "泉山眞行",
+    "breeder": "本桐牧場",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "1,323万円",
+    "career_record": "16戦3勝 [3-0-3-10]",
+    "major_wins": "2歳三 四",
+    "close_relatives": "トーセンジェイク、ドラゴンバスター",
+    "bms": {
+      "name": "カジノドライヴ",
+      "url": "https://db.netkeiba.com/horse/ped/2005110112/"
     }
   },
   "horse_history": [
@@ -656,12 +661,5 @@
       "112.5",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

@@ -2,22 +2,12 @@
   "horse_id": "2022106186",
   "horse_name": "ゴッドエスパーダ",
   "updated_at": "20261129",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2022年4月1日",
-    "調教師": "角田晃一(栗東)",
-    "馬主": "中西憲治",
-    "生産者": "協和牧場",
-    "産地": "新冠町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "6,149万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "15戦3勝 [3-4-2-6]",
-    "主な勝鞍": "26'與杼特別()",
-    "近親馬": "エザルターレ、ゴッドアミーラ",
     "sire": {
       "name": "レイデオロ",
       "url": "https://db.netkeiba.com/horse/ped/2014106201/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "アサカフジ",
       "url": "https://db.netkeiba.com/horse/ped/1995108553/"
+    },
+    "birth_date": "2022年4月1日",
+    "trainer": "角田晃一(栗東)",
+    "owner": "中西憲治",
+    "breeder": "協和牧場",
+    "birthplace": "新冠町",
+    "auction_price": "-",
+    "prize_money_central": "6,149万円",
+    "prize_money_local": "0万円",
+    "career_record": "15戦3勝 [3-4-2-6]",
+    "major_wins": "26'與杼特別()",
+    "close_relatives": "エザルターレ、ゴッドアミーラ",
+    "bms": {
+      "name": "ハーツクライ",
+      "url": "https://db.netkeiba.com/horse/ped/2001103038/"
     }
   },
   "horse_history": [
@@ -620,12 +625,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

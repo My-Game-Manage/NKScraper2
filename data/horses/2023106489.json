@@ -2,22 +2,12 @@
   "horse_id": "2023106489",
   "horse_name": "コスモアミュレット",
   "updated_at": "20261205",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "コスモアミュレット",
     "horse_eng_name": "Cosmo Amulette",
     "horse_age": "牡3歳",
     "horse_type": "芦毛",
-    "生年月日": "2023年5月16日",
-    "調教師": "田中譲二(高知)",
-    "馬主": "上岡和男",
-    "生産者": "新井昭二牧場",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "209万円",
-    "獲得賞金 (地方)": "24万円",
-    "通算成績": "11戦0勝 [0-0-1-10]",
-    "主な勝鞍": "",
-    "近親馬": "タッセル、ポンポンダリア",
     "sire": {
       "name": "ゴールドシップ",
       "url": "https://db.netkeiba.com/horse/ped/2009102739/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "Spirit Line",
       "url": "https://db.netkeiba.com/horse/ped/000a01466e/"
+    },
+    "birth_date": "2023年5月16日",
+    "trainer": "田中譲二(高知)",
+    "owner": "上岡和男",
+    "breeder": "新井昭二牧場",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "209万円",
+    "prize_money_local": "24万円",
+    "career_record": "11戦0勝 [0-0-1-10]",
+    "major_wins": "",
+    "close_relatives": "タッセル、ポンポンダリア",
+    "bms": {
+      "name": "Kitten's Joy",
+      "url": "https://db.netkeiba.com/horse/ped/000a0119b3/"
     }
   },
   "horse_history": [
@@ -476,12 +481,5 @@
       "59.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

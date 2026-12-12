@@ -2,22 +2,27 @@
   "horse_id": "2020105996",
   "horse_name": "ファルシオン",
   "updated_at": "20261129",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "ファルシオン",
     "horse_eng_name": "Falchion",
     "horse_age": "牝6歳",
     "horse_type": "黒鹿毛",
-    "生年月日": "2020年2月28日",
-    "調教師": "櫻田康二(岩手)",
-    "馬主": "村上雅規",
-    "生産者": "村上雅規",
-    "産地": "新冠町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "1,013万円",
-    "獲得賞金 (地方)": "219万円",
-    "通算成績": "31戦3勝 [3-4-1-23]",
-    "主な勝鞍": "23'3歳未勝利",
-    "近親馬": "アザワク、ソロユニット"
+    "birth_date": "2020年2月28日",
+    "trainer": "櫻田康二(岩手)",
+    "owner": "村上雅規",
+    "breeder": "村上雅規",
+    "birthplace": "新冠町",
+    "auction_price": "-",
+    "prize_money_central": "1,013万円",
+    "prize_money_local": "219万円",
+    "career_record": "31戦3勝 [3-4-1-23]",
+    "major_wins": "23'3歳未勝利",
+    "close_relatives": "アザワク、ソロユニット"
   },
   "horse_history": [
     [
@@ -1172,14 +1177,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

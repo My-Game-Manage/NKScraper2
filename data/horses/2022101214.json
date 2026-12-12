@@ -2,22 +2,12 @@
   "horse_id": "2022101214",
   "horse_name": "ヒシカリナン",
   "updated_at": "20261210",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "ヒシカリナン",
     "horse_eng_name": "Hishi Cullinan",
     "horse_age": "牡4歳",
     "horse_type": "鹿毛",
-    "生年月日": "2022年3月28日",
-    "調教師": "永島太郎(兵庫)",
-    "馬主": "渡邊優磨",
-    "生産者": "賀張三浦牧場",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "524万円",
-    "獲得賞金 (地方)": "182万円",
-    "通算成績": "16戦2勝 [2-2-1-11]",
-    "主な勝鞍": "C2一",
-    "近親馬": "ヒシアイラ、ユーコバローズ",
     "sire": {
       "name": "サトノダイヤモンド",
       "url": "https://db.netkeiba.com/horse/ped/2013106101/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "Puggy",
       "url": "https://db.netkeiba.com/horse/ped/000a0126ca/"
+    },
+    "birth_date": "2022年3月28日",
+    "trainer": "永島太郎(兵庫)",
+    "owner": "渡邊優磨",
+    "breeder": "賀張三浦牧場",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "524万円",
+    "prize_money_local": "182万円",
+    "career_record": "16戦2勝 [2-2-1-11]",
+    "major_wins": "C2一",
+    "close_relatives": "ヒシアイラ、ユーコバローズ",
+    "bms": {
+      "name": "ロックオブジブラルタル",
+      "url": "https://db.netkeiba.com/horse/ped/000a00fd4c/"
     }
   },
   "horse_history": [
@@ -656,12 +661,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

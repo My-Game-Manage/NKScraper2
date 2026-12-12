@@ -2,22 +2,14 @@
   "horse_id": "2024100398",
   "horse_name": "ホーリーオリーブ",
   "updated_at": "20261129",
+  "missing_fields": [
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "ホーリーオリーブ",
     "horse_eng_name": "Holly Olive",
     "horse_age": "牡2歳",
     "horse_type": "鹿毛",
-    "生年月日": "2024年3月20日",
-    "調教師": "工藤真司(高知)",
-    "馬主": "松本桂昌",
-    "生産者": "",
-    "産地": "日高町",
-    "セリ取引価格": "176万円(2025年 北海道サマーセール)",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "48万円",
-    "通算成績": "1戦0勝 [0-0-0-1]",
-    "主な勝鞍": "",
-    "近親馬": "ラララランランラン、ラブイネヴィタブル",
     "sire": {
       "name": "ケイティブレイブ",
       "url": "https://db.netkeiba.com/horse/ped/2013104055/"
@@ -41,6 +33,21 @@
     "dam_dam": {
       "name": "シャルルヴォア",
       "url": "https://db.netkeiba.com/horse/ped/2007103312/"
+    },
+    "birth_date": "2024年3月20日",
+    "trainer": "工藤真司(高知)",
+    "owner": "松本桂昌",
+    "breeder": "",
+    "birthplace": "日高町",
+    "auction_price": "176万円(2025年 北海道サマーセール)",
+    "prize_money_central": "0万円",
+    "prize_money_local": "48万円",
+    "career_record": "1戦0勝 [0-0-0-1]",
+    "major_wins": "",
+    "close_relatives": "ラララランランラン、ラブイネヴィタブル",
+    "bms": {
+      "name": "ルーラーシップ",
+      "url": "https://db.netkeiba.com/horse/ped/2007103143/"
     }
   },
   "horse_history": [
@@ -116,12 +123,5 @@
       "48.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

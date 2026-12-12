@@ -2,22 +2,12 @@
   "horse_id": "2023103371",
   "horse_name": "カラペルソナ",
   "updated_at": "20261128",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年3月7日",
-    "調教師": "斉藤崇史(栗東)",
-    "馬主": "吉田照哉",
-    "生産者": "社台ファーム",
-    "産地": "千歳市",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "1,747万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "7戦1勝 [1-0-0-6]",
-    "主な勝鞍": "25'2歳未勝利",
-    "近親馬": "ソングオブカリーナ、アスクレコードモア",
     "sire": {
       "name": "エピファネイア",
       "url": "https://db.netkeiba.com/horse/ped/2010104155/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "Miss Simpatia",
       "url": "https://db.netkeiba.com/horse/ped/000a01bdd8/"
+    },
+    "birth_date": "2023年3月7日",
+    "trainer": "斉藤崇史(栗東)",
+    "owner": "吉田照哉",
+    "breeder": "社台ファーム",
+    "birthplace": "千歳市",
+    "auction_price": "-",
+    "prize_money_central": "1,747万円",
+    "prize_money_local": "0万円",
+    "career_record": "7戦1勝 [1-0-0-6]",
+    "major_wins": "25'2歳未勝利",
+    "close_relatives": "ソングオブカリーナ、アスクレコードモア",
+    "bms": {
+      "name": "Malibu Moon",
+      "url": "https://db.netkeiba.com/horse/ped/000a010c8e/"
     }
   },
   "horse_history": [
@@ -332,12 +337,5 @@
       "75.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

@@ -2,22 +2,12 @@
   "horse_id": "2021103932",
   "horse_name": "ジェニファー",
   "updated_at": "20261129",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2021年4月19日",
-    "調教師": "浜田多実(栗東)",
-    "馬主": "平井裕",
-    "生産者": "静内山田牧場",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "6,701万円",
-    "獲得賞金 (地方)": "20万円",
-    "通算成績": "23戦3勝 [3-5-1-14]",
-    "主な勝鞍": "26'宗像特別()",
-    "近親馬": "ワイプアウト、アイムソーグレイト",
     "sire": {
       "name": "アニマルキングダム",
       "url": "https://db.netkeiba.com/horse/ped/000a011dad/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "スイングバイ",
       "url": "https://db.netkeiba.com/horse/ped/1996103612/"
+    },
+    "birth_date": "2021年4月19日",
+    "trainer": "浜田多実(栗東)",
+    "owner": "平井裕",
+    "breeder": "静内山田牧場",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "6,701万円",
+    "prize_money_local": "20万円",
+    "career_record": "23戦3勝 [3-5-1-14]",
+    "major_wins": "26'宗像特別()",
+    "close_relatives": "ワイプアウト、アイムソーグレイト",
+    "bms": {
+      "name": "スペシャルウィーク",
+      "url": "https://db.netkeiba.com/horse/ped/1995103211/"
     }
   },
   "horse_history": [
@@ -908,12 +913,5 @@
       "160.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

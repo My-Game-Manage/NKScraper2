@@ -2,22 +2,12 @@
   "horse_id": "2023102345",
   "horse_name": "ライブリピュア",
   "updated_at": "20261208",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "ライブリピュア",
     "horse_eng_name": "Lively Pure",
     "horse_age": "牝3歳",
     "horse_type": "芦毛",
-    "生年月日": "2023年3月31日",
-    "調教師": "西野直樹(岩手)",
-    "馬主": "加藤哲郎",
-    "生産者": "漆原武男",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "110万円",
-    "通算成績": "11戦2勝 [2-1-0-8]",
-    "主な勝鞍": "C2十一組",
-    "近親馬": "ソーラレイ、ケープポイント",
     "sire": {
       "name": "クリエイターII",
       "url": "https://db.netkeiba.com/horse/ped/000a013630/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "フジヤマビジン",
       "url": "https://db.netkeiba.com/horse/ped/1997101379/"
+    },
+    "birth_date": "2023年3月31日",
+    "trainer": "西野直樹(岩手)",
+    "owner": "加藤哲郎",
+    "breeder": "漆原武男",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "110万円",
+    "career_record": "11戦2勝 [2-1-0-8]",
+    "major_wins": "C2十一組",
+    "close_relatives": "ソーラレイ、ケープポイント",
+    "bms": {
+      "name": "プリサイスエンド",
+      "url": "https://db.netkeiba.com/horse/ped/000a00fe9b/"
     }
   },
   "horse_history": [
@@ -476,12 +481,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

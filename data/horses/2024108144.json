@@ -2,22 +2,15 @@
   "horse_id": "2024108144",
   "horse_name": "タイセツブゴールド",
   "updated_at": "20261203",
+  "missing_fields": [
+    "trainer",
+    "owner"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2024年4月7日",
-    "調教師": "",
-    "馬主": "",
-    "生産者": "グッドラック・ファーム",
-    "産地": "日高町",
-    "セリ取引価格": "1,155万円(2025年 北海道サマーセール)",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "0戦0勝 [0-0-0-0]",
-    "主な勝鞍": "",
-    "近親馬": "モンゲースパイ、スタンピー",
     "sire": {
       "name": "マテラスカイ",
       "url": "https://db.netkeiba.com/horse/ped/2014110060/"
@@ -41,14 +34,22 @@
     "dam_dam": {
       "name": "アイルゴーバック",
       "url": "https://db.netkeiba.com/horse/ped/2009106640/"
+    },
+    "birth_date": "2024年4月7日",
+    "trainer": "",
+    "owner": "",
+    "breeder": "グッドラック・ファーム",
+    "birthplace": "日高町",
+    "auction_price": "1,155万円(2025年 北海道サマーセール)",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "0戦0勝 [0-0-0-0]",
+    "major_wins": "",
+    "close_relatives": "モンゲースパイ、スタンピー",
+    "bms": {
+      "name": "グラスワンダー",
+      "url": "https://db.netkeiba.com/horse/ped/1995108676/"
     }
   },
-  "horse_history": [],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
-  ]
+  "horse_history": []
 }

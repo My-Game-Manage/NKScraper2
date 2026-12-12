@@ -2,22 +2,12 @@
   "horse_id": "2023101065",
   "horse_name": "リアルアルバ",
   "updated_at": "20261128",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年4月14日",
-    "調教師": "大橋勇樹(栗東)",
-    "馬主": "水谷光太郎",
-    "生産者": "高山博",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "2,580万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "16戦2勝 [2-3-0-11]",
-    "主な勝鞍": "26'3歳以上1勝クラス",
-    "近親馬": "ロッシュローブ、プリフロオールイン",
     "sire": {
       "name": "マテラスカイ",
       "url": "https://db.netkeiba.com/horse/ped/2014110060/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "スギノシャーロット",
       "url": "https://db.netkeiba.com/horse/ped/1995108899/"
+    },
+    "birth_date": "2023年4月14日",
+    "trainer": "大橋勇樹(栗東)",
+    "owner": "水谷光太郎",
+    "breeder": "高山博",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "2,580万円",
+    "prize_money_local": "0万円",
+    "career_record": "16戦2勝 [2-3-0-11]",
+    "major_wins": "26'3歳以上1勝クラス",
+    "close_relatives": "ロッシュローブ、プリフロオールイン",
+    "bms": {
+      "name": "スペシャルウィーク",
+      "url": "https://db.netkeiba.com/horse/ped/1995103211/"
     }
   },
   "horse_history": [
@@ -656,12 +661,5 @@
       "110.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

@@ -2,22 +2,12 @@
   "horse_id": "2021105926",
   "horse_name": "レディントン",
   "updated_at": "20261206",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2021年3月20日",
-    "調教師": "杉山晴紀(栗東)",
-    "馬主": "長谷川祐司",
-    "生産者": "藤澤純",
-    "産地": "苫小牧市",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "6,832万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "20戦4勝 [4-1-3-12]",
-    "主な勝鞍": "25'雲雀S(3勝クラス)",
-    "近親馬": "ウインドジャマー、ハンソデバンド",
     "sire": {
       "name": "サトノアラジン",
       "url": "https://db.netkeiba.com/horse/ped/2011104063/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "クラウンフォレスト",
       "url": "https://db.netkeiba.com/horse/ped/1990109129/"
+    },
+    "birth_date": "2021年3月20日",
+    "trainer": "杉山晴紀(栗東)",
+    "owner": "長谷川祐司",
+    "breeder": "藤澤純",
+    "birthplace": "苫小牧市",
+    "auction_price": "-",
+    "prize_money_central": "6,832万円",
+    "prize_money_local": "0万円",
+    "career_record": "20戦4勝 [4-1-3-12]",
+    "major_wins": "25'雲雀S(3勝クラス)",
+    "close_relatives": "ウインドジャマー、ハンソデバンド",
+    "bms": {
+      "name": "アフリート",
+      "url": "https://db.netkeiba.com/horse/ped/000a000013/"
     }
   },
   "horse_history": [
@@ -800,12 +805,5 @@
       "720.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

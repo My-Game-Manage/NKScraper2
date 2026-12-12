@@ -2,22 +2,12 @@
   "horse_id": "2023104121",
   "horse_name": "アルスマグナ",
   "updated_at": "20261205",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年4月15日",
-    "調教師": "池上昌和(美浦)",
-    "馬主": "岡田牧雄",
-    "生産者": "渋谷牧場",
-    "産地": "新冠町",
-    "セリ取引価格": "396万円(2024年 北海道セプテンバーセール)",
-    "獲得賞金 (中央)": "990万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "9戦1勝 [1-0-0-8]",
-    "主な勝鞍": "25'2歳新馬",
-    "近親馬": "ガッサンノリュウ、アサキ",
     "sire": {
       "name": "カレンブラックヒル",
       "url": "https://db.netkeiba.com/horse/ped/2009106230/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "ライフストーリー",
       "url": "https://db.netkeiba.com/horse/ped/000a010552/"
+    },
+    "birth_date": "2023年4月15日",
+    "trainer": "池上昌和(美浦)",
+    "owner": "岡田牧雄",
+    "breeder": "渋谷牧場",
+    "birthplace": "新冠町",
+    "auction_price": "396万円(2024年 北海道セプテンバーセール)",
+    "prize_money_central": "990万円",
+    "prize_money_local": "0万円",
+    "career_record": "9戦1勝 [1-0-0-8]",
+    "major_wins": "25'2歳新馬",
+    "close_relatives": "ガッサンノリュウ、アサキ",
+    "bms": {
+      "name": "ルールオブロー",
+      "url": "https://db.netkeiba.com/horse/ped/000a010d7d/"
     }
   },
   "horse_history": [
@@ -404,12 +409,5 @@
       "750.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

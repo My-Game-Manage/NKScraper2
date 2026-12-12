@@ -2,23 +2,28 @@
   "horse_id": "2023103781",
   "horse_name": "レイナエヴィータ",
   "updated_at": "20261128",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2023年2月12日",
-    "調教師": "武藤善則(美浦)",
-    "馬主": "Ｇ１レーシング",
-    "募集情報": "1口:100万円/40口",
-    "生産者": "社台コーポレーション白老ファーム",
-    "産地": "白老町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "24万円",
-    "通算成績": "2戦0勝 [0-0-1-1]",
-    "主な勝鞍": "",
-    "近親馬": "サンタグラシア、ポルテーニャ"
+    "birth_date": "2023年2月12日",
+    "trainer": "武藤善則(美浦)",
+    "owner": "Ｇ１レーシング",
+    "breeder": "社台コーポレーション白老ファーム",
+    "birthplace": "白老町",
+    "auction_price": "-",
+    "recruitment_info": "1口:100万円/40口",
+    "prize_money_central": "0万円",
+    "prize_money_local": "24万円",
+    "career_record": "2戦0勝 [0-0-1-1]",
+    "major_wins": "",
+    "close_relatives": "サンタグラシア、ポルテーニャ"
   },
   "horse_history": [
     [
@@ -129,14 +134,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

@@ -2,22 +2,12 @@
   "horse_id": "2022102956",
   "horse_name": "エンマ",
   "updated_at": "20261128",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2022年4月8日",
-    "調教師": "武英智(栗東)",
-    "馬主": "村木慎吾",
-    "生産者": "辻牧場",
-    "産地": "浦河町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "3,438万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "26戦2勝 [2-1-6-17]",
-    "主な勝鞍": "26'4歳以上1勝クラス",
-    "近親馬": "スズカマジェスタ、マクト",
     "sire": {
       "name": "バゴ",
       "url": "https://db.netkeiba.com/horse/ped/2001190004/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "ティックルピンク",
       "url": "https://db.netkeiba.com/horse/ped/2006102841/"
+    },
+    "birth_date": "2022年4月8日",
+    "trainer": "武英智(栗東)",
+    "owner": "村木慎吾",
+    "breeder": "辻牧場",
+    "birthplace": "浦河町",
+    "auction_price": "-",
+    "prize_money_central": "3,438万円",
+    "prize_money_local": "0万円",
+    "career_record": "26戦2勝 [2-1-6-17]",
+    "major_wins": "26'4歳以上1勝クラス",
+    "close_relatives": "スズカマジェスタ、マクト",
+    "bms": {
+      "name": "ドリームジャーニー",
+      "url": "https://db.netkeiba.com/horse/ped/2004102753/"
     }
   },
   "horse_history": [
@@ -1016,12 +1021,5 @@
       "180.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

@@ -2,22 +2,12 @@
   "horse_id": "2022100355",
   "horse_name": "オニマル",
   "updated_at": "20261204",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "オニマル",
     "horse_eng_name": "Onimaru",
     "horse_age": "牡4歳",
     "horse_type": "鹿毛",
-    "生年月日": "2022年2月26日",
-    "調教師": "森山英雄(笠松)",
-    "馬主": "山邉浩",
-    "生産者": "バンブー牧場",
-    "産地": "浦河町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "510万円",
-    "獲得賞金 (地方)": "622万円",
-    "通算成績": "29戦5勝 [5-7-4-13]",
-    "主な勝鞍": "B8組",
-    "近親馬": "キャンディーズ、ブレダ",
     "sire": {
       "name": "ビッグアーサー",
       "url": "https://db.netkeiba.com/horse/ped/2011103328/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "Pure Line",
       "url": "https://db.netkeiba.com/horse/ped/000a0142eb/"
+    },
+    "birth_date": "2022年2月26日",
+    "trainer": "森山英雄(笠松)",
+    "owner": "山邉浩",
+    "breeder": "バンブー牧場",
+    "birthplace": "浦河町",
+    "auction_price": "-",
+    "prize_money_central": "510万円",
+    "prize_money_local": "622万円",
+    "career_record": "29戦5勝 [5-7-4-13]",
+    "major_wins": "B8組",
+    "close_relatives": "キャンディーズ、ブレダ",
+    "bms": {
+      "name": "Zoffany",
+      "url": "https://db.netkeiba.com/horse/ped/000a012701/"
     }
   },
   "horse_history": [
@@ -1124,12 +1129,5 @@
       "290.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

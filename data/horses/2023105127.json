@@ -2,22 +2,12 @@
   "horse_id": "2023105127",
   "horse_name": "キングスペード",
   "updated_at": "20261130",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "キングスペード",
     "horse_eng_name": "King Spade",
     "horse_age": "牡3歳",
     "horse_type": "鹿毛",
-    "生年月日": "2023年4月10日",
-    "調教師": "佐藤雅彦(岩手)",
-    "馬主": "山下勇",
-    "生産者": "桑田牧場",
-    "産地": "浦河町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "145万円",
-    "獲得賞金 (地方)": "234万円",
-    "通算成績": "14戦4勝 [4-1-0-9]",
-    "主な勝鞍": "B2",
-    "近親馬": "エントラップメント、カズトシクン",
     "sire": {
       "name": "クリソベリル",
       "url": "https://db.netkeiba.com/horse/ped/2016104458/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "ペレブラッサム",
       "url": "https://db.netkeiba.com/horse/ped/2000103906/"
+    },
+    "birth_date": "2023年4月10日",
+    "trainer": "佐藤雅彦(岩手)",
+    "owner": "山下勇",
+    "breeder": "桑田牧場",
+    "birthplace": "浦河町",
+    "auction_price": "-",
+    "prize_money_central": "145万円",
+    "prize_money_local": "234万円",
+    "career_record": "14戦4勝 [4-1-0-9]",
+    "major_wins": "B2",
+    "close_relatives": "エントラップメント、カズトシクン",
+    "bms": {
+      "name": "ドリームジャーニー",
+      "url": "https://db.netkeiba.com/horse/ped/2004102753/"
     }
   },
   "horse_history": [
@@ -584,12 +589,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

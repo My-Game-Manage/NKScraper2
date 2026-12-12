@@ -2,22 +2,12 @@
   "horse_id": "2020102345",
   "horse_name": "ヒューゴ",
   "updated_at": "20261208",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "ヒューゴ",
     "horse_eng_name": "Hyugo",
     "horse_age": "牡6歳",
     "horse_type": "黒鹿毛",
-    "生年月日": "2020年3月7日",
-    "調教師": "齊藤敏(船橋)",
-    "馬主": "山本茂",
-    "生産者": "ヤナガワ牧場",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "5,752万円",
-    "獲得賞金 (地方)": "456万円",
-    "通算成績": "27戦5勝 [5-4-1-17]",
-    "主な勝鞍": "24'内房S(3勝クラス)",
-    "近親馬": "グトルフォス、リバーランド",
     "sire": {
       "name": "コパノリッキー",
       "url": "https://db.netkeiba.com/horse/ped/2010106548/"
@@ -41,6 +31,21 @@
     "dam_dam": {
       "name": "コニャックレディ",
       "url": "https://db.netkeiba.com/horse/ped/000a00fc36/"
+    },
+    "birth_date": "2020年3月7日",
+    "trainer": "齊藤敏(船橋)",
+    "owner": "山本茂",
+    "breeder": "ヤナガワ牧場",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "5,752万円",
+    "prize_money_local": "456万円",
+    "career_record": "27戦5勝 [5-4-1-17]",
+    "major_wins": "24'内房S(3勝クラス)",
+    "close_relatives": "グトルフォス、リバーランド",
+    "bms": {
+      "name": "ウォーエンブレム",
+      "url": "https://db.netkeiba.com/horse/ped/000a00fa35/"
     }
   },
   "horse_history": [
@@ -1088,12 +1093,5 @@
       "250.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }
