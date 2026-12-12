@@ -2,6 +2,11 @@
   "horse_id": "2021100381",
   "horse_name": "ルミリオン",
   "updated_at": "20261128",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "ルミリオン",
     "horse_eng_name": "Rumillion",
@@ -17,7 +22,11 @@
     "獲得賞金 (地方)": "319万円",
     "通算成績": "40戦3勝 [3-4-5-28]",
     "主な勝鞍": "C3二",
-    "近親馬": "キョウエイカンフ、クラシカルカイザー"
+    "近親馬": "キョウエイカンフ、クラシカルカイザー",
+    "birth_date": "2021年4月7日",
+    "trainer": "石川浩文(佐賀)",
+    "owner": "（株）アプエンテ",
+    "breeder": "幌村牧場"
   },
   "horse_history": [
     [
@@ -1496,14 +1505,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

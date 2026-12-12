@@ -2,6 +2,11 @@
   "horse_id": "2020103871",
   "horse_name": "ビヨンドザバラード",
   "updated_at": "20261128",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "ビヨンドザバラード",
     "horse_eng_name": "Beyond the Ballade",
@@ -17,7 +22,11 @@
     "獲得賞金 (地方)": "213万円",
     "通算成績": "73戦0勝 [0-4-10-59]",
     "主な勝鞍": "",
-    "近親馬": "ツジスーパーサクラ、ホノカ"
+    "近親馬": "ツジスーパーサクラ、ホノカ",
+    "birth_date": "2020年4月13日",
+    "trainer": "濱田一夫(佐賀)",
+    "owner": "鶴俊邦",
+    "breeder": "岡田スタッド"
   },
   "horse_history": [
     [
@@ -2756,14 +2765,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }
