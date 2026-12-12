@@ -2,22 +2,12 @@
   "horse_id": "2024103753",
   "horse_name": "ヴェレアモー",
   "updated_at": "20261205",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2024年4月20日",
-    "調教師": "上村洋行(栗東)",
-    "馬主": "ラ・メール",
-    "生産者": "松浦牧場",
-    "産地": "新冠町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "0戦0勝 [0-0-0-0]",
-    "主な勝鞍": "",
-    "近親馬": "サイレントワルツ、マダムシャルルの2025",
     "sire": {
       "name": "エフフォーリア",
       "url": "https://db.netkeiba.com/horse/ped/2018105027/"
@@ -41,14 +31,49 @@
     "dam_dam": {
       "name": "グランシャルム",
       "url": "https://db.netkeiba.com/horse/ped/2009106050/"
+    },
+    "birth_date": "2024年4月20日",
+    "trainer": "上村洋行(栗東)",
+    "owner": "ラ・メール",
+    "breeder": "松浦牧場",
+    "birthplace": "新冠町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "0戦0勝 [0-0-0-0]",
+    "major_wins": "",
+    "close_relatives": "サイレントワルツ、マダムシャルルの2025",
+    "bms": {
+      "name": "ドゥラメンテ",
+      "url": "https://db.netkeiba.com/horse/ped/2012104511/"
     }
   },
-  "horse_history": [],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
+  "horse_history": [
+    {
+      "日付": "20261205",
+      "開催": "阪神",
+      "天気": "曇",
+      "R": "05",
+      "レース名": "2歳新馬",
+      "頭数": "8",
+      "枠番": "3",
+      "馬番": "3",
+      "オッズ": "5.1",
+      "人気": "4",
+      "着順": "2",
+      "騎手": "岩田望",
+      "斤量": "56.0",
+      "距離": "芝2000m",
+      "馬場": "不明",
+      "タイム": "2:02.6",
+      "着差": "クビ",
+      "通過": "4-4-4-3",
+      "上り": "33.9",
+      "馬体重": "518(0)",
+      "race_id": "202609050105",
+      "target_date": "20261205",
+      "race_track": "阪神",
+      "race_num": "05"
+    }
   ]
 }

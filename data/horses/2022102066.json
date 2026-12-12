@@ -2,23 +2,28 @@
   "horse_id": "2022102066",
   "horse_name": "セットクルール",
   "updated_at": "20261127",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms"
+  ],
   "horse_prof": {
     "horse_name": "セットクルール",
     "horse_eng_name": "Sept Couleurs",
     "horse_age": "牝4歳",
     "horse_type": "鹿毛",
-    "生年月日": "2022年4月5日",
-    "調教師": "川西毅(愛知)",
-    "馬主": "グリーンファーム",
-    "募集情報": "1口:10万円/50口",
-    "生産者": "本間牧場",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "1,778万円",
-    "通算成績": "21戦11勝 [11-2-2-6]",
-    "主な勝鞍": "25'梅桜賞()",
-    "近親馬": "キョウエイノーブル、プーシーの2021"
+    "birth_date": "2022年4月5日",
+    "trainer": "川西毅(愛知)",
+    "owner": "グリーンファーム",
+    "breeder": "本間牧場",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "recruitment_info": "1口:10万円/50口",
+    "prize_money_central": "0万円",
+    "prize_money_local": "1,778万円",
+    "career_record": "21戦11勝 [11-2-2-6]",
+    "major_wins": "25'梅桜賞()",
+    "close_relatives": "キョウエイノーブル、プーシーの2021"
   },
   "horse_history": [
     [
@@ -813,14 +818,5 @@
       "170.0",
       ""
     ]
-  ],
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

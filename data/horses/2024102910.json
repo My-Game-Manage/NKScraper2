@@ -2,22 +2,15 @@
   "horse_id": "2024102910",
   "horse_name": "キャシー",
   "updated_at": "20261202",
+  "missing_fields": [
+    "trainer",
+    "owner"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2024年4月28日",
-    "調教師": "",
-    "馬主": "",
-    "生産者": "アサヒ牧場",
-    "産地": "新冠町",
-    "セリ取引価格": "308万円(2025年 北海道セプテンバーセール)",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "0戦0勝 [0-0-0-0]",
-    "主な勝鞍": "",
-    "近親馬": "モズパシュート、モズタイシソウシ",
     "sire": {
       "name": "モズアスコット",
       "url": "https://db.netkeiba.com/horse/ped/2014110031/"
@@ -41,14 +34,49 @@
     "dam_dam": {
       "name": "スポークスウーマン",
       "url": "https://db.netkeiba.com/horse/ped/000a012805/"
+    },
+    "birth_date": "2024年4月28日",
+    "trainer": "",
+    "owner": "",
+    "breeder": "アサヒ牧場",
+    "birthplace": "新冠町",
+    "auction_price": "308万円(2025年 北海道セプテンバーセール)",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "0戦0勝 [0-0-0-0]",
+    "major_wins": "",
+    "close_relatives": "モズパシュート、モズタイシソウシ",
+    "bms": {
+      "name": "Raven's Pass",
+      "url": "https://db.netkeiba.com/horse/ped/000a011d04/"
     }
   },
-  "horse_history": [],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
+  "horse_history": [
+    {
+      "日付": "20261202",
+      "開催": "笠松",
+      "天気": "晴",
+      "R": "01",
+      "レース名": "笠松デビュー馬未勝利(2歳)",
+      "頭数": "8",
+      "枠番": "2",
+      "馬番": "2",
+      "オッズ": "",
+      "人気": "",
+      "着順": "取消",
+      "騎手": "渡辺竜也",
+      "斤量": "55.0",
+      "距離": "ダ1400m",
+      "馬場": "良",
+      "タイム": "",
+      "着差": "",
+      "通過": "",
+      "上り": "",
+      "馬体重": "",
+      "race_id": "202647120201",
+      "target_date": "20261202",
+      "race_track": "笠松",
+      "race_num": "01"
+    }
   ]
 }

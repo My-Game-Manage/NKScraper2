@@ -2,22 +2,15 @@
   "horse_id": "2024109019",
   "horse_name": "テッパンヤンキー",
   "updated_at": "20261204",
+  "missing_fields": [
+    "trainer",
+    "owner"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2024年4月11日",
-    "調教師": "",
-    "馬主": "",
-    "生産者": "織笠時男",
-    "産地": "青森県",
-    "セリ取引価格": "110万円(2025年 八戸市場)",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "0戦0勝 [0-0-0-0]",
-    "主な勝鞍": "",
-    "近親馬": "",
     "sire": {
       "name": "エスケンデレヤ",
       "url": "https://db.netkeiba.com/horse/ped/000a012cc0/"
@@ -41,14 +34,49 @@
     "dam_dam": {
       "name": "ロイヤルネックレス",
       "url": "https://db.netkeiba.com/horse/ped/2006102954/"
+    },
+    "birth_date": "2024年4月11日",
+    "trainer": "",
+    "owner": "",
+    "breeder": "織笠時男",
+    "birthplace": "青森県",
+    "auction_price": "110万円(2025年 八戸市場)",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "0戦0勝 [0-0-0-0]",
+    "major_wins": "",
+    "close_relatives": "",
+    "bms": {
+      "name": "エイシンフラッシュ",
+      "url": "https://db.netkeiba.com/horse/ped/2007102951/"
     }
   },
-  "horse_history": [],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
+  "horse_history": [
+    {
+      "日付": "20261204",
+      "開催": "大井",
+      "天気": "晴",
+      "R": "04",
+      "レース名": "2歳新馬",
+      "頭数": "7",
+      "枠番": "3",
+      "馬番": "3",
+      "オッズ": "160.8",
+      "人気": "7",
+      "着順": "7",
+      "騎手": "▲高橋優",
+      "斤量": "52.0",
+      "距離": "ダ1200m",
+      "馬場": "良",
+      "タイム": "1:21.9",
+      "着差": "大",
+      "通過": "7",
+      "上り": "44.2",
+      "馬体重": "490(0)",
+      "race_id": "202644120404",
+      "target_date": "20261204",
+      "race_track": "大井",
+      "race_num": "04"
+    }
   ]
 }

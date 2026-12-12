@@ -2,22 +2,12 @@
   "horse_id": "2024108160",
   "horse_name": "マリンテティス",
   "updated_at": "20261128",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2024年4月10日",
-    "調教師": "牧田和弥(栗東)",
-    "馬主": "石川産業",
-    "生産者": "アイオイファーム",
-    "産地": "浦河町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "0戦0勝 [0-0-0-0]",
-    "主な勝鞍": "",
-    "近親馬": "アースドラゴン、アースイオス",
     "sire": {
       "name": "ドレフォン",
       "url": "https://db.netkeiba.com/horse/ped/000a013b82/"
@@ -41,14 +31,49 @@
     "dam_dam": {
       "name": "ハヤベニコマチ",
       "url": "https://db.netkeiba.com/horse/ped/1992109997/"
+    },
+    "birth_date": "2024年4月10日",
+    "trainer": "牧田和弥(栗東)",
+    "owner": "石川産業",
+    "breeder": "アイオイファーム",
+    "birthplace": "浦河町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "0戦0勝 [0-0-0-0]",
+    "major_wins": "",
+    "close_relatives": "アースドラゴン、アースイオス",
+    "bms": {
+      "name": "マリエンバード",
+      "url": "https://db.netkeiba.com/horse/ped/000a00fa36/"
     }
   },
-  "horse_history": [],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
+  "horse_history": [
+    {
+      "日付": "20261128",
+      "開催": "京都",
+      "天気": "曇",
+      "R": "05",
+      "レース名": "2歳新馬",
+      "頭数": "13",
+      "枠番": "2",
+      "馬番": "2",
+      "オッズ": "225.3",
+      "人気": "12",
+      "着順": "13",
+      "騎手": "西塚",
+      "斤量": "55.0",
+      "距離": "芝1600m",
+      "馬場": "不明",
+      "タイム": "1:38.7",
+      "着差": "2.1/2",
+      "通過": "13",
+      "上り": "35.9",
+      "馬体重": "500(0)",
+      "race_id": "202608050705",
+      "target_date": "20261128",
+      "race_track": "京都",
+      "race_num": "05"
+    }
   ]
 }

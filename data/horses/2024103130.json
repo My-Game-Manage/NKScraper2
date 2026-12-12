@@ -2,22 +2,15 @@
   "horse_id": "2024103130",
   "horse_name": "クロスレールウェイ",
   "updated_at": "20261204",
+  "missing_fields": [
+    "trainer",
+    "owner"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2024年5月2日",
-    "調教師": "",
-    "馬主": "",
-    "生産者": "シンユウファーム",
-    "産地": "新冠町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "0戦0勝 [0-0-0-0]",
-    "主な勝鞍": "",
-    "近親馬": "ダヴィンチ、ワタシデイイデスカ",
     "sire": {
       "name": "アジアエクスプレス",
       "url": "https://db.netkeiba.com/horse/ped/2011110091/"
@@ -41,14 +34,49 @@
     "dam_dam": {
       "name": "セイカドミノ",
       "url": "https://db.netkeiba.com/horse/ped/1996109274/"
+    },
+    "birth_date": "2024年5月2日",
+    "trainer": "",
+    "owner": "",
+    "breeder": "シンユウファーム",
+    "birthplace": "新冠町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "0戦0勝 [0-0-0-0]",
+    "major_wins": "",
+    "close_relatives": "ダヴィンチ、ワタシデイイデスカ",
+    "bms": {
+      "name": "ファスリエフ",
+      "url": "https://db.netkeiba.com/horse/ped/000a00fc4c/"
     }
   },
-  "horse_history": [],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
+  "horse_history": [
+    {
+      "日付": "20261204",
+      "開催": "大井",
+      "天気": "晴",
+      "R": "03",
+      "レース名": "2歳新馬",
+      "頭数": "7",
+      "枠番": "7",
+      "馬番": "7",
+      "オッズ": "1.5",
+      "人気": "1",
+      "着順": "2",
+      "騎手": "吉井章",
+      "斤量": "55.0",
+      "距離": "ダ1400m",
+      "馬場": "良",
+      "タイム": "1:28.8",
+      "着差": "2",
+      "通過": "2-2-2",
+      "上り": "37.6",
+      "馬体重": "567(0)",
+      "race_id": "202644120403",
+      "target_date": "20261204",
+      "race_track": "大井",
+      "race_num": "03"
+    }
   ]
 }

@@ -2,23 +2,12 @@
   "horse_id": "2024106525",
   "horse_name": "エデンヴァレー",
   "updated_at": "20261128",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2024年4月25日",
-    "調教師": "武幸四郎(栗東)",
-    "馬主": "サンデーレーシング",
-    "募集情報": "1口:150万円/40口",
-    "生産者": "ノーザンファーム",
-    "産地": "安平町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "0戦0勝 [0-0-0-0]",
-    "主な勝鞍": "",
-    "近親馬": "ブラックオリンピア",
     "sire": {
       "name": "キズナ",
       "url": "https://db.netkeiba.com/horse/ped/2010105827/"
@@ -42,14 +31,50 @@
     "dam_dam": {
       "name": "Dizelle",
       "url": "https://db.netkeiba.com/horse/ped/000a01a96d/"
+    },
+    "birth_date": "2024年4月25日",
+    "trainer": "武幸四郎(栗東)",
+    "owner": "サンデーレーシング",
+    "breeder": "ノーザンファーム",
+    "birthplace": "安平町",
+    "auction_price": "-",
+    "recruitment_info": "1口:150万円/40口",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "0戦0勝 [0-0-0-0]",
+    "major_wins": "",
+    "close_relatives": "ブラックオリンピア",
+    "bms": {
+      "name": "Pierro",
+      "url": "https://db.netkeiba.com/horse/ped/000a014006/"
     }
   },
-  "horse_history": [],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
+  "horse_history": [
+    {
+      "日付": "20261128",
+      "開催": "京都",
+      "天気": "曇",
+      "R": "05",
+      "レース名": "2歳新馬",
+      "頭数": "13",
+      "枠番": "8",
+      "馬番": "12",
+      "オッズ": "28.5",
+      "人気": "6",
+      "着順": "4",
+      "騎手": "Ｍデム",
+      "斤量": "55.0",
+      "距離": "芝1600m",
+      "馬場": "不明",
+      "タイム": "1:36.4",
+      "着差": "1/2",
+      "通過": "7-6",
+      "上り": "34.5",
+      "馬体重": "414(0)",
+      "race_id": "202608050705",
+      "target_date": "20261128",
+      "race_track": "京都",
+      "race_num": "05"
+    }
   ]
 }

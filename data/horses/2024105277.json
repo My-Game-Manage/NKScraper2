@@ -2,22 +2,12 @@
   "horse_id": "2024105277",
   "horse_name": "ヴァインフェスト",
   "updated_at": "20261206",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2024年2月11日",
-    "調教師": "蛯名正義(美浦)",
-    "馬主": "中村伊三美",
-    "生産者": "ケイアイファーム",
-    "産地": "新ひだか町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "0戦0勝 [0-0-0-0]",
-    "主な勝鞍": "",
-    "近親馬": "ヴィースバーデンの2025",
     "sire": {
       "name": "ロードカナロア",
       "url": "https://db.netkeiba.com/horse/ped/2008103552/"
@@ -41,14 +31,49 @@
     "dam_dam": {
       "name": "ワイルドココ",
       "url": "https://db.netkeiba.com/horse/ped/000a012d45/"
+    },
+    "birth_date": "2024年2月11日",
+    "trainer": "蛯名正義(美浦)",
+    "owner": "中村伊三美",
+    "breeder": "ケイアイファーム",
+    "birthplace": "新ひだか町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "0戦0勝 [0-0-0-0]",
+    "major_wins": "",
+    "close_relatives": "ヴィースバーデンの2025",
+    "bms": {
+      "name": "ディープインパクト",
+      "url": "https://db.netkeiba.com/horse/ped/2002100816/"
     }
   },
-  "horse_history": [],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
+  "horse_history": [
+    {
+      "日付": "20261206",
+      "開催": "中山",
+      "天気": "曇",
+      "R": "05",
+      "レース名": "2歳新馬",
+      "頭数": "12",
+      "枠番": "8",
+      "馬番": "12",
+      "オッズ": "7.5",
+      "人気": "4",
+      "着順": "6",
+      "騎手": "横山武",
+      "斤量": "55.0",
+      "距離": "芝1200m",
+      "馬場": "不明",
+      "タイム": "1:10.4",
+      "着差": "アタマ",
+      "通過": "11-10",
+      "上り": "33.6",
+      "馬体重": "432(0)",
+      "race_id": "202606050205",
+      "target_date": "20261206",
+      "race_track": "中山",
+      "race_num": "05"
+    }
   ]
 }

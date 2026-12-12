@@ -18,6 +18,33 @@ def format_date_str(date_val: str) -> str:
     return str(date_val)
 
 
+def sanitize_roi_text(text: str) -> str:
+    """実績ROIの表示を整える。
+
+    ROI 0% は「サンプル不足で未計測」のケースが大半で、そのまま出すと
+    実績ゼロと誤読されるため表示しない。100%未満も同様に伏せ、
+    100%以上の場合のみ実績として表示する。
+    """
+    if not text:
+        return text
+
+    def _repl(m):
+        try:
+            roi = float(m.group(1))
+        except ValueError:
+            return ""
+        return m.group(0) if roi >= 100 else ""
+
+    # (実績ROI:0.0%) / (ROI 0.0%) 形式
+    text = re.sub(r"\s*\((?:実績)?ROI:?\s*([0-9.]+)%\)", _repl, text)
+    # [過去データ検証: ...] ブロックはROIが全て伏せられたら丸ごと除去
+    def _block_repl(m):
+        inner = m.group(0)
+        return inner if re.search(r"ROI:?\s*[0-9.]+%", inner) else ""
+    text = re.sub(r"\s*\[過去データ検証:[^\]]*\]", _block_repl, text)
+    return text.strip()
+
+
 def make_horse_reason_summary(p: Dict[str, Any]) -> str:
     """印馬 (◎○▲☆△) の選定根拠テキストを読みやすく生成"""
     reasons = p.get("reasons", [])
@@ -60,6 +87,69 @@ def make_horse_short_comment(p: Dict[str, Any]) -> str:
             return "（短評：近走内容・指数ともに目立った強調材料に乏しく静観が妥当）"
         else:
             return "（短評：クラス適性・追走力に課題が残り、静観評価）"
+
+# 指数内訳カテゴリ (案2): タイム / 適性 / 展開 / 調子・実績 / 騎手・厩舎
+# 1本の積み上げバーで表現し、カテゴリごとに模様を変える。
+_INDEX_CATEGORIES = [
+    ("タイム", "█", ["ベース能力", "最高スピード", "接戦好走歴", "タイム指数"]),
+    ("適性", "▓", ["同コース", "回り適性", "回り超得意", "外枠優位", "内枠"]),
+    ("展開", "▒", ["ペース想定", "前日", "小回り", "砂被り", "包まれ", "被せられ", "バイアス"]),
+    ("騎手・厩舎", "◆", ["騎手", "厩舎"]),
+    ("調子・実績", "░", ["近5走", "同クラス", "レイティング", "昇級", "少出走",
+                          "前走大敗", "距離変更", "実績", "好走率", "安定", "掲示板"]),
+]
+# 表示順 (バー上は左からこの順)
+_INDEX_ORDER = ["タイム", "適性", "展開", "調子・実績", "騎手・厩舎"]
+INDEX_BAR_LEGEND = "指数内訳バー: █タイム偏差 ▓適性 ▒展開 ░調子・実績 ◆騎手・厩舎（1文字=1点）"
+
+
+def _classify_reason(reason: str) -> str:
+    # 前日好調厩舎は厩舎、前日バイアスは展開に寄せる
+    if "好調厩舎" in reason:
+        return "騎手・厩舎"
+    for category, _pattern, keywords in _INDEX_CATEGORIES:
+        if any(k in reason for k in keywords):
+            return category
+    return "調子・実績"
+
+
+def make_index_bars(p: Dict[str, Any]) -> str:
+    """指数内訳を偏差積み上げバー1本で表現する。
+
+    タイムは基礎値50からの偏差だけをバー化し、他カテゴリの加減点と
+    同スケール (1文字=1点) で積み上げる。マイナスのカテゴリは
+    バーには出さない。バーは独立した行に置くことで、馬名の長さや
+    フォントによらず開始位置が揃う。
+    """
+    totals = {cat: 0.0 for cat in _INDEX_ORDER}
+    for r in p.get("reasons", []) or []:
+        if "ベース能力" in r:
+            m = re.search(r"指数:\s*([0-9.]+)", r)
+            if m:
+                totals["タイム"] += float(m.group(1))
+            continue
+        m = re.search(r"([+-][0-9.]+)pt", r)
+        if m:
+            totals[_classify_reason(r)] += float(m.group(1))
+
+    patterns = {cat: pat for cat, pat, _ in _INDEX_CATEGORIES}
+    bar_chars = []
+    for cat in _INDEX_ORDER:
+        pts = totals[cat] - (50.0 if cat == "タイム" else 0.0)
+        if pts > 0:
+            bar_chars.append(patterns[cat] * max(1, int(round(pts))))
+    return "｜" + "".join(bar_chars) + "｜"
+
+
+def _formation_numbers_only(text: str) -> str:
+    """隊列文字列 "4ディレクティオ, 11ウォーターブビンガ" を馬番のみ "4・11" にする。"""
+    nums = []
+    for token in re.split(r"[,、]", str(text or "")):
+        m = re.match(r"\s*(\d+)", token)
+        if m:
+            nums.append(m.group(1))
+    return "・".join(nums) if nums else "なし"
+
 
 def format_single_race_prediction_for_note(pred_result: Dict[str, Any]) -> str:
     """
@@ -117,28 +207,65 @@ def format_single_race_prediction_for_note(pred_result: Dict[str, Any]) -> str:
 
         fmt = best_sc.get("formation", {})
         if isinstance(fmt, dict):
-            esc_str = fmt.get("escape", "") or "なし"
-            lead_str = fmt.get("leading", "") or "なし"
-            mid_str = fmt.get("middle", "") or "なし"
-            rear_str = fmt.get("rear", "") or "なし"
+            esc_str = _formation_numbers_only(fmt.get("escape", ""))
+            lead_str = _formation_numbers_only(fmt.get("leading", ""))
+            mid_str = _formation_numbers_only(fmt.get("middle", ""))
+            rear_str = _formation_numbers_only(fmt.get("rear", ""))
             formation_line = f"[逃げ] {esc_str} ｜ [先行] {lead_str} ｜ [中団] {mid_str} ｜ [後方] {rear_str}"
         else:
             formation_line = "先行・好位集団主導の隊列想定"
 
         scenario_desc = (
             f"最尤ペース: **{sc_name}**（発生確率: `{sc_prob}%`）\n"
-            f"    *   **想定隊列** : {formation_line}\n"
-            f"    *   **展開見解** : {insight}"
+            f"\n想定隊列：{formation_line}\n"
+            f"展開見解：{insight}"
         )
     else:
         scenario_desc = "上位評価馬による先行立ち回り中心の展開想定。"
 
+    # 印サマリー行 (購入者が最初に見る情報)
+    mark_order = ["◎", "○", "▲", "☆", "△"]
+    marks_line_parts = []
+    for mk in mark_order:
+        horses = [pp for pp in preds if pp.get("mark") == mk]
+        if mk == "△":
+            if horses:
+                marks_line_parts.append(
+                    "△ " + "・".join(str(h.get("horse_num", "")).zfill(2) for h in horses[:3]))
+        elif mk == "☆":
+            marks_line_parts.append("☆ " + "・".join(
+                f"**{str(h.get('horse_num','')).zfill(2)} {h.get('horse_name','')}**"
+                for h in horses))
+        elif horses:
+            h = horses[0]
+            marks_line_parts.append(
+                f"{mk} **{str(h.get('horse_num','')).zfill(2)} {h.get('horse_name','')}**")
+    marks_line = "　".join(marks_line_parts)
+
+    axis_conf = diag.get("axis_confidence", "")
     lines = [
-        f"###### 【第{race_num}R】{race_name}（条件：{cond_str}・{course_str}・馬場:{condition}） [混戦度：{diag.get('chaos_stars', '★★★☆☆')}]",
-        f"*   **レース基本環境・想定時計** : 物理想定勝ちタイム `{top_pred_time}` 前後 （{course_str}・{condition}馬場）。{diag.get('short_summary', '')}",
-        f"*   **予想展開＆隊列シナリオ** : {scenario_desc}",
-        f"*   **予想印と選定根拠（印馬分析）** :"
+        f"#### 【{race_num}R】{race_name}（{cond_str}・{course_str}・馬場:{condition}）",
+        f"混戦度 {diag.get('chaos_stars', '★★★☆☆')}" + (f" ／ 軸信頼度 {axis_conf}" if axis_conf else ""),
+        "",
+        marks_line,
+        "",
     ]
+
+    # 推奨買い目を根拠より前に置く
+    if bets:
+        lines.append("**推奨買い目**")
+        for b_type, b_desc in bets.items():
+            desc = sanitize_roi_text(str(b_desc))
+            lines.append(f"- {desc}" if "【" in desc else f"- {b_type}: {desc}")
+        lines.append("")
+
+    lines.extend([
+        f"**レース見解**：想定勝ちタイム `{top_pred_time}` 前後（{course_str}・{condition}馬場）。{sanitize_roi_text(diag.get('short_summary', ''))}",
+        f"**展開想定**：{scenario_desc}",
+        "",
+        "**印馬の根拠**",
+        INDEX_BAR_LEGEND,
+    ])
 
     mark_labels = {
         "◎": "本命",
@@ -170,11 +297,14 @@ def format_single_race_prediction_for_note(pred_result: Dict[str, Any]) -> str:
 
         reason_summary = make_horse_reason_summary(p)
         lines.append(
-            f"    *   **{m} {m_label}（{h_num} {h_name}・{jockey}） [評価指数: {score_int}/100]** : {reason_summary}"
+            f"- **{m} {h_num} {h_name}**（{jockey}）指数{score_int}：{reason_summary}"
         )
+        if m in ("◎", "○", "▲", "☆"):
+            lines.append(f"  {make_index_bars(p)}")
 
     # 2. 無印・その他全馬評価（評価指数 ＆ 短評）
-    lines.append("*   **無印・その他全馬評価（評価指数 ＆ 短評）** :")
+    lines.append("")
+    lines.append("**その他全馬**")
     for p in unmarked_horses:
         h_num = str(p.get("horse_num", "")).zfill(2)
         h_name = p.get("horse_name", "")
@@ -182,16 +312,8 @@ def format_single_race_prediction_for_note(pred_result: Dict[str, Any]) -> str:
         short_comment = make_horse_short_comment(p)
 
         lines.append(
-            f"    *   **{h_num} {h_name}** [評価指数: {score_int}/100] : {short_comment}"
+            f"- {h_num} {h_name}（指数{score_int}）{short_comment}"
         )
-
-    # 3. 推奨買い目
-    lines.append("*   **推奨買い目** :")
-    for b_type, b_desc in bets.items():
-        if "【" in str(b_desc):
-            lines.append(f"    *   {b_desc}")
-        else:
-            lines.append(f"    *   {b_type} : {b_desc}")
 
     lines.append("")
     return "\n".join(lines)
@@ -225,21 +347,38 @@ def generate_note_prediction_articles(
     weather = first_race_info.get("weather", "晴")
     condition = first_race_info.get("condition", "良")
 
-    divider = "--------------------------------------------------------------------------------"
+    divider = "---"
 
     def _make_bias_summary(t_name):
         return [
-            "###### 📊 トラックバイアス＆環境総括",
-            "1.  **枠順バイアス** :",
-            f"    *   **{t_name}コース** : 当日の馬場状態および枠順傾向から、内〜中枠の先行馬および被されずにスムーズに追走できる外枠優勢。",
-            "2.  **脚質・4角位置取りバイアス** :",
-            "    *   4角5番手以内の好位・立ち回り馬が勝利の大半を占める「先行・好位粘り込み」バイアス重視。",
-            "3.  **騎手・厩舎トレンド** :",
-            "    *   リーディング上位騎手および地元・大手有力厩舎所属馬の勝ち切り力が高い水準を維持。",
+            f"天候 {weather} ／ 馬場 {condition}。{t_name}コースは内〜中枠の先行馬と、被されずに追走できる外枠が優勢になりやすい条件です。4角5番手以内で立ち回れる馬を中心に評価しています。",
             "",
-            divider,
-            ""
         ]
+
+    def _make_highlight(preds_subset, label="本日の狙い目"):
+        """軸信頼度の高いレースを冒頭で紹介する (有料分は印を伏せて期待感を作る)。"""
+        scored = []
+        for pr in preds_subset:
+            diag = pr.get("race_diagnosis", {})
+            gap = diag.get("score_gap_1_2", 0) or 0
+            conf = diag.get("axis_confidence", "")
+            bonus = 3 if "Sランク" in conf else (1.5 if "Aランク" in conf else 0)
+            scored.append((gap + bonus, pr))
+        scored.sort(key=lambda x: x[0], reverse=True)
+        lines = [f"### 🎯 {label}", ""]
+        for _, pr in scored[:3]:
+            r_info = pr.get("race_info", {})
+            r_num = str(r_info.get("race_num", "0")).zfill(2)
+            diag = pr.get("race_diagnosis", {})
+            conf = diag.get("axis_confidence", "")
+            lines.append(
+                f"- **{r_num}R {r_info.get('race_name','')}**"
+                f"（{r_info.get('race_type','')}{r_info.get('race_distance','')}）"
+                + (f" 軸信頼度 {conf}" if conf else "")
+                + f" 混戦度 {diag.get('chaos_stars','')}"
+            )
+        lines.append("")
+        return lines
 
     def _make_summary_list(preds_subset, is_free=True):
         res_lines = []
@@ -255,22 +394,24 @@ def generate_note_prediction_articles(
             honmei = next((h for h in pred_horses if h.get("mark") == "◎"), {})
             taikou = next((h for h in pred_horses if h.get("mark") == "○"), {})
             tanana = next((h for h in pred_horses if h.get("mark") == "▲"), {})
-            anama = next((h for h in pred_horses if h.get("mark") == "☆"), {})
+            anamas = [h for h in pred_horses if h.get("mark") == "☆"]
             himos = [h for h in pred_horses if h.get("mark") == "△"]
 
             h_str = f"◎ **{str(honmei.get('horse_num','')).zfill(2)} {honmei.get('horse_name','')}**" if honmei else ""
             o_str = f"○ {str(taikou.get('horse_num','')).zfill(2)} {taikou.get('horse_name','')}" if taikou else ""
             a_str = f"▲ {str(tanana.get('horse_num','')).zfill(2)} {tanana.get('horse_name','')}" if tanana else ""
-            s_str = f"☆ **{str(anama.get('horse_num','')).zfill(2)} {anama.get('horse_name','')}**" if anama else ""
+            s_str = ("☆ " + "・".join(
+                f"**{str(h.get('horse_num','')).zfill(2)} {h.get('horse_name','')}**"
+                for h in anamas)) if anamas else ""
             d_str = f"△ {', '.join([str(h.get('horse_num','')).zfill(2) for h in himos[:3]])}" if himos else ""
 
             marks_joined = " / ".join([s for s in [h_str, o_str, a_str, s_str, d_str] if s])
-            bet_style = diag.get("bet_style", "馬連・3連複フォーメーション")
+            bet_style = sanitize_roi_text(diag.get("bet_style", "馬連・3連複フォーメーション"))
 
             res_lines.append(
-                f"*   **{r_num}R {r_name}** （{r_type}{r_dist} / 混戦度: {diag.get('chaos_stars', '★★★☆☆')}）\n"
-                f"    *  {marks_joined}\n"
-                f"    *  買い目方針: {bet_style}"
+                f"**{r_num}R {r_name}**（{r_type}{r_dist}・混戦度 {diag.get('chaos_stars', '★★★☆☆')}）\n"
+                f"{marks_joined}\n"
+                f"買い目方針：{bet_style}\n"
             )
         return res_lines
 
@@ -279,14 +420,14 @@ def generate_note_prediction_articles(
     if total_races <= 8:
         # 1記事統合パターン (7R〜8R)
         filename = f"{target_date}_{track_name}_全レース予想_note.md"
-        title = f"###### 【{track_name}競馬場 全レース高精度予想アナリシス（1R〜{total_races}R）】（{formatted_date}・天候: {weather} / 馬場: {condition}）"
+        title = f"## 【{track_name}競馬場 全レース予想（1R〜{total_races}R）】（{formatted_date}・天候: {weather} / 馬場: {condition}）"
 
         free_preds = [p for p in sorted_preds if _get_r_num(p) <= 2]
         paid_preds = [p for p in sorted_preds if _get_r_num(p) >= 3]
 
-        header_lines = [title, ""] + _make_bias_summary(track_name)
+        header_lines = [title, ""] + _make_bias_summary(track_name) + _make_highlight(sorted_preds)
         header_lines.extend([
-            f"###### 🏇 全レース 予想印・サマリー一覧（無料公開分：01R〜02R）",
+            f"### 🏇 全レース 予想印・サマリー一覧（無料公開分：01R〜02R）",
             "**【無料公開エリア（01R〜02R）】**"
         ])
         header_lines.extend(_make_summary_list(free_preds))
@@ -297,11 +438,11 @@ def generate_note_prediction_articles(
         paywall_lines = [
             divider,
             "",
-            "🔑 **【ここから先は有料プレミアムエリアとなります】**",
+            "🔑 **ここから先は有料エリアです。各レースの印・推奨買い目・根拠を掲載しています。**",
             "",
             divider,
             "",
-            f"###### 🏇 有料公開エリア 予想印・サマリー一覧（03R〜{total_races:02d}R）",
+            f"### 🏇 有料公開エリア 予想印・サマリー一覧（03R〜{total_races:02d}R）",
             f"**【有料公開エリア（03R〜{total_races:02d}R）】**"
         ]
         paywall_lines.extend(_make_summary_list(paid_preds))
@@ -311,7 +452,7 @@ def generate_note_prediction_articles(
 
         full_md = (
             "\n".join(header_lines) + "\n\n" +
-            f"###### 📝 各レース詳細・予想アナリシス（無料枠：第01R〜第02R ／ 有料枠：第03R〜第{total_races:02d}R）\n\n" +
+            f"### 📝 各レース詳細・予想アナリシス（無料枠：第01R〜第02R ／ 有料枠：第03R〜第{total_races:02d}R）\n\n" +
             free_details + "\n\n" +
             "\n".join(paywall_lines) + "\n\n" +
             paid_details + "\n\n" +
@@ -334,14 +475,14 @@ def generate_note_prediction_articles(
 
         # 1. 前半戦記事
         front_filename = f"{target_date}_{track_name}_前半戦予想_1R-{mid}R_note.md"
-        front_title = f"###### 【{track_name}競馬場 前半レース高精度予想アナリシス（1R〜{mid}R）】（{formatted_date}・天候: {weather} / 馬場: {condition}）"
+        front_title = f"## 【{track_name}競馬場 前半レース予想（1R〜{mid}R）】（{formatted_date}・天候: {weather} / 馬場: {condition}）"
 
         f_free_preds = [p for p in front_preds if _get_r_num(p) <= 2]
         f_paid_preds = [p for p in front_preds if _get_r_num(p) >= 3]
 
-        f_header = [front_title, ""] + _make_bias_summary(track_name)
+        f_header = [front_title, ""] + _make_bias_summary(track_name) + _make_highlight(front_preds)
         f_header.extend([
-            f"###### 🏇 前半レース 予想印・サマリー一覧（無料公開分：01R〜02R）",
+            f"### 🏇 前半レース 予想印・サマリー一覧（無料公開分：01R〜02R）",
             "**【無料公開エリア（01R〜02R）】**"
         ])
         f_header.extend(_make_summary_list(f_free_preds))
@@ -352,11 +493,11 @@ def generate_note_prediction_articles(
         f_paywall = [
             divider,
             "",
-            "🔑 **【ここから先は有料プレミアムエリアとなります】**",
+            "🔑 **ここから先は有料エリアです。各レースの印・推奨買い目・根拠を掲載しています。**",
             "",
             divider,
             "",
-            f"###### 🏇 有料公開エリア 予想印・サマリー一覧（03R〜{mid:02d}R）",
+            f"### 🏇 有料公開エリア 予想印・サマリー一覧（03R〜{mid:02d}R）",
             f"**【有料公開エリア（03R〜{mid:02d}R）】**"
         ]
         f_paywall.extend(_make_summary_list(f_paid_preds))
@@ -366,7 +507,7 @@ def generate_note_prediction_articles(
 
         front_full_md = (
             "\n".join(f_header) + "\n\n" +
-            f"###### 📝 各レース詳細・予想アナリシス（無料枠：第01R〜第02R ／ 有料枠：第03R〜第{mid:02d}R）\n\n" +
+            f"### 📝 各レース詳細・予想アナリシス（無料枠：第01R〜第02R ／ 有料枠：第03R〜第{mid:02d}R）\n\n" +
             f_free_details + "\n\n" +
             "\n".join(f_paywall) + "\n\n" +
             f_paid_details + "\n\n" +
@@ -387,14 +528,14 @@ def generate_note_prediction_articles(
         back_paid_boundary = back_start_r + 2
 
         back_filename = f"{target_date}_{track_name}_後半戦予想_{back_start_r}R-{total_races}R_note.md"
-        back_title = f"###### 【{track_name}競馬場 後半レース高精度予想アナリシス（{back_start_r}R〜{total_races}R）】（{formatted_date}・天候: {weather} / 馬場: {condition}）"
+        back_title = f"## 【{track_name}競馬場 後半レース予想（{back_start_r}R〜{total_races}R）】（{formatted_date}・天候: {weather} / 馬場: {condition}）"
 
         b_free_preds = [p for p in back_preds if _get_r_num(p) <= back_free_boundary]
         b_paid_preds = [p for p in back_preds if _get_r_num(p) >= back_paid_boundary]
 
-        b_header = [back_title, ""] + _make_bias_summary(track_name)
+        b_header = [back_title, ""] + _make_bias_summary(track_name) + _make_highlight(back_preds)
         b_header.extend([
-            f"###### 🏇 後半レース 予想印・サマリー一覧（無料公開分：{back_start_r:02d}R〜{back_free_boundary:02d}R）",
+            f"### 🏇 後半レース 予想印・サマリー一覧（無料公開分：{back_start_r:02d}R〜{back_free_boundary:02d}R）",
             f"**【無料公開エリア（{back_start_r:02d}R〜{back_free_boundary:02d}R）】**"
         ])
         b_header.extend(_make_summary_list(b_free_preds))
@@ -405,11 +546,11 @@ def generate_note_prediction_articles(
         b_paywall = [
             divider,
             "",
-            "🔑 **【ここから先は有料プレミアムエリアとなります】**",
+            "🔑 **ここから先は有料エリアです。各レースの印・推奨買い目・根拠を掲載しています。**",
             "",
             divider,
             "",
-            f"###### 🏇 有料公開エリア 予想印・サマリー一覧（{back_paid_boundary:02d}R〜{total_races:02d}R）",
+            f"### 🏇 有料公開エリア 予想印・サマリー一覧（{back_paid_boundary:02d}R〜{total_races:02d}R）",
             f"**【有料公開エリア（{back_paid_boundary:02d}R〜{total_races:02d}R）】**"
         ]
         b_paywall.extend(_make_summary_list(b_paid_preds))
@@ -419,7 +560,7 @@ def generate_note_prediction_articles(
 
         back_full_md = (
             "\n".join(b_header) + "\n\n" +
-            f"###### 📝 各レース詳細・予想アナリシス（無料枠：第{back_start_r:02d}R〜第{back_free_boundary:02d}R ／ 有料枠：第{back_paid_boundary:02d}R〜第{total_races:02d}R）\n\n" +
+            f"### 📝 各レース詳細・予想アナリシス（無料枠：第{back_start_r:02d}R〜第{back_free_boundary:02d}R ／ 有料枠：第{back_paid_boundary:02d}R〜第{total_races:02d}R）\n\n" +
             b_free_details + "\n\n" +
             "\n".join(b_paywall) + "\n\n" +
             b_paid_details + "\n\n" +

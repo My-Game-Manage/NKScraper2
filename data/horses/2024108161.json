@@ -2,22 +2,15 @@
   "horse_id": "2024108161",
   "horse_name": "ジートップ",
   "updated_at": "20261204",
+  "missing_fields": [
+    "trainer",
+    "owner"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2024年3月27日",
-    "調教師": "",
-    "馬主": "",
-    "生産者": "宝寄山拓樹",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "0戦0勝 [0-0-0-0]",
-    "主な勝鞍": "",
-    "近親馬": "ゴールドパテック、ルフレシャンス",
     "sire": {
       "name": "サンダースノー",
       "url": "https://db.netkeiba.com/horse/ped/000a013a06/"
@@ -41,14 +34,49 @@
     "dam_dam": {
       "name": "フォーザキング",
       "url": "https://db.netkeiba.com/horse/ped/000a00012e/"
+    },
+    "birth_date": "2024年3月27日",
+    "trainer": "",
+    "owner": "",
+    "breeder": "宝寄山拓樹",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "0戦0勝 [0-0-0-0]",
+    "major_wins": "",
+    "close_relatives": "ゴールドパテック、ルフレシャンス",
+    "bms": {
+      "name": "ブライアンズタイム",
+      "url": "https://db.netkeiba.com/horse/ped/000a000082/"
     }
   },
-  "horse_history": [],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
+  "horse_history": [
+    {
+      "日付": "20261204",
+      "開催": "大井",
+      "天気": "晴",
+      "R": "03",
+      "レース名": "2歳新馬",
+      "頭数": "7",
+      "枠番": "2",
+      "馬番": "2",
+      "オッズ": "95.1",
+      "人気": "6",
+      "着順": "4",
+      "騎手": "藤田凌",
+      "斤量": "55.0",
+      "距離": "ダ1400m",
+      "馬場": "良",
+      "タイム": "1:32.0",
+      "着差": "3.1/2",
+      "通過": "6-6-4",
+      "上り": "39.5",
+      "馬体重": "490(0)",
+      "race_id": "202644120403",
+      "target_date": "20261204",
+      "race_track": "大井",
+      "race_num": "03"
+    }
   ]
 }

@@ -2,22 +2,14 @@
   "horse_id": "2021190002",
   "horse_name": "オンブズマン",
   "updated_at": "20261129",
+  "missing_fields": [
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2021年4月12日",
-    "調教師": "ゴスデン(海外)",
-    "馬主": "ゴドルフィン",
-    "生産者": "",
-    "産地": "愛",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "13戦9勝 [9-3-0-1]",
-    "主な勝鞍": "25'プリンスオブウェールズS(G1)",
-    "近親馬": "",
     "sire": {
       "name": "Night of Thunder",
       "url": "https://db.netkeiba.com/horse/ped/000a013801/"
@@ -41,6 +33,21 @@
     "dam_dam": {
       "name": "Indication",
       "url": "https://db.netkeiba.com/horse/ped/000a027025/"
+    },
+    "birth_date": "2021年4月12日",
+    "trainer": "ゴスデン(海外)",
+    "owner": "ゴドルフィン",
+    "breeder": "",
+    "birthplace": "愛",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "13戦9勝 [9-3-0-1]",
+    "major_wins": "25'プリンスオブウェールズS(G1)",
+    "close_relatives": "",
+    "bms": {
+      "name": "Dansili",
+      "url": "https://db.netkeiba.com/horse/ped/000a010a5f/"
     }
   },
   "horse_history": [
@@ -79,6 +86,42 @@
       "勝ち馬(2着馬)",
       "賞金",
       "上がり順位"
+    ],
+    [
+      "20261129",
+      "東京",
+      "晴",
+      "12",
+      "ジャパンC",
+      "",
+      "18",
+      "4",
+      "8",
+      "4.0",
+      "1",
+      "1",
+      "ビュイ",
+      "58.0",
+      "芝2400m",
+      "",
+      "不明",
+      "",
+      "2:22.7",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "6-6-6-6",
+      "",
+      "34.4",
+      "490(0)",
+      "",
+      "",
+      "",
+      "",
+      ""
     ],
     [
       "2026/10/17",
@@ -548,12 +591,5 @@
       "",
       ""
     ]
-  ],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

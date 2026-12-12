@@ -17,8 +17,21 @@ DEFAULT_USER_AGENT = (
 )
 
 
-class Blocked403Error(RuntimeError):
-    """CloudFront / WAF 等による 403 ブロックを検知した際に送出する例外"""
+class BlockedAccessError(RuntimeError):
+    """WAF 等によるアクセス制限 (HTTP 400/403) を検知した際に送出する例外。
+
+    判定は例外メッセージの文字列ではなく status_code 属性で行うこと。
+    URLや馬IDに "400" 等の並びが含まれる場合の誤検知を防ぐため。
+    """
+
+    def __init__(self, status_code: int, url: str):
+        self.status_code = status_code
+        self.url = url
+        super().__init__(f"Access blocked with HTTP {status_code} on URL: {url}")
+
+
+# 旧名との互換用エイリアス
+Blocked403Error = BlockedAccessError
 
 
 def dump_debug_page(page, prefix: str = "debug_timeout") -> None:
@@ -92,13 +105,13 @@ class NkPlaywrightClient:
             response = page.goto(url, wait_until="domcontentloaded")
 
             status = response.status if response is not None else None
-            if status == 403 and self.block_403:
-                logger.error(f"403 Forbidden を検知したため処理を即中断します: {url}")
+            if status in (400, 403) and self.block_403:
+                logger.error(f"HTTP {status} を検知したため処理を即中断します: {url}")
                 try:
-                    dump_debug_page(page, prefix="debug_403")
+                    dump_debug_page(page, prefix=f"debug_{status}")
                 except Exception as dump_err:
-                    logger.debug(f"403デバッグダンプ保存時のログ: {dump_err}")
-                raise Blocked403Error(f"Access blocked with HTTP 403 on URL: {url}")
+                    logger.debug(f"{status}デバッグダンプ保存時のログ: {dump_err}")
+                raise BlockedAccessError(status, url)
 
             if selector:
                 try:

@@ -2,22 +2,12 @@
   "horse_id": "2024100707",
   "horse_name": "ガリー",
   "updated_at": "20261205",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2024年3月31日",
-    "調教師": "畑端省吾(栗東)",
-    "馬主": "ゴドルフィン",
-    "生産者": "ダーレー・ジャパン・ファーム",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "0戦0勝 [0-0-0-0]",
-    "主な勝鞍": "",
-    "近親馬": "ウラヤ、ウェイオブサクセス",
     "sire": {
       "name": "Masar",
       "url": "https://db.netkeiba.com/horse/ped/000a013d93/"
@@ -41,14 +31,49 @@
     "dam_dam": {
       "name": "フラグラントオアシス",
       "url": "https://db.netkeiba.com/horse/ped/000a0111f7/"
+    },
+    "birth_date": "2024年3月31日",
+    "trainer": "畑端省吾(栗東)",
+    "owner": "ゴドルフィン",
+    "breeder": "ダーレー・ジャパン・ファーム",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "0戦0勝 [0-0-0-0]",
+    "major_wins": "",
+    "close_relatives": "ウラヤ、ウェイオブサクセス",
+    "bms": {
+      "name": "パイロ",
+      "url": "https://db.netkeiba.com/horse/ped/000a01176a/"
     }
   },
-  "horse_history": [],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
+  "horse_history": [
+    {
+      "日付": "20261205",
+      "開催": "阪神",
+      "天気": "曇",
+      "R": "06",
+      "レース名": "2歳新馬",
+      "頭数": "9",
+      "枠番": "3",
+      "馬番": "3",
+      "オッズ": "39.5",
+      "人気": "7",
+      "着順": "5",
+      "騎手": "国分優",
+      "斤量": "55.0",
+      "距離": "ダ1200m",
+      "馬場": "稍",
+      "タイム": "1:15.2",
+      "着差": "2.1/2",
+      "通過": "5-6",
+      "上り": "37.8",
+      "馬体重": "446(0)",
+      "race_id": "202609050106",
+      "target_date": "20261205",
+      "race_track": "阪神",
+      "race_num": "06"
+    }
   ]
 }

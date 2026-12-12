@@ -2,22 +2,12 @@
   "horse_id": "2024100701",
   "horse_name": "ノードラマラマ",
   "updated_at": "20261129",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2024年4月18日",
-    "調教師": "上原博之(美浦)",
-    "馬主": "ゴドルフィン",
-    "生産者": "ダーレー・ジャパン・ファーム",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "0戦0勝 [0-0-0-0]",
-    "主な勝鞍": "",
-    "近親馬": "クリフハンガー、マハーギータ",
     "sire": {
       "name": "デクラレーションオブウォー",
       "url": "https://db.netkeiba.com/horse/ped/000a0136f6/"
@@ -41,14 +31,49 @@
     "dam_dam": {
       "name": "ヴェルヴェットクイーン",
       "url": "https://db.netkeiba.com/horse/ped/000a010ab0/"
+    },
+    "birth_date": "2024年4月18日",
+    "trainer": "上原博之(美浦)",
+    "owner": "ゴドルフィン",
+    "breeder": "ダーレー・ジャパン・ファーム",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "0戦0勝 [0-0-0-0]",
+    "major_wins": "",
+    "close_relatives": "クリフハンガー、マハーギータ",
+    "bms": {
+      "name": "ステイゴールド",
+      "url": "https://db.netkeiba.com/horse/ped/1994108729/"
     }
   },
-  "horse_history": [],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
+  "horse_history": [
+    {
+      "日付": "20261129",
+      "開催": "東京",
+      "天気": "晴",
+      "R": "06",
+      "レース名": "2歳新馬",
+      "頭数": "11",
+      "枠番": "2",
+      "馬番": "2",
+      "オッズ": "67.6",
+      "人気": "8",
+      "着順": "9",
+      "騎手": "大野",
+      "斤量": "55.0",
+      "距離": "芝1600m",
+      "馬場": "不明",
+      "タイム": "1:37.7",
+      "着差": "6",
+      "通過": "3-3",
+      "上り": "36.5",
+      "馬体重": "466(0)",
+      "race_id": "202605050806",
+      "target_date": "20261129",
+      "race_track": "東京",
+      "race_num": "06"
+    }
   ]
 }

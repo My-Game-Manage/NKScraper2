@@ -2,22 +2,12 @@
   "horse_id": "2024106346",
   "horse_name": "レポゼ",
   "updated_at": "20261205",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2024年4月26日",
-    "調教師": "吉岡辰弥(栗東)",
-    "馬主": "江馬由将",
-    "生産者": "ノーザンファーム",
-    "産地": "安平町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "0戦0勝 [0-0-0-0]",
-    "主な勝鞍": "",
-    "近親馬": "ブラッキッシュ、ストロボ",
     "sire": {
       "name": "オルフェーヴル",
       "url": "https://db.netkeiba.com/horse/ped/2008102636/"
@@ -41,14 +31,49 @@
     "dam_dam": {
       "name": "アイランドファッション",
       "url": "https://db.netkeiba.com/horse/ped/2000190003/"
+    },
+    "birth_date": "2024年4月26日",
+    "trainer": "吉岡辰弥(栗東)",
+    "owner": "江馬由将",
+    "breeder": "ノーザンファーム",
+    "birthplace": "安平町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "0戦0勝 [0-0-0-0]",
+    "major_wins": "",
+    "close_relatives": "ブラッキッシュ、ストロボ",
+    "bms": {
+      "name": "ロードカナロア",
+      "url": "https://db.netkeiba.com/horse/ped/2008103552/"
     }
   },
-  "horse_history": [],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
+  "horse_history": [
+    {
+      "日付": "20261205",
+      "開催": "阪神",
+      "天気": "曇",
+      "R": "05",
+      "レース名": "2歳新馬",
+      "頭数": "8",
+      "枠番": "6",
+      "馬番": "6",
+      "オッズ": "4.6",
+      "人気": "3",
+      "着順": "4",
+      "騎手": "松山",
+      "斤量": "56.0",
+      "距離": "芝2000m",
+      "馬場": "不明",
+      "タイム": "2:02.8",
+      "着差": "3/4",
+      "通過": "7-7-6-6",
+      "上り": "33.8",
+      "馬体重": "428(0)",
+      "race_id": "202609050105",
+      "target_date": "20261205",
+      "race_track": "阪神",
+      "race_num": "05"
+    }
   ]
 }

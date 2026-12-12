@@ -2,22 +2,12 @@
   "horse_id": "2024101081",
   "horse_name": "マルコチョール",
   "updated_at": "20261205",
+  "missing_fields": [],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
     "horse_type": "",
-    "生年月日": "2024年4月18日",
-    "調教師": "村田一誠(美浦)",
-    "馬主": "高瀬真尚",
-    "生産者": "本間牧場",
-    "産地": "日高町",
-    "セリ取引価格": "-",
-    "獲得賞金 (中央)": "0万円",
-    "獲得賞金 (地方)": "0万円",
-    "通算成績": "0戦0勝 [0-0-0-0]",
-    "主な勝鞍": "",
-    "近親馬": "パリコトパナナ、ミフリマの2025",
     "sire": {
       "name": "マインドユアビスケッツ",
       "url": "https://db.netkeiba.com/horse/ped/000a01392e/"
@@ -41,14 +31,49 @@
     "dam_dam": {
       "name": "サララ",
       "url": "https://db.netkeiba.com/horse/ped/2002106746/"
+    },
+    "birth_date": "2024年4月18日",
+    "trainer": "村田一誠(美浦)",
+    "owner": "高瀬真尚",
+    "breeder": "本間牧場",
+    "birthplace": "日高町",
+    "auction_price": "-",
+    "prize_money_central": "0万円",
+    "prize_money_local": "0万円",
+    "career_record": "0戦0勝 [0-0-0-0]",
+    "major_wins": "",
+    "close_relatives": "パリコトパナナ、ミフリマの2025",
+    "bms": {
+      "name": "ワークフォース",
+      "url": "https://db.netkeiba.com/horse/ped/000a011a7f/"
     }
   },
-  "horse_history": [],
-  "missing_fields": [
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
+  "horse_history": [
+    {
+      "日付": "20261205",
+      "開催": "中山",
+      "天気": "晴",
+      "R": "06",
+      "レース名": "2歳新馬",
+      "頭数": "12",
+      "枠番": "2",
+      "馬番": "2",
+      "オッズ": "156.9",
+      "人気": "11",
+      "着順": "10",
+      "騎手": "黛",
+      "斤量": "56.0",
+      "距離": "ダ1800m",
+      "馬場": "良",
+      "タイム": "1:59.2",
+      "着差": "4",
+      "通過": "10-11-12-12",
+      "上り": "40.5",
+      "馬体重": "540(0)",
+      "race_id": "202606050106",
+      "target_date": "20261205",
+      "race_track": "中山",
+      "race_num": "06"
+    }
   ]
 }

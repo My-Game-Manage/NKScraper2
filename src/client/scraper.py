@@ -26,7 +26,8 @@ from src.core.verification.prediction_verifier import NkPredictionVerifier
 from src.core.simulator.daily_bias_analyzer import DailyBiasAnalyzer
 from src.workflows.verification_workflow import run_verification_workflow
 
-from .all_html_dump import fetch_js_html, NkPlaywrightClient, NkPlaywrightClientManager
+from .all_html_dump import fetch_js_html, NkPlaywrightClient, NkPlaywrightClientManager, BlockedAccessError
+from .horse_index import HorseIndex, build_index_from_data, parse_updated_at
 
 
 from src.utils.date_utils import (
@@ -64,13 +65,24 @@ class NkScraper:
         self.headless = headless
         self.base_dir = base_dir
         self.block_detected = False  # 🌟 403/400検知用サーキットブレーカー
+        self.horse_index = HorseIndex(base_dir=base_dir)
+        self.deferred_horses = []  # プロフィール欠損で後回しにした馬ID
         
         # 🌟 マルチスレッド対応 Playwright マネージャーを保持
         self.pw_mgr = NkPlaywrightClientManager(headless=self.headless)
         os.makedirs(self.base_dir, exist_ok=True)
 
     def close(self):
-        """全スレッドの Playwright ブラウザプロセスを安全に一括破棄"""
+        """馬インデックスを保存し、全スレッドの Playwright ブラウザを一括破棄"""
+        try:
+            self.horse_index.save()
+            if self.deferred_horses:
+                logger.info(
+                    f"⏸️ プロフィール欠損で後回しにした馬: {len(self.deferred_horses)}頭 "
+                    f"(余裕のある日に補完取得してください)"
+                )
+        except Exception as e:
+            logger.warning(f"馬インデックス保存失敗: {e}")
         if hasattr(self, "pw_mgr") and self.pw_mgr:
             self.pw_mgr.close_all()
 
@@ -99,21 +111,13 @@ class NkScraper:
             with open(horse_file, "r", encoding="utf-8") as fp:
                 cached_data = json.load(fp)
 
-            updated_at = str(cached_data.get("updated_at", "")).strip()
-
-            if target_date and len(target_date) == 8 and target_date.isdigit():
-                ref_dt = datetime.strptime(target_date, "%Y%m%d")
-            else:
-                ref_dt = datetime.now()
-
-            if updated_at and len(updated_at) == 8 and updated_at.isdigit():
-                up_dt = datetime.strptime(updated_at, "%Y%m%d")
-                diff_days = (ref_dt - up_dt).days
-                return 0 <= diff_days < max_days
-            else:
-                mtime = datetime.fromtimestamp(horse_file.stat().st_mtime)
-                diff_days = (ref_dt - mtime).days
-                return 0 <= diff_days < max_days
+            # updated_at は ISO8601 / YYYYMMDD どちらでも解釈する
+            ref_date = parse_updated_at(target_date) or datetime.now().date()
+            up_date = parse_updated_at(cached_data.get("updated_at"))
+            if up_date is None:
+                up_date = datetime.fromtimestamp(horse_file.stat().st_mtime).date()
+            diff_days = (ref_date - up_date).days
+            return 0 <= diff_days < max_days
         except Exception as e:
             logger.warning(f"馬データキャッシュチェックエラー ({horse_id}): {e}")
             return False
@@ -223,8 +227,9 @@ class NkScraper:
             except Exception as e:
                 err_str = str(e)
 
-                # 2. 🌟 [403/400/アクセス制限の判定] リトライせずに即時停止
-                if any(code in err_str for code in ["403", "400", "Forbidden", "Bad Request", "Access Denied"]):
+                # 2. 🌟 [403/400/アクセス制限の判定] ステータスコードで判定し即時停止
+                #    (例外文字列の部分一致はURL中の数字並びで誤検知するため使わない)
+                if isinstance(e, BlockedAccessError):
                     logger.warning(
                         f"🚨 netkeibaからアクセス制限 ({err_str}) を検知しました。"
                         f"リトライを中止し、以降の全馬詳細取得をスキップ（出馬表のみモードへフォールバック）します。"
@@ -299,15 +304,22 @@ class NkScraper:
             if not horse_id:
                 continue
 
-            # 🌟【キャッシュチェック】更新日時が5日未満であればWebスクレイピングをスキップ
-            if self.is_horse_cache_valid(horse_id, target_date=target_date, is_test=is_test, max_days=5):
-                cached_horse = self.load_cached_horse_data(horse_id, is_test=is_test)
-                if cached_horse:
-                    cached_horse["is_freshly_scraped"] = False
-                    horses_data_map[horse_id] = cached_horse
-                    cached_count += 1
-                    logger.debug(f"⚡ 馬データキャッシュ適用 (<5日): {horse_name} ({horse_id})")
-                    continue
+            # 🌟【前走チェック】馬インデックス照合で取得要否を判定
+            cached_horse = self.load_cached_horse_data(horse_id, is_test=is_test)
+            decision, reason = self.horse_index.decide(
+                horse_id, cached_horse, target_date=target_date
+            )
+            if decision in ("skip", "defer") and cached_horse:
+                cached_horse["is_freshly_scraped"] = False
+                horses_data_map[horse_id] = cached_horse
+                cached_count += 1
+                if decision == "defer":
+                    self.deferred_horses.append(horse_id)
+                    logger.info(f"⏸️ 馬DB取得を後回し ({reason}): {horse_name} ({horse_id})")
+                else:
+                    logger.debug(f"⚡ 馬データキャッシュ適用 ({reason}): {horse_name} ({horse_id})")
+                continue
+            logger.info(f"🔎 馬DB取得対象 ({reason}): {horse_name} ({horse_id})")
 
             uncached_rows.append(horse_row)
 
@@ -340,7 +352,7 @@ class NkScraper:
 
         logger.info(
             f"race_id: {race_id} 馬データ処理完了 "
-            f"(キャッシュ利用: {cached_count}頭 / 2スレッド並列Web取得: {scraped_count}頭)"
+            f"(キャッシュ利用: {cached_count}頭 / 1スレッド直列Web取得: {scraped_count}頭)"
         )
         results["horse_infos"] = ordered_horses_data
         return results
@@ -437,6 +449,7 @@ class NkScraper:
                 for h_info in horse_infos:
                     h_id = h_info.get("horse_id", "")
                     if h_id and h_info.get("is_freshly_scraped", True):
+                        self.horse_index.update_from_fetch(h_id, h_info)
                         self.writer.save_horse_to_json(
                             horse_data=h_info,
                             horse_id=h_id,
@@ -872,6 +885,10 @@ class NkScraper:
                 prof["owner"] = h_res["owner"]
 
             cached_horse["horse_prof"] = prof
+
+            # 4.5 馬インデックスへ直近出走日を記録し、追記済み戦績と同期 (前走チェック用)
+            self.horse_index.update_from_result(h_id, d_str)
+            self.horse_index.update_from_cache(h_id, cached_horse)
 
             # 5. writer 経由で保存 (updated_at と missing_fields が自動更新)
             self.writer.save_horse_to_json(
