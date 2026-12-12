@@ -5,6 +5,8 @@ src/core/reporting/writer.py
 ・システム用蓄積データ: predictions / reports / protocols / analysis 等の構造化JSONへ保存
 """
 
+import copy
+import hashlib
 import json
 import logging
 from datetime import datetime, timezone, timedelta
@@ -12,6 +14,11 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
 logger = logging.getLogger(__name__)
+
+try:
+    from src.core.logic_version import LOGIC_VERSION
+except Exception:  # pragma: no cover
+    LOGIC_VERSION = "unknown"
 
 # キーの同義語マッピング定義
 FIELD_ALIASES = {
@@ -153,7 +160,36 @@ class NkWriter:
         保存先: data/predictions/{YYYYMMDD}/{会場}_predictions.json
         """
         rel_path = Path("predictions") / target_date / f"{track_name}_predictions.json"
-        return self.save_json_data(predictions_data, rel_path, is_test=is_test)
+        data = copy.deepcopy(predictions_data)
+        # race_info には取得時の生データ (shutuba_horses / horse_infos =
+        # 全頭分の horse_history) が丸ごと入っており、予想JSONが数MBに
+        # 膨らむ。蓄積用JSONには不要なので保存前に取り除く。
+        for race in data.get("predictions", []) or []:
+            race_info = race.get("race_info") if isinstance(race, dict) else None
+            if isinstance(race_info, dict):
+                for heavy_key in ("shutuba_horses", "horse_infos", "race_info"):
+                    race_info.pop(heavy_key, None)
+        data.setdefault("logic_version", LOGIC_VERSION)
+        # 会場別プロトコル（自動更新される配点・パッチ）のスナップショットを記録。
+        # プロトコルは結果取得のたびに上書きされるため、予想時点の内容を
+        # ハッシュで固定しないと、後から「どの配点で予想したか」追えない。
+        if "protocol_snapshot" not in data:
+            proto_path = self._get_base_dir(is_test) / "protocols" / f"logic_{track_name}.json"
+            snapshot = {"protocol_version": None, "config_hash": None}
+            try:
+                if proto_path.exists():
+                    proto = json.loads(proto_path.read_text(encoding="utf-8"))
+                    snapshot["protocol_version"] = proto.get("version")
+                    payload = json.dumps(
+                        {"best_config": proto.get("best_config"),
+                         "patches": proto.get("patches")},
+                        ensure_ascii=False, sort_keys=True)
+                    snapshot["config_hash"] = hashlib.sha256(
+                        payload.encode("utf-8")).hexdigest()[:12]
+            except Exception as e:
+                logger.warning(f"プロトコルスナップショット記録失敗: {e}")
+            data["protocol_snapshot"] = snapshot
+        return self.save_json_data(data, rel_path, is_test=is_test)
 
     def save_verification_json(
         self,
