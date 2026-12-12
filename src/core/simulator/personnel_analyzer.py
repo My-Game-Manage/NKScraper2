@@ -14,12 +14,20 @@ class PersonnelTrendAnalyzer:
 
     @staticmethod
     def extract_profiles_from_races(
-        races: List[Dict[str, Any]]
+        races: List[Dict[str, Any]],
+        before_date: str = "",
     ) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Dict[str, Any]]]:
+        """騎手・厩舎プロファイルを集計する。
+
+        before_date (YYYYMMDD) を指定すると、その日より前のレースだけを
+        使う。過去レースの予想を作り直す際のリーケージ防止用。
+        """
         jockey_stats: Dict[str, Dict[str, Any]] = {}
         trainer_stats: Dict[str, Dict[str, Any]] = {}
 
         for race in races:
+            if before_date and str(race.get("target_date", "")) >= before_date:
+                continue
             results = race.get("results", []) or race.get("horses", [])
             track = race.get("race_track", "")
             r_name = str(race.get("race_name", ""))
