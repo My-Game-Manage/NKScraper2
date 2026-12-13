@@ -1,12 +1,12 @@
 {
   "venue_name": "高知",
-  "updated_at": "20261210",
-  "version": "v1.8-20261210",
-  "race_count": 223,
+  "updated_at": "20261212",
+  "version": "v1.8-20261212",
+  "race_count": 235,
   "best_config": {
-    "bet_type": "tansho",
+    "bet_type": "fukusho",
     "top_n_selection": 1,
-    "min_score_threshold": 40.0,
+    "min_score_threshold": 30.0,
     "bet_unit_amount": 100.0,
     "default_base_score": 60.0,
     "newcomer_base_ability_score": 60.0,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 223,
-    "total_bets": 219,
-    "total_bet_amount": 21900.0,
-    "total_return": 20770.0,
-    "recovery_rate": 94.84,
-    "hit_rate": 26.01
+    "total_races": 235,
+    "total_bets": 230,
+    "total_bet_amount": 23000.0,
+    "total_return": 20792.0,
+    "recovery_rate": 90.4,
+    "hit_rate": 63.4
   },
   "patches": [
     {
@@ -101,7 +101,7 @@
       "rule_id": "VALUE_ODDS_ZONE_BOOST_高知",
       "title": "【自動検出パッチ】高知・適正妙味オッズ(2.5~15.0倍)期待値バランスブースト",
       "condition": "会場が『高知』 かつ 単勝オッズ 2.5〜15.0倍",
-      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(47%)を評価し、+1.5点 を自動加算",
+      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(46%)を評価し、+1.5点 を自動加算",
       "score_delta": 1.5
     }
   ]

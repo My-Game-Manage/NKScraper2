@@ -1,8 +1,8 @@
 {
   "venue_name": "中京",
-  "updated_at": "20261210",
-  "version": "v1.8-20261210",
-  "race_count": 144,
+  "updated_at": "20261212",
+  "version": "v1.8-20261212",
+  "race_count": 156,
   "best_config": {
     "bet_type": "tansho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 144,
-    "total_bets": 143,
-    "total_bet_amount": 14300.0,
-    "total_return": 17850.0,
-    "recovery_rate": 124.83,
-    "hit_rate": 20.14
+    "total_races": 156,
+    "total_bets": 153,
+    "total_bet_amount": 15300.0,
+    "total_return": 15080.0,
+    "recovery_rate": 98.56,
+    "hit_rate": 21.79
   },
   "patches": [
     {
@@ -67,13 +67,6 @@
       "title": "【自動検出負け要因】中京・芝 1200m 外枠(7~8枠)高評価馬の取りこぼしリスク",
       "condition": "会場が『中京』 かつ コース『芝 1200m』 かつ 7〜8枠",
       "effect_description": "過去データ解析により上位評価馬の敗戦率が 67% (4/6走) と高いため、評価スコアから -2.5pt 減点",
-      "score_delta": -2.5
-    },
-    {
-      "rule_id": "LOSS_RISK_OUTER_BRACKET_中京_芝_2200m",
-      "title": "【自動検出負け要因】中京・芝 2200m 外枠(7~8枠)高評価馬の取りこぼしリスク",
-      "condition": "会場が『中京』 かつ コース『芝 2200m』 かつ 7〜8枠",
-      "effect_description": "過去データ解析により上位評価馬の敗戦率が 67% (2/3走) と高いため、評価スコアから -2.5pt 減点",
       "score_delta": -2.5
     },
     {
@@ -101,7 +94,7 @@
       "rule_id": "COURSE_REAR_PENALTY_中京_芝_2000m",
       "title": "【自動検出負け要因】中京・芝 2000m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『芝 2000m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(76%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
@@ -115,7 +108,14 @@
       "rule_id": "COURSE_REAR_PENALTY_中京_ダ_1200m",
       "title": "【自動検出負け要因】中京・ダ 1200m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『ダ 1200m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(80%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_中京_ダ_1900m",
+      "title": "【自動検出負け要因】中京・ダ 1900m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 1900m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
@@ -133,13 +133,6 @@
       "score_delta": -3.0
     },
     {
-      "rule_id": "COURSE_REAR_PENALTY_中京_ダ_1900m",
-      "title": "【自動検出負け要因】中京・ダ 1900m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 1900m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
       "rule_id": "VALUE_ODDS_ZONE_BOOST_中京",
       "title": "【自動検出パッチ】中京・適正妙味オッズ(2.5~15.0倍)期待値バランスブースト",
       "condition": "会場が『中京』 かつ 単勝オッズ 2.5〜15.0倍",
@@ -150,7 +143,7 @@
       "rule_id": "JOCKEY_VALUE_BOOST_中京",
       "title": "【自動検出パッチ】中京・リーディング上位騎手×中穴(2~4番人気)妙味期待値ブースト",
       "condition": "会場が『中京』 かつ トップ騎手騎乗 かつ 2〜4番人気",
-      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(42%)の高さを評価し、+2.0点 を自動加算",
+      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(41%)の高さを評価し、+2.0点 を自動加算",
       "score_delta": 2.0
     }
   ]
