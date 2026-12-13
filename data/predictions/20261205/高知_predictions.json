@@ -1131,6 +1131,70 @@
           "mark": "▲"
         },
         {
+          "horse_id": "2023105254",
+          "horse_num": "9",
+          "bracket_num": "7",
+          "horse_name": "パルミエ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "近藤翔月",
+          "stable": "高知中西達也",
+          "score": 65.1,
+          "predicted_time": "1:48.5",
+          "time_diff": -0.48,
+          "max_time_index": 57.1,
+          "reasons": [
+            "ベース能力(予測タイム:1:48.5 / 指数:57.1): 57.1点",
+            "近5走安定(複勝率40%/平均5.2位) +1.0pt",
+            "接戦好走歴(着差0.5s) +1.0pt",
+            "同コース適性高(複勝率44%) +1.0pt",
+            "【右回り適性良好】同回り過去走(複勝率44% / 4/9走) +1.0pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "ダート外枠優位(7枠) +1.0pt",
+            "S評価騎手(近藤翔月) +2.0pt",
+            "トップ厩舎・リーディング上位(高知中西達也) +1.0pt",
+            "前日(20261129)同会場好調厩舎(高知中西達也) +1.0pt",
+            "【自動検出負け要因】小回り会場(高知)大外枠(7枠)被せられ・距離ロスリスク -2.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.76,
+            "front_rate": 0.0,
+            "closing_3f": 40.12,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 57.1,
+            "place_rate_5": 40.0,
+            "avg_rank_5": 5.2,
+            "peak_rating": 72.0,
+            "recent_rating": 67.3,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": 1,
+            "jockey_fukusho_rate": 40.0,
+            "jockey_rides": 5,
+            "stable_fukusho_rate": 57.47126436781609,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 72.0,
+          "recent_rating": 67.3,
+          "score_components": {
+            "base": 57.1,
+            "place_rate": 3.0,
+            "close_finish": 1.0,
+            "class": 1.0,
+            "bracket": 1.0,
+            "jockey": 2.0,
+            "stable": 2.0,
+            "turn_apt": -2.0
+          },
+          "mark": "☆"
+        },
+        {
           "horse_id": "2023106146",
           "horse_num": "1",
           "bracket_num": "1",
@@ -1248,68 +1312,6 @@
             "class": 1.0,
             "bracket": 1.0,
             "jockey": 2.0
-          },
-          "mark": "☆"
-        },
-        {
-          "horse_id": "2023105254",
-          "horse_num": "9",
-          "bracket_num": "7",
-          "horse_name": "パルミエ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "近藤翔月",
-          "stable": "高知中西達也",
-          "score": 63.1,
-          "predicted_time": "1:48.5",
-          "time_diff": -0.48,
-          "max_time_index": 57.1,
-          "reasons": [
-            "ベース能力(予測タイム:1:48.5 / 指数:57.1): 57.1点",
-            "近5走安定(複勝率40%/平均5.2位) +1.0pt",
-            "接戦好走歴(着差0.5s) +1.0pt",
-            "同コース適性高(複勝率44%) +1.0pt",
-            "【右回り適性良好】同回り過去走(複勝率44% / 4/9走) +1.0pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "ダート外枠優位(7枠) +1.0pt",
-            "トップ厩舎・リーディング上位(高知中西達也) +1.0pt",
-            "前日(20261129)同会場好調厩舎(高知中西達也) +1.0pt",
-            "【自動検出負け要因】小回り会場(高知)大外枠(7枠)被せられ・距離ロスリスク -2.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.76,
-            "front_rate": 0.0,
-            "closing_3f": 40.12,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 57.1,
-            "place_rate_5": 40.0,
-            "avg_rank_5": 5.2,
-            "peak_rating": 72.0,
-            "recent_rating": 67.3,
-            "bracket": 7,
-            "weight_diff": 0.0,
-            "prev_rank": 1,
-            "jockey_fukusho_rate": null,
-            "jockey_rides": null,
-            "stable_fukusho_rate": 57.47126436781609,
-            "is_s_jockey": false,
-            "is_a_jockey": false,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 72.0,
-          "recent_rating": 67.3,
-          "score_components": {
-            "base": 57.1,
-            "place_rate": 3.0,
-            "close_finish": 1.0,
-            "class": 1.0,
-            "bracket": 1.0,
-            "stable": 2.0,
-            "turn_apt": -2.0
           },
           "mark": "☆"
         },
@@ -1606,8 +1608,8 @@
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 03, 02, 04 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (★マトリクス推奨/予算800円)】 馬単1着固定: 03 ➔ 02, 04, 01, 05, 09, 11, 08, 06 (計 8点) (実績ROI: 177.8%)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算800円)】 3連単1着固定フォーメーション: 1着: 03 ➔ 2着: 02,04 ➔ 3着: 02,04,01,05,09 (計 8点) (実績ROI: 156.6%)"
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (★マトリクス推奨/予算800円)】 馬単1着固定: 03 ➔ 02, 04, 09, 01, 05, 11, 08, 06 (計 8点) (実績ROI: 177.8%)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算800円)】 3連単1着固定フォーメーション: 1着: 03 ➔ 2着: 02,04 ➔ 3着: 02,04,09,01,05 (計 8点) (実績ROI: 156.6%)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "CHAOS_BOX",
@@ -1626,9 +1628,9 @@
           "partners": [
             "02",
             "04",
+            "09",
             "01",
             "05",
-            "09",
             "11",
             "08",
             "06"
@@ -1646,9 +1648,9 @@
           "third": [
             "02",
             "04",
+            "09",
             "01",
-            "05",
-            "09"
+            "05"
           ]
         }
       },
@@ -1658,7 +1660,7 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
           "target_time": "1:47.8",
-          "suitable_horses": "3番クリュメノス、2番スプレーフォール、4番サンライズジャッジ、5番ヴァンドゥーヴル",
+          "suitable_horses": "3番クリュメノス、2番スプレーフォール、4番サンライズジャッジ、9番パルミエ",
           "formation": {
             "escape": "6コスモアミュレット, 1エコロゼット, 5ヴァンドゥーヴル",
             "leading": "10シェルブールレイン, 3クリュメノス, 4サンライズジャッジ, 11エメヴィベール",
@@ -1728,7 +1730,7 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
           "target_time": "1:48.6",
-          "suitable_horses": "3番クリュメノス、2番スプレーフォール、4番サンライズジャッジ、1番エコロゼット、5番ヴァンドゥーヴル",
+          "suitable_horses": "3番クリュメノス、2番スプレーフォール、4番サンライズジャッジ、9番パルミエ、1番エコロゼット",
           "formation": {
             "escape": "6コスモアミュレット, 1エコロゼット",
             "leading": "5ヴァンドゥーヴル, 10シェルブールレイン, 3クリュメノス, 4サンライズジャッジ",
@@ -9971,8 +9973,8 @@
             "bracket": 1,
             "weight_diff": 0.0,
             "prev_rank": 3,
-            "jockey_fukusho_rate": null,
-            "jockey_rides": null,
+            "jockey_fukusho_rate": 35.0,
+            "jockey_rides": 120,
             "stable_fukusho_rate": 57.47126436781609,
             "is_s_jockey": true,
             "is_a_jockey": false,

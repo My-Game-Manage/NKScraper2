@@ -747,6 +747,60 @@
           "mark": "−"
         },
         {
+          "horse_id": "2023102044",
+          "horse_num": "7",
+          "bracket_num": "6",
+          "horse_name": "ユウユウスター",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "椿聡太",
+          "stable": "船橋渋谷信博",
+          "score": 47.6,
+          "predicted_time": "1:19.6",
+          "time_diff": -2.48,
+          "max_time_index": 45.1,
+          "reasons": [
+            "ベース能力(予測タイム:1:19.6 / 指数:45.1): 45.1点",
+            "ダート外枠優位(6枠) +1.0pt",
+            "A評価騎手(椿聡太) +1.0pt",
+            "前日(20261209)同会場好調騎手(椿聡太) +1.0pt",
+            "位置取り指数: スローペース後方不利 -0.5pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.792,
+            "front_rate": 0.0,
+            "closing_3f": 41.7,
+            "style_runs": 4
+          },
+          "features": {
+            "base_index": 45.1,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 8.11111111111111,
+            "peak_rating": 70.0,
+            "recent_rating": 56.7,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": 11,
+            "jockey_fukusho_rate": 10.256410256410255,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 11.904761904761903,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 56.7,
+          "score_components": {
+            "base": 45.1,
+            "bracket": 1.0,
+            "jockey": 2.0,
+            "other": -0.5
+          },
+          "mark": "−"
+        },
+        {
           "horse_id": "2023105072",
           "horse_num": "8",
           "bracket_num": "6",
@@ -796,61 +850,6 @@
             "stable": 1.0
           },
           "mark": "−"
-        },
-        {
-          "horse_id": "2023102044",
-          "horse_num": "7",
-          "bracket_num": "6",
-          "horse_name": "ユウユウスター",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "椿聡太",
-          "stable": "船橋渋谷信博",
-          "score": 44.6,
-          "predicted_time": "1:19.6",
-          "time_diff": -2.48,
-          "max_time_index": 45.1,
-          "reasons": [
-            "ベース能力(予測タイム:1:19.6 / 指数:45.1): 45.1点",
-            "ダート外枠優位(6枠) +1.0pt",
-            "前日(20261209)同会場好調騎手(椿聡太) +1.0pt",
-            "【自動検出負け要因】前走大敗(11着)理由なき不振継続リスク -2.0pt",
-            "位置取り指数: スローペース後方不利 -0.5pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.792,
-            "front_rate": 0.0,
-            "closing_3f": 41.7,
-            "style_runs": 4
-          },
-          "features": {
-            "base_index": 45.1,
-            "place_rate_5": 0.0,
-            "avg_rank_5": 8.11111111111111,
-            "peak_rating": 70.0,
-            "recent_rating": 56.7,
-            "bracket": 6,
-            "weight_diff": 0.0,
-            "prev_rank": 11,
-            "jockey_fukusho_rate": 10.256410256410255,
-            "jockey_rides": 39,
-            "stable_fukusho_rate": 11.904761904761903,
-            "is_s_jockey": false,
-            "is_a_jockey": false,
-            "is_top_stable": false
-          },
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 56.7,
-          "score_components": {
-            "base": 45.1,
-            "bracket": 1.0,
-            "jockey": 1.0,
-            "prev_race": -2.0,
-            "other": -0.5
-          },
-          "mark": "✕"
         }
       ],
       "recommended_bets": {
@@ -2729,13 +2728,14 @@
           "popularity": "0",
           "jockey": "椿聡太",
           "stable": "船橋矢内博",
-          "score": 55.7,
+          "score": 56.7,
           "predicted_time": "1:39.4",
           "time_diff": -0.8,
           "max_time_index": 55.2,
           "reasons": [
             "ベース能力(予測タイム:1:39.4 / 指数:55.2): 55.2点",
             "同クラス1~3着実績あり +1.0pt",
+            "A評価騎手(椿聡太) +1.0pt",
             "前日(20261209)同会場好調騎手(椿聡太) +1.0pt",
             "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
@@ -2758,7 +2758,7 @@
             "jockey_rides": 39,
             "stable_fukusho_rate": 17.142857142857142,
             "is_s_jockey": false,
-            "is_a_jockey": false,
+            "is_a_jockey": true,
             "is_top_stable": false
           },
           "raw_reasons": [],
@@ -2767,7 +2767,7 @@
           "score_components": {
             "base": 55.2,
             "class": 1.0,
-            "jockey": 1.0,
+            "jockey": 2.0,
             "bracket": -1.5
           },
           "mark": "✕"
@@ -3701,6 +3701,64 @@
           "mark": "△"
         },
         {
+          "horse_id": "2020101056",
+          "horse_num": "3",
+          "bracket_num": "3",
+          "horse_name": "ハットリ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "椿聡太",
+          "stable": "船橋岩崎真樹",
+          "score": 64.1,
+          "predicted_time": "1:17.2",
+          "time_diff": -0.23,
+          "max_time_index": 58.6,
+          "reasons": [
+            "ベース能力(予測タイム:1:17.2 / 指数:58.6): 58.6点",
+            "近5走掲示板級(複勝率10%/平均5.6位) +0.5pt",
+            "接戦好走歴(着差0.5s) +1.0pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "A評価騎手(椿聡太) +1.0pt",
+            "前日(20261209)同会場好調騎手(椿聡太) +1.0pt",
+            "前日(20261209)同会場好調厩舎(船橋岩崎真樹) +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.61,
+            "front_rate": 0.0,
+            "closing_3f": 39.12,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 58.6,
+            "place_rate_5": 10.0,
+            "avg_rank_5": 5.6,
+            "peak_rating": 68.0,
+            "recent_rating": 61.7,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": 5,
+            "jockey_fukusho_rate": 10.256410256410255,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 20.454545454545457,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 68.0,
+          "recent_rating": 61.7,
+          "score_components": {
+            "base": 58.6,
+            "place_rate": 0.5,
+            "close_finish": 1.0,
+            "class": 1.0,
+            "jockey": 2.0,
+            "stable": 1.0
+          },
+          "mark": "△"
+        },
+        {
           "horse_id": "2023104748",
           "horse_num": "12",
           "bracket_num": "8",
@@ -3754,63 +3812,6 @@
             "close_finish": 1.0,
             "class": 1.0,
             "bracket": 1.0,
-            "jockey": 1.0,
-            "stable": 1.0
-          },
-          "mark": "△"
-        },
-        {
-          "horse_id": "2020101056",
-          "horse_num": "3",
-          "bracket_num": "3",
-          "horse_name": "ハットリ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "椿聡太",
-          "stable": "船橋岩崎真樹",
-          "score": 63.1,
-          "predicted_time": "1:17.2",
-          "time_diff": -0.23,
-          "max_time_index": 58.6,
-          "reasons": [
-            "ベース能力(予測タイム:1:17.2 / 指数:58.6): 58.6点",
-            "近5走掲示板級(複勝率10%/平均5.6位) +0.5pt",
-            "接戦好走歴(着差0.5s) +1.0pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "前日(20261209)同会場好調騎手(椿聡太) +1.0pt",
-            "前日(20261209)同会場好調厩舎(船橋岩崎真樹) +1.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.61,
-            "front_rate": 0.0,
-            "closing_3f": 39.12,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 58.6,
-            "place_rate_5": 10.0,
-            "avg_rank_5": 5.6,
-            "peak_rating": 68.0,
-            "recent_rating": 61.7,
-            "bracket": 3,
-            "weight_diff": 0.0,
-            "prev_rank": 5,
-            "jockey_fukusho_rate": 10.256410256410255,
-            "jockey_rides": 39,
-            "stable_fukusho_rate": 20.454545454545457,
-            "is_s_jockey": false,
-            "is_a_jockey": false,
-            "is_top_stable": false
-          },
-          "raw_reasons": [],
-          "peak_rating": 68.0,
-          "recent_rating": 61.7,
-          "score_components": {
-            "base": 58.6,
-            "place_rate": 0.5,
-            "close_finish": 1.0,
-            "class": 1.0,
             "jockey": 1.0,
             "stable": 1.0
           },
@@ -3935,7 +3936,7 @@
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイド軸流し: 08 − 04, 05, 01 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算800円)】 馬単1着固定: 08 ➔ 04, 05, 01, 06, 09, 10, 02, 12 (計 8点)",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算800円)】 馬単1着固定: 08 ➔ 04, 05, 01, 06, 09, 10, 02, 03 (計 8点)",
         "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 08 / 2頭目: 04,05 / 3頭目: 04,05,01,06,09 (計 8点)"
       },
       "recommended_bets_detail": {
@@ -3963,7 +3964,7 @@
             "09",
             "10",
             "02",
-            "12"
+            "03"
           ]
         },
         "plan_c": {
@@ -11378,12 +11379,13 @@
           "popularity": "0",
           "jockey": "西優哉",
           "stable": "大井藤田輝信",
-          "score": 61.2,
+          "score": 62.2,
           "predicted_time": "1:50.2",
           "time_diff": 0.28,
           "max_time_index": 61.7,
           "reasons": [
             "ベース能力(予測タイム:1:50.2 / 指数:61.7): 61.7点",
+            "A評価騎手(西優哉) +1.0pt",
             "トップ厩舎・リーディング上位(大井藤田輝信) +1.0pt",
             "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
@@ -11406,7 +11408,7 @@
             "jockey_rides": 126,
             "stable_fukusho_rate": 47.43589743589743,
             "is_s_jockey": false,
-            "is_a_jockey": false,
+            "is_a_jockey": true,
             "is_top_stable": true
           },
           "raw_reasons": [],
@@ -11414,6 +11416,7 @@
           "recent_rating": 68.3,
           "score_components": {
             "base": 61.7,
+            "jockey": 1.0,
             "stable": 1.0,
             "bracket": -1.5
           },
@@ -12468,6 +12471,66 @@
           "mark": "−"
         },
         {
+          "horse_id": "2023100641",
+          "horse_num": "8",
+          "bracket_num": "5",
+          "horse_name": "リーヴルマン",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "椿聡太",
+          "stable": "船橋矢野義幸",
+          "score": 58.4,
+          "predicted_time": "1:59.9",
+          "time_diff": -1.35,
+          "max_time_index": 51.9,
+          "reasons": [
+            "ベース能力(予測タイム:1:59.9 / 指数:51.9): 51.9点",
+            "近5走掲示板級(複勝率11%/平均6.8位) +0.5pt",
+            "接戦好走歴(着差0.5s) +1.0pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "ダート外枠優位(5枠) +1.0pt",
+            "A評価騎手(椿聡太) +1.0pt",
+            "前日(20261209)同会場好調騎手(椿聡太) +1.0pt",
+            "前日(20261209)同会場好調厩舎(船橋矢野義幸) +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.445,
+            "front_rate": 0.0,
+            "closing_3f": 41.8,
+            "style_runs": 4
+          },
+          "features": {
+            "base_index": 51.9,
+            "place_rate_5": 11.11111111111111,
+            "avg_rank_5": 6.777777777777778,
+            "peak_rating": 73.0,
+            "recent_rating": 53.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": 13,
+            "jockey_fukusho_rate": 10.256410256410255,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 20.8955223880597,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 73.0,
+          "recent_rating": 53.0,
+          "score_components": {
+            "base": 51.9,
+            "place_rate": 0.5,
+            "close_finish": 1.0,
+            "class": 1.0,
+            "bracket": 1.0,
+            "jockey": 2.0,
+            "stable": 1.0
+          },
+          "mark": "−"
+        },
+        {
           "horse_id": "2023105319",
           "horse_num": "13",
           "bracket_num": "8",
@@ -12522,67 +12585,6 @@
             "bracket": 1.0,
             "jockey": 1.0,
             "stable": 2.0
-          },
-          "mark": "−"
-        },
-        {
-          "horse_id": "2023100641",
-          "horse_num": "8",
-          "bracket_num": "5",
-          "horse_name": "リーヴルマン",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "椿聡太",
-          "stable": "船橋矢野義幸",
-          "score": 55.4,
-          "predicted_time": "1:59.9",
-          "time_diff": -1.35,
-          "max_time_index": 51.9,
-          "reasons": [
-            "ベース能力(予測タイム:1:59.9 / 指数:51.9): 51.9点",
-            "近5走掲示板級(複勝率11%/平均6.8位) +0.5pt",
-            "接戦好走歴(着差0.5s) +1.0pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "ダート外枠優位(5枠) +1.0pt",
-            "前日(20261209)同会場好調騎手(椿聡太) +1.0pt",
-            "前日(20261209)同会場好調厩舎(船橋矢野義幸) +1.0pt",
-            "【自動検出負け要因】前走大敗(13着)理由なき不振継続リスク -2.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.445,
-            "front_rate": 0.0,
-            "closing_3f": 41.8,
-            "style_runs": 4
-          },
-          "features": {
-            "base_index": 51.9,
-            "place_rate_5": 11.11111111111111,
-            "avg_rank_5": 6.777777777777778,
-            "peak_rating": 73.0,
-            "recent_rating": 53.0,
-            "bracket": 5,
-            "weight_diff": 0.0,
-            "prev_rank": 13,
-            "jockey_fukusho_rate": 10.256410256410255,
-            "jockey_rides": 39,
-            "stable_fukusho_rate": 20.8955223880597,
-            "is_s_jockey": false,
-            "is_a_jockey": false,
-            "is_top_stable": false
-          },
-          "raw_reasons": [],
-          "peak_rating": 73.0,
-          "recent_rating": 53.0,
-          "score_components": {
-            "base": 51.9,
-            "place_rate": 0.5,
-            "close_finish": 1.0,
-            "class": 1.0,
-            "bracket": 1.0,
-            "jockey": 1.0,
-            "stable": 1.0,
-            "prev_race": -2.0
           },
           "mark": "−"
         },
@@ -12831,7 +12833,7 @@
                 "horse_name": "リーヴルマン",
                 "bracket_num": "5",
                 "jockey": "椿聡太",
-                "score": 55.4,
+                "score": 58.4,
                 "mark": "−",
                 "tactic": "差し",
                 "speed_score": 3.44

@@ -1296,7 +1296,7 @@
           "popularity": "0",
           "jockey": "南部楓馬",
           "stable": "兵庫山口浩幸",
-          "score": 57.1,
+          "score": 58.1,
           "predicted_time": "1:34.2",
           "time_diff": -0.81,
           "max_time_index": 55.1,
@@ -1307,6 +1307,7 @@
             "同コース適性高(複勝率30%) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(7枠) +1.0pt",
+            "A評価騎手(南部楓馬) +1.0pt",
             "前日(20261126)同会場好調厩舎(兵庫山口浩幸) +1.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均936m➔今回1400m)適応失速リスク -2.0pt",
             "【自動検出負け要因】小回り会場(園田)大外枠(7枠)被せられ・距離ロスリスク -2.0pt"
@@ -1330,7 +1331,7 @@
             "jockey_rides": 164,
             "stable_fukusho_rate": 22.22222222222222,
             "is_s_jockey": false,
-            "is_a_jockey": false,
+            "is_a_jockey": true,
             "is_top_stable": false
           },
           "raw_reasons": [],
@@ -1342,6 +1343,7 @@
             "close_finish": 1.5,
             "class": 1.0,
             "bracket": 1.0,
+            "jockey": 1.0,
             "stable": 1.0,
             "penalty": -2.0,
             "turn_apt": -2.0
@@ -1783,7 +1785,7 @@
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
         "score_gap_1_2": 3.4,
-        "score_gap_5": 9.8,
+        "score_gap_5": 8.8,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
         "bet_style": "【最適マトリクス推奨: ワイドBOX (上位4頭) (実績ROI:20.0%)】",
         "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 園田 × 平場・前半(1-8R) × 1強型 (DOMINANT)では ワイドBOX (上位4頭)(ROI 20.0%) および 馬単BOX (上位4頭)(ROI 16.4%) が最高パフォーマンスを記録]"
@@ -3105,7 +3107,7 @@
           "popularity": "0",
           "jockey": "南部楓馬",
           "stable": "兵庫山口浩幸",
-          "score": 65.0,
+          "score": 66.0,
           "predicted_time": "1:33.7",
           "time_diff": -0.34,
           "max_time_index": 58.0,
@@ -3116,6 +3118,7 @@
             "同コース超得意(複勝率50%) +2.0pt",
             "【右回り適性良好】同回り過去走(複勝率50% / 5/10走) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
+            "A評価騎手(南部楓馬) +1.0pt",
             "前日(20261126)同会場好調厩舎(兵庫山口浩幸) +1.0pt",
             "位置取り指数: スローペース後方不利 -0.5pt"
           ],
@@ -3138,7 +3141,7 @@
             "jockey_rides": 164,
             "stable_fukusho_rate": 22.22222222222222,
             "is_s_jockey": false,
-            "is_a_jockey": false,
+            "is_a_jockey": true,
             "is_top_stable": false
           },
           "raw_reasons": [],
@@ -3149,6 +3152,7 @@
             "place_rate": 4.0,
             "close_finish": 1.5,
             "class": 1.0,
+            "jockey": 1.0,
             "stable": 1.0,
             "other": -0.5
           },
@@ -5016,6 +5020,65 @@
           "mark": "○"
         },
         {
+          "horse_id": "2023105730",
+          "horse_num": "2",
+          "bracket_num": "2",
+          "horse_name": "モズセンピロ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "南部楓馬",
+          "stable": "兵庫小牧毅",
+          "score": 63.6,
+          "predicted_time": "51.9",
+          "time_diff": -0.56,
+          "max_time_index": 56.6,
+          "reasons": [
+            "ベース能力(予測タイム:51.9 / 指数:56.6): 56.6点",
+            "近5走安定(複勝率40%/平均7.0位) +1.0pt",
+            "接戦好走歴(着差0.4s) +1.0pt",
+            "同コース適性高(複勝率44%) +1.0pt",
+            "【右回り適性良好】同回り過去走(複勝率44% / 4/9走) +1.0pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "A評価騎手(南部楓馬) +1.0pt",
+            "トップ厩舎・リーディング上位(兵庫小牧毅) +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.533,
+            "front_rate": 0.0,
+            "closing_3f": 37.72,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 56.6,
+            "place_rate_5": 40.0,
+            "avg_rank_5": 7.0,
+            "peak_rating": 65.0,
+            "recent_rating": 58.3,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": 3,
+            "jockey_fukusho_rate": 16.463414634146343,
+            "jockey_rides": 164,
+            "stable_fukusho_rate": 42.0,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 65.0,
+          "recent_rating": 58.3,
+          "score_components": {
+            "base": 56.6,
+            "place_rate": 3.0,
+            "close_finish": 1.0,
+            "class": 1.0,
+            "jockey": 1.0,
+            "stable": 1.0
+          },
+          "mark": "▲"
+        },
+        {
           "horse_id": "2021100388",
           "horse_num": "5",
           "bracket_num": "5",
@@ -5073,7 +5136,7 @@
             "stable": 1.0,
             "jockey": 1.0
           },
-          "mark": "▲"
+          "mark": "☆"
         },
         {
           "horse_id": "2019104062",
@@ -5136,63 +5199,6 @@
             "stable": 2.0,
             "jockey": 1.0,
             "turn_apt": -2.0
-          },
-          "mark": "☆"
-        },
-        {
-          "horse_id": "2023105730",
-          "horse_num": "2",
-          "bracket_num": "2",
-          "horse_name": "モズセンピロ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "南部楓馬",
-          "stable": "兵庫小牧毅",
-          "score": 62.6,
-          "predicted_time": "51.9",
-          "time_diff": -0.56,
-          "max_time_index": 56.6,
-          "reasons": [
-            "ベース能力(予測タイム:51.9 / 指数:56.6): 56.6点",
-            "近5走安定(複勝率40%/平均7.0位) +1.0pt",
-            "接戦好走歴(着差0.4s) +1.0pt",
-            "同コース適性高(複勝率44%) +1.0pt",
-            "【右回り適性良好】同回り過去走(複勝率44% / 4/9走) +1.0pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "トップ厩舎・リーディング上位(兵庫小牧毅) +1.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.533,
-            "front_rate": 0.0,
-            "closing_3f": 37.72,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 56.6,
-            "place_rate_5": 40.0,
-            "avg_rank_5": 7.0,
-            "peak_rating": 65.0,
-            "recent_rating": 58.3,
-            "bracket": 2,
-            "weight_diff": 0.0,
-            "prev_rank": 3,
-            "jockey_fukusho_rate": 16.463414634146343,
-            "jockey_rides": 164,
-            "stable_fukusho_rate": 42.0,
-            "is_s_jockey": false,
-            "is_a_jockey": false,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 65.0,
-          "recent_rating": 58.3,
-          "score_components": {
-            "base": 56.6,
-            "place_rate": 3.0,
-            "close_finish": 1.0,
-            "class": 1.0,
-            "stable": 1.0
           },
           "mark": "☆"
         },
@@ -5582,8 +5588,8 @@
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 01 (アウセンザイター) 1点",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬単1着固定: 01 ➔ 08, 05, 09, 02, 10, 03 (計 6点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 01 / 2頭目: 08,05 / 3頭目: 08,05,09,02,10 (計 8点)"
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬単1着固定: 01 ➔ 08, 02, 05, 09, 10, 03 (計 6点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 01 / 2頭目: 08,02 / 3頭目: 08,02,05,09,10 (計 8点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "DOMINANT_AXIS",
@@ -5599,9 +5605,9 @@
           "axis": "01",
           "partners": [
             "08",
+            "02",
             "05",
             "09",
-            "02",
             "10",
             "03"
           ]
@@ -5613,13 +5619,13 @@
           ],
           "second": [
             "08",
-            "05"
+            "02"
           ],
           "third": [
             "08",
+            "02",
             "05",
             "09",
-            "02",
             "10"
           ]
         }
@@ -5630,7 +5636,7 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
           "target_time": "0:50.5",
-          "suitable_horses": "5番エレガントフルール、9番タマノルーナ、2番モズセンピロ、3番カツ",
+          "suitable_horses": "2番モズセンピロ、5番エレガントフルール、9番タマノルーナ、3番カツ",
           "formation": {
             "escape": "1アウセンザイター, 8ミスターエヌ, 10シロズキンチャン",
             "leading": "9タマノルーナ, 2モズセンピロ, 6マスキュラー, 5エレガントフルール",
@@ -5669,13 +5675,13 @@
               }
             ]
           },
-          "insight": "テンの速度を誇る1アウセンザイター、8ミスターエヌ、10シロズキンチャンが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す5エレガントフルール、9タマノルーナらに絶好の展開が向きます。"
+          "insight": "テンの速度を誇る1アウセンザイター、8ミスターエヌ、10シロズキンチャンが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す2モズセンピロ、5エレガントフルールらに絶好の展開が向きます。"
         },
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 25,
           "target_time": "0:52.5",
-          "suitable_horses": "1番アウセンザイター、8番ミスターエヌ、10番シロズキンチャン、5番エレガントフルール",
+          "suitable_horses": "1番アウセンザイター、8番ミスターエヌ、10番シロズキンチャン、2番モズセンピロ",
           "formation": {
             "escape": "1アウセンザイター",
             "leading": "8ミスターエヌ, 10シロズキンチャン, 9タマノルーナ, 2モズセンピロ",
@@ -5700,7 +5706,7 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
           "target_time": "0:51.3",
-          "suitable_horses": "1番アウセンザイター、8番ミスターエヌ、5番エレガントフルール、9番タマノルーナ、2番モズセンピロ",
+          "suitable_horses": "1番アウセンザイター、8番ミスターエヌ、2番モズセンピロ、5番エレガントフルール、9番タマノルーナ",
           "formation": {
             "escape": "1アウセンザイター, 8ミスターエヌ",
             "leading": "10シロズキンチャン, 9タマノルーナ, 2モズセンピロ, 6マスキュラー",
@@ -5736,7 +5742,7 @@
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
         "score_gap_1_2": 8.1,
-        "score_gap_5": 10.8,
+        "score_gap_5": 10.7,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
         "bet_style": "【最適マトリクス推奨: ワイドBOX (上位4頭) (実績ROI:20.0%)】",
         "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 園田 × 平場・前半(1-8R) × 1強型 (DOMINANT)では ワイドBOX (上位4頭)(ROI 20.0%) および 馬単BOX (上位4頭)(ROI 16.4%) が最高パフォーマンスを記録]"
@@ -6167,8 +6173,8 @@
             "bracket": 1,
             "weight_diff": 0.0,
             "prev_rank": 7,
-            "jockey_fukusho_rate": null,
-            "jockey_rides": null,
+            "jockey_fukusho_rate": 22.162162162162165,
+            "jockey_rides": 185,
             "stable_fukusho_rate": 18.75,
             "is_s_jockey": false,
             "is_a_jockey": true,
@@ -7058,8 +7064,8 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": 2,
-            "jockey_fukusho_rate": null,
-            "jockey_rides": null,
+            "jockey_fukusho_rate": 56.086956521739125,
+            "jockey_rides": 230,
             "stable_fukusho_rate": 9.523809523809524,
             "is_s_jockey": true,
             "is_a_jockey": true,
@@ -9822,6 +9828,71 @@
           "mark": "☆"
         },
         {
+          "horse_id": "2020100706",
+          "horse_num": "8",
+          "bracket_num": "6",
+          "horse_name": "アグネスシュウ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "南部楓馬",
+          "stable": "兵庫岡田利一",
+          "score": 68.2,
+          "predicted_time": "1:32.9",
+          "time_diff": 0.45,
+          "max_time_index": 62.7,
+          "reasons": [
+            "ベース能力(予測タイム:1:32.9 / 指数:62.7): 62.7点",
+            "近5走掲示板級(複勝率30%/平均5.1位) +0.5pt",
+            "最高スピード(接戦差0.2s) +1.5pt",
+            "同コース適性高(複勝率30%) +1.0pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "ダート外枠優位(6枠) +1.0pt",
+            "A評価騎手(南部楓馬) +1.0pt",
+            "トップ厩舎・リーディング上位(兵庫岡田利一) +1.0pt",
+            "前日(20261126)同会場好調厩舎(兵庫岡田利一) +1.0pt",
+            "ハイペース想定(逃げ競合・ハナ争い負荷) -1.5pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.16,
+            "front_rate": 0.8,
+            "closing_3f": 39.32,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 62.7,
+            "place_rate_5": 30.0,
+            "avg_rank_5": 5.1,
+            "peak_rating": 77.0,
+            "recent_rating": 72.7,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": 3,
+            "jockey_fukusho_rate": 16.463414634146343,
+            "jockey_rides": 164,
+            "stable_fukusho_rate": 28.78787878787879,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 77.0,
+          "recent_rating": 72.7,
+          "score_components": {
+            "base": 62.7,
+            "place_rate": 1.5,
+            "close_finish": 1.5,
+            "class": 1.0,
+            "bracket": 1.0,
+            "jockey": 1.0,
+            "stable": 2.0,
+            "pace": -1.5,
+            "other": -1.0
+          },
+          "mark": "☆"
+        },
+        {
           "horse_id": "2020105407",
           "horse_num": "5",
           "bracket_num": "5",
@@ -9877,69 +9948,6 @@
             "class": 1.0,
             "bracket": 1.0,
             "jockey": 3.0
-          },
-          "mark": "☆"
-        },
-        {
-          "horse_id": "2020100706",
-          "horse_num": "8",
-          "bracket_num": "6",
-          "horse_name": "アグネスシュウ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "南部楓馬",
-          "stable": "兵庫岡田利一",
-          "score": 67.2,
-          "predicted_time": "1:32.9",
-          "time_diff": 0.45,
-          "max_time_index": 62.7,
-          "reasons": [
-            "ベース能力(予測タイム:1:32.9 / 指数:62.7): 62.7点",
-            "近5走掲示板級(複勝率30%/平均5.1位) +0.5pt",
-            "最高スピード(接戦差0.2s) +1.5pt",
-            "同コース適性高(複勝率30%) +1.0pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "ダート外枠優位(6枠) +1.0pt",
-            "トップ厩舎・リーディング上位(兵庫岡田利一) +1.0pt",
-            "前日(20261126)同会場好調厩舎(兵庫岡田利一) +1.0pt",
-            "ハイペース想定(逃げ競合・ハナ争い負荷) -1.5pt",
-            "位置取り指数: 逃げ争い想定 -1.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.16,
-            "front_rate": 0.8,
-            "closing_3f": 39.32,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 62.7,
-            "place_rate_5": 30.0,
-            "avg_rank_5": 5.1,
-            "peak_rating": 77.0,
-            "recent_rating": 72.7,
-            "bracket": 6,
-            "weight_diff": 0.0,
-            "prev_rank": 3,
-            "jockey_fukusho_rate": 16.463414634146343,
-            "jockey_rides": 164,
-            "stable_fukusho_rate": 28.78787878787879,
-            "is_s_jockey": false,
-            "is_a_jockey": false,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 77.0,
-          "recent_rating": 72.7,
-          "score_components": {
-            "base": 62.7,
-            "place_rate": 1.5,
-            "close_finish": 1.5,
-            "class": 1.0,
-            "bracket": 1.0,
-            "stable": 2.0,
-            "pace": -1.5,
-            "other": -1.0
           },
           "mark": "△"
         },
@@ -10317,8 +10325,8 @@
                 "horse_name": "アグネスシュウ",
                 "bracket_num": "6",
                 "jockey": "南部楓馬",
-                "score": 67.2,
-                "mark": "△",
+                "score": 68.2,
+                "mark": "☆",
                 "tactic": "逃げ",
                 "speed_score": 7.8
               }
@@ -10330,7 +10338,7 @@
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 20,
           "target_time": "1:32.7",
-          "suitable_horses": "2番エイシンアニーモ、9番メイショウウメゴチ、7番マミエミモモタロー、5番ブチエー",
+          "suitable_horses": "2番エイシンアニーモ、9番メイショウウメゴチ、7番マミエミモモタロー、8番アグネスシュウ",
           "formation": {
             "escape": "7マミエミモモタロー",
             "leading": "2エイシンアニーモ, 8アグネスシュウ, 9メイショウウメゴチ, 5ブチエー",

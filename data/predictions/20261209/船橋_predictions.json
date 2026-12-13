@@ -558,6 +558,67 @@
           "mark": "☆"
         },
         {
+          "horse_id": "2023101464",
+          "horse_num": "9",
+          "bracket_num": "7",
+          "horse_name": "プリンセスジュリ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "椿聡太",
+          "stable": "船橋川島正一",
+          "score": 60.2,
+          "predicted_time": "1:18.6",
+          "time_diff": -1.47,
+          "max_time_index": 51.2,
+          "reasons": [
+            "ベース能力(予測タイム:1:18.6 / 指数:51.2): 51.2点",
+            "近5走安定(複勝率50%/平均3.8位) +1.0pt",
+            "接戦好走歴(着差0.4s) +1.0pt",
+            "同コース超得意(複勝率50%) +2.0pt",
+            "【左回り適性良好】同回り過去走(複勝率50% / 3/6走) +1.0pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "ダート外枠優位(7枠) +1.0pt",
+            "A評価騎手(椿聡太) +1.0pt",
+            "トップ厩舎・リーディング上位(船橋川島正一) +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.525,
+            "front_rate": 0.2,
+            "closing_3f": 40.7,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 51.2,
+            "place_rate_5": 50.0,
+            "avg_rank_5": 3.8333333333333335,
+            "peak_rating": 67.0,
+            "recent_rating": 50.7,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": 5,
+            "jockey_fukusho_rate": 10.256410256410255,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 39.53488372093023,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 67.0,
+          "recent_rating": 50.7,
+          "score_components": {
+            "base": 51.2,
+            "place_rate": 4.0,
+            "close_finish": 1.0,
+            "class": 1.0,
+            "bracket": 1.0,
+            "jockey": 1.0,
+            "stable": 1.0
+          },
+          "mark": "△"
+        },
+        {
           "horse_id": "2023104490",
           "horse_num": "1",
           "bracket_num": "1",
@@ -613,65 +674,6 @@
             "stable": 1.0,
             "bracket": -1.5,
             "pace": 1.0
-          },
-          "mark": "△"
-        },
-        {
-          "horse_id": "2023101464",
-          "horse_num": "9",
-          "bracket_num": "7",
-          "horse_name": "プリンセスジュリ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "椿聡太",
-          "stable": "船橋川島正一",
-          "score": 59.2,
-          "predicted_time": "1:18.6",
-          "time_diff": -1.47,
-          "max_time_index": 51.2,
-          "reasons": [
-            "ベース能力(予測タイム:1:18.6 / 指数:51.2): 51.2点",
-            "近5走安定(複勝率50%/平均3.8位) +1.0pt",
-            "接戦好走歴(着差0.4s) +1.0pt",
-            "同コース超得意(複勝率50%) +2.0pt",
-            "【左回り適性良好】同回り過去走(複勝率50% / 3/6走) +1.0pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "ダート外枠優位(7枠) +1.0pt",
-            "トップ厩舎・リーディング上位(船橋川島正一) +1.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.525,
-            "front_rate": 0.2,
-            "closing_3f": 40.7,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 51.2,
-            "place_rate_5": 50.0,
-            "avg_rank_5": 3.8333333333333335,
-            "peak_rating": 67.0,
-            "recent_rating": 50.7,
-            "bracket": 7,
-            "weight_diff": 0.0,
-            "prev_rank": 5,
-            "jockey_fukusho_rate": 10.256410256410255,
-            "jockey_rides": 39,
-            "stable_fukusho_rate": 39.53488372093023,
-            "is_s_jockey": false,
-            "is_a_jockey": false,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 67.0,
-          "recent_rating": 50.7,
-          "score_components": {
-            "base": 51.2,
-            "place_rate": 4.0,
-            "close_finish": 1.0,
-            "class": 1.0,
-            "bracket": 1.0,
-            "stable": 1.0
           },
           "mark": "△"
         },
@@ -914,7 +916,7 @@
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイド軸流し: 05 − 12, 06, 08 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (★マトリクス推奨/予算700円)】 馬単1着固定: 05 ➔ 12, 06, 08, 10, 02, 01, 09 (計 7点) (実績ROI: 205.3%)",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (★マトリクス推奨/予算700円)】 馬単1着固定: 05 ➔ 12, 06, 08, 10, 02, 09, 01 (計 7点) (実績ROI: 205.3%)",
         "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算600円)】 3連単裏表フォーメーション: 1・2着: 05,12 ➔ 3着: 06, 08, 10 (計 6点)"
       },
       "recommended_bets_detail": {
@@ -940,8 +942,8 @@
             "08",
             "10",
             "02",
-            "01",
-            "09"
+            "09",
+            "01"
           ]
         },
         "plan_c": {
@@ -967,12 +969,12 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 20,
           "target_time": "1:16.3",
-          "suitable_horses": "1番マイネルエトルタ、9番プリンセスジュリ、3番インキュナブラ、4番ダイレンジャー",
+          "suitable_horses": "9番プリンセスジュリ、1番マイネルエトルタ、3番インキュナブラ、4番ダイレンジャー",
           "formation": {
             "escape": "6イーリスアスター, 10タイセイギガース, 12スーパービジー",
             "leading": "8ペンタフェリーチェ, 2ペプチドアバンス, 7オールインアリス, 5エンジェルロール",
-            "middle": "4ダイレンジャー, 3インキュナブラ, 11ゴーゴールイス, 1マイネルエトルタ",
-            "rear": "9プリンセスジュリ",
+            "middle": "4ダイレンジャー, 3インキュナブラ, 11ゴーゴールイス, 9プリンセスジュリ",
+            "rear": "1マイネルエトルタ",
             "esc_horses": [
               {
                 "horse_num": 6,
@@ -1006,7 +1008,7 @@
               }
             ]
           },
-          "insight": "テンの速度を誇る6イーリスアスター、10タイセイギガース、12スーパービジーが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す1マイネルエトルタ、9プリンセスジュリらに絶好の展開が向きます。"
+          "insight": "テンの速度を誇る6イーリスアスター、10タイセイギガース、12スーパービジーが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す9プリンセスジュリ、1マイネルエトルタらに絶好の展開が向きます。"
         },
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
@@ -1017,7 +1019,7 @@
             "escape": "6イーリスアスター",
             "leading": "10タイセイギガース, 12スーパービジー, 8ペンタフェリーチェ, 2ペプチドアバンス",
             "middle": "7オールインアリス, 5エンジェルロール, 4ダイレンジャー, 3インキュナブラ",
-            "rear": "11ゴーゴールイス, 1マイネルエトルタ, 9プリンセスジュリ",
+            "rear": "11ゴーゴールイス, 9プリンセスジュリ, 1マイネルエトルタ",
             "esc_horses": [
               {
                 "horse_num": 6,
@@ -1042,7 +1044,7 @@
             "escape": "6イーリスアスター, 10タイセイギガース",
             "leading": "12スーパービジー, 8ペンタフェリーチェ, 2ペプチドアバンス, 7オールインアリス",
             "middle": "5エンジェルロール, 4ダイレンジャー, 3インキュナブラ, 11ゴーゴールイス",
-            "rear": "1マイネルエトルタ, 9プリンセスジュリ",
+            "rear": "9プリンセスジュリ, 1マイネルエトルタ",
             "esc_horses": [
               {
                 "horse_num": 6,
@@ -5042,8 +5044,8 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": 1,
-            "jockey_fukusho_rate": null,
-            "jockey_rides": null,
+            "jockey_fukusho_rate": 47.12041884816754,
+            "jockey_rides": 191,
             "stable_fukusho_rate": 35.869565217391305,
             "is_s_jockey": true,
             "is_a_jockey": true,
@@ -6360,6 +6362,65 @@
           "mark": "☆"
         },
         {
+          "horse_id": "2018104028",
+          "horse_num": "2",
+          "bracket_num": "2",
+          "horse_name": "アーガイルピンク",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "加藤雄真",
+          "stable": "川崎山田質",
+          "score": 61.5,
+          "predicted_time": "1:02.0",
+          "time_diff": -0.42,
+          "max_time_index": 57.5,
+          "reasons": [
+            "ベース能力(予測タイム:1:02.0 / 指数:57.5): 57.5点",
+            "近5走掲示板級(複勝率20%/平均6.3位) +0.5pt",
+            "接戦好走歴(着差0.4s) +1.0pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "S評価騎手(加藤雄真) +2.0pt",
+            "トップ厩舎・リーディング上位(川崎山田質) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.517,
+            "front_rate": 0.4,
+            "closing_3f": 38.36,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 57.5,
+            "place_rate_5": 20.0,
+            "avg_rank_5": 6.3,
+            "peak_rating": 67.0,
+            "recent_rating": 56.7,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": 11,
+            "jockey_fukusho_rate": 23.636363636363637,
+            "jockey_rides": 55,
+            "stable_fukusho_rate": 28.000000000000004,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 67.0,
+          "recent_rating": 56.7,
+          "score_components": {
+            "base": 57.5,
+            "place_rate": 0.5,
+            "close_finish": 1.0,
+            "class": 1.0,
+            "jockey": 2.0,
+            "stable": 1.0,
+            "bracket": -1.5
+          },
+          "mark": "△"
+        },
+        {
           "horse_id": "2021103952",
           "horse_num": "14",
           "bracket_num": "8",
@@ -6409,65 +6470,6 @@
             "place_rate": 0.5,
             "class": 1.0,
             "bracket": 1.0
-          },
-          "mark": "△"
-        },
-        {
-          "horse_id": "2018104028",
-          "horse_num": "2",
-          "bracket_num": "2",
-          "horse_name": "アーガイルピンク",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "加藤雄真",
-          "stable": "川崎山田質",
-          "score": 60.5,
-          "predicted_time": "1:02.0",
-          "time_diff": -0.42,
-          "max_time_index": 57.5,
-          "reasons": [
-            "ベース能力(予測タイム:1:02.0 / 指数:57.5): 57.5点",
-            "近5走掲示板級(複勝率20%/平均6.3位) +0.5pt",
-            "接戦好走歴(着差0.4s) +1.0pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "A評価騎手(加藤雄真) +1.0pt",
-            "トップ厩舎・リーディング上位(川崎山田質) +1.0pt",
-            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.517,
-            "front_rate": 0.4,
-            "closing_3f": 38.36,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 57.5,
-            "place_rate_5": 20.0,
-            "avg_rank_5": 6.3,
-            "peak_rating": 67.0,
-            "recent_rating": 56.7,
-            "bracket": 2,
-            "weight_diff": 0.0,
-            "prev_rank": 11,
-            "jockey_fukusho_rate": 23.636363636363637,
-            "jockey_rides": 55,
-            "stable_fukusho_rate": 28.000000000000004,
-            "is_s_jockey": false,
-            "is_a_jockey": true,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 67.0,
-          "recent_rating": 56.7,
-          "score_components": {
-            "base": 57.5,
-            "place_rate": 0.5,
-            "close_finish": 1.0,
-            "class": 1.0,
-            "jockey": 1.0,
-            "stable": 1.0,
-            "bracket": -1.5
           },
           "mark": "△"
         },
@@ -6805,7 +6807,7 @@
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイド軸流し: 03 − 10, 07, 04 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算800円)】 馬単1着固定: 03 ➔ 10, 07, 04, 13, 05, 14, 02, 06 (計 8点)",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算800円)】 馬単1着固定: 03 ➔ 10, 07, 04, 13, 05, 02, 14, 06 (計 8点)",
         "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 03 / 2頭目: 10,07 / 3頭目: 10,07,04,13,05 (計 8点)"
       },
       "recommended_bets_detail": {
@@ -6831,8 +6833,8 @@
             "04",
             "13",
             "05",
-            "14",
             "02",
+            "14",
             "06"
           ]
         },
@@ -6860,7 +6862,7 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
           "target_time": "1:02.4",
-          "suitable_horses": "3番リュウノマキロイ、13番トーケンマティーニ、14番ラエティティア、2番アーガイルピンク",
+          "suitable_horses": "3番リュウノマキロイ、13番トーケンマティーニ、2番アーガイルピンク、14番ラエティティア",
           "formation": {
             "escape": "4ファストフライト, 10ロードサミット, 7カスタネアローズ",
             "leading": "5ライトニングジャブ, 6ライトネス, 9サンファウンテン, 13トーケンマティーニ",
@@ -11909,6 +11911,68 @@
           "mark": "☆"
         },
         {
+          "horse_id": "2022102051",
+          "horse_num": "9",
+          "bracket_num": "6",
+          "horse_name": "メイメイメファ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "椿聡太",
+          "stable": "船橋山本学",
+          "score": 62.6,
+          "predicted_time": "1:02.5",
+          "time_diff": -0.9,
+          "max_time_index": 54.6,
+          "reasons": [
+            "ベース能力(予測タイム:1:02.5 / 指数:54.6): 54.6点",
+            "近5走掲示板級(複勝率10%/平均7.0位) +0.5pt",
+            "最高スピード(接戦差0.2s) +1.5pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "ダート外枠優位(6枠) +1.0pt",
+            "A評価騎手(椿聡太) +1.0pt",
+            "トップ厩舎・リーディング上位(船橋山本学) +1.0pt",
+            "前日(20261208)同会場好調厩舎(船橋山本学) +1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.602,
+            "front_rate": 0.0,
+            "closing_3f": 37.0,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 54.6,
+            "place_rate_5": 10.0,
+            "avg_rank_5": 7.0,
+            "peak_rating": 74.0,
+            "recent_rating": 62.7,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": 8,
+            "jockey_fukusho_rate": 10.256410256410255,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 45.83333333333333,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 74.0,
+          "recent_rating": 62.7,
+          "score_components": {
+            "base": 54.6,
+            "place_rate": 0.5,
+            "close_finish": 1.5,
+            "class": 1.0,
+            "bracket": 1.0,
+            "jockey": 1.0,
+            "stable": 2.0,
+            "pace": 1.0
+          },
+          "mark": "☆"
+        },
+        {
           "horse_id": "2020105827",
           "horse_num": "2",
           "bracket_num": "2",
@@ -11965,66 +12029,6 @@
             "jockey": 2.0,
             "stable": 1.0,
             "bracket": -1.5
-          },
-          "mark": "☆"
-        },
-        {
-          "horse_id": "2022102051",
-          "horse_num": "9",
-          "bracket_num": "6",
-          "horse_name": "メイメイメファ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "椿聡太",
-          "stable": "船橋山本学",
-          "score": 61.6,
-          "predicted_time": "1:02.5",
-          "time_diff": -0.9,
-          "max_time_index": 54.6,
-          "reasons": [
-            "ベース能力(予測タイム:1:02.5 / 指数:54.6): 54.6点",
-            "近5走掲示板級(複勝率10%/平均7.0位) +0.5pt",
-            "最高スピード(接戦差0.2s) +1.5pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "ダート外枠優位(6枠) +1.0pt",
-            "トップ厩舎・リーディング上位(船橋山本学) +1.0pt",
-            "前日(20261208)同会場好調厩舎(船橋山本学) +1.0pt",
-            "位置取り指数: 前崩れ展開想定 +1.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.602,
-            "front_rate": 0.0,
-            "closing_3f": 37.0,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 54.6,
-            "place_rate_5": 10.0,
-            "avg_rank_5": 7.0,
-            "peak_rating": 74.0,
-            "recent_rating": 62.7,
-            "bracket": 6,
-            "weight_diff": 0.0,
-            "prev_rank": 8,
-            "jockey_fukusho_rate": 10.256410256410255,
-            "jockey_rides": 39,
-            "stable_fukusho_rate": 45.83333333333333,
-            "is_s_jockey": false,
-            "is_a_jockey": false,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 74.0,
-          "recent_rating": 62.7,
-          "score_components": {
-            "base": 54.6,
-            "place_rate": 0.5,
-            "close_finish": 1.5,
-            "class": 1.0,
-            "bracket": 1.0,
-            "stable": 2.0,
-            "pace": 1.0
           },
           "mark": "☆"
         },
@@ -12431,7 +12435,7 @@
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイド軸流し: 05 − 06, 10, 04 (計 3点)",
         "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (★マトリクス推奨/予算100円)】 単勝: 05 (ミルフルール) 1点 (実績ROI: 680.0%)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算600円)】 3連単裏表フォーメーション: 1・2着: 05,06 ➔ 3着: 10, 04, 02 (計 6点)"
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算600円)】 3連単裏表フォーメーション: 1・2着: 05,06 ➔ 3着: 10, 04, 09 (計 6点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "DUO_BATTLE",
@@ -12466,7 +12470,7 @@
           "third": [
             "10",
             "04",
-            "02"
+            "09"
           ]
         }
       },
@@ -12476,7 +12480,7 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 20,
           "target_time": "1:00.8",
-          "suitable_horses": "10番クリノウィリアム、2番ルールメイプル、9番メイメイメファ、8番チェルカトローヴァ",
+          "suitable_horses": "10番クリノウィリアム、9番メイメイメファ、2番ルールメイプル、8番チェルカトローヴァ",
           "formation": {
             "escape": "4マナフラッシュ, 6エクセレンアーサー, 3フィレタン",
             "leading": "5ミルフルール, 1ボディコンシャス, 10クリノウィリアム, 12ブライティアブエナ",
@@ -12515,7 +12519,7 @@
               }
             ]
           },
-          "insight": "テンの速度を誇る4マナフラッシュ、6エクセレンアーサー、3フィレタンが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す10クリノウィリアム、2ルールメイプルらに絶好の展開が向きます。"
+          "insight": "テンの速度を誇る4マナフラッシュ、6エクセレンアーサー、3フィレタンが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す10クリノウィリアム、9メイメイメファらに絶好の展開が向きます。"
         },
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
@@ -12546,7 +12550,7 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 35,
           "target_time": "1:01.6",
-          "suitable_horses": "5番ミルフルール、6番エクセレンアーサー、10番クリノウィリアム、4番マナフラッシュ、2番ルールメイプル",
+          "suitable_horses": "5番ミルフルール、6番エクセレンアーサー、10番クリノウィリアム、4番マナフラッシュ、9番メイメイメファ",
           "formation": {
             "escape": "4マナフラッシュ, 6エクセレンアーサー",
             "leading": "3フィレタン, 5ミルフルール, 1ボディコンシャス, 10クリノウィリアム",
@@ -12582,7 +12586,7 @@
         "chaos_type": "標準〜好カード (2強・一騎討ち)",
         "chaos_stars": "★★☆☆☆ (中)",
         "score_gap_1_2": 0.9,
-        "score_gap_5": 13.0,
+        "score_gap_5": 12.9,
         "axis_confidence": "【Aランク】有力2強 (◎○接戦)",
         "bet_style": "【最適マトリクス推奨: 単勝1点 (◎) (実績ROI:680.0%)】",
         "short_summary": "◎と○の指数が拮抗している【2強・一騎討ち型】レースです。◎・○の単勝2頭押さえおよび馬単折り返し・3連単裏表フォーメーションで効率よく高配当を狙います。 [過去データ検証: 船橋 × メイン・後半(9-12R) × 2強型 (DUO_BATTLE)では 単勝1点 (◎)(ROI 680.0%) および ワイド軸流し (◎−○▲)(ROI 330.0%) が最高パフォーマンスを記録]"

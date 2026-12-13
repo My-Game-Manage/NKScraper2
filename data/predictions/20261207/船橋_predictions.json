@@ -428,7 +428,7 @@
           "popularity": "0",
           "jockey": "椿聡太",
           "stable": "船橋川島正一",
-          "score": 60.1,
+          "score": 61.1,
           "predicted_time": "1:18.2",
           "time_diff": -1.07,
           "max_time_index": 53.6,
@@ -437,6 +437,7 @@
             "近5走好走率極高(複勝率90%/平均2.4位) +2.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
+            "A評価騎手(椿聡太) +1.0pt",
             "トップ厩舎・リーディング上位(船橋川島正一) +1.0pt",
             "前日(20261106)同会場好調厩舎(船橋川島正一) +1.0pt"
           ],
@@ -459,7 +460,7 @@
             "jockey_rides": 39,
             "stable_fukusho_rate": 39.53488372093023,
             "is_s_jockey": false,
-            "is_a_jockey": false,
+            "is_a_jockey": true,
             "is_top_stable": true
           },
           "raw_reasons": [],
@@ -470,6 +471,7 @@
             "place_rate": 2.0,
             "close_finish": 1.5,
             "class": 1.0,
+            "jockey": 1.0,
             "stable": 2.0
           },
           "mark": "☆"
@@ -1019,7 +1021,7 @@
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
         "score_gap_1_2": 10.8,
-        "score_gap_5": 19.3,
+        "score_gap_5": 18.3,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
         "bet_style": "【最適マトリクス推奨: 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△) (実績ROI:284.4%)】",
         "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 平場・前半(1-8R) × 1強型 (DOMINANT)では 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 284.4%) および 馬連2頭軸 (◎○−相手)(ROI 124.9%) が最高パフォーマンスを記録]"
@@ -1710,6 +1712,57 @@
           "mark": "−"
         },
         {
+          "horse_id": "2020104234",
+          "horse_num": "5",
+          "bracket_num": "5",
+          "horse_name": "オトメノワルツ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "椿聡太",
+          "stable": "船橋玉井昇",
+          "score": 48.8,
+          "predicted_time": "1:19.0",
+          "time_diff": -2.2,
+          "max_time_index": 46.8,
+          "reasons": [
+            "ベース能力(予測タイム:1:19.0 / 指数:46.8): 46.8点",
+            "ダート外枠優位(5枠) +1.0pt",
+            "A評価騎手(椿聡太) +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.515,
+            "front_rate": 0.2,
+            "closing_3f": 42.28,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 46.8,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 9.9,
+            "peak_rating": 54.0,
+            "recent_rating": 51.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": 10,
+            "jockey_fukusho_rate": 10.256410256410255,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 10.256410256410255,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 54.0,
+          "recent_rating": 51.0,
+          "score_components": {
+            "base": 46.8,
+            "bracket": 1.0,
+            "jockey": 1.0
+          },
+          "mark": "−"
+        },
+        {
           "horse_id": "2022102216",
           "horse_num": "11",
           "bracket_num": "8",
@@ -1763,57 +1816,6 @@
             "prev_race": -2.0
           },
           "mark": "−"
-        },
-        {
-          "horse_id": "2020104234",
-          "horse_num": "5",
-          "bracket_num": "5",
-          "horse_name": "オトメノワルツ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "椿聡太",
-          "stable": "船橋玉井昇",
-          "score": 45.8,
-          "predicted_time": "1:19.0",
-          "time_diff": -2.2,
-          "max_time_index": 46.8,
-          "reasons": [
-            "ベース能力(予測タイム:1:19.0 / 指数:46.8): 46.8点",
-            "ダート外枠優位(5枠) +1.0pt",
-            "【自動検出負け要因】前走大敗(10着)理由なき不振継続リスク -2.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.515,
-            "front_rate": 0.2,
-            "closing_3f": 42.28,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 46.8,
-            "place_rate_5": 0.0,
-            "avg_rank_5": 9.9,
-            "peak_rating": 54.0,
-            "recent_rating": 51.0,
-            "bracket": 5,
-            "weight_diff": 0.0,
-            "prev_rank": 10,
-            "jockey_fukusho_rate": 10.256410256410255,
-            "jockey_rides": 39,
-            "stable_fukusho_rate": 10.256410256410255,
-            "is_s_jockey": false,
-            "is_a_jockey": false,
-            "is_top_stable": false
-          },
-          "raw_reasons": [],
-          "peak_rating": 54.0,
-          "recent_rating": 51.0,
-          "score_components": {
-            "base": 46.8,
-            "bracket": 1.0,
-            "prev_race": -2.0
-          },
-          "mark": "✕"
         },
         {
           "horse_id": "2022103541",
@@ -3226,6 +3228,71 @@
           "mark": "○"
         },
         {
+          "horse_id": "2024108099",
+          "horse_num": "12",
+          "bracket_num": "8",
+          "horse_name": "ブラストクローバー",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "椿聡太",
+          "stable": "船橋大津剛",
+          "score": 70.3,
+          "predicted_time": "1:17.7",
+          "time_diff": -0.62,
+          "max_time_index": 56.3,
+          "reasons": [
+            "ベース能力(予測タイム:1:17.7 / 指数:56.3): 56.3点",
+            "近5走好走率極高(複勝率75%/平均3.0位) +2.0pt",
+            "【少出走・キャリア高実績】キャリア4戦(勝率0%/複勝率75%)潜在能力評価 +1.0pt",
+            "接戦好走歴(着差0.3s) +1.0pt",
+            "同コース超得意(複勝率75%) +2.0pt",
+            "【左回り超得意】同回り過去走(複勝率75% / 3/4走) +1.5pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "ダート外枠優位(8枠) +1.0pt",
+            "A評価騎手(椿聡太) +1.0pt",
+            "トップ厩舎・リーディング上位(船橋大津剛) +1.0pt",
+            "ハイペース想定(前崩れ展開好機) +1.5pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.806,
+            "front_rate": 0.0,
+            "closing_3f": 39.42,
+            "style_runs": 4
+          },
+          "features": {
+            "base_index": 56.3,
+            "place_rate_5": 75.0,
+            "avg_rank_5": 3.0,
+            "peak_rating": 68.0,
+            "recent_rating": 64.6,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": 2,
+            "jockey_fukusho_rate": 10.256410256410255,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 30.76923076923077,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 68.0,
+          "recent_rating": 64.6,
+          "score_components": {
+            "base": 56.3,
+            "place_rate": 6.5,
+            "close_finish": 1.0,
+            "class": 1.0,
+            "bracket": 1.0,
+            "jockey": 1.0,
+            "stable": 1.0,
+            "pace": 2.5
+          },
+          "mark": "▲"
+        },
+        {
           "horse_id": "2024102807",
           "horse_num": "4",
           "bracket_num": "4",
@@ -3285,69 +3352,6 @@
             "jockey": 3.0,
             "pace": -1.5,
             "other": -1.0
-          },
-          "mark": "▲"
-        },
-        {
-          "horse_id": "2024108099",
-          "horse_num": "12",
-          "bracket_num": "8",
-          "horse_name": "ブラストクローバー",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "椿聡太",
-          "stable": "船橋大津剛",
-          "score": 69.3,
-          "predicted_time": "1:17.7",
-          "time_diff": -0.62,
-          "max_time_index": 56.3,
-          "reasons": [
-            "ベース能力(予測タイム:1:17.7 / 指数:56.3): 56.3点",
-            "近5走好走率極高(複勝率75%/平均3.0位) +2.0pt",
-            "【少出走・キャリア高実績】キャリア4戦(勝率0%/複勝率75%)潜在能力評価 +1.0pt",
-            "接戦好走歴(着差0.3s) +1.0pt",
-            "同コース超得意(複勝率75%) +2.0pt",
-            "【左回り超得意】同回り過去走(複勝率75% / 3/4走) +1.5pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "ダート外枠優位(8枠) +1.0pt",
-            "トップ厩舎・リーディング上位(船橋大津剛) +1.0pt",
-            "ハイペース想定(前崩れ展開好機) +1.5pt",
-            "位置取り指数: 前崩れ展開想定 +1.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.806,
-            "front_rate": 0.0,
-            "closing_3f": 39.42,
-            "style_runs": 4
-          },
-          "features": {
-            "base_index": 56.3,
-            "place_rate_5": 75.0,
-            "avg_rank_5": 3.0,
-            "peak_rating": 68.0,
-            "recent_rating": 64.6,
-            "bracket": 8,
-            "weight_diff": 0.0,
-            "prev_rank": 2,
-            "jockey_fukusho_rate": 10.256410256410255,
-            "jockey_rides": 39,
-            "stable_fukusho_rate": 30.76923076923077,
-            "is_s_jockey": false,
-            "is_a_jockey": false,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 68.0,
-          "recent_rating": 64.6,
-          "score_components": {
-            "base": 56.3,
-            "place_rate": 6.5,
-            "close_finish": 1.0,
-            "class": 1.0,
-            "bracket": 1.0,
-            "stable": 1.0,
-            "pace": 2.5
           },
           "mark": "☆"
         },
@@ -3833,8 +3837,8 @@
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 10 (ブリウンバレット) 1点",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算700円)】 馬単1着固定: 10 ➔ 03, 04, 12, 08, 06, 11, 07 (計 7点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 10 / 2頭目: 03,04 / 3頭目: 03,04,12,08,06 (計 8点)"
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算700円)】 馬単1着固定: 10 ➔ 03, 12, 04, 08, 06, 11, 07 (計 7点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 10 / 2頭目: 03,12 / 3頭目: 03,12,04,08,06 (計 8点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "DOMINANT_AXIS",
@@ -3850,8 +3854,8 @@
           "axis": "10",
           "partners": [
             "03",
-            "04",
             "12",
+            "04",
             "08",
             "06",
             "11",
@@ -3865,12 +3869,12 @@
           ],
           "second": [
             "03",
-            "04"
+            "12"
           ],
           "third": [
             "03",
-            "04",
             "12",
+            "04",
             "08",
             "06"
           ]
@@ -3915,7 +3919,7 @@
                 "bracket_num": "4",
                 "jockey": "野畑凌",
                 "score": 69.6,
-                "mark": "▲",
+                "mark": "☆",
                 "tactic": "逃げ",
                 "speed_score": 8.0
               }
@@ -3952,7 +3956,7 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 35,
           "target_time": "1:17.1",
-          "suitable_horses": "10番ブリウンバレット、3番ウィルメイクイット、4番マナマヒナ、12番ブラストクローバー、8番ワンアフタアナザー",
+          "suitable_horses": "10番ブリウンバレット、3番ウィルメイクイット、12番ブラストクローバー、4番マナマヒナ、8番ワンアフタアナザー",
           "formation": {
             "escape": "8ワンアフタアナザー, 3ウィルメイクイット",
             "leading": "4マナマヒナ, 10ブリウンバレット, 6ハッピーフェイス, 11サヴィルガーデン",
@@ -6613,6 +6617,66 @@
           "mark": "△"
         },
         {
+          "horse_id": "2021101002",
+          "horse_num": "9",
+          "bracket_num": "7",
+          "horse_name": "ミランカ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "椿聡太",
+          "stable": "船橋坂本昇",
+          "score": 64.0,
+          "predicted_time": "1:40.4",
+          "time_diff": -0.58,
+          "max_time_index": 56.5,
+          "reasons": [
+            "ベース能力(予測タイム:1:40.4 / 指数:56.5): 56.5点",
+            "近5走掲示板級(複勝率30%/平均5.9位) +0.5pt",
+            "最高スピード(接戦差0.1s) +1.5pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "ダート外枠優位(7枠) +1.0pt",
+            "A評価騎手(椿聡太) +1.0pt",
+            "ハイペース想定(前崩れ展開好機) +1.5pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.611,
+            "front_rate": 0.2,
+            "closing_3f": 39.66,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 56.5,
+            "place_rate_5": 30.0,
+            "avg_rank_5": 5.9,
+            "peak_rating": 70.0,
+            "recent_rating": 52.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": 11,
+            "jockey_fukusho_rate": 10.256410256410255,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 10.344827586206897,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 52.0,
+          "score_components": {
+            "base": 56.5,
+            "place_rate": 0.5,
+            "close_finish": 1.5,
+            "class": 1.0,
+            "bracket": 1.0,
+            "jockey": 1.0,
+            "pace": 2.5
+          },
+          "mark": "△"
+        },
+        {
           "horse_id": "2020102933",
           "horse_num": "2",
           "bracket_num": "2",
@@ -6668,7 +6732,7 @@
             "jockey": 3.0,
             "pace": 1.5
           },
-          "mark": "△"
+          "mark": "−"
         },
         {
           "horse_id": "2023103724",
@@ -6788,66 +6852,6 @@
           "mark": "−"
         },
         {
-          "horse_id": "2021101002",
-          "horse_num": "9",
-          "bracket_num": "7",
-          "horse_name": "ミランカ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "椿聡太",
-          "stable": "船橋坂本昇",
-          "score": 61.0,
-          "predicted_time": "1:40.4",
-          "time_diff": -0.58,
-          "max_time_index": 56.5,
-          "reasons": [
-            "ベース能力(予測タイム:1:40.4 / 指数:56.5): 56.5点",
-            "近5走掲示板級(複勝率30%/平均5.9位) +0.5pt",
-            "最高スピード(接戦差0.1s) +1.5pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "ダート外枠優位(7枠) +1.0pt",
-            "【自動検出負け要因】前走大敗(11着)理由なき不振継続リスク -2.0pt",
-            "ハイペース想定(前崩れ展開好機) +1.5pt",
-            "位置取り指数: 前崩れ展開想定 +1.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.611,
-            "front_rate": 0.2,
-            "closing_3f": 39.66,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 56.5,
-            "place_rate_5": 30.0,
-            "avg_rank_5": 5.9,
-            "peak_rating": 70.0,
-            "recent_rating": 52.0,
-            "bracket": 7,
-            "weight_diff": 0.0,
-            "prev_rank": 11,
-            "jockey_fukusho_rate": 10.256410256410255,
-            "jockey_rides": 39,
-            "stable_fukusho_rate": 10.344827586206897,
-            "is_s_jockey": false,
-            "is_a_jockey": false,
-            "is_top_stable": false
-          },
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 52.0,
-          "score_components": {
-            "base": 56.5,
-            "place_rate": 0.5,
-            "close_finish": 1.5,
-            "class": 1.0,
-            "bracket": 1.0,
-            "prev_race": -2.0,
-            "pace": 2.5
-          },
-          "mark": "−"
-        },
-        {
           "horse_id": "2022105145",
           "horse_num": "1",
           "bracket_num": "1",
@@ -6907,7 +6911,7 @@
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 06 (ポップザットバディ) 1点",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算700円)】 馬単1着固定: 06 ➔ 10, 04, 03, 05, 08, 12, 02 (計 7点)",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算700円)】 馬単1着固定: 06 ➔ 10, 04, 03, 05, 08, 12, 09 (計 7点)",
         "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 06 / 2頭目: 10,04 / 3頭目: 10,04,03,05,08 (計 8点)"
       },
       "recommended_bets_detail": {
@@ -6929,7 +6933,7 @@
             "05",
             "08",
             "12",
-            "02"
+            "09"
           ]
         },
         "plan_c": {
@@ -6956,7 +6960,7 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 45,
           "target_time": "1:37.9",
-          "suitable_horses": "6番ポップザットバディ、8番ピリナマアナ、12番ゴールドモーション、2番デルマウチガケ",
+          "suitable_horses": "6番ポップザットバディ、8番ピリナマアナ、12番ゴールドモーション、9番ミランカ",
           "formation": {
             "escape": "5サリーレチーマ, 3ジーハーン, 10バルクヘッド",
             "leading": "4ユメデアエタラ, 7リメンバーウェル, 1エルバステラ, 6ポップザットバディ",
@@ -8740,7 +8744,7 @@
           "popularity": "0",
           "jockey": "椿聡太",
           "stable": "船橋川島正一",
-          "score": 62.6,
+          "score": 63.6,
           "predicted_time": "1:17.2",
           "time_diff": -0.32,
           "max_time_index": 58.1,
@@ -8749,6 +8753,7 @@
             "近5走掲示板級(複勝率20%/平均6.0位) +0.5pt",
             "接戦好走歴(着差0.5s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
+            "A評価騎手(椿聡太) +1.0pt",
             "トップ厩舎・リーディング上位(船橋川島正一) +1.0pt",
             "前日(20261106)同会場好調厩舎(船橋川島正一) +1.0pt"
           ],
@@ -8771,7 +8776,7 @@
             "jockey_rides": 39,
             "stable_fukusho_rate": 39.53488372093023,
             "is_s_jockey": false,
-            "is_a_jockey": false,
+            "is_a_jockey": true,
             "is_top_stable": true
           },
           "raw_reasons": [],
@@ -8782,6 +8787,7 @@
             "place_rate": 0.5,
             "close_finish": 1.0,
             "class": 1.0,
+            "jockey": 1.0,
             "stable": 2.0
           },
           "mark": "△"
@@ -12501,6 +12507,57 @@
           "mark": "−"
         },
         {
+          "horse_id": "2021105923",
+          "horse_num": "2",
+          "bracket_num": "2",
+          "horse_name": "ミスサラワク",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "椿聡太",
+          "stable": "船橋阿井正雄",
+          "score": 55.6,
+          "predicted_time": "1:59.3",
+          "time_diff": -0.81,
+          "max_time_index": 55.1,
+          "reasons": [
+            "ベース能力(予測タイム:1:59.3 / 指数:55.1): 55.1点",
+            "A評価騎手(椿聡太) +1.0pt",
+            "位置取り指数: スローペース後方不利 -0.5pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.833,
+            "front_rate": 0.0,
+            "closing_3f": 38.7,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 55.1,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 8.1,
+            "peak_rating": 61.0,
+            "recent_rating": 55.0,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": 11,
+            "jockey_fukusho_rate": 10.256410256410255,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 23.076923076923077,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 61.0,
+          "recent_rating": 55.0,
+          "score_components": {
+            "base": 55.1,
+            "jockey": 1.0,
+            "other": -0.5
+          },
+          "mark": "−"
+        },
+        {
           "horse_id": "2019104544",
           "horse_num": "11",
           "bracket_num": "7",
@@ -12554,57 +12611,6 @@
             "class": 1.0,
             "bracket": 1.0,
             "stable": 2.0,
-            "other": -0.5
-          },
-          "mark": "−"
-        },
-        {
-          "horse_id": "2021105923",
-          "horse_num": "2",
-          "bracket_num": "2",
-          "horse_name": "ミスサラワク",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "椿聡太",
-          "stable": "船橋阿井正雄",
-          "score": 52.6,
-          "predicted_time": "1:59.3",
-          "time_diff": -0.81,
-          "max_time_index": 55.1,
-          "reasons": [
-            "ベース能力(予測タイム:1:59.3 / 指数:55.1): 55.1点",
-            "【自動検出負け要因】前走大敗(11着)理由なき不振継続リスク -2.0pt",
-            "位置取り指数: スローペース後方不利 -0.5pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.833,
-            "front_rate": 0.0,
-            "closing_3f": 38.7,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 55.1,
-            "place_rate_5": 0.0,
-            "avg_rank_5": 8.1,
-            "peak_rating": 61.0,
-            "recent_rating": 55.0,
-            "bracket": 2,
-            "weight_diff": 0.0,
-            "prev_rank": 11,
-            "jockey_fukusho_rate": 10.256410256410255,
-            "jockey_rides": 39,
-            "stable_fukusho_rate": 23.076923076923077,
-            "is_s_jockey": false,
-            "is_a_jockey": false,
-            "is_top_stable": false
-          },
-          "raw_reasons": [],
-          "peak_rating": 61.0,
-          "recent_rating": 55.0,
-          "score_components": {
-            "base": 55.1,
-            "prev_race": -2.0,
             "other": -0.5
           },
           "mark": "−"

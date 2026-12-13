@@ -1639,14 +1639,15 @@
           "popularity": "0",
           "jockey": "椿聡太",
           "stable": "船橋坂本昇",
-          "score": 50.9,
+          "score": 51.9,
           "predicted_time": "1:18.9",
           "time_diff": -1.84,
           "max_time_index": 48.9,
           "reasons": [
             "ベース能力(予測タイム:1:18.9 / 指数:48.9): 48.9点",
             "近5走安定(複勝率22%/平均4.8位) +1.0pt",
-            "同クラス1~3着実績あり +1.0pt"
+            "同クラス1~3着実績あり +1.0pt",
+            "A評価騎手(椿聡太) +1.0pt"
           ],
           "style_features": {
             "early_ratio": 0.186,
@@ -1667,7 +1668,7 @@
             "jockey_rides": 39,
             "stable_fukusho_rate": 10.344827586206897,
             "is_s_jockey": false,
-            "is_a_jockey": false,
+            "is_a_jockey": true,
             "is_top_stable": false
           },
           "raw_reasons": [],
@@ -1676,7 +1677,8 @@
           "score_components": {
             "base": 48.9,
             "place_rate": 1.0,
-            "class": 1.0
+            "class": 1.0,
+            "jockey": 1.0
           },
           "mark": "−"
         }
@@ -1754,7 +1756,7 @@
                 "horse_name": "オンディーヌ",
                 "bracket_num": "3",
                 "jockey": "椿聡太",
-                "score": 50.9,
+                "score": 51.9,
                 "mark": "−",
                 "tactic": "逃げ",
                 "speed_score": 8.6
@@ -1824,7 +1826,7 @@
                 "horse_name": "オンディーヌ",
                 "bracket_num": "3",
                 "jockey": "椿聡太",
-                "score": 50.9,
+                "score": 51.9,
                 "mark": "−",
                 "tactic": "逃げ",
                 "speed_score": 8.6
@@ -2505,8 +2507,8 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": 9,
-            "jockey_fukusho_rate": null,
-            "jockey_rides": null,
+            "jockey_fukusho_rate": 23.595505617977526,
+            "jockey_rides": 89,
             "stable_fukusho_rate": 23.076923076923077,
             "is_s_jockey": false,
             "is_a_jockey": true,
@@ -3236,11 +3238,11 @@
             "bracket": 3,
             "weight_diff": 0.0,
             "prev_rank": 12,
-            "jockey_fukusho_rate": null,
-            "jockey_rides": null,
+            "jockey_fukusho_rate": 33.33333333333333,
+            "jockey_rides": 207,
             "stable_fukusho_rate": 14.285714285714285,
             "is_s_jockey": true,
-            "is_a_jockey": false,
+            "is_a_jockey": true,
             "is_top_stable": false
           },
           "raw_reasons": [],
@@ -3569,6 +3571,67 @@
           "mark": "△"
         },
         {
+          "horse_id": "2024102160",
+          "horse_num": "7",
+          "bracket_num": "6",
+          "horse_name": "ケイズブレイヴ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "椿聡太",
+          "stable": "船橋山田信大",
+          "score": 59.3,
+          "predicted_time": "1:18.6",
+          "time_diff": -1.53,
+          "max_time_index": 50.8,
+          "reasons": [
+            "ベース能力(予測タイム:1:18.6 / 指数:50.8): 50.8点",
+            "近5走安定(複勝率25%/平均5.0位) +1.0pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "ダート外枠優位(6枠) +1.0pt",
+            "A評価騎手(椿聡太) +1.0pt",
+            "トップ厩舎・リーディング上位(船橋山田信大) +1.0pt",
+            "前日(20261207)同会場好調厩舎(船橋山田信大) +1.0pt",
+            "ハイペース想定(前崩れ展開好機) +1.5pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.665,
+            "front_rate": 0.0,
+            "closing_3f": 41.0,
+            "style_runs": 4
+          },
+          "features": {
+            "base_index": 50.8,
+            "place_rate_5": 25.0,
+            "avg_rank_5": 5.0,
+            "peak_rating": 54.0,
+            "recent_rating": 52.3,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": 3,
+            "jockey_fukusho_rate": 10.256410256410255,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 42.22222222222222,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 54.0,
+          "recent_rating": 52.3,
+          "score_components": {
+            "base": 50.8,
+            "place_rate": 1.0,
+            "class": 1.0,
+            "bracket": 1.0,
+            "jockey": 1.0,
+            "stable": 2.0,
+            "pace": 2.5
+          },
+          "mark": "△"
+        },
+        {
           "horse_id": "2024103780",
           "horse_num": "4",
           "bracket_num": "4",
@@ -3627,65 +3690,6 @@
             "stable": 2.0,
             "pace": -1.5,
             "other": -1.0
-          },
-          "mark": "△"
-        },
-        {
-          "horse_id": "2024102160",
-          "horse_num": "7",
-          "bracket_num": "6",
-          "horse_name": "ケイズブレイヴ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "椿聡太",
-          "stable": "船橋山田信大",
-          "score": 58.3,
-          "predicted_time": "1:18.6",
-          "time_diff": -1.53,
-          "max_time_index": 50.8,
-          "reasons": [
-            "ベース能力(予測タイム:1:18.6 / 指数:50.8): 50.8点",
-            "近5走安定(複勝率25%/平均5.0位) +1.0pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "ダート外枠優位(6枠) +1.0pt",
-            "トップ厩舎・リーディング上位(船橋山田信大) +1.0pt",
-            "前日(20261207)同会場好調厩舎(船橋山田信大) +1.0pt",
-            "ハイペース想定(前崩れ展開好機) +1.5pt",
-            "位置取り指数: 前崩れ展開想定 +1.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.665,
-            "front_rate": 0.0,
-            "closing_3f": 41.0,
-            "style_runs": 4
-          },
-          "features": {
-            "base_index": 50.8,
-            "place_rate_5": 25.0,
-            "avg_rank_5": 5.0,
-            "peak_rating": 54.0,
-            "recent_rating": 52.3,
-            "bracket": 6,
-            "weight_diff": 0.0,
-            "prev_rank": 3,
-            "jockey_fukusho_rate": 10.256410256410255,
-            "jockey_rides": 39,
-            "stable_fukusho_rate": 42.22222222222222,
-            "is_s_jockey": false,
-            "is_a_jockey": false,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 54.0,
-          "recent_rating": 52.3,
-          "score_components": {
-            "base": 50.8,
-            "place_rate": 1.0,
-            "class": 1.0,
-            "bracket": 1.0,
-            "stable": 2.0,
-            "pace": 2.5
           },
           "mark": "−"
         },
@@ -3815,7 +3819,7 @@
                 "bracket_num": "4",
                 "jockey": "岡村健司",
                 "score": 58.3,
-                "mark": "△",
+                "mark": "−",
                 "tactic": "逃げ",
                 "speed_score": 8.0
               },
@@ -3885,7 +3889,7 @@
                 "bracket_num": "4",
                 "jockey": "岡村健司",
                 "score": 58.3,
-                "mark": "△",
+                "mark": "−",
                 "tactic": "逃げ",
                 "speed_score": 8.0
               }
@@ -8669,8 +8673,8 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": 5,
-            "jockey_fukusho_rate": null,
-            "jockey_rides": null,
+            "jockey_fukusho_rate": 0.0,
+            "jockey_rides": 7,
             "stable_fukusho_rate": 10.256410256410255,
             "is_s_jockey": false,
             "is_a_jockey": false,
@@ -10108,6 +10112,60 @@
           "mark": "✕"
         },
         {
+          "horse_id": "2022101179",
+          "horse_num": "6",
+          "bracket_num": "4",
+          "horse_name": "アナザーメイト",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "椿聡太",
+          "stable": "船橋山田信大",
+          "score": 57.1,
+          "predicted_time": "1:45.5",
+          "time_diff": -1.14,
+          "max_time_index": 53.1,
+          "reasons": [
+            "ベース能力(予測タイム:1:45.5 / 指数:53.1): 53.1点",
+            "A評価騎手(椿聡太) +1.0pt",
+            "トップ厩舎・リーディング上位(船橋山田信大) +1.0pt",
+            "前日(20261207)同会場好調厩舎(船橋山田信大) +1.0pt",
+            "【3勝/A級レイティング保持(Peak:88.0)】 +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.699,
+            "front_rate": 0.0,
+            "closing_3f": 40.28,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 53.1,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 8.2,
+            "peak_rating": 88.0,
+            "recent_rating": 57.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": 12,
+            "jockey_fukusho_rate": 10.256410256410255,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 42.22222222222222,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 88.0,
+          "recent_rating": 57.0,
+          "score_components": {
+            "base": 53.1,
+            "jockey": 1.0,
+            "stable": 2.0,
+            "class": 1.0
+          },
+          "mark": "✕"
+        },
+        {
           "horse_id": "2021100916",
           "horse_num": "13",
           "bracket_num": "8",
@@ -10159,58 +10217,6 @@
             "class": 1.0,
             "bracket": 1.0,
             "prev_race": -2.0
-          },
-          "mark": "✕"
-        },
-        {
-          "horse_id": "2022101179",
-          "horse_num": "6",
-          "bracket_num": "4",
-          "horse_name": "アナザーメイト",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "椿聡太",
-          "stable": "船橋山田信大",
-          "score": 56.1,
-          "predicted_time": "1:45.5",
-          "time_diff": -1.14,
-          "max_time_index": 53.1,
-          "reasons": [
-            "ベース能力(予測タイム:1:45.5 / 指数:53.1): 53.1点",
-            "トップ厩舎・リーディング上位(船橋山田信大) +1.0pt",
-            "前日(20261207)同会場好調厩舎(船橋山田信大) +1.0pt",
-            "【3勝/A級レイティング保持(Peak:88.0)】 +1.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.699,
-            "front_rate": 0.0,
-            "closing_3f": 40.28,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 53.1,
-            "place_rate_5": 0.0,
-            "avg_rank_5": 8.2,
-            "peak_rating": 88.0,
-            "recent_rating": 57.0,
-            "bracket": 4,
-            "weight_diff": 0.0,
-            "prev_rank": 12,
-            "jockey_fukusho_rate": 10.256410256410255,
-            "jockey_rides": 39,
-            "stable_fukusho_rate": 42.22222222222222,
-            "is_s_jockey": false,
-            "is_a_jockey": false,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 88.0,
-          "recent_rating": 57.0,
-          "score_components": {
-            "base": 53.1,
-            "stable": 2.0,
-            "class": 1.0
           },
           "mark": "✕"
         }
@@ -10268,7 +10274,7 @@
           "formation": {
             "escape": "2ルーラーオブダート, 10キタサンライザー, 5ゴールドプレイヤー",
             "leading": "14ジャスパージェット, 12リトルハバナ, 11クレフェノー, 7グランピクニック",
-            "middle": "1ロイヤルザップ, 8ランドプラネット, 13ツェルニー, 6アナザーメイト",
+            "middle": "1ロイヤルザップ, 8ランドプラネット, 6アナザーメイト, 13ツェルニー",
             "rear": "9ゴッドトレジャー, 4ジョセフィーナ, 3ブレイヴアウト",
             "esc_horses": [
               {
@@ -10314,7 +10320,7 @@
             "escape": "2ルーラーオブダート",
             "leading": "10キタサンライザー, 5ゴールドプレイヤー, 14ジャスパージェット, 12リトルハバナ",
             "middle": "11クレフェノー, 7グランピクニック, 1ロイヤルザップ, 8ランドプラネット",
-            "rear": "13ツェルニー, 6アナザーメイト, 9ゴッドトレジャー, 4ジョセフィーナ, 3ブレイヴアウト",
+            "rear": "6アナザーメイト, 13ツェルニー, 9ゴッドトレジャー, 4ジョセフィーナ, 3ブレイヴアウト",
             "esc_horses": [
               {
                 "horse_num": 2,
@@ -10338,8 +10344,8 @@
           "formation": {
             "escape": "2ルーラーオブダート, 10キタサンライザー",
             "leading": "5ゴールドプレイヤー, 14ジャスパージェット, 12リトルハバナ, 11クレフェノー",
-            "middle": "7グランピクニック, 1ロイヤルザップ, 8ランドプラネット, 13ツェルニー",
-            "rear": "6アナザーメイト, 9ゴッドトレジャー, 4ジョセフィーナ, 3ブレイヴアウト",
+            "middle": "7グランピクニック, 1ロイヤルザップ, 8ランドプラネット, 6アナザーメイト",
+            "rear": "13ツェルニー, 9ゴッドトレジャー, 4ジョセフィーナ, 3ブレイヴアウト",
             "esc_horses": [
               {
                 "horse_num": 2,

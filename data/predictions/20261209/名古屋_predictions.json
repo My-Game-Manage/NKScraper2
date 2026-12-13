@@ -2303,6 +2303,55 @@
           "mark": "✕"
         },
         {
+          "horse_id": "2024104531",
+          "horse_num": "4",
+          "bracket_num": "4",
+          "horse_name": "ハイグッドカンフー",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "柴田裕一",
+          "stable": "栗東谷潔",
+          "score": 44.7,
+          "predicted_time": "1:41.1",
+          "time_diff": -2.72,
+          "max_time_index": 43.7,
+          "reasons": [
+            "ベース能力(予測タイム:1:41.1 / 指数:43.7): 43.7点",
+            "A評価騎手(柴田裕一) +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.474,
+            "front_rate": 0.0,
+            "closing_3f": 39.6,
+            "style_runs": 4
+          },
+          "features": {
+            "base_index": 43.7,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 9.5,
+            "peak_rating": 52.8,
+            "recent_rating": 46.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": 11,
+            "jockey_fukusho_rate": 9.923664122137405,
+            "jockey_rides": 131,
+            "stable_fukusho_rate": 20.27027027027027,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 52.8,
+          "recent_rating": 46.0,
+          "score_components": {
+            "base": 43.7,
+            "jockey": 1.0
+          },
+          "mark": "✕"
+        },
+        {
           "horse_id": "2024106739",
           "horse_num": "5",
           "bracket_num": "5",
@@ -2352,55 +2401,6 @@
             "bracket": 1.0,
             "jockey": 1.0,
             "stable": 1.0
-          },
-          "mark": "✕"
-        },
-        {
-          "horse_id": "2024104531",
-          "horse_num": "4",
-          "bracket_num": "4",
-          "horse_name": "ハイグッドカンフー",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "柴田裕一",
-          "stable": "栗東谷潔",
-          "score": 41.7,
-          "predicted_time": "1:41.1",
-          "time_diff": -2.72,
-          "max_time_index": 43.7,
-          "reasons": [
-            "ベース能力(予測タイム:1:41.1 / 指数:43.7): 43.7点",
-            "【自動検出負け要因】前走大敗(11着)理由なき不振継続リスク -2.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.474,
-            "front_rate": 0.0,
-            "closing_3f": 39.6,
-            "style_runs": 4
-          },
-          "features": {
-            "base_index": 43.7,
-            "place_rate_5": 0.0,
-            "avg_rank_5": 9.5,
-            "peak_rating": 52.8,
-            "recent_rating": 46.0,
-            "bracket": 4,
-            "weight_diff": 0.0,
-            "prev_rank": 11,
-            "jockey_fukusho_rate": 9.923664122137405,
-            "jockey_rides": 131,
-            "stable_fukusho_rate": 20.27027027027027,
-            "is_s_jockey": false,
-            "is_a_jockey": false,
-            "is_top_stable": false
-          },
-          "raw_reasons": [],
-          "peak_rating": 52.8,
-          "recent_rating": 46.0,
-          "score_components": {
-            "base": 43.7,
-            "prev_race": -2.0
           },
           "mark": "✕"
         }
@@ -9182,8 +9182,8 @@
             "bracket": 5,
             "weight_diff": 0.0,
             "prev_rank": 11,
-            "jockey_fukusho_rate": null,
-            "jockey_rides": null,
+            "jockey_fukusho_rate": 23.157894736842106,
+            "jockey_rides": 190,
             "stable_fukusho_rate": 31.967213114754102,
             "is_s_jockey": false,
             "is_a_jockey": true,
