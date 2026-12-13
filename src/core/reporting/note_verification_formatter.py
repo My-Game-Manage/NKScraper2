@@ -10,6 +10,10 @@ from .note_prediction_formatter import format_date_str
 
 logger = logging.getLogger(__name__)
 
+def _bar(pct, width=20, cap=100.0):
+    filled = max(0, min(width, round(min(pct, cap) / cap * width)))
+    return "｜" + "█" * filled + "░" * (width - filled) + "｜"
+
 def extract_verification_highlights(verified_races: List[Dict[str, Any]]) -> List[str]:
     """
     検証結果から「💥 穴馬（☆/高オッズ馬）の激走実績」および「🏆 メイン・高配当注目レース的中実績」を自動抽出してハイライト表示用Markdown行を生成する
@@ -181,6 +185,7 @@ def generate_note_verification_article(
         lines.append(
             f"*   **{m_title}** : 対象{cnt}頭 ｜ 1着{c_1st} / 2着{c_2nd} / 3着{c_3rd} / 着外{c_out} ｜ 勝率: **{win_r:.1f}%** , 連対率: **{rentai_r:.1f}%** , 複勝率: **{fukusho_r:.1f}%** （平均{avg_rank:.1f}着 / {eval_str}）"
         )
+        lines.append(f"    複勝率 {_bar(fukusho_r)} {fukusho_r:.1f}%")
 
     lines.extend([
         "",
@@ -194,9 +199,12 @@ def generate_note_verification_article(
         h_cnt = st["hits"]
         h_rate = (h_cnt / b_cnt * 100.0) if b_cnt > 0 else 0.0
         rec_rate = (st["return"] / st["bet"] * 100.0) if st["bet"] > 0 else 0.0
+        if b_cnt == 0:
+            continue
         lines.append(
             f"*   **{b_type}** : 購入 {b_cnt}R ｜ 的中 {h_cnt}回 ({h_rate:.1f}%) ｜ 投資 {st['bet']:,.0f}円 ➔ 回収 {st['return']:,.0f}円 (回収率 **{rec_rate:.1f}%**)"
         )
+        lines.append(f"    回収率 {_bar(rec_rate, cap=200.0)} {rec_rate:.1f}%（バーは200%上限）")
 
     lines.extend([
         "",
