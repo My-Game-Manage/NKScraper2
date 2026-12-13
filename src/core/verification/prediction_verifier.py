@@ -247,6 +247,10 @@ class NkPredictionVerifier:
         actual_results = result_json.get("results", [])
         payouts_info = result_json.get("payouts", {})
         rec_bets = pred_data.get("recommended_bets", {})
+        # 検証の主表示はAプラン固定 (ABC全プランを買った前提にしない)
+        a_bets = {k: v for k, v in rec_bets.items() if "A." in str(k) or "Aプラン" in str(k)}
+        if a_bets:
+            rec_bets = a_bets
 
         # 🌟 券種テキストの自動抽出ヘルパー (3プラン並記対応)
         def _get_bet_text(rec_bets_dict: Dict[str, str], ticket_type: str) -> str:
