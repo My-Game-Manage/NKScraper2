@@ -130,15 +130,11 @@ class TimeIndexEngine:
         if dynamic_base is not None:
             base = dynamic_base
         else:
-            type_dict = self.BASE_TIMES.get(tt, self.BASE_TIMES["ダート"])
-            base = type_dict.get(dist_key, 98.0)
+            base = self._interpolated_base_time(tt, distance)
 
         offset = 0.0
         if dynamic_base is None:
-            for c_kw, off in self.CLASS_OFFSETS.items():
-                if c_kw in str(race_class):
-                    offset = off
-                    break
+            offset = self.get_class_offset(race_class, track)
 
         cond_offset = 0.0
         if dynamic_base is None:
@@ -148,6 +144,26 @@ class TimeIndexEngine:
                 cond_offset = -0.2 if tt == "ダート" else 0.3
 
         return base + offset + cond_offset
+
+    def _interpolated_base_time(self, tt: str, distance: int) -> float:
+        """代表距離の基準タイム表から、任意距離の基準タイムを線形補間/外挿する。
+
+        旧実装は表に無い距離 (1230m, 1580m, 1870m 等) が一律98.0秒になり、
+        予測タイムが系統的に大きく外れていた。
+        """
+        table = sorted(
+            (int(d), t) for d, t in self.BASE_TIMES.get(tt, self.BASE_TIMES["ダート"]).items()
+        )
+        if distance <= table[0][0]:
+            (d1, t1), (d2, t2) = table[0], table[1]
+        elif distance >= table[-1][0]:
+            (d1, t1), (d2, t2) = table[-2], table[-1]
+        else:
+            for (d1, t1), (d2, t2) in zip(table, table[1:]):
+                if d1 <= distance <= d2:
+                    break
+        pace = (t2 - t1) / (d2 - d1)  # 秒/m
+        return t1 + pace * (distance - d1)
 
     def get_base_last3f(
         self,
@@ -228,7 +244,18 @@ class TimeIndexEngine:
         )
         return round(past_time_sec + gap, 2)
 
+    # normalize_race_class のカテゴリ -> 基準タイム補正 (秒)。
+    # 旧 CLASS_OFFSETS は中央表記中心で、地方の A/B/C 級が一律デフォルト
+    # +0.5 になっていた。カテゴリ経由で地方クラスにも補正を効かせる。
+    CATEGORY_OFFSETS = {
+        "G1": -1.5, "G2": -1.0, "G3_重賞": -0.8, "OP": -0.5,
+        "A": -0.3, "B": -0.1, "C": 0.2, "新馬未勝利": 1.0,
+    }
+
     def get_class_offset(self, race_class: str, track: str = "") -> float:
+        category = normalize_race_class(str(race_class))
+        if category in self.CATEGORY_OFFSETS:
+            return self.CATEGORY_OFFSETS[category]
         for c_kw, off in self.CLASS_OFFSETS.items():
             if c_kw in str(race_class):
                 return off
@@ -264,20 +291,33 @@ class TimeIndexEngine:
             if rank == 1:
                 td_val = 0.0
 
+            # 絶対評価: 自分の走破タイムと過去走条件の基準タイムの差。
+            # 着差だけだと「遅いレースの勝ち馬」が無条件に高評価になるため、
+            # 勝ちタイム水準 (勝ちタイム - 基準タイム) を半分だけ反映する。
+            # 会場ごとの基準タイム誤差をそのまま持ち込まないための減衰。
+            abs_margin = None
+            t_str = h_row.get("タイム", "") or h_row.get("time", "")
+            time_sec = time_to_seconds(t_str)
+            if time_sec and time_sec > 0:
+                track_raw = str(h_row.get("開催", "") or h_row.get("場名", ""))
+                track_h = re.sub(r"^[0-9]+", "", track_raw)
+                track_h = re.sub(r"[0-9]+$", "", track_h)
+                dist_raw = str(h_row.get("距離", "") or "")
+                type_h = normalize_track_type(
+                    h_row.get("タイプ", "") or ("芝" if dist_raw.startswith("芝") else target_type))
+                dist_str = re.sub(r"\D", "", dist_raw or str(target_distance))
+                dist_h = int(dist_str) if dist_str else target_distance
+                cls_h = str(h_row.get("レース名", "") or h_row.get("条件", ""))
+                cond_h = str(h_row.get("馬場", "") or h_row.get("馬場状態", "良"))
+                past_base_time = self.get_base_time(track_h, type_h, dist_h, cls_h, cond_h)
+                abs_margin = time_sec - past_base_time
+
             if td_val is None:
-                t_str = h_row.get("タイム", "") or h_row.get("time", "")
-                time_sec = time_to_seconds(t_str)
-                if time_sec and time_sec > 0:
-                    track_h = str(h_row.get("開催", "") or h_row.get("場名", ""))
-                    type_h = normalize_track_type(h_row.get("タイプ", "") or target_type)
-                    dist_str = re.sub(r"\D", "", str(h_row.get("距離", "") or str(target_distance)))
-                    dist_h = int(dist_str) if dist_str else target_distance
-                    cls_h = str(h_row.get("レース名", "") or h_row.get("条件", ""))
-                    cond_h = str(h_row.get("馬場", "") or h_row.get("馬場状態", "良"))
-                    
-                    # 過去走会場と今回会場の動的基準タイムから直接着差相当タイム(td_val)をアジャスト算出
-                    past_base_time = self.get_base_time(track_h, type_h, dist_h, cls_h, cond_h)
-                    td_val = max(0.0, time_sec - past_base_time)
+                if abs_margin is None:
+                    continue
+                td_val = max(0.0, abs_margin)
+            elif abs_margin is not None:
+                td_val = td_val + 0.5 * (abs_margin - td_val)
 
             if td_val is None:
                 continue
@@ -300,16 +340,16 @@ class TimeIndexEngine:
         margins_only = [m for _, m in valid_runs]
         best_margin = min(margins_only)
 
-        n = len(valid_runs)
-        weights = [1.0] if n == 1 else ([0.65, 0.35] if n == 2 else ([0.50, 0.30, 0.20] if n == 3 else ([0.45, 0.30, 0.15, 0.10] if n == 4 else [0.40, 0.28, 0.18, 0.09, 0.05])))
-
-        recency_weighted_margin = sum(w * m for w, (idx, m) in zip(weights, valid_runs))
+        base_weights = [0.40, 0.28, 0.18, 0.09, 0.05]
+        weights = [base_weights[min(idx, 4)] for idx, _ in valid_runs]
+        total_w = sum(weights)
+        recency_weighted_margin = sum(w * m for w, (_, m) in zip(weights, valid_runs)) / total_w
         predicted_margin = 0.80 * recency_weighted_margin + 0.20 * best_margin
 
         predicted_time_sec = target_base_time + predicted_margin
         time_diff_sec = -predicted_margin
 
-        raw_index = 60.0 + (time_diff_sec * 5.0)
+        raw_index = 60.0 + (time_diff_sec * 6.0)
         speed_index = round(min(88.0, max(30.0, raw_index)), 1)
 
         comment = f"予測タイム: {seconds_to_time(predicted_time_sec)} (基準差: {time_diff_sec:+.2f}s)"

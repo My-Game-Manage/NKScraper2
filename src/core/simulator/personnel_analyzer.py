@@ -14,12 +14,20 @@ class PersonnelTrendAnalyzer:
 
     @staticmethod
     def extract_profiles_from_races(
-        races: List[Dict[str, Any]]
+        races: List[Dict[str, Any]],
+        before_date: str = "",
     ) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Dict[str, Any]]]:
+        """騎手・厩舎プロファイルを集計する。
+
+        before_date (YYYYMMDD) を指定すると、その日より前のレースだけを
+        使う。過去レースの予想を作り直す際のリーケージ防止用。
+        """
         jockey_stats: Dict[str, Dict[str, Any]] = {}
         trainer_stats: Dict[str, Dict[str, Any]] = {}
 
         for race in races:
+            if before_date and str(race.get("target_date", "")) >= before_date:
+                continue
             results = race.get("results", []) or race.get("horses", [])
             track = race.get("race_track", "")
             r_name = str(race.get("race_name", ""))
@@ -30,6 +38,8 @@ class PersonnelTrendAnalyzer:
             for horse in results:
                 j_id = str(horse.get("jockey_id", "")).strip() or str(horse.get("jockey", "")).strip()
                 t_id = str(horse.get("stable_id", "")).strip() or str(horse.get("stable", "")).strip()
+                j_name = str(horse.get("jockey", "")).strip()
+                t_name = str(horse.get("stable", "")).strip()
                 rank_str = str(horse.get("rank", ""))
 
                 if not rank_str.isdigit():
@@ -38,17 +48,19 @@ class PersonnelTrendAnalyzer:
                 rank = int(rank_str)
                 is_top3 = 1 if rank <= 3 else 0
 
-                if j_id:
-                    if j_id not in jockey_stats:
-                        jockey_stats[j_id] = {"rides": 0, "top3": 0}
-                    jockey_stats[j_id]["rides"] += 1
-                    jockey_stats[j_id]["top3"] += is_top3
+                for key in {j_id, j_name}:
+                    if key:
+                        if key not in jockey_stats:
+                            jockey_stats[key] = {"rides": 0, "top3": 0}
+                        jockey_stats[key]["rides"] += 1
+                        jockey_stats[key]["top3"] += is_top3
 
-                if t_id:
-                    if t_id not in trainer_stats:
-                        trainer_stats[t_id] = {"runs": 0, "top3": 0}
-                    trainer_stats[t_id]["runs"] += 1
-                    trainer_stats[t_id]["top3"] += is_top3
+                for key in {t_id, t_name}:
+                    if key:
+                        if key not in trainer_stats:
+                            trainer_stats[key] = {"runs": 0, "top3": 0}
+                        trainer_stats[key]["runs"] += 1
+                        trainer_stats[key]["top3"] += is_top3
 
         jockey_profiles: Dict[str, Dict[str, Any]] = {}
         for j_id, st in jockey_stats.items():
