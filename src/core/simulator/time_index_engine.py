@@ -130,15 +130,11 @@ class TimeIndexEngine:
         if dynamic_base is not None:
             base = dynamic_base
         else:
-            type_dict = self.BASE_TIMES.get(tt, self.BASE_TIMES["ダート"])
-            base = type_dict.get(dist_key, 98.0)
+            base = self._interpolated_base_time(tt, distance)
 
         offset = 0.0
         if dynamic_base is None:
-            for c_kw, off in self.CLASS_OFFSETS.items():
-                if c_kw in str(race_class):
-                    offset = off
-                    break
+            offset = self.get_class_offset(race_class, track)
 
         cond_offset = 0.0
         if dynamic_base is None:
@@ -148,6 +144,26 @@ class TimeIndexEngine:
                 cond_offset = -0.2 if tt == "ダート" else 0.3
 
         return base + offset + cond_offset
+
+    def _interpolated_base_time(self, tt: str, distance: int) -> float:
+        """代表距離の基準タイム表から、任意距離の基準タイムを線形補間/外挿する。
+
+        旧実装は表に無い距離 (1230m, 1580m, 1870m 等) が一律98.0秒になり、
+        予測タイムが系統的に大きく外れていた。
+        """
+        table = sorted(
+            (int(d), t) for d, t in self.BASE_TIMES.get(tt, self.BASE_TIMES["ダート"]).items()
+        )
+        if distance <= table[0][0]:
+            (d1, t1), (d2, t2) = table[0], table[1]
+        elif distance >= table[-1][0]:
+            (d1, t1), (d2, t2) = table[-2], table[-1]
+        else:
+            for (d1, t1), (d2, t2) in zip(table, table[1:]):
+                if d1 <= distance <= d2:
+                    break
+        pace = (t2 - t1) / (d2 - d1)  # 秒/m
+        return t1 + pace * (distance - d1)
 
     def get_base_last3f(
         self,
@@ -228,7 +244,18 @@ class TimeIndexEngine:
         )
         return round(past_time_sec + gap, 2)
 
+    # normalize_race_class のカテゴリ -> 基準タイム補正 (秒)。
+    # 旧 CLASS_OFFSETS は中央表記中心で、地方の A/B/C 級が一律デフォルト
+    # +0.5 になっていた。カテゴリ経由で地方クラスにも補正を効かせる。
+    CATEGORY_OFFSETS = {
+        "G1": -1.5, "G2": -1.0, "G3_重賞": -0.8, "OP": -0.5,
+        "A": -0.3, "B": -0.1, "C": 0.2, "新馬未勝利": 1.0,
+    }
+
     def get_class_offset(self, race_class: str, track: str = "") -> float:
+        category = normalize_race_class(str(race_class))
+        if category in self.CATEGORY_OFFSETS:
+            return self.CATEGORY_OFFSETS[category]
         for c_kw, off in self.CLASS_OFFSETS.items():
             if c_kw in str(race_class):
                 return off

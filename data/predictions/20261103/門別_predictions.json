@@ -222,35 +222,6 @@
           "mark": "☆"
         },
         {
-          "horse_id": "2024102068",
-          "horse_num": "2",
-          "bracket_num": "2",
-          "horse_name": "オカノメモリー",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "金山昇馬",
-          "stable": "北海道桧森邦夫",
-          "score": 61.5,
-          "predicted_time": "1:49.0",
-          "time_diff": -1.3,
-          "max_time_index": 53.5,
-          "reasons": [
-            "ベース能力(予測タイム:1:49.0 / 指数:53.5): 53.5点",
-            "近5走安定(複勝率40%/平均5.4位) +1pt",
-            "最高スピード(接戦差0.2s) +1.5pt",
-            "同コース適性高(複勝率40%) +1pt",
-            "【右回り適性良好】同回り過去走(複勝率40% / 4/10走) +1pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "A評価騎手(金山昇馬) +1.0pt",
-            "スローペース想定(単騎前残り恵まれ) +1.5pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 64.0,
-          "recent_rating": 52.0,
-          "mark": "☆"
-        },
-        {
           "horse_id": "2024104048",
           "horse_num": "1",
           "bracket_num": "1",
@@ -271,6 +242,35 @@
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
+          "mark": "☆"
+        },
+        {
+          "horse_id": "2024102068",
+          "horse_num": "2",
+          "bracket_num": "2",
+          "horse_name": "オカノメモリー",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "金山昇馬",
+          "stable": "北海道桧森邦夫",
+          "score": 60.5,
+          "predicted_time": "1:49.2",
+          "time_diff": -1.5,
+          "max_time_index": 52.5,
+          "reasons": [
+            "ベース能力(予測タイム:1:49.2 / 指数:52.5): 52.5点",
+            "近5走安定(複勝率40%/平均5.4位) +1pt",
+            "最高スピード(接戦差0.2s) +1.5pt",
+            "同コース適性高(複勝率40%) +1pt",
+            "【右回り適性良好】同回り過去走(複勝率40% / 4/10走) +1pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "A評価騎手(金山昇馬) +1.0pt",
+            "スローペース想定(単騎前残り恵まれ) +1.5pt"
+          ],
+          "raw_reasons": [],
+          "peak_rating": 64.0,
+          "recent_rating": 52.0,
           "mark": "△"
         },
         {
@@ -283,12 +283,12 @@
           "popularity": "0",
           "jockey": "桑村真明",
           "stable": "北海道斉藤正弘",
-          "score": 49.8,
-          "predicted_time": "1:50.0",
-          "time_diff": -2.24,
-          "max_time_index": 48.8,
+          "score": 48.8,
+          "predicted_time": "1:50.2",
+          "time_diff": -2.44,
+          "max_time_index": 47.8,
           "reasons": [
-            "ベース能力(予測タイム:1:50.0 / 指数:48.8): 48.8点",
+            "ベース能力(予測タイム:1:50.2 / 指数:47.8): 47.8点",
             "ダート外枠優位(6枠) +1.0pt",
             "A評価騎手(桑村真明) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
@@ -296,7 +296,7 @@
           "raw_reasons": [],
           "peak_rating": 66.0,
           "recent_rating": 48.7,
-          "mark": "△"
+          "mark": "−"
         }
       ],
       "recommended_bets": {
@@ -340,7 +340,7 @@
         "scenario_a": {
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 20,
-          "target_time": "1:24.2",
+          "target_time": "1:24.7",
           "suitable_horses": "7番ベラジオファイト、4番ブルーアルバム、5番レラノア、8番ゼラニウム",
           "formation": {
             "escape": "2オカノメモリー, 7ベラジオファイト, 4ブルーアルバム",
@@ -353,8 +353,8 @@
                 "horse_name": "オカノメモリー",
                 "bracket_num": "2",
                 "jockey": "金山昇馬",
-                "score": 61.5,
-                "mark": "☆",
+                "score": 60.5,
+                "mark": "△",
                 "tactic": "逃げ",
                 "speed_score": 8.4
               },
@@ -385,7 +385,7 @@
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 45,
-          "target_time": "1:26.2",
+          "target_time": "1:26.7",
           "suitable_horses": "2番オカノメモリー、7番ベラジオファイト、4番ブルーアルバム、5番レラノア",
           "formation": {
             "escape": "2オカノメモリー",
@@ -398,8 +398,8 @@
                 "horse_name": "オカノメモリー",
                 "bracket_num": "2",
                 "jockey": "金山昇馬",
-                "score": 61.5,
-                "mark": "☆",
+                "score": 60.5,
+                "mark": "△",
                 "tactic": "逃げ",
                 "speed_score": 8.4
               }
@@ -410,7 +410,7 @@
         "scenario_c": {
           "name": "ミドルペース（標準・実力戦）",
           "probability": 35,
-          "target_time": "1:25.0",
+          "target_time": "1:25.5",
           "suitable_horses": "7番ベラジオファイト、4番ブルーアルバム、5番レラノア、8番ゼラニウム、3番アクタール",
           "formation": {
             "escape": "2オカノメモリー, 7ベラジオファイト",
@@ -423,8 +423,8 @@
                 "horse_name": "オカノメモリー",
                 "bracket_num": "2",
                 "jockey": "金山昇馬",
-                "score": 61.5,
-                "mark": "☆",
+                "score": 60.5,
+                "mark": "△",
                 "tactic": "逃げ",
                 "speed_score": 8.4
               },
@@ -678,12 +678,12 @@
           "popularity": "0",
           "jockey": "亀井洋司",
           "stable": "北海道佐々木国",
-          "score": 60.2,
-          "predicted_time": "1:49.1",
-          "time_diff": -1.35,
-          "max_time_index": 53.2,
+          "score": 59.2,
+          "predicted_time": "1:49.3",
+          "time_diff": -1.55,
+          "max_time_index": 52.2,
           "reasons": [
-            "ベース能力(予測タイム:1:49.1 / 指数:53.2): 53.2点",
+            "ベース能力(予測タイム:1:49.3 / 指数:52.2): 52.2点",
             "近5走掲示板級(複勝率25%/平均5.9位) +0pt",
             "接戦好走歴(着差0.4s) +1pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -707,12 +707,12 @@
           "popularity": "0",
           "jockey": "桑村真明",
           "stable": "北海道斉藤正弘",
-          "score": 57.9,
+          "score": 58.3,
           "predicted_time": "1:49.0",
-          "time_diff": -1.33,
-          "max_time_index": 53.4,
+          "time_diff": -1.25,
+          "max_time_index": 53.8,
           "reasons": [
-            "ベース能力(予測タイム:1:49.0 / 指数:53.4): 53.4点",
+            "ベース能力(予測タイム:1:49.0 / 指数:53.8): 53.8点",
             "近5走安定(複勝率30%/平均5.0位) +1pt",
             "同コース適性高(複勝率30%) +1pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -736,12 +736,12 @@
           "popularity": "0",
           "jockey": "宮内勇樹",
           "stable": "北海道村上正和",
-          "score": 53.3,
-          "predicted_time": "1:49.5",
-          "time_diff": -1.75,
-          "max_time_index": 51.3,
+          "score": 52.3,
+          "predicted_time": "1:49.7",
+          "time_diff": -1.95,
+          "max_time_index": 50.3,
           "reasons": [
-            "ベース能力(予測タイム:1:49.5 / 指数:51.3): 51.3点",
+            "ベース能力(予測タイム:1:49.7 / 指数:50.3): 50.3点",
             "近5走掲示板級(複勝率0%/平均6.1位) +0pt",
             "S評価騎手(宮内勇樹) +2.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均1120m➔今回1600m)適応失速リスク -2.0pt",
@@ -794,7 +794,7 @@
         "scenario_a": {
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 20,
-          "target_time": "1:24.2",
+          "target_time": "1:24.7",
           "suitable_horses": "6番スルーザレイン、1番アカレンガ、2番クリシュナラブリー、4番リコークックー",
           "formation": {
             "escape": "3ブラックレイシ, 7ミスタービードル, 5トシデンセツ",
@@ -807,7 +807,7 @@
                 "horse_name": "ブラックレイシ",
                 "bracket_num": "3",
                 "jockey": "宮内勇樹",
-                "score": 53.3,
+                "score": 52.3,
                 "mark": "△",
                 "tactic": "逃げ",
                 "speed_score": 8.75
@@ -817,7 +817,7 @@
                 "horse_name": "ミスタービードル",
                 "bracket_num": "7",
                 "jockey": "亀井洋司",
-                "score": 60.2,
+                "score": 59.2,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 4.0
@@ -827,7 +827,7 @@
                 "horse_name": "トシデンセツ",
                 "bracket_num": "5",
                 "jockey": "桑村真明",
-                "score": 57.9,
+                "score": 58.3,
                 "mark": "△",
                 "tactic": "先行",
                 "speed_score": 3.5999999999999996
@@ -839,7 +839,7 @@
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 45,
-          "target_time": "1:26.2",
+          "target_time": "1:26.7",
           "suitable_horses": "7番ミスタービードル、5番トシデンセツ、3番ブラックレイシ、6番スルーザレイン",
           "formation": {
             "escape": "3ブラックレイシ",
@@ -852,7 +852,7 @@
                 "horse_name": "ブラックレイシ",
                 "bracket_num": "3",
                 "jockey": "宮内勇樹",
-                "score": 53.3,
+                "score": 52.3,
                 "mark": "△",
                 "tactic": "逃げ",
                 "speed_score": 8.75
@@ -864,7 +864,7 @@
         "scenario_c": {
           "name": "ミドルペース（標準・実力戦）",
           "probability": 35,
-          "target_time": "1:25.0",
+          "target_time": "1:25.5",
           "suitable_horses": "6番スルーザレイン、1番アカレンガ、2番クリシュナラブリー、4番リコークックー、8番メンズタマ",
           "formation": {
             "escape": "3ブラックレイシ, 7ミスタービードル",
@@ -877,7 +877,7 @@
                 "horse_name": "ブラックレイシ",
                 "bracket_num": "3",
                 "jockey": "宮内勇樹",
-                "score": 53.3,
+                "score": 52.3,
                 "mark": "△",
                 "tactic": "逃げ",
                 "speed_score": 8.75
@@ -887,7 +887,7 @@
                 "horse_name": "ミスタービードル",
                 "bracket_num": "7",
                 "jockey": "亀井洋司",
-                "score": 60.2,
+                "score": 59.2,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 4.0
@@ -1167,6 +1167,35 @@
           "mark": "☆"
         },
         {
+          "horse_id": "2023106276",
+          "horse_num": "4",
+          "bracket_num": "4",
+          "horse_name": "ニシノサーフ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "石川倭",
+          "stable": "北海道五十嵐冬",
+          "score": 61.2,
+          "predicted_time": "1:48.5",
+          "time_diff": -0.76,
+          "max_time_index": 56.2,
+          "reasons": [
+            "ベース能力(予測タイム:1:48.5 / 指数:56.2): 56.2点",
+            "近5走安定(複勝率40%/平均5.0位) +1pt",
+            "接戦好走歴(着差0.4s) +1pt",
+            "同コース適性高(複勝率40%) +1pt",
+            "【右回り適性良好】同回り過去走(複勝率40% / 4/10走) +1pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "S評価騎手(石川倭) +2.0pt",
+            "【自動検出負け要因】急激な距離変更(過去走平均1000m➔今回1600m)適応失速リスク -2.0pt"
+          ],
+          "raw_reasons": [],
+          "peak_rating": 68.0,
+          "recent_rating": 56.7,
+          "mark": "☆"
+        },
+        {
           "horse_id": "2023100403",
           "horse_num": "2",
           "bracket_num": "2",
@@ -1187,7 +1216,7 @@
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
-          "mark": "☆"
+          "mark": "△"
         },
         {
           "horse_id": "2022100086",
@@ -1279,35 +1308,6 @@
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
-          "mark": "△"
-        },
-        {
-          "horse_id": "2023106276",
-          "horse_num": "4",
-          "bracket_num": "4",
-          "horse_name": "ニシノサーフ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "石川倭",
-          "stable": "北海道五十嵐冬",
-          "score": 59.7,
-          "predicted_time": "1:48.8",
-          "time_diff": -1.06,
-          "max_time_index": 54.7,
-          "reasons": [
-            "ベース能力(予測タイム:1:48.8 / 指数:54.7): 54.7点",
-            "近5走安定(複勝率40%/平均5.0位) +1pt",
-            "接戦好走歴(着差0.4s) +1pt",
-            "同コース適性高(複勝率40%) +1pt",
-            "【右回り適性良好】同回り過去走(複勝率40% / 4/10走) +1pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "S評価騎手(石川倭) +2.0pt",
-            "【自動検出負け要因】急激な距離変更(過去走平均1000m➔今回1600m)適応失速リスク -2.0pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 68.0,
-          "recent_rating": 56.7,
           "mark": "−"
         },
         {
@@ -1320,12 +1320,12 @@
           "popularity": "0",
           "jockey": "宮内勇樹",
           "stable": "北海道桧森邦夫",
-          "score": 58.0,
-          "predicted_time": "1:49.1",
-          "time_diff": -1.4,
-          "max_time_index": 53.0,
+          "score": 58.6,
+          "predicted_time": "1:49.0",
+          "time_diff": -1.28,
+          "max_time_index": 53.6,
           "reasons": [
-            "ベース能力(予測タイム:1:49.1 / 指数:53.0): 53.0点",
+            "ベース能力(予測タイム:1:49.0 / 指数:53.6): 53.6点",
             "近5走掲示板級(複勝率30%/平均7.5位) +0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同コース適性高(複勝率30%) +1pt",
@@ -1381,7 +1381,7 @@
         "scenario_a": {
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
-          "target_time": "1:24.2",
+          "target_time": "1:24.7",
           "suitable_horses": "6番ノーマンズランド、8番モウフブキ、10番シルバーライダー、1番トーケンアーサー",
           "formation": {
             "escape": "4ニシノサーフ, 9グリース, 6ノーマンズランド",
@@ -1394,8 +1394,8 @@
                 "horse_name": "ニシノサーフ",
                 "bracket_num": "4",
                 "jockey": "石川倭",
-                "score": 59.7,
-                "mark": "−",
+                "score": 61.2,
+                "mark": "☆",
                 "tactic": "差し",
                 "speed_score": 3.14
               },
@@ -1404,7 +1404,7 @@
                 "horse_name": "グリース",
                 "bracket_num": "7",
                 "jockey": "宮内勇樹",
-                "score": 58.0,
+                "score": 58.6,
                 "mark": "−",
                 "tactic": "差し",
                 "speed_score": 3.08
@@ -1426,7 +1426,7 @@
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 25,
-          "target_time": "1:26.2",
+          "target_time": "1:26.7",
           "suitable_horses": "6番ノーマンズランド、8番モウフブキ、10番シルバーライダー、1番トーケンアーサー",
           "formation": {
             "escape": "4ニシノサーフ",
@@ -1439,8 +1439,8 @@
                 "horse_name": "ニシノサーフ",
                 "bracket_num": "4",
                 "jockey": "石川倭",
-                "score": 59.7,
-                "mark": "−",
+                "score": 61.2,
+                "mark": "☆",
                 "tactic": "差し",
                 "speed_score": 3.14
               }
@@ -1451,7 +1451,7 @@
         "scenario_c": {
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
-          "target_time": "1:25.0",
+          "target_time": "1:25.5",
           "suitable_horses": "6番ノーマンズランド、8番モウフブキ、10番シルバーライダー、1番トーケンアーサー、12番シャンノヴァ",
           "formation": {
             "escape": "4ニシノサーフ, 9グリース",
@@ -1464,8 +1464,8 @@
                 "horse_name": "ニシノサーフ",
                 "bracket_num": "4",
                 "jockey": "石川倭",
-                "score": 59.7,
-                "mark": "−",
+                "score": 61.2,
+                "mark": "☆",
                 "tactic": "差し",
                 "speed_score": 3.14
               },
@@ -1474,7 +1474,7 @@
                 "horse_name": "グリース",
                 "bracket_num": "7",
                 "jockey": "宮内勇樹",
-                "score": 58.0,
+                "score": 58.6,
                 "mark": "−",
                 "tactic": "差し",
                 "speed_score": 3.08
@@ -1755,6 +1755,33 @@
           "mark": "☆"
         },
         {
+          "horse_id": "2023102876",
+          "horse_num": "2",
+          "bracket_num": "2",
+          "horse_name": "ザフォロワーズ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "落合玄太",
+          "stable": "北海道田中淳司",
+          "score": 60.6,
+          "predicted_time": "1:48.7",
+          "time_diff": -0.99,
+          "max_time_index": 55.1,
+          "reasons": [
+            "ベース能力(予測タイム:1:48.7 / 指数:55.1): 55.1点",
+            "近5走掲示板級(複勝率25%/平均7.2位) +0pt",
+            "接戦好走歴(着差0.3s) +1pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "S評価騎手(落合玄太) +2.0pt",
+            "トップ厩舎・リーディング上位(北海道田中淳司) +1.0pt"
+          ],
+          "raw_reasons": [],
+          "peak_rating": 71.0,
+          "recent_rating": 59.7,
+          "mark": "△"
+        },
+        {
           "horse_id": "2021101144",
           "horse_num": "3",
           "bracket_num": "3",
@@ -1777,33 +1804,6 @@
           "mark": "△"
         },
         {
-          "horse_id": "2023102876",
-          "horse_num": "2",
-          "bracket_num": "2",
-          "horse_name": "ザフォロワーズ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "落合玄太",
-          "stable": "北海道田中淳司",
-          "score": 59.1,
-          "predicted_time": "1:49.0",
-          "time_diff": -1.29,
-          "max_time_index": 53.6,
-          "reasons": [
-            "ベース能力(予測タイム:1:49.0 / 指数:53.6): 53.6点",
-            "近5走掲示板級(複勝率25%/平均7.2位) +0pt",
-            "接戦好走歴(着差0.3s) +1pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "S評価騎手(落合玄太) +2.0pt",
-            "トップ厩舎・リーディング上位(北海道田中淳司) +1.0pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 71.0,
-          "recent_rating": 59.7,
-          "mark": "△"
-        },
-        {
           "horse_id": "2023103681",
           "horse_num": "9",
           "bracket_num": "8",
@@ -1813,12 +1813,12 @@
           "popularity": "0",
           "jockey": "金山昇馬",
           "stable": "北海道桧森邦夫",
-          "score": 54.2,
-          "predicted_time": "1:49.5",
-          "time_diff": -1.77,
-          "max_time_index": 51.2,
+          "score": 55.7,
+          "predicted_time": "1:49.2",
+          "time_diff": -1.47,
+          "max_time_index": 52.7,
           "reasons": [
-            "ベース能力(予測タイム:1:49.5 / 指数:51.2): 51.2点",
+            "ベース能力(予測タイム:1:49.2 / 指数:52.7): 52.7点",
             "近5走掲示板級(複勝率20%/平均9.1位) +0pt",
             "最高スピード(接戦差0.2s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -1841,12 +1841,12 @@
           "popularity": "0",
           "jockey": "亀井洋司",
           "stable": "北海道柳澤好美",
-          "score": 52.3,
-          "predicted_time": "1:49.1",
-          "time_diff": -1.35,
-          "max_time_index": 53.3,
+          "score": 53.4,
+          "predicted_time": "1:48.8",
+          "time_diff": -1.12,
+          "max_time_index": 54.4,
           "reasons": [
-            "ベース能力(予測タイム:1:49.1 / 指数:53.3): 53.3点",
+            "ベース能力(予測タイム:1:48.8 / 指数:54.4): 54.4点",
             "A評価騎手(亀井洋司) +1.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均1000m➔今回1600m)適応失速リスク -2.0pt"
           ],
@@ -1897,7 +1897,7 @@
         "scenario_a": {
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
-          "target_time": "1:24.2",
+          "target_time": "1:24.7",
           "suitable_horses": "6番オオイシサクラ、8番チョゴリザ、10番フレアリングバロン、7番マジカルウィーク",
           "formation": {
             "escape": "9エンゲル, 2ザフォロワーズ, 4ピンクサウスポー",
@@ -1910,7 +1910,7 @@
                 "horse_name": "エンゲル",
                 "bracket_num": "8",
                 "jockey": "金山昇馬",
-                "score": 54.2,
+                "score": 55.7,
                 "mark": "△",
                 "tactic": "先行",
                 "speed_score": 5.0
@@ -1920,7 +1920,7 @@
                 "horse_name": "ザフォロワーズ",
                 "bracket_num": "2",
                 "jockey": "落合玄太",
-                "score": 59.1,
+                "score": 60.6,
                 "mark": "△",
                 "tactic": "先行",
                 "speed_score": 3.5999999999999996
@@ -1930,7 +1930,7 @@
                 "horse_name": "ピンクサウスポー",
                 "bracket_num": "4",
                 "jockey": "亀井洋司",
-                "score": 52.3,
+                "score": 53.4,
                 "mark": "△",
                 "tactic": "差し",
                 "speed_score": 3.2
@@ -1942,7 +1942,7 @@
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 25,
-          "target_time": "1:26.2",
+          "target_time": "1:26.7",
           "suitable_horses": "2番ザフォロワーズ、9番エンゲル、6番オオイシサクラ、8番チョゴリザ",
           "formation": {
             "escape": "9エンゲル",
@@ -1955,7 +1955,7 @@
                 "horse_name": "エンゲル",
                 "bracket_num": "8",
                 "jockey": "金山昇馬",
-                "score": 54.2,
+                "score": 55.7,
                 "mark": "△",
                 "tactic": "先行",
                 "speed_score": 5.0
@@ -1967,7 +1967,7 @@
         "scenario_c": {
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
-          "target_time": "1:25.0",
+          "target_time": "1:25.5",
           "suitable_horses": "6番オオイシサクラ、8番チョゴリザ、10番フレアリングバロン、7番マジカルウィーク、1番サンタカリス",
           "formation": {
             "escape": "9エンゲル, 2ザフォロワーズ",
@@ -1980,7 +1980,7 @@
                 "horse_name": "エンゲル",
                 "bracket_num": "8",
                 "jockey": "金山昇馬",
-                "score": 54.2,
+                "score": 55.7,
                 "mark": "△",
                 "tactic": "先行",
                 "speed_score": 5.0
@@ -1990,7 +1990,7 @@
                 "horse_name": "ザフォロワーズ",
                 "bracket_num": "2",
                 "jockey": "落合玄太",
-                "score": 59.1,
+                "score": 60.6,
                 "mark": "△",
                 "tactic": "先行",
                 "speed_score": 3.5999999999999996
@@ -2157,12 +2157,12 @@
           "popularity": "0",
           "jockey": "落合玄太",
           "stable": "北海道小野望",
-          "score": 71.9,
-          "predicted_time": "1:47.8",
-          "time_diff": -0.11,
-          "max_time_index": 59.4,
+          "score": 73.1,
+          "predicted_time": "1:47.6",
+          "time_diff": 0.13,
+          "max_time_index": 60.6,
           "reasons": [
-            "ベース能力(予測タイム:1:47.8 / 指数:59.4): 59.4点",
+            "ベース能力(予測タイム:1:47.6 / 指数:60.6): 60.6点",
             "近5走安定(複勝率40%/平均6.2位) +1pt",
             "最高スピード(接戦差0.2s) +1.5pt",
             "同コース超得意(複勝率100%) +2.0pt",
@@ -2484,7 +2484,7 @@
         "scenario_a": {
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 20,
-          "target_time": "1:24.2",
+          "target_time": "1:24.7",
           "suitable_horses": "11番メレサンク、12番シナモンデイジー、5番グラティアエ、3番ハーティーアイズ",
           "formation": {
             "escape": "7サイモンナイスラン, 11メレサンク, 12シナモンデイジー",
@@ -2497,7 +2497,7 @@
                 "horse_name": "サイモンナイスラン",
                 "bracket_num": "6",
                 "jockey": "落合玄太",
-                "score": 71.9,
+                "score": 73.1,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.4
@@ -2529,7 +2529,7 @@
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 45,
-          "target_time": "1:26.2",
+          "target_time": "1:26.7",
           "suitable_horses": "7番サイモンナイスラン、11番メレサンク、12番シナモンデイジー、5番グラティアエ",
           "formation": {
             "escape": "7サイモンナイスラン",
@@ -2542,7 +2542,7 @@
                 "horse_name": "サイモンナイスラン",
                 "bracket_num": "6",
                 "jockey": "落合玄太",
-                "score": 71.9,
+                "score": 73.1,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.4
@@ -2554,7 +2554,7 @@
         "scenario_c": {
           "name": "ミドルペース（標準・実力戦）",
           "probability": 35,
-          "target_time": "1:25.0",
+          "target_time": "1:25.5",
           "suitable_horses": "7番サイモンナイスラン、11番メレサンク、12番シナモンデイジー、5番グラティアエ、3番ハーティーアイズ",
           "formation": {
             "escape": "7サイモンナイスラン, 11メレサンク",
@@ -2567,7 +2567,7 @@
                 "horse_name": "サイモンナイスラン",
                 "bracket_num": "6",
                 "jockey": "落合玄太",
-                "score": 71.9,
+                "score": 73.1,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.4
@@ -2590,8 +2590,8 @@
       "race_diagnosis": {
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
-        "score_gap_1_2": 7.9,
-        "score_gap_5": 9.9,
+        "score_gap_1_2": 9.1,
+        "score_gap_5": 11.1,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
         "bet_style": "【最適マトリクス推奨: 単勝1点 (◎) (実績ROI:0.0%)】",
         "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 門別 × 1強型 (DOMINANT)では 単勝1点 (◎)(ROI 0.0%) および 馬連軸流し (◎−○▲☆△)(ROI 0.0%) が最高パフォーマンスを記録]"
@@ -2744,12 +2744,12 @@
           "popularity": "0",
           "jockey": "渡辺竜也",
           "stable": "北海道川島洋人",
-          "score": 66.4,
-          "predicted_time": "1:48.7",
-          "time_diff": -1.01,
-          "max_time_index": 54.9,
+          "score": 67.9,
+          "predicted_time": "1:48.4",
+          "time_diff": -0.71,
+          "max_time_index": 56.4,
           "reasons": [
-            "ベース能力(予測タイム:1:48.7 / 指数:54.9): 54.9点",
+            "ベース能力(予測タイム:1:48.4 / 指数:56.4): 56.4点",
             "近5走好走率極高(複勝率60%/平均3.8位) +2.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同コース超得意(複勝率60%) +2.0pt",
@@ -2765,6 +2765,33 @@
           "peak_rating": 73.0,
           "recent_rating": 61.3,
           "mark": "◎"
+        },
+        {
+          "horse_id": "2023102662",
+          "horse_num": "12",
+          "bracket_num": "8",
+          "horse_name": "カズシ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "松井伸也",
+          "stable": "北海道佐久間雅",
+          "score": 64.2,
+          "predicted_time": "1:48.1",
+          "time_diff": -0.36,
+          "max_time_index": 58.2,
+          "reasons": [
+            "ベース能力(予測タイム:1:48.1 / 指数:58.2): 58.2点",
+            "近5走掲示板級(複勝率20%/平均7.0位) +0pt",
+            "最高スピード(接戦差0.1s) +1.5pt",
+            "同コース超得意(複勝率50%) +2.0pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "ダート外枠優位(8枠) +1.0pt"
+          ],
+          "raw_reasons": [],
+          "peak_rating": 73.0,
+          "recent_rating": 64.7,
+          "mark": "○"
         },
         {
           "horse_id": "2022100190",
@@ -2789,7 +2816,7 @@
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
-          "mark": "○"
+          "mark": "▲"
         },
         {
           "horse_id": "2023101056",
@@ -2813,7 +2840,7 @@
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
-          "mark": "▲"
+          "mark": "☆"
         },
         {
           "horse_id": "2023103570",
@@ -2886,33 +2913,6 @@
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
-          "mark": "☆"
-        },
-        {
-          "horse_id": "2023102662",
-          "horse_num": "12",
-          "bracket_num": "8",
-          "horse_name": "カズシ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "松井伸也",
-          "stable": "北海道佐久間雅",
-          "score": 62.7,
-          "predicted_time": "1:48.4",
-          "time_diff": -0.66,
-          "max_time_index": 56.7,
-          "reasons": [
-            "ベース能力(予測タイム:1:48.4 / 指数:56.7): 56.7点",
-            "近5走掲示板級(複勝率20%/平均7.0位) +0pt",
-            "最高スピード(接戦差0.1s) +1.5pt",
-            "同コース超得意(複勝率50%) +2.0pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "ダート外枠優位(8枠) +1.0pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 73.0,
-          "recent_rating": 64.7,
           "mark": "△"
         },
         {
@@ -2961,7 +2961,7 @@
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
-          "mark": "△"
+          "mark": "−"
         },
         {
           "horse_id": "2022107206",
@@ -3033,22 +3033,17 @@
         }
       ],
       "recommended_bets": {
-        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイド軸流し: 08 − 10, 04, 05 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (★マトリクス推奨/予算100円)】 単勝: 08 (アサガオ) 1点 (実績ROI: 200.0%)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 08 / 2頭目: 10,04 / 3頭目: 10,04,05,09,11 (計 8点)"
+        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 08 (アサガオ) 1点",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (★マトリクス推奨/予算100円)】 単勝: 08 (アサガオ) 1点 (実績ROI: 0.0%)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 08 / 2頭目: 12,10 / 3頭目: 12,10,04,05,09 (計 8点)"
       },
       "recommended_bets_detail": {
-        "bet_pattern": "STANDARD",
-        "matrix_label": "門別 × 平場・前半(1-8R) × 標準型 (STANDARD)",
+        "bet_pattern": "DOMINANT_AXIS",
+        "matrix_label": "門別 × 1強型 (DOMINANT)",
         "plan_a": {
-          "type": "nagashi",
-          "axis": [
+          "type": "single",
+          "horses": [
             "08"
-          ],
-          "partners": [
-            "10",
-            "04",
-            "05"
           ]
         },
         "plan_b": {
@@ -3063,15 +3058,15 @@
             "08"
           ],
           "second": [
-            "10",
-            "04"
+            "12",
+            "10"
           ],
           "third": [
+            "12",
             "10",
             "04",
             "05",
-            "09",
-            "11"
+            "09"
           ]
         }
       },
@@ -3080,8 +3075,8 @@
         "scenario_a": {
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 20,
-          "target_time": "1:24.2",
-          "suitable_horses": "10番コッチャン、4番イズントイット、5番ブリスフルイヤー、9番スイートキャンディ",
+          "target_time": "1:24.7",
+          "suitable_horses": "12番カズシ、10番コッチャン、4番イズントイット、5番ブリスフルイヤー",
           "formation": {
             "escape": "8アサガオ, 12カズシ, 10コッチャン",
             "leading": "4イズントイット, 5ブリスフルイヤー, 9スイートキャンディ, 11コウユーダイダイ",
@@ -3093,7 +3088,7 @@
                 "horse_name": "アサガオ",
                 "bracket_num": "6",
                 "jockey": "渡辺竜也",
-                "score": 66.4,
+                "score": 67.9,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.8
@@ -3103,8 +3098,8 @@
                 "horse_name": "カズシ",
                 "bracket_num": "8",
                 "jockey": "松井伸也",
-                "score": 62.7,
-                "mark": "△",
+                "score": 64.2,
+                "mark": "○",
                 "tactic": "差し",
                 "speed_score": 3.2
               },
@@ -3114,19 +3109,19 @@
                 "bracket_num": "7",
                 "jockey": "藤田凌駕",
                 "score": 64.0,
-                "mark": "○",
+                "mark": "▲",
                 "tactic": "差し",
                 "speed_score": 2.6
               }
             ]
           },
-          "insight": "テンの速度を誇る8アサガオ、12カズシ、10コッチャンが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す10コッチャン、4イズントイットらに絶好の展開が向きます。"
+          "insight": "テンの速度を誇る8アサガオ、12カズシ、10コッチャンが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す12カズシ、10コッチャンらに絶好の展開が向きます。"
         },
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 45,
-          "target_time": "1:26.2",
-          "suitable_horses": "8番アサガオ、10番コッチャン、4番イズントイット、5番ブリスフルイヤー",
+          "target_time": "1:26.7",
+          "suitable_horses": "8番アサガオ、12番カズシ、10番コッチャン、4番イズントイット",
           "formation": {
             "escape": "8アサガオ",
             "leading": "12カズシ, 10コッチャン, 4イズントイット, 5ブリスフルイヤー",
@@ -3138,7 +3133,7 @@
                 "horse_name": "アサガオ",
                 "bracket_num": "6",
                 "jockey": "渡辺竜也",
-                "score": 66.4,
+                "score": 67.9,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.8
@@ -3150,8 +3145,8 @@
         "scenario_c": {
           "name": "ミドルペース（標準・実力戦）",
           "probability": 35,
-          "target_time": "1:25.0",
-          "suitable_horses": "8番アサガオ、10番コッチャン、4番イズントイット、5番ブリスフルイヤー、9番スイートキャンディ",
+          "target_time": "1:25.5",
+          "suitable_horses": "8番アサガオ、12番カズシ、10番コッチャン、4番イズントイット、5番ブリスフルイヤー",
           "formation": {
             "escape": "8アサガオ, 12カズシ",
             "leading": "10コッチャン, 4イズントイット, 5ブリスフルイヤー, 9スイートキャンディ",
@@ -3163,7 +3158,7 @@
                 "horse_name": "アサガオ",
                 "bracket_num": "6",
                 "jockey": "渡辺竜也",
-                "score": 66.4,
+                "score": 67.9,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.8
@@ -3173,8 +3168,8 @@
                 "horse_name": "カズシ",
                 "bracket_num": "8",
                 "jockey": "松井伸也",
-                "score": 62.7,
-                "mark": "△",
+                "score": 64.2,
+                "mark": "○",
                 "tactic": "差し",
                 "speed_score": 3.2
               }
@@ -3184,13 +3179,13 @@
         }
       },
       "race_diagnosis": {
-        "chaos_type": "標準レース (平穏〜中波乱)",
-        "chaos_stars": "★★★☆☆ (中)",
-        "score_gap_1_2": 2.4,
-        "score_gap_5": 3.4,
-        "axis_confidence": "【Bランク】標準軸 (展開次第)",
-        "bet_style": "【最適マトリクス推奨: 単勝1点 (◎) (実績ROI:200.0%)】",
-        "short_summary": "標準的な混戦模様です。◎からの馬単流しおよび展開に対応した基本馬券構成で臨みます。 [過去データ検証: 門別 × 平場・前半(1-8R) × 標準型 (STANDARD)では 単勝1点 (◎)(ROI 200.0%) が最高パフォーマンスを記録]"
+        "chaos_type": "堅調レース (1強・軸不動)",
+        "chaos_stars": "★☆☆☆☆ (低)",
+        "score_gap_1_2": 3.7,
+        "score_gap_5": 4.9,
+        "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
+        "bet_style": "【最適マトリクス推奨: 単勝1点 (◎) (実績ROI:0.0%)】",
+        "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 門別 × 1強型 (DOMINANT)では 単勝1点 (◎)(ROI 0.0%) および 馬連軸流し (◎−○▲☆△)(ROI 0.0%) が最高パフォーマンスを記録]"
       }
     },
     {
@@ -3658,7 +3653,7 @@
         "scenario_a": {
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
-          "target_time": "1:24.2",
+          "target_time": "1:24.7",
           "suitable_horses": "1番マリノステアハート、6番スティールアンバー、7番ビッグバンドビート、8番ジェイソンバローズ",
           "formation": {
             "escape": "1マリノステアハート, 6スティールアンバー, 7ビッグバンドビート",
@@ -3703,7 +3698,7 @@
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 25,
-          "target_time": "1:26.2",
+          "target_time": "1:26.7",
           "suitable_horses": "1番マリノステアハート、6番スティールアンバー、7番ビッグバンドビート、8番ジェイソンバローズ",
           "formation": {
             "escape": "1マリノステアハート",
@@ -3728,7 +3723,7 @@
         "scenario_c": {
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
-          "target_time": "1:25.0",
+          "target_time": "1:25.5",
           "suitable_horses": "1番マリノステアハート、6番スティールアンバー、7番ビッグバンドビート、8番ジェイソンバローズ、9番ニチヤヲツイデ",
           "formation": {
             "escape": "1マリノステアハート, 6スティールアンバー",
@@ -4168,7 +4163,7 @@
         "scenario_a": {
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
-          "target_time": "1:24.2",
+          "target_time": "1:24.7",
           "suitable_horses": "1番テンエックス、5番ルモンテ、7番ジューングレイス、8番トルークマクト",
           "formation": {
             "escape": "1テンエックス, 5ルモンテ, 7ジューングレイス",
@@ -4213,7 +4208,7 @@
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 25,
-          "target_time": "1:26.2",
+          "target_time": "1:26.7",
           "suitable_horses": "1番テンエックス、5番ルモンテ、7番ジューングレイス、8番トルークマクト",
           "formation": {
             "escape": "1テンエックス",
@@ -4238,7 +4233,7 @@
         "scenario_c": {
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
-          "target_time": "1:25.0",
+          "target_time": "1:25.5",
           "suitable_horses": "1番テンエックス、5番ルモンテ、7番ジューングレイス、8番トルークマクト、4番ゼファーバローズ",
           "formation": {
             "escape": "1テンエックス, 5ルモンテ",
@@ -4717,7 +4712,7 @@
         "scenario_a": {
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
-          "target_time": "1:24.2",
+          "target_time": "1:24.7",
           "suitable_horses": "5番ダブルゲーム、10番イケメンモンスター、11番タルマエドン、6番マルカルーカス",
           "formation": {
             "escape": "5ダブルゲーム, 10イケメンモンスター, 11タルマエドン",
@@ -4762,7 +4757,7 @@
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 25,
-          "target_time": "1:26.2",
+          "target_time": "1:26.7",
           "suitable_horses": "5番ダブルゲーム、10番イケメンモンスター、11番タルマエドン、6番マルカルーカス",
           "formation": {
             "escape": "5ダブルゲーム",
@@ -4787,7 +4782,7 @@
         "scenario_c": {
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
-          "target_time": "1:25.0",
+          "target_time": "1:25.5",
           "suitable_horses": "5番ダブルゲーム、10番イケメンモンスター、11番タルマエドン、6番マルカルーカス、7番ミッションフェロー",
           "formation": {
             "escape": "5ダブルゲーム, 10イケメンモンスター",
@@ -4987,12 +4982,12 @@
           "popularity": "0",
           "jockey": "服部茂史",
           "stable": "北海道廣森久雄",
-          "score": 78.5,
+          "score": 78.6,
           "predicted_time": "1:46.9",
-          "time_diff": 0.8,
-          "max_time_index": 64.0,
+          "time_diff": 0.82,
+          "max_time_index": 64.1,
           "reasons": [
-            "ベース能力(予測タイム:1:46.9 / 指数:64.0): 64.0点",
+            "ベース能力(予測タイム:1:46.9 / 指数:64.1): 64.1点",
             "近5走好走率極高(複勝率71%/平均2.4位) +2.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同コース超得意(複勝率71%) +2.0pt",
@@ -5021,12 +5016,12 @@
           "popularity": "0",
           "jockey": "金山昇馬",
           "stable": "北海道五十嵐冬",
-          "score": 67.5,
-          "predicted_time": "1:47.8",
-          "time_diff": -0.1,
-          "max_time_index": 59.5,
+          "score": 68.8,
+          "predicted_time": "1:47.6",
+          "time_diff": 0.16,
+          "max_time_index": 60.8,
           "reasons": [
-            "ベース能力(予測タイム:1:47.8 / 指数:59.5): 59.5点",
+            "ベース能力(予測タイム:1:47.6 / 指数:60.8): 60.8点",
             "近5走好走率極高(複勝率83%/平均2.7位) +2.0pt",
             "最高スピード(接戦差0.2s) +1.5pt",
             "同コース超得意(複勝率83%) +2.0pt",
@@ -5351,7 +5346,7 @@
         "scenario_a": {
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
-          "target_time": "1:24.2",
+          "target_time": "1:24.7",
           "suitable_horses": "8番マッドシークレット、9番ロングテールテット、11番アペリティーヴォ、5番ミヤビダイヤ",
           "formation": {
             "escape": "9ロングテールテット, 11アペリティーヴォ, 5ミヤビダイヤ",
@@ -5364,7 +5359,7 @@
                 "horse_name": "ロングテールテット",
                 "bracket_num": "6",
                 "jockey": "金山昇馬",
-                "score": 67.5,
+                "score": 68.8,
                 "mark": "○",
                 "tactic": "差し",
                 "speed_score": 2.9
@@ -5396,7 +5391,7 @@
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 25,
-          "target_time": "1:26.2",
+          "target_time": "1:26.7",
           "suitable_horses": "8番マッドシークレット、9番ロングテールテット、11番アペリティーヴォ、5番ミヤビダイヤ",
           "formation": {
             "escape": "9ロングテールテット",
@@ -5409,7 +5404,7 @@
                 "horse_name": "ロングテールテット",
                 "bracket_num": "6",
                 "jockey": "金山昇馬",
-                "score": 67.5,
+                "score": 68.8,
                 "mark": "○",
                 "tactic": "差し",
                 "speed_score": 2.9
@@ -5421,7 +5416,7 @@
         "scenario_c": {
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
-          "target_time": "1:25.0",
+          "target_time": "1:25.5",
           "suitable_horses": "8番マッドシークレット、9番ロングテールテット、11番アペリティーヴォ、5番ミヤビダイヤ、6番ソブリナフォルテ",
           "formation": {
             "escape": "9ロングテールテット, 11アペリティーヴォ",
@@ -5434,7 +5429,7 @@
                 "horse_name": "ロングテールテット",
                 "bracket_num": "6",
                 "jockey": "金山昇馬",
-                "score": 67.5,
+                "score": 68.8,
                 "mark": "○",
                 "tactic": "差し",
                 "speed_score": 2.9
@@ -5457,8 +5452,8 @@
       "race_diagnosis": {
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
-        "score_gap_1_2": 11.0,
-        "score_gap_5": 15.5,
+        "score_gap_1_2": 9.8,
+        "score_gap_5": 15.6,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
         "bet_style": "【最適マトリクス推奨: 単勝1点 (◎) (実績ROI:0.0%)】",
         "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 門別 × メイン・後半(9-12R) × 1強型 (DOMINANT)では 単勝1点 (◎)(ROI 0.0%) および 馬連軸流し (◎−○▲☆△)(ROI 0.0%) が最高パフォーマンスを記録]"
@@ -5591,12 +5586,12 @@
           "popularity": "0",
           "jockey": "石川倭",
           "stable": "北海道米川昇",
-          "score": 74.9,
-          "predicted_time": "1:47.9",
-          "time_diff": -0.21,
-          "max_time_index": 58.9,
+          "score": 77.0,
+          "predicted_time": "1:47.5",
+          "time_diff": 0.2,
+          "max_time_index": 61.0,
           "reasons": [
-            "ベース能力(予測タイム:1:47.9 / 指数:58.9): 58.9点",
+            "ベース能力(予測タイム:1:47.5 / 指数:61.0): 61.0点",
             "近5走好走率極高(複勝率70%/平均3.2位) +2.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース超得意(複勝率70%) +2.0pt",
@@ -5781,7 +5776,7 @@
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
-          "mark": "△"
+          "mark": "−"
         },
         {
           "horse_id": "2020105973",
@@ -5816,12 +5811,12 @@
           "popularity": "0",
           "jockey": "若杉朝飛",
           "stable": "北海道佐藤英明",
-          "score": 48.5,
-          "predicted_time": "1:50.0",
-          "time_diff": -2.31,
-          "max_time_index": 48.5,
+          "score": 50.4,
+          "predicted_time": "1:49.6",
+          "time_diff": -1.92,
+          "max_time_index": 50.4,
           "reasons": [
-            "ベース能力(予測タイム:1:50.0 / 指数:48.5): 48.5点",
+            "ベース能力(予測タイム:1:49.6 / 指数:50.4): 50.4点",
             "接戦好走歴(着差0.4s) +1pt",
             "同クラス1~3着実績あり +1.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均1040m➔今回1600m)適応失速リスク -2.0pt"
@@ -5875,7 +5870,7 @@
         "scenario_a": {
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
-          "target_time": "1:24.2",
+          "target_time": "1:24.7",
           "suitable_horses": "5番マナアリイ、3番タケノルル、7番シシャモフレンド、8番サユリバナ",
           "formation": {
             "escape": "5マナアリイ, 3タケノルル, 7シシャモフレンド",
@@ -5888,7 +5883,7 @@
                 "horse_name": "マナアリイ",
                 "bracket_num": "5",
                 "jockey": "石川倭",
-                "score": 74.9,
+                "score": 77.0,
                 "mark": "◎",
                 "tactic": "差し",
                 "speed_score": 3.62
@@ -5920,7 +5915,7 @@
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 25,
-          "target_time": "1:26.2",
+          "target_time": "1:26.7",
           "suitable_horses": "5番マナアリイ、3番タケノルル、7番シシャモフレンド、8番サユリバナ",
           "formation": {
             "escape": "5マナアリイ",
@@ -5933,7 +5928,7 @@
                 "horse_name": "マナアリイ",
                 "bracket_num": "5",
                 "jockey": "石川倭",
-                "score": 74.9,
+                "score": 77.0,
                 "mark": "◎",
                 "tactic": "差し",
                 "speed_score": 3.62
@@ -5945,7 +5940,7 @@
         "scenario_c": {
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
-          "target_time": "1:25.0",
+          "target_time": "1:25.5",
           "suitable_horses": "5番マナアリイ、3番タケノルル、7番シシャモフレンド、8番サユリバナ、10番スワッガー",
           "formation": {
             "escape": "5マナアリイ, 3タケノルル",
@@ -5958,7 +5953,7 @@
                 "horse_name": "マナアリイ",
                 "bracket_num": "5",
                 "jockey": "石川倭",
-                "score": 74.9,
+                "score": 77.0,
                 "mark": "◎",
                 "tactic": "差し",
                 "speed_score": 3.62
@@ -5981,8 +5976,8 @@
       "race_diagnosis": {
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
-        "score_gap_1_2": 11.9,
-        "score_gap_5": 11.9,
+        "score_gap_1_2": 14.0,
+        "score_gap_5": 14.0,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
         "bet_style": "【最適マトリクス推奨: 単勝1点 (◎) (実績ROI:0.0%)】",
         "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 門別 × メイン・後半(9-12R) × 1強型 (DOMINANT)では 単勝1点 (◎)(ROI 0.0%) および 馬連軸流し (◎−○▲☆△)(ROI 0.0%) が最高パフォーマンスを記録]"
@@ -6452,7 +6447,7 @@
         "scenario_a": {
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
-          "target_time": "1:24.2",
+          "target_time": "1:24.7",
           "suitable_horses": "7番モーニングショー、8番フォンメイリー、9番ラストボーン、10番ミソタロ",
           "formation": {
             "escape": "7モーニングショー, 8フォンメイリー, 9ラストボーン",
@@ -6497,7 +6492,7 @@
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 25,
-          "target_time": "1:26.2",
+          "target_time": "1:26.7",
           "suitable_horses": "7番モーニングショー、8番フォンメイリー、9番ラストボーン、10番ミソタロ",
           "formation": {
             "escape": "7モーニングショー",
@@ -6522,7 +6517,7 @@
         "scenario_c": {
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
-          "target_time": "1:25.0",
+          "target_time": "1:25.5",
           "suitable_horses": "7番モーニングショー、8番フォンメイリー、9番ラストボーン、10番ミソタロ、11番トーアサジタリウス",
           "formation": {
             "escape": "7モーニングショー, 8フォンメイリー",
@@ -6566,7 +6561,7 @@
       }
     }
   ],
-  "logic_version": "unknown",
+  "logic_version": "2026.12.13-1",
   "protocol_snapshot": {
     "protocol_version": "v1.8-20261210",
     "config_hash": "3369fe6732a1"
