@@ -137,6 +137,37 @@ def apply_position_index(evaluated_horses):
     evaluated_horses.sort(key=lambda x: x["score"], reverse=True)
 
 
+def apply_blend_model(evaluated_horses, model_path="data/blend_model.json"):
+    """学習済みブレンドモデルの重みで現行スコアを補正する。
+
+    blended = (1-alpha) * score + alpha * (62 + 5 * 回帰評価)
+    モデルファイルが無ければ何もしない。元のスコアは original_score に残す。
+    """
+    import json as _json
+    import os as _os
+    if not _os.path.exists(model_path):
+        return
+    try:
+        model = _json.load(open(model_path, encoding="utf-8"))
+    except Exception:
+        return
+    keys, w, alpha = model["keys"], model["weights"], model.get("alpha", 0.5)
+    med, mu, sd = model["median"], model["mean"], model["sd"]
+    style_keys = ("early_ratio", "front_rate", "closing_3f")
+    for h in evaluated_horses:
+        reg = 0.0
+        for j, k in enumerate(keys):
+            src = h.get("style_features") if k in style_keys else h.get("features")
+            v = (src or {}).get(k)
+            if not isinstance(v, (int, float)):
+                v = med.get(k, 0)
+            reg += w[j] * (v - mu[j]) / (sd[j] or 1)
+        h["original_score"] = h["score"]
+        h["blend_reg"] = round(reg, 3)
+        h["score"] = round((1 - alpha) * h["score"] + alpha * (62 + 5 * reg), 1)
+    evaluated_horses.sort(key=lambda x: x["score"], reverse=True)
+
+
 class RaceEvaluator:
     """出走馬の各種実績・能力・陣営・枠順・バイアス等を統合し100点満点スコアリングを実施する評価クラス"""
     DEFAULT_S_JOCKEYS = DEFAULT_S_JOCKEYS
@@ -816,5 +847,7 @@ class RaceEvaluator:
             if diff != 0:
                 comp["unparsed"] = diff
             h["score_components"] = comp
+
+        apply_blend_model(evaluated_horses)
 
         return evaluated_horses
