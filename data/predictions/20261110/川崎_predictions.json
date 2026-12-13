@@ -170,7 +170,7 @@
           "popularity": "0",
           "jockey": "西啓太",
           "stable": "浦和小久保智",
-          "score": 75.1,
+          "score": 70.6,
           "predicted_time": "1:44.6",
           "time_diff": 0.43,
           "max_time_index": 62.6,
@@ -219,103 +219,9 @@
             "stable": 1.0,
             "pace": 1.5
           },
+          "original_score": 75.1,
+          "blend_reg": 0.822,
           "mark": "◎"
-        },
-        {
-          "horse_id": "2023103346",
-          "horse_num": "7",
-          "bracket_num": "5",
-          "horse_name": "カズヤ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "和田譲治",
-          "stable": "川崎高月賢一",
-          "score": 64.0,
-          "predicted_time": "-",
-          "time_diff": null,
-          "max_time_index": null,
-          "reasons": [
-            "ベース能力(新馬・想定点): 60.0点",
-            "ダート外枠優位(5枠) +1.0pt",
-            "S評価騎手(和田譲治) +2.0pt",
-            "トップ厩舎・リーディング上位(川崎高月賢一) +1.0pt"
-          ],
-          "style_features": {},
-          "features": {
-            "base_index": 60.0,
-            "place_rate_5": 66.66666666666666,
-            "avg_rank_5": 3.2222222222222223,
-            "peak_rating": 70.0,
-            "recent_rating": 70.0,
-            "bracket": 5,
-            "weight_diff": 0.0,
-            "prev_rank": null,
-            "jockey_fukusho_rate": 35.61643835616438,
-            "jockey_rides": 146,
-            "stable_fukusho_rate": 38.095238095238095,
-            "is_s_jockey": true,
-            "is_a_jockey": true,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 70.0,
-          "score_components": {
-            "base": 60.0,
-            "bracket": 1.0,
-            "jockey": 2.0,
-            "stable": 1.0
-          },
-          "mark": "○"
-        },
-        {
-          "horse_id": "2022107269",
-          "horse_num": "9",
-          "bracket_num": "6",
-          "horse_name": "マルモリアクティブ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "御神本訓",
-          "stable": "川崎甲田悟史",
-          "score": 64.0,
-          "predicted_time": "-",
-          "time_diff": null,
-          "max_time_index": null,
-          "reasons": [
-            "ベース能力(新馬・想定点): 60.0点",
-            "ダート外枠優位(6枠) +1.0pt",
-            "S評価騎手(御神本訓) +2.0pt",
-            "トップ厩舎・リーディング上位(川崎甲田悟史) +1.0pt"
-          ],
-          "style_features": {},
-          "features": {
-            "base_index": 60.0,
-            "place_rate_5": 66.66666666666666,
-            "avg_rank_5": 3.2222222222222223,
-            "peak_rating": 70.0,
-            "recent_rating": 70.0,
-            "bracket": 6,
-            "weight_diff": 0.0,
-            "prev_rank": null,
-            "jockey_fukusho_rate": 47.61904761904761,
-            "jockey_rides": 42,
-            "stable_fukusho_rate": 33.33333333333333,
-            "is_s_jockey": true,
-            "is_a_jockey": false,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 70.0,
-          "score_components": {
-            "base": 60.0,
-            "bracket": 1.0,
-            "jockey": 2.0,
-            "stable": 1.0
-          },
-          "mark": "▲"
         },
         {
           "horse_id": "2023103116",
@@ -327,7 +233,7 @@
           "popularity": "0",
           "jockey": "矢野貴之",
           "stable": "川崎加藤誠一",
-          "score": 64.0,
+          "score": 65.5,
           "predicted_time": "-",
           "time_diff": null,
           "max_time_index": null,
@@ -363,40 +269,93 @@
             "jockey": 2.0,
             "stable": 1.0
           },
-          "mark": "☆"
+          "original_score": 64.0,
+          "blend_reg": 1.012,
+          "mark": "○"
         },
         {
-          "horse_id": "2021100011",
-          "horse_num": "2",
-          "bracket_num": "2",
-          "horse_name": "サダージ",
+          "horse_id": "2022107269",
+          "horse_num": "9",
+          "bracket_num": "6",
+          "horse_name": "マルモリアクティブ",
           "rank": "",
           "odds": "0",
           "popularity": "0",
-          "jockey": "野畑凌",
-          "stable": "川崎山崎尋美",
-          "score": 63.0,
+          "jockey": "御神本訓",
+          "stable": "川崎甲田悟史",
+          "score": 65.0,
           "predicted_time": "-",
           "time_diff": null,
           "max_time_index": null,
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点",
-            "S評価騎手(野畑凌) +2.0pt",
-            "トップ厩舎・リーディング上位(川崎山崎尋美) +1.0pt"
+            "ダート外枠優位(6枠) +1.0pt",
+            "S評価騎手(御神本訓) +2.0pt",
+            "トップ厩舎・リーディング上位(川崎甲田悟史) +1.0pt"
           ],
           "style_features": {},
           "features": {
             "base_index": 60.0,
-            "place_rate_5": null,
-            "avg_rank_5": null,
+            "place_rate_5": 66.66666666666666,
+            "avg_rank_5": 3.2222222222222223,
             "peak_rating": 70.0,
             "recent_rating": 70.0,
-            "bracket": 2,
+            "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 33.33333333333333,
-            "jockey_rides": 174,
-            "stable_fukusho_rate": 21.62162162162162,
+            "jockey_fukusho_rate": 47.61904761904761,
+            "jockey_rides": 42,
+            "stable_fukusho_rate": 33.33333333333333,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 60.0,
+            "bracket": 1.0,
+            "jockey": 2.0,
+            "stable": 1.0
+          },
+          "original_score": 64.0,
+          "blend_reg": 0.79,
+          "mark": "▲"
+        },
+        {
+          "horse_id": "2023103346",
+          "horse_num": "7",
+          "bracket_num": "5",
+          "horse_name": "カズヤ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "和田譲治",
+          "stable": "川崎高月賢一",
+          "score": 64.4,
+          "predicted_time": "-",
+          "time_diff": null,
+          "max_time_index": null,
+          "reasons": [
+            "ベース能力(新馬・想定点): 60.0点",
+            "ダート外枠優位(5枠) +1.0pt",
+            "S評価騎手(和田譲治) +2.0pt",
+            "トップ厩舎・リーディング上位(川崎高月賢一) +1.0pt"
+          ],
+          "style_features": {},
+          "features": {
+            "base_index": 60.0,
+            "place_rate_5": 66.66666666666666,
+            "avg_rank_5": 3.2222222222222223,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": 35.61643835616438,
+            "jockey_rides": 146,
+            "stable_fukusho_rate": 38.095238095238095,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -406,9 +365,12 @@
           "recent_rating": 70.0,
           "score_components": {
             "base": 60.0,
+            "bracket": 1.0,
             "jockey": 2.0,
             "stable": 1.0
           },
+          "original_score": 64.0,
+          "blend_reg": 0.567,
           "mark": "☆"
         },
         {
@@ -421,7 +383,7 @@
           "popularity": "0",
           "jockey": "張田昂",
           "stable": "川崎山崎誠士",
-          "score": 63.0,
+          "score": 63.5,
           "predicted_time": "-",
           "time_diff": null,
           "max_time_index": null,
@@ -455,147 +417,9 @@
             "jockey": 2.0,
             "stable": 1.0
           },
+          "original_score": 63.0,
+          "blend_reg": 0.396,
           "mark": "☆"
-        },
-        {
-          "horse_id": "2022101336",
-          "horse_num": "8",
-          "bracket_num": "5",
-          "horse_name": "タケノロイヤル",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "佐野遥久",
-          "stable": "川崎鈴木義久",
-          "score": 63.0,
-          "predicted_time": "-",
-          "time_diff": null,
-          "max_time_index": null,
-          "reasons": [
-            "ベース能力(新馬・想定点): 60.0点",
-            "ダート外枠優位(5枠) +1.0pt",
-            "A評価騎手(佐野遥久) +1.0pt",
-            "トップ厩舎・リーディング上位(川崎鈴木義久) +1.0pt"
-          ],
-          "style_features": {},
-          "features": {
-            "base_index": 60.0,
-            "place_rate_5": 66.66666666666666,
-            "avg_rank_5": 3.2222222222222223,
-            "peak_rating": 70.0,
-            "recent_rating": 70.0,
-            "bracket": 5,
-            "weight_diff": 0.0,
-            "prev_rank": null,
-            "jockey_fukusho_rate": 18.181818181818183,
-            "jockey_rides": 66,
-            "stable_fukusho_rate": 32.55813953488372,
-            "is_s_jockey": false,
-            "is_a_jockey": true,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 70.0,
-          "score_components": {
-            "base": 60.0,
-            "bracket": 1.0,
-            "jockey": 1.0,
-            "stable": 1.0
-          },
-          "mark": "△"
-        },
-        {
-          "horse_id": "2020100632",
-          "horse_num": "1",
-          "bracket_num": "1",
-          "horse_name": "アイノセンシ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "櫻井光輔",
-          "stable": "川崎高月賢一",
-          "score": 62.0,
-          "predicted_time": "-",
-          "time_diff": null,
-          "max_time_index": null,
-          "reasons": [
-            "ベース能力(新馬・想定点): 60.0点",
-            "A評価騎手(櫻井光輔) +1.0pt",
-            "トップ厩舎・リーディング上位(川崎高月賢一) +1.0pt"
-          ],
-          "style_features": {},
-          "features": {
-            "base_index": 60.0,
-            "place_rate_5": null,
-            "avg_rank_5": null,
-            "peak_rating": 70.0,
-            "recent_rating": 70.0,
-            "bracket": 1,
-            "weight_diff": 0.0,
-            "prev_rank": null,
-            "jockey_fukusho_rate": 24.637681159420293,
-            "jockey_rides": 69,
-            "stable_fukusho_rate": 38.095238095238095,
-            "is_s_jockey": false,
-            "is_a_jockey": true,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 70.0,
-          "score_components": {
-            "base": 60.0,
-            "jockey": 1.0,
-            "stable": 1.0
-          },
-          "mark": "△"
-        },
-        {
-          "horse_id": "2020105505",
-          "horse_num": "4",
-          "bracket_num": "3",
-          "horse_name": "トウマ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "鷹見陸",
-          "stable": "川崎久保秀男",
-          "score": 62.0,
-          "predicted_time": "-",
-          "time_diff": null,
-          "max_time_index": null,
-          "reasons": [
-            "ベース能力(新馬・想定点): 60.0点",
-            "A評価騎手(鷹見陸) +1.0pt",
-            "トップ厩舎・リーディング上位(川崎久保秀男) +1.0pt"
-          ],
-          "style_features": {},
-          "features": {
-            "base_index": 60.0,
-            "place_rate_5": null,
-            "avg_rank_5": null,
-            "peak_rating": 70.0,
-            "recent_rating": 70.0,
-            "bracket": 3,
-            "weight_diff": 0.0,
-            "prev_rank": null,
-            "jockey_fukusho_rate": 28.000000000000004,
-            "jockey_rides": 50,
-            "stable_fukusho_rate": 34.78260869565217,
-            "is_s_jockey": false,
-            "is_a_jockey": true,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 70.0,
-          "score_components": {
-            "base": 60.0,
-            "jockey": 1.0,
-            "stable": 1.0
-          },
-          "mark": "−"
         },
         {
           "horse_id": "2021106003",
@@ -607,7 +431,7 @@
           "popularity": "0",
           "jockey": "本田正重",
           "stable": "浦和野口寛仁",
-          "score": 62.0,
+          "score": 63.3,
           "predicted_time": "-",
           "time_diff": null,
           "max_time_index": null,
@@ -645,6 +469,202 @@
             "stable": 1.0,
             "turn_apt": -2.0
           },
+          "original_score": 62.0,
+          "blend_reg": 0.525,
+          "mark": "☆"
+        },
+        {
+          "horse_id": "2021100011",
+          "horse_num": "2",
+          "bracket_num": "2",
+          "horse_name": "サダージ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "野畑凌",
+          "stable": "川崎山崎尋美",
+          "score": 62.6,
+          "predicted_time": "-",
+          "time_diff": null,
+          "max_time_index": null,
+          "reasons": [
+            "ベース能力(新馬・想定点): 60.0点",
+            "S評価騎手(野畑凌) +2.0pt",
+            "トップ厩舎・リーディング上位(川崎山崎尋美) +1.0pt"
+          ],
+          "style_features": {},
+          "features": {
+            "base_index": 60.0,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": 33.33333333333333,
+            "jockey_rides": 174,
+            "stable_fukusho_rate": 21.62162162162162,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 60.0,
+            "jockey": 2.0,
+            "stable": 1.0
+          },
+          "original_score": 63.0,
+          "blend_reg": 0.034,
+          "mark": "△"
+        },
+        {
+          "horse_id": "2022101336",
+          "horse_num": "8",
+          "bracket_num": "5",
+          "horse_name": "タケノロイヤル",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "佐野遥久",
+          "stable": "川崎鈴木義久",
+          "score": 62.6,
+          "predicted_time": "-",
+          "time_diff": null,
+          "max_time_index": null,
+          "reasons": [
+            "ベース能力(新馬・想定点): 60.0点",
+            "ダート外枠優位(5枠) +1.0pt",
+            "A評価騎手(佐野遥久) +1.0pt",
+            "トップ厩舎・リーディング上位(川崎鈴木義久) +1.0pt"
+          ],
+          "style_features": {},
+          "features": {
+            "base_index": 60.0,
+            "place_rate_5": 66.66666666666666,
+            "avg_rank_5": 3.2222222222222223,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": 18.181818181818183,
+            "jockey_rides": 66,
+            "stable_fukusho_rate": 32.55813953488372,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 60.0,
+            "bracket": 1.0,
+            "jockey": 1.0,
+            "stable": 1.0
+          },
+          "original_score": 63.0,
+          "blend_reg": 0.024,
+          "mark": "△"
+        },
+        {
+          "horse_id": "2020105505",
+          "horse_num": "4",
+          "bracket_num": "3",
+          "horse_name": "トウマ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "鷹見陸",
+          "stable": "川崎久保秀男",
+          "score": 62.5,
+          "predicted_time": "-",
+          "time_diff": null,
+          "max_time_index": null,
+          "reasons": [
+            "ベース能力(新馬・想定点): 60.0点",
+            "A評価騎手(鷹見陸) +1.0pt",
+            "トップ厩舎・リーディング上位(川崎久保秀男) +1.0pt"
+          ],
+          "style_features": {},
+          "features": {
+            "base_index": 60.0,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": 28.000000000000004,
+            "jockey_rides": 50,
+            "stable_fukusho_rate": 34.78260869565217,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 60.0,
+            "jockey": 1.0,
+            "stable": 1.0
+          },
+          "original_score": 62.0,
+          "blend_reg": 0.209,
+          "mark": "−"
+        },
+        {
+          "horse_id": "2020100632",
+          "horse_num": "1",
+          "bracket_num": "1",
+          "horse_name": "アイノセンシ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "櫻井光輔",
+          "stable": "川崎高月賢一",
+          "score": 62.3,
+          "predicted_time": "-",
+          "time_diff": null,
+          "max_time_index": null,
+          "reasons": [
+            "ベース能力(新馬・想定点): 60.0点",
+            "A評価騎手(櫻井光輔) +1.0pt",
+            "トップ厩舎・リーディング上位(川崎高月賢一) +1.0pt"
+          ],
+          "style_features": {},
+          "features": {
+            "base_index": 60.0,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": 24.637681159420293,
+            "jockey_rides": 69,
+            "stable_fukusho_rate": 38.095238095238095,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 60.0,
+            "jockey": 1.0,
+            "stable": 1.0
+          },
+          "original_score": 62.0,
+          "blend_reg": 0.137,
           "mark": "−"
         },
         {
@@ -657,7 +677,7 @@
           "popularity": "0",
           "jockey": "中越琉世",
           "stable": "川崎村田六郎",
-          "score": 61.0,
+          "score": 61.4,
           "predicted_time": "-",
           "time_diff": null,
           "max_time_index": null,
@@ -689,6 +709,8 @@
             "base": 60.0,
             "jockey": 1.0
           },
+          "original_score": 61.0,
+          "blend_reg": -0.055,
           "mark": "−"
         },
         {
@@ -701,7 +723,7 @@
           "popularity": "0",
           "jockey": "新原周馬",
           "stable": "川崎茂木浩幸",
-          "score": 61.0,
+          "score": 61.4,
           "predicted_time": "-",
           "time_diff": null,
           "max_time_index": null,
@@ -739,6 +761,8 @@
             "stable": 1.0,
             "turn_apt": -2.0
           },
+          "original_score": 61.0,
+          "blend_reg": -0.031,
           "mark": "−"
         },
         {
@@ -751,7 +775,7 @@
           "popularity": "0",
           "jockey": "増田充宏",
           "stable": "川崎佐々木仁",
-          "score": 60.0,
+          "score": 61.2,
           "predicted_time": "-",
           "time_diff": null,
           "max_time_index": null,
@@ -787,6 +811,8 @@
             "stable": 1.0,
             "turn_apt": -2.0
           },
+          "original_score": 60.0,
+          "blend_reg": 0.082,
           "mark": "−"
         },
         {
@@ -799,7 +825,7 @@
           "popularity": "0",
           "jockey": "臼井健太",
           "stable": "船橋函館一昭",
-          "score": 54.4,
+          "score": 56.2,
           "predicted_time": "1:46.4",
           "time_diff": -1.35,
           "max_time_index": 51.9,
@@ -850,13 +876,15 @@
             "turn_apt": -2.0,
             "pace": -1.0
           },
-          "mark": "✕"
+          "original_score": 54.4,
+          "blend_reg": -0.788,
+          "mark": "−"
         }
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 05 (ドリームファイター) 1点",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (★マトリクス推奨/予算700円)】 馬連軸流し: 05 − 07, 09, 10, 02, 03, 08, 01 (計 7点) (実績ROI: 1262.0%)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算2100円)】 3連複1頭軸流し: 05 − 07, 09, 10, 02, 03, 08, 01 (計 21点) (実績ROI: 1076.0%)"
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (★マトリクス推奨/予算700円)】 馬連軸流し: 05 − 10, 09, 07, 03, 14, 02, 08 (計 7点) (実績ROI: 1262.0%)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算2100円)】 3連複1頭軸流し: 05 − 10, 09, 07, 03, 14, 02, 08 (計 21点) (実績ROI: 1076.0%)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "DOMINANT_AXIS",
@@ -873,13 +901,13 @@
             "05"
           ],
           "partners": [
-            "07",
-            "09",
             "10",
-            "02",
+            "09",
+            "07",
             "03",
-            "08",
-            "01"
+            "14",
+            "02",
+            "08"
           ]
         },
         "plan_c": {
@@ -888,13 +916,13 @@
             "05"
           ],
           "partners": [
-            "07",
-            "09",
             "10",
-            "02",
+            "09",
+            "07",
             "03",
-            "08",
-            "01"
+            "14",
+            "02",
+            "08"
           ]
         }
       },
@@ -904,11 +932,11 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 20,
           "target_time": "1:30.3",
-          "suitable_horses": "7番カズヤ、9番マルモリアクティブ、10番サヨノマックスラブ、2番サダージ",
+          "suitable_horses": "10番サヨノマックスラブ、9番マルモリアクティブ、7番カズヤ、3番ジーベンファルベン",
           "formation": {
-            "escape": "5ドリームファイター, 7カズヤ, 9マルモリアクティブ",
-            "leading": "10サヨノマックスラブ, 2サダージ, 3ジーベンファルベン, 8タケノロイヤル",
-            "middle": "1アイノセンシ, 4トウマ, 14ファイヤーウィップ, 6ノッテストラータ",
+            "escape": "5ドリームファイター, 10サヨノマックスラブ, 9マルモリアクティブ",
+            "leading": "7カズヤ, 3ジーベンファルベン, 14ファイヤーウィップ, 2サダージ",
+            "middle": "8タケノロイヤル, 4トウマ, 1アイノセンシ, 6ノッテストラータ",
             "rear": "11アイビーガオー, 12ダテオトコ, 13シナジーエフェクト",
             "esc_horses": [
               {
@@ -916,17 +944,17 @@
                 "horse_name": "ドリームファイター",
                 "bracket_num": "4",
                 "jockey": "西啓太",
-                "score": 75.1,
+                "score": 70.6,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.8
               },
               {
-                "horse_num": 7,
-                "horse_name": "カズヤ",
-                "bracket_num": "5",
-                "jockey": "和田譲治",
-                "score": 64.0,
+                "horse_num": 10,
+                "horse_name": "サヨノマックスラブ",
+                "bracket_num": "6",
+                "jockey": "矢野貴之",
+                "score": 65.5,
                 "mark": "○",
                 "tactic": "差し",
                 "speed_score": 2.6
@@ -936,32 +964,32 @@
                 "horse_name": "マルモリアクティブ",
                 "bracket_num": "6",
                 "jockey": "御神本訓",
-                "score": 64.0,
+                "score": 65.0,
                 "mark": "▲",
                 "tactic": "差し",
                 "speed_score": 2.6
               }
             ]
           },
-          "insight": "テンの速度を誇る5ドリームファイター、7カズヤ、9マルモリアクティブが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す7カズヤ、9マルモリアクティブらに絶好の展開が向きます。"
+          "insight": "テンの速度を誇る5ドリームファイター、10サヨノマックスラブ、9マルモリアクティブが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す10サヨノマックスラブ、9マルモリアクティブらに絶好の展開が向きます。"
         },
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 45,
           "target_time": "1:32.3",
-          "suitable_horses": "5番ドリームファイター、7番カズヤ、9番マルモリアクティブ、10番サヨノマックスラブ",
+          "suitable_horses": "5番ドリームファイター、10番サヨノマックスラブ、9番マルモリアクティブ、7番カズヤ",
           "formation": {
             "escape": "5ドリームファイター",
-            "leading": "7カズヤ, 9マルモリアクティブ, 10サヨノマックスラブ, 2サダージ",
-            "middle": "3ジーベンファルベン, 8タケノロイヤル, 1アイノセンシ, 4トウマ",
-            "rear": "14ファイヤーウィップ, 6ノッテストラータ, 11アイビーガオー, 12ダテオトコ, 13シナジーエフェクト",
+            "leading": "10サヨノマックスラブ, 9マルモリアクティブ, 7カズヤ, 3ジーベンファルベン",
+            "middle": "14ファイヤーウィップ, 2サダージ, 8タケノロイヤル, 4トウマ",
+            "rear": "1アイノセンシ, 6ノッテストラータ, 11アイビーガオー, 12ダテオトコ, 13シナジーエフェクト",
             "esc_horses": [
               {
                 "horse_num": 5,
                 "horse_name": "ドリームファイター",
                 "bracket_num": "4",
                 "jockey": "西啓太",
-                "score": 75.1,
+                "score": 70.6,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.8
@@ -974,11 +1002,11 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 35,
           "target_time": "1:31.1",
-          "suitable_horses": "5番ドリームファイター、7番カズヤ、9番マルモリアクティブ、10番サヨノマックスラブ、2番サダージ",
+          "suitable_horses": "5番ドリームファイター、10番サヨノマックスラブ、9番マルモリアクティブ、7番カズヤ、3番ジーベンファルベン",
           "formation": {
-            "escape": "5ドリームファイター, 7カズヤ",
-            "leading": "9マルモリアクティブ, 10サヨノマックスラブ, 2サダージ, 3ジーベンファルベン",
-            "middle": "8タケノロイヤル, 1アイノセンシ, 4トウマ, 14ファイヤーウィップ",
+            "escape": "5ドリームファイター, 10サヨノマックスラブ",
+            "leading": "9マルモリアクティブ, 7カズヤ, 3ジーベンファルベン, 14ファイヤーウィップ",
+            "middle": "2サダージ, 8タケノロイヤル, 4トウマ, 1アイノセンシ",
             "rear": "6ノッテストラータ, 11アイビーガオー, 12ダテオトコ, 13シナジーエフェクト",
             "esc_horses": [
               {
@@ -986,17 +1014,17 @@
                 "horse_name": "ドリームファイター",
                 "bracket_num": "4",
                 "jockey": "西啓太",
-                "score": 75.1,
+                "score": 70.6,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.8
               },
               {
-                "horse_num": 7,
-                "horse_name": "カズヤ",
-                "bracket_num": "5",
-                "jockey": "和田譲治",
-                "score": 64.0,
+                "horse_num": 10,
+                "horse_name": "サヨノマックスラブ",
+                "bracket_num": "6",
+                "jockey": "矢野貴之",
+                "score": 65.5,
                 "mark": "○",
                 "tactic": "差し",
                 "speed_score": 2.6
@@ -1009,15 +1037,15 @@
       "race_diagnosis": {
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
-        "score_gap_1_2": 11.1,
-        "score_gap_5": 12.1,
+        "score_gap_1_2": 5.1,
+        "score_gap_5": 7.1,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
         "bet_style": "【最適マトリクス推奨: 馬連軸流し (◎−○▲☆△) (実績ROI:1262.0%)】",
         "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 川崎 × 1強型 (DOMINANT)では 馬連軸流し (◎−○▲☆△)(ROI 1262.0%) および 3連複1頭軸 (◎−○▲☆△)(ROI 1076.0%) が最高パフォーマンスを記録]"
       }
     }
   ],
-  "logic_version": "2026.12.13-3",
+  "logic_version": "2026.12.13-4",
   "protocol_snapshot": {
     "protocol_version": "v1.8-20261212",
     "config_hash": "dee94c8e0549"
