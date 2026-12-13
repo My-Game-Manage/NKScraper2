@@ -83,10 +83,9 @@ def main():
         s = bycat[name]; hw, hp, roi = rates(s)
         lines += [f"*   **{name}（{s['races']}R）**：◎勝率 **{hw:.1f}%** / 複勝率 **{hp:.1f}%** / 回収率 {roi:.1f}%",
                   f"    複勝率 {bar(hp)} {hp:.1f}%"]
-    lines += ["", "## 🏆 会場別ハイライト", ""]
-    ranked = sorted(((venue, s) for venue, s in byvenue.items() if s["races"] >= 12),
-                    key=lambda x: -rates(x[1])[1])
-    for venue, s in ranked[:6]:
+    lines += ["", "## 🏆 会場別成績", ""]
+    ranked = sorted(byvenue.items(), key=lambda x: -rates(x[1])[1])
+    for venue, s in ranked:
         hw, hp, roi = rates(s)
         lines.append(f"*   **{venue}（{s['races']}R）**：◎勝率 {hw:.1f}% / 複勝率 **{hp:.1f}%** / 回収率 {roi:.1f}%")
     # 欠損日の注記
