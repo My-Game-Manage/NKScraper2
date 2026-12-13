@@ -473,10 +473,10 @@ class RaceEvaluator:
                     reasons.append(f"近5走好走率極高(複勝率{place_rate:.0f}%/平均{avg_rank:.1f}位) +{high_sc:.1f}pt")
                 elif place_rate >= 40.0 or avg_rank <= 5.0:
                     score += mid_sc
-                    reasons.append(f"近5走安定(複勝率{place_rate:.0f}%/平均{avg_rank:.1f}位) +{mid_sc:.0f}pt")
+                    reasons.append(f"近5走安定(複勝率{place_rate:.0f}%/平均{avg_rank:.1f}位) +{mid_sc:.1f}pt")
                 elif place_rate >= 20.0 or avg_rank <= 7.0:
                     score += low_sc
-                    reasons.append(f"近5走掲示板級(複勝率{place_rate:.0f}%/平均{avg_rank:.1f}位) +{low_sc:.0f}pt")
+                    reasons.append(f"近5走掲示板級(複勝率{place_rate:.0f}%/平均{avg_rank:.1f}位) +{low_sc:.1f}pt")
 
                 # 🌟 Item 2: 少出走・キャリア浅い高勝率/高複勝率馬の潜在能力加点
                 win_cnt = sum(1 for r in valid_ranks if r == 1)
@@ -520,7 +520,7 @@ class RaceEvaluator:
                     reasons.append(f"最高スピード(接戦差{min_time_diff:.1f}s) +{ex_sc:.1f}pt")
                 elif min_time_diff <= 0.5:
                     score += gd_sc
-                    reasons.append(f"接戦好走歴(着差{min_time_diff:.1f}s) +{gd_sc:.0f}pt")
+                    reasons.append(f"接戦好走歴(着差{min_time_diff:.1f}s) +{gd_sc:.1f}pt")
 
                 cd_high = getattr(self.config, "course_distance_aptitude_high", 2.0)
                 cd_mid = getattr(self.config, "course_distance_aptitude_mid", 1.0)
@@ -532,7 +532,7 @@ class RaceEvaluator:
                         reasons.append(f"同コース超得意(複勝率{sc_rate:.0f}%) +{cd_high:.1f}pt")
                     elif sc_rate >= 30.0:
                         score += cd_mid
-                        reasons.append(f"同コース適性高(複勝率{sc_rate:.0f}%) +{cd_mid:.0f}pt")
+                        reasons.append(f"同コース適性高(複勝率{sc_rate:.0f}%) +{cd_mid:.1f}pt")
 
                 if same_turn_cnt >= 2 and current_turn:
                     turn_rate = (same_turn_top3 / same_turn_cnt * 100.0)
@@ -543,7 +543,7 @@ class RaceEvaluator:
                         reasons.append(f"【{current_turn}超得意】同回り過去走(複勝率{turn_rate:.0f}% / {same_turn_top3}/{same_turn_cnt}走) +{turn_high_sc:.1f}pt")
                     elif turn_rate >= 40.0:
                         score += turn_mid_sc
-                        reasons.append(f"【{current_turn}適性良好】同回り過去走(複勝率{turn_rate:.0f}% / {same_turn_top3}/{same_turn_cnt}走) +{turn_mid_sc:.0f}pt")
+                        reasons.append(f"【{current_turn}適性良好】同回り過去走(複勝率{turn_rate:.0f}% / {same_turn_top3}/{same_turn_cnt}走) +{turn_mid_sc:.1f}pt")
                 elif same_turn_cnt >= 3 and same_turn_top3 == 0 and current_turn:
                     turn_unfit_pen = getattr(self.config, "turn_unfit_penalty", -1.0)
                     score += turn_unfit_pen

@@ -198,6 +198,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "S評価騎手(荻野極) +2.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -225,6 +226,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(美浦伊坂) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -252,6 +254,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "A評価騎手(丹内) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -279,6 +282,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "A評価騎手(◇小林美) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -306,6 +310,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(5枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -333,6 +338,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(6枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -360,6 +366,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(7枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -387,6 +394,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(8枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -414,6 +422,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(8枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -440,6 +449,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -465,6 +475,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -490,6 +501,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -517,6 +529,12 @@
             "近5走安定(複勝率0%/平均4.3位) +1pt",
             "ダート外枠優位(5枠) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.41,
+            "front_rate": 1.0,
+            "closing_3f": 36.63,
+            "style_runs": 3
+          },
           "raw_reasons": [],
           "peak_rating": 59.0,
           "recent_rating": 53.0,
@@ -524,6 +542,47 @@
             "base": 53.3,
             "place_rate": 1.0,
             "bracket": 1.0
+          },
+          "mark": "−"
+        },
+        {
+          "horse_id": "2024104110",
+          "horse_num": "11",
+          "bracket_num": "6",
+          "horse_name": "オラパ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "小崎",
+          "stable": "美浦伊坂",
+          "score": 52.6,
+          "predicted_time": "1:40.7",
+          "time_diff": -2.16,
+          "max_time_index": 47.1,
+          "reasons": [
+            "ベース能力(予測タイム:1:40.7 / 指数:47.1): 47.1点",
+            "近5走安定(複勝率0%/平均5.0位) +1pt",
+            "接戦好走歴(着差0.4s) +1pt",
+            "ダート外枠優位(6枠) +1.0pt",
+            "トップ厩舎・リーディング上位(美浦伊坂) +1.0pt",
+            "位置取り指数: 単騎逃げ想定 +1.5pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.182,
+            "front_rate": 1.0,
+            "closing_3f": 35.2,
+            "style_runs": 2
+          },
+          "raw_reasons": [],
+          "peak_rating": 62.0,
+          "recent_rating": 60.0,
+          "score_components": {
+            "base": 47.1,
+            "place_rate": 1.0,
+            "close_finish": 1.0,
+            "bracket": 1.0,
+            "stable": 1.0,
+            "other": 1.5
           },
           "mark": "−"
         },
@@ -546,44 +605,17 @@
             "ダート外枠優位(7枠) +1.0pt",
             "トップ厩舎・リーディング上位(美浦伊坂) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.5,
+            "front_rate": 0.0,
+            "closing_3f": 35.7,
+            "style_runs": 1
+          },
           "raw_reasons": [],
           "peak_rating": 46.0,
           "recent_rating": 46.0,
           "score_components": {
             "base": 49.4,
-            "bracket": 1.0,
-            "stable": 1.0
-          },
-          "mark": "−"
-        },
-        {
-          "horse_id": "2024104110",
-          "horse_num": "11",
-          "bracket_num": "6",
-          "horse_name": "オラパ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "小崎",
-          "stable": "美浦伊坂",
-          "score": 51.1,
-          "predicted_time": "1:40.7",
-          "time_diff": -2.16,
-          "max_time_index": 47.1,
-          "reasons": [
-            "ベース能力(予測タイム:1:40.7 / 指数:47.1): 47.1点",
-            "近5走安定(複勝率0%/平均5.0位) +1pt",
-            "接戦好走歴(着差0.4s) +1pt",
-            "ダート外枠優位(6枠) +1.0pt",
-            "トップ厩舎・リーディング上位(美浦伊坂) +1.0pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 62.0,
-          "recent_rating": 60.0,
-          "score_components": {
-            "base": 47.1,
-            "place_rate": 1.0,
-            "close_finish": 1.0,
             "bracket": 1.0,
             "stable": 1.0
           },
@@ -607,6 +639,12 @@
             "ベース能力(予測タイム:1:41.3 / 指数:42.9): 42.9点",
             "【自動検出負け要因】急激な距離変更(過去走平均1200m➔今回1600m)適応失速リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 1.0,
+            "front_rate": 0.0,
+            "closing_3f": 37.4,
+            "style_runs": 1
+          },
           "raw_reasons": [],
           "peak_rating": 44.0,
           "recent_rating": 44.0,
@@ -671,7 +709,7 @@
                 "horse_name": "オラパ",
                 "bracket_num": "6",
                 "jockey": "小崎",
-                "score": 51.1,
+                "score": 52.6,
                 "mark": "−",
                 "tactic": "先行",
                 "speed_score": 3.5
@@ -716,7 +754,7 @@
                 "horse_name": "オラパ",
                 "bracket_num": "6",
                 "jockey": "小崎",
-                "score": 51.1,
+                "score": 52.6,
                 "mark": "−",
                 "tactic": "先行",
                 "speed_score": 3.5
@@ -741,7 +779,7 @@
                 "horse_name": "オラパ",
                 "bracket_num": "6",
                 "jockey": "小崎",
-                "score": 51.1,
+                "score": 52.6,
                 "mark": "−",
                 "tactic": "先行",
                 "speed_score": 3.5
@@ -970,6 +1008,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "S評価騎手(荻野極) +2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.298,
+            "front_rate": 0.4,
+            "closing_3f": 34.16,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 64.0,
           "recent_rating": 60.2,
@@ -1004,6 +1048,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均1200m➔今回1600m)適応失速リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.091,
+            "front_rate": 1.0,
+            "closing_3f": 34.8,
+            "style_runs": 1
+          },
           "raw_reasons": [],
           "peak_rating": 65.0,
           "recent_rating": 65.0,
@@ -1038,6 +1088,12 @@
             "トップ厩舎・リーディング上位(栗東高橋一) +1.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均1200m➔今回1600m)適応失速リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.492,
+            "front_rate": 0.0,
+            "closing_3f": 35.92,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 63.0,
           "recent_rating": 57.7,
@@ -1070,6 +1126,7 @@
             "芝好走枠(5枠) +1.0pt",
             "トップ厩舎・リーディング上位(栗東高橋忠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1099,6 +1156,7 @@
             "芝好走枠(5枠) +1.0pt",
             "トップ厩舎・リーディング上位(美浦岩戸) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1127,6 +1185,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(美浦宮田) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1154,6 +1213,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(美浦久保田) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1181,6 +1241,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "芝好走枠(7枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1208,6 +1269,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "芝好走枠(7枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1235,6 +1297,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(美浦堀内) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1261,6 +1324,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1286,6 +1350,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1311,6 +1376,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1340,6 +1406,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "トップ厩舎・リーディング上位(美浦菊沢) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.157,
+            "front_rate": 1.0,
+            "closing_3f": 35.96,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 60.0,
           "recent_rating": 57.2,
@@ -1369,6 +1441,12 @@
             "ベース能力(予測タイム:1:36.3 / 指数:46.4): 46.4点",
             "【自動検出負け要因】急激な距離変更(過去走平均1200m➔今回1600m)適応失速リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.89,
+            "front_rate": 0.0,
+            "closing_3f": 34.9,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 66.0,
           "recent_rating": 59.3,
@@ -1397,6 +1475,12 @@
             "【自動検出負け要因】急激な距離変更(過去走平均1162m➔今回1600m)適応失速リスク -2.0pt",
             "【自動検出負け要因】前走大敗(12着)理由なき不振継続リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.517,
+            "front_rate": 0.0,
+            "closing_3f": 39.8,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 54.0,
           "recent_rating": 47.7,
@@ -1739,7 +1823,7 @@
           "popularity": "0",
           "jockey": "嶋田",
           "stable": "美浦矢嶋",
-          "score": 64.5,
+          "score": 66.0,
           "predicted_time": "1:38.9",
           "time_diff": -0.42,
           "max_time_index": 57.5,
@@ -1750,8 +1834,15 @@
             "同コース超得意(複勝率100%) +2.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(7枠) +1.0pt",
-            "A評価騎手(嶋田) +1.0pt"
+            "A評価騎手(嶋田) +1.0pt",
+            "位置取り指数: 単騎逃げ想定 +1.5pt"
           ],
+          "style_features": {
+            "early_ratio": 0.214,
+            "front_rate": 0.4,
+            "closing_3f": 35.76,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 63.0,
           "recent_rating": 52.7,
@@ -1762,6 +1853,7 @@
             "class": 1.0,
             "bracket": 1.0,
             "jockey": 1.0,
+            "other": 1.5,
             "unparsed": 0.5
           },
           "mark": "◎"
@@ -1787,6 +1879,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(6枠) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.701,
+            "front_rate": 0.0,
+            "closing_3f": 38.34,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 62.0,
@@ -1818,6 +1916,7 @@
             "S評価騎手(荻野極) +2.0pt",
             "トップ厩舎・リーディング上位(美浦高柳瑞) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1850,6 +1949,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(6枠) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.534,
+            "front_rate": 0.2,
+            "closing_3f": 38.22,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 65.0,
           "recent_rating": 64.0,
@@ -1881,6 +1986,7 @@
             "ダート外枠優位(5枠) +1.0pt",
             "トップ厩舎・リーディング上位(栗東中村) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1910,6 +2016,7 @@
             "ダート外枠優位(8枠) +1.0pt",
             "A評価騎手(丹内) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1938,6 +2045,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(栗東佐藤悠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1965,6 +2073,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(美浦鈴木伸) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1992,6 +2101,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(5枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2019,6 +2129,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(8枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2051,6 +2162,12 @@
             "A評価騎手(◇小林美) +1.0pt",
             "トップ厩舎・リーディング上位(美浦千葉) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.559,
+            "front_rate": 0.2,
+            "closing_3f": 38.54,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 56.0,
           "recent_rating": 53.7,
@@ -2085,6 +2202,12 @@
             "【質的条件合致・昇級戦】前走1着(完勝/高指数/上位人気)勢い評価 +1.0pt",
             "同クラス1~3着実績あり +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.459,
+            "front_rate": 0.2,
+            "closing_3f": 35.94,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 59.0,
           "recent_rating": 57.3,
@@ -2113,6 +2236,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2138,6 +2262,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2167,6 +2292,12 @@
             "【右回り適性良好】同回り過去走(複勝率50% / 5/10走) +1pt",
             "同クラス1~3着実績あり +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.606,
+            "front_rate": 0.4,
+            "closing_3f": 39.16,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 72.0,
           "recent_rating": 58.3,
@@ -2233,7 +2364,7 @@
                 "horse_name": "クシマトゥルー",
                 "bracket_num": "7",
                 "jockey": "嶋田",
-                "score": 64.5,
+                "score": 66.0,
                 "mark": "◎",
                 "tactic": "先行",
                 "speed_score": 4.6
@@ -2278,7 +2409,7 @@
                 "horse_name": "クシマトゥルー",
                 "bracket_num": "7",
                 "jockey": "嶋田",
-                "score": 64.5,
+                "score": 66.0,
                 "mark": "◎",
                 "tactic": "先行",
                 "speed_score": 4.6
@@ -2303,7 +2434,7 @@
                 "horse_name": "クシマトゥルー",
                 "bracket_num": "7",
                 "jockey": "嶋田",
-                "score": 64.5,
+                "score": 66.0,
                 "mark": "◎",
                 "tactic": "先行",
                 "speed_score": 4.6
@@ -2326,8 +2457,8 @@
       "race_diagnosis": {
         "chaos_type": "大混戦レース (波乱警戒・ヒモ荒れ)",
         "chaos_stars": "★★★★★ (高)",
-        "score_gap_1_2": 0.5,
-        "score_gap_5": 2.5,
+        "score_gap_1_2": 2.0,
+        "score_gap_5": 4.0,
         "axis_confidence": "【Cランク】混戦軸 (軸崩れ警戒)",
         "bet_style": "【最適マトリクス推奨: 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△) (実績ROI:395.6%)】",
         "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 福島 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)では 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 395.6%) および 3連複2頭軸 (◎○−▲☆△)(ROI 183.4%) が最高パフォーマンスを記録]"
@@ -2484,6 +2615,7 @@
             "A評価騎手(小牧加) +1.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均2400m➔今回1600m)適応失速リスク -2.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 85.0,
           "recent_rating": 60.3,
@@ -2517,6 +2649,7 @@
             "S評価騎手(△坂口) +2.0pt",
             "トップ厩舎・リーディング上位(美浦手塚徳) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2546,6 +2679,7 @@
             "芝好走枠(7枠) +1.0pt",
             "S評価騎手(草野) +2.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2575,6 +2709,7 @@
             "S評価騎手(五十嵐) +2.0pt",
             "トップ厩舎・リーディング上位(美浦高木) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2603,6 +2738,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "S評価騎手(高田) +2.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2631,6 +2767,7 @@
             "芝好走枠(7枠) +1.0pt",
             "A評価騎手(伴) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2659,6 +2796,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "A評価騎手(大江圭) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2686,6 +2824,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "A評価騎手(中村) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2713,6 +2852,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "A評価騎手(小野寺) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2741,6 +2881,7 @@
             "S評価騎手(上野) +2.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均2020m➔今回1600m)適応失速リスク -2.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 69.0,
           "recent_rating": 65.3,
@@ -2769,6 +2910,7 @@
             "ベース能力(過去走基本点): 60.0点",
             "【自動検出負け要因】急激な距離変更(過去走平均2846m➔今回1600m)適応失速リスク -2.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 59.6,
           "recent_rating": 50.3,
@@ -3064,6 +3206,7 @@
             "トップ厩舎・リーディング上位(栗東杉山佳) +1.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均2520m➔今回1600m)適応失速リスク -2.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 84.0,
           "recent_rating": 57.7,
@@ -3100,6 +3243,7 @@
             "S評価騎手(草野) +2.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均2912m➔今回1600m)適応失速リスク -2.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 60.7,
@@ -3132,6 +3276,7 @@
             "S評価騎手(上野) +2.0pt",
             "トップ厩舎・リーディング上位(美浦手塚徳) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3162,6 +3307,7 @@
             "A評価騎手(小野寺) +1.0pt",
             "トップ厩舎・リーディング上位(栗東井上) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3192,6 +3338,7 @@
             "芝好走枠(5枠) +1.0pt",
             "A評価騎手(小牧加) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3220,6 +3367,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "A評価騎手(大江圭) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3247,6 +3395,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "A評価騎手(伴) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3273,6 +3422,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3301,6 +3451,7 @@
             "OP・上級クラス好走実績あり(3着以内/接戦) +1.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均1160m➔今回1600m)適応失速リスク -2.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 87.0,
           "recent_rating": 80.3,
@@ -3653,6 +3804,7 @@
             "A評価騎手(高杉) +1.0pt",
             "トップ厩舎・リーディング上位(栗東佐藤悠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3684,6 +3836,7 @@
             "A評価騎手(◇小林美) +1.0pt",
             "トップ厩舎・リーディング上位(美浦加藤士) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3714,6 +3867,7 @@
             "ダート外枠優位(5枠) +1.0pt",
             "トップ厩舎・リーディング上位(美浦鈴木伸) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3743,6 +3897,7 @@
             "ダート外枠優位(7枠) +1.0pt",
             "トップ厩舎・リーディング上位(美浦斎藤誠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3772,6 +3927,7 @@
             "ダート外枠優位(7枠) +1.0pt",
             "トップ厩舎・リーディング上位(栗東高橋忠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3801,6 +3957,7 @@
             "ダート外枠優位(8枠) +1.0pt",
             "A評価騎手(嶋田) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3829,6 +3986,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(美浦菊沢) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3856,6 +4014,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "A評価騎手(丹内) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3883,6 +4042,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(6枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3910,6 +4070,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(6枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3936,6 +4097,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3961,6 +4123,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3986,6 +4149,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4011,6 +4175,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4036,6 +4201,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4395,6 +4561,7 @@
             "A評価騎手(◇小林美) +1.0pt",
             "トップ厩舎・リーディング上位(美浦鈴木伸) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4424,6 +4591,7 @@
             "A評価騎手(高杉) +1.0pt",
             "トップ厩舎・リーディング上位(栗東前川) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4452,6 +4620,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(栗東小栗) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4479,6 +4648,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "芝好走枠(5枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4506,6 +4676,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "芝好走枠(5枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4533,6 +4704,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(栗東高橋亮) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4560,6 +4732,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "芝好走枠(7枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4587,6 +4760,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "芝好走枠(7枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4613,6 +4787,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4638,6 +4813,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4663,6 +4839,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4688,6 +4865,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4713,6 +4891,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4741,6 +4920,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "【自動検出負け要因】前走大敗(13着)理由なき不振継続リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.128,
+            "front_rate": 1.0,
+            "closing_3f": 35.62,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 66.0,
           "recent_rating": 53.3,
@@ -4772,6 +4957,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "【自動検出負け要因】前走大敗(16着)理由なき不振継続リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.412,
+            "front_rate": 0.0,
+            "closing_3f": 37.1,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 68.0,
           "recent_rating": 55.0,
@@ -4803,6 +4994,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "【自動検出負け要因】前走大敗(14着)理由なき不振継続リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.392,
+            "front_rate": 0.4,
+            "closing_3f": 38.74,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 65.0,
           "recent_rating": 53.3,
@@ -5167,6 +5364,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(丹内) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.412,
+            "front_rate": 0.0,
+            "closing_3f": 36.82,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 68.0,
           "recent_rating": 62.7,
@@ -5199,6 +5402,7 @@
             "A評価騎手(◇小林美) +1.0pt",
             "トップ厩舎・リーディング上位(栗東杉山佳) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5228,6 +5432,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "S評価騎手(荻野極) +2.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5256,6 +5461,7 @@
             "ダート外枠優位(6枠) +1.0pt",
             "トップ厩舎・リーディング上位(栗東高橋忠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5285,6 +5491,7 @@
             "ダート外枠優位(7枠) +1.0pt",
             "トップ厩舎・リーディング上位(美浦上原佑) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5314,6 +5521,7 @@
             "ダート外枠優位(8枠) +1.0pt",
             "トップ厩舎・リーディング上位(栗東藤原) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5342,6 +5550,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "A評価騎手(高杉) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5369,6 +5578,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(美浦岩戸) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5396,6 +5606,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(5枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5423,6 +5634,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(5枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5450,6 +5662,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(6枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5477,6 +5690,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(8枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5503,6 +5717,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5528,6 +5743,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5553,6 +5769,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5581,6 +5798,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均1000m➔今回1600m)適応失速リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.773,
+            "front_rate": 0.0,
+            "closing_3f": 35.58,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 65.0,
           "recent_rating": 56.3,
@@ -5934,7 +6157,7 @@
           "popularity": "0",
           "jockey": "荻野極",
           "stable": "美浦大竹",
-          "score": 74.6,
+          "score": 75.6,
           "predicted_time": "1:33.2",
           "time_diff": 0.85,
           "max_time_index": 65.1,
@@ -5946,8 +6169,15 @@
             "最高スピード(接戦差0.1s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "S評価騎手(荻野極) +2.0pt",
-            "トップ厩舎・リーディング上位(美浦大竹) +1.0pt"
+            "トップ厩舎・リーディング上位(美浦大竹) +1.0pt",
+            "位置取り指数: スローペース前残り想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.375,
+            "front_rate": 0.0,
+            "closing_3f": 34.6,
+            "style_runs": 1
+          },
           "raw_reasons": [],
           "peak_rating": 65.0,
           "recent_rating": 65.0,
@@ -5958,7 +6188,8 @@
             "close_finish": 1.5,
             "class": 1.0,
             "jockey": 2.0,
-            "stable": 1.0
+            "stable": 1.0,
+            "other": 1.0
           },
           "mark": "◎"
         },
@@ -5985,6 +6216,12 @@
             "トップ厩舎・リーディング上位(栗東奥村豊) +1.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均2080m➔今回1600m)適応失速リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.521,
+            "front_rate": 0.6,
+            "closing_3f": 35.9,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 73.0,
           "recent_rating": 67.7,
@@ -6018,6 +6255,12 @@
             "接戦好走歴(着差0.4s) +1pt",
             "芝好走枠(7枠) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.573,
+            "front_rate": 0.4,
+            "closing_3f": 38.18,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 69.0,
           "recent_rating": 63.0,
@@ -6047,6 +6290,7 @@
             "A評価騎手(丹内) +1.0pt",
             "トップ厩舎・リーディング上位(美浦千葉) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6076,6 +6320,7 @@
             "芝好走枠(5枠) +1.0pt",
             "トップ厩舎・リーディング上位(美浦田中博) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6104,6 +6349,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(美浦久保田) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6131,6 +6377,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "A評価騎手(小林美) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6158,6 +6405,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(美浦黒岩) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6185,6 +6433,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "芝好走枠(7枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6212,6 +6461,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(栗東高橋一) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6240,6 +6490,12 @@
             "接戦好走歴(着差0.3s) +1pt",
             "芝好走枠(5枠) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.559,
+            "front_rate": 0.0,
+            "closing_3f": 35.86,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 69.0,
           "recent_rating": 57.0,
@@ -6267,6 +6523,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6292,6 +6549,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6317,6 +6575,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6342,6 +6601,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6367,6 +6627,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6532,8 +6793,8 @@
       "race_diagnosis": {
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
-        "score_gap_1_2": 9.9,
-        "score_gap_5": 12.6,
+        "score_gap_1_2": 10.9,
+        "score_gap_5": 13.6,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
         "bet_style": "【最適マトリクス推奨: 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△) (実績ROI:13276.7%)】",
         "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 福島 × メイン・後半(9-12R) × 1強型 (DOMINANT)では 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 13276.7%) および 3連複2頭軸 (◎○−▲☆△)(ROI 4766.7%) が最高パフォーマンスを記録]"
@@ -6729,6 +6990,12 @@
             "ダート外枠優位(8枠) +1.0pt",
             "トップ厩舎・リーディング上位(美浦斎藤誠) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.2,
+            "front_rate": 1.0,
+            "closing_3f": 38.94,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 75.0,
           "recent_rating": 70.7,
@@ -6766,6 +7033,12 @@
             "ダート外枠優位(6枠) +1.0pt",
             "【自動検出負け要因】前走大敗(12着)理由なき不振継続リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.178,
+            "front_rate": 0.6,
+            "closing_3f": 38.82,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 81.0,
           "recent_rating": 69.7,
@@ -6800,6 +7073,7 @@
             "A評価騎手(嶋田) +1.0pt",
             "トップ厩舎・リーディング上位(美浦手塚久) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6829,6 +7103,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "S評価騎手(荻野極) +2.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6857,6 +7132,7 @@
             "A評価騎手(丹内) +1.0pt",
             "トップ厩舎・リーディング上位(栗東中村) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6886,6 +7162,7 @@
             "ダート外枠優位(6枠) +1.0pt",
             "トップ厩舎・リーディング上位(栗東寺島) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6914,6 +7191,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(栗東田中克) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6941,6 +7219,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(栗東東田) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6968,6 +7247,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(美浦中舘) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6995,6 +7275,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(5枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7022,6 +7303,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(7枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7049,6 +7331,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(8枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7076,6 +7359,12 @@
             "ベース能力(予測タイム:1:38.6 / 指数:59.6): 59.6点",
             "【自動検出負け要因】前走大敗(13着)理由なき不振継続リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.893,
+            "front_rate": 0.0,
+            "closing_3f": 36.58,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 71.0,
           "recent_rating": 66.7,
@@ -7107,6 +7396,12 @@
             "ダート外枠優位(7枠) +1.0pt",
             "【自動検出負け要因】前走大敗(11着)理由なき不振継続リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.735,
+            "front_rate": 0.0,
+            "closing_3f": 37.78,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 82.0,
           "recent_rating": 65.7,
@@ -7138,6 +7433,12 @@
             "ベース能力(予測タイム:1:39.7 / 指数:53.1): 53.1点",
             "【自動検出負け要因】前走大敗(10着)理由なき不振継続リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.879,
+            "front_rate": 0.0,
+            "closing_3f": 37.5,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 63.0,
@@ -7510,6 +7811,12 @@
             "【3勝/A級レイティング保持(Peak:88.0)】 +1.0pt",
             "【メンバー上位レイティング(Peak:88.0)】 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.254,
+            "front_rate": 0.6,
+            "closing_3f": 34.22,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 88.0,
           "recent_rating": 80.7,
@@ -7540,6 +7847,7 @@
             "S評価騎手(荻野極) +2.0pt",
             "トップ厩舎・リーディング上位(栗東松下) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7569,6 +7877,7 @@
             "A評価騎手(嶋田) +1.0pt",
             "トップ厩舎・リーディング上位(美浦千葉) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7598,6 +7907,7 @@
             "芝好走枠(7枠) +1.0pt",
             "トップ厩舎・リーディング上位(栗東高野) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7627,6 +7937,7 @@
             "芝好走枠(7枠) +1.0pt",
             "A評価騎手(高杉) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7655,6 +7966,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(栗東佐藤悠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7682,6 +7994,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "A評価騎手(丹内) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7709,6 +8022,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(美浦手塚久) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7736,6 +8050,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "芝好走枠(5枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7763,6 +8078,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "芝好走枠(5枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7790,6 +8106,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(美浦木村) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7816,6 +8133,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7841,6 +8159,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7866,6 +8185,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7891,6 +8211,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7916,6 +8237,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8287,6 +8609,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均1200m➔今回1600m)適応失速リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.333,
+            "front_rate": 0.4,
+            "closing_3f": 33.9,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 68.0,
           "recent_rating": 66.3,
@@ -8318,6 +8646,7 @@
             "A評価騎手(◇小林美) +1.0pt",
             "トップ厩舎・リーディング上位(美浦加藤士) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8347,6 +8676,7 @@
             "A評価騎手(丹内) +1.0pt",
             "トップ厩舎・リーディング上位(美浦堀) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8376,6 +8706,7 @@
             "芝好走枠(5枠) +1.0pt",
             "トップ厩舎・リーディング上位(美浦千葉) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8404,6 +8735,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(栗東高柳大) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8431,6 +8763,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "芝好走枠(5枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8458,6 +8791,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(美浦伊坂) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8485,6 +8819,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "芝好走枠(7枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8512,6 +8847,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "芝好走枠(7枠) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8539,6 +8875,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "A評価騎手(嶋田) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8566,6 +8903,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(栗東高橋一) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8592,6 +8930,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8617,6 +8956,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8642,6 +8982,7 @@
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8672,6 +9013,12 @@
             "【自動検出負け要因】急激な距離変更(過去走平均1200m➔今回1600m)適応失速リスク -2.0pt",
             "【自動検出負け要因】前走大敗(12着)理由なき不振継続リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.157,
+            "front_rate": 0.6,
+            "closing_3f": 35.42,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 64.0,
           "recent_rating": 56.0,
@@ -8707,6 +9054,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "【自動検出負け要因】前走大敗(10着)理由なき不振継続リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.41,
+            "front_rate": 0.4,
+            "closing_3f": 39.08,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 71.0,
           "recent_rating": 52.3,
@@ -8882,7 +9235,7 @@
       }
     }
   ],
-  "logic_version": "2026.12.13-2",
+  "logic_version": "2026.12.13-3",
   "protocol_snapshot": {
     "protocol_version": "v1.8-20261210",
     "config_hash": "dc3c518a0905"

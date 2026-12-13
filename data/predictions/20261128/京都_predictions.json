@@ -238,7 +238,7 @@
           "popularity": "0",
           "jockey": "Ｃデムーロ",
           "stable": "栗東藤原",
-          "score": 77.6,
+          "score": 76.6,
           "predicted_time": "1:25.3",
           "time_diff": 0.43,
           "max_time_index": 62.6,
@@ -254,8 +254,15 @@
             "S評価騎手(Ｃデムーロ) +2.0pt",
             "トップ厩舎・リーディング上位(栗東藤原) +1.0pt",
             "前日(20261122)同会場好調騎手(Ｃデムーロ) +1.0pt",
-            "前日(20261122)同会場好調厩舎(栗東藤原) +1.0pt"
+            "前日(20261122)同会場好調厩舎(栗東藤原) +1.0pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.062,
+            "front_rate": 1.0,
+            "closing_3f": 36.6,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 65.0,
           "recent_rating": 60.3,
@@ -266,7 +273,8 @@
             "class": 1.0,
             "bracket": 1.0,
             "jockey": 3.0,
-            "stable": 2.0
+            "stable": 2.0,
+            "other": -1.0
           },
           "mark": "◎"
         },
@@ -295,6 +303,12 @@
             "S評価騎手(モレイラ) +2.0pt",
             "前日(20261122)同会場好調騎手(モレイラ) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.414,
+            "front_rate": 0.4,
+            "closing_3f": 35.74,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 66.0,
           "recent_rating": 57.7,
@@ -318,7 +332,7 @@
           "popularity": "0",
           "jockey": "坂井",
           "stable": "栗東小栗",
-          "score": 67.7,
+          "score": 66.7,
           "predicted_time": "1:26.0",
           "time_diff": -0.21,
           "max_time_index": 58.7,
@@ -330,8 +344,15 @@
             "ダート外枠優位(6枠) +1.0pt",
             "S評価騎手(坂井) +2.0pt",
             "トップ厩舎・リーディング上位(栗東小栗) +1.0pt",
-            "前日(20261122)同会場好調騎手(坂井) +1.0pt"
+            "前日(20261122)同会場好調騎手(坂井) +1.0pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.087,
+            "front_rate": 1.0,
+            "closing_3f": 36.5,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 58.0,
           "recent_rating": 51.7,
@@ -341,7 +362,8 @@
             "class": 1.0,
             "bracket": 1.0,
             "jockey": 3.0,
-            "stable": 1.0
+            "stable": 1.0,
+            "other": -1.0
           },
           "mark": "▲"
         },
@@ -369,6 +391,12 @@
             "A評価騎手(幸) +1.0pt",
             "前日(20261122)同会場好調騎手(幸) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.479,
+            "front_rate": 0.0,
+            "closing_3f": 37.58,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 64.0,
           "recent_rating": 58.6,
@@ -404,6 +432,12 @@
             "A評価騎手(富田) +1.0pt",
             "トップ厩舎・リーディング上位(栗東野中) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.331,
+            "front_rate": 0.6,
+            "closing_3f": 39.32,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 55.0,
           "recent_rating": 49.7,
@@ -414,37 +448,6 @@
             "bracket": 1.0,
             "jockey": 1.0,
             "stable": 1.0,
-            "unparsed": 0.5
-          },
-          "mark": "☆"
-        },
-        {
-          "horse_id": "2024108368",
-          "horse_num": "11",
-          "bracket_num": "6",
-          "horse_name": "レクリドジョワ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "☆田山",
-          "stable": "栗東新谷",
-          "score": 59.5,
-          "predicted_time": "1:26.3",
-          "time_diff": -0.5,
-          "max_time_index": 57.0,
-          "reasons": [
-            "ベース能力(予測タイム:1:26.3 / 指数:57.0): 57.0点",
-            "近5走掲示板級(複勝率0%/平均5.3位) +0pt",
-            "接戦好走歴(着差0.5s) +1pt",
-            "ダート外枠優位(6枠) +1.0pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 60.0,
-          "recent_rating": 53.0,
-          "score_components": {
-            "base": 57.0,
-            "close_finish": 1.0,
-            "bracket": 1.0,
             "unparsed": 0.5
           },
           "mark": "☆"
@@ -471,6 +474,12 @@
             "ダート外枠優位(7枠) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東北出) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.561,
+            "front_rate": 0.2,
+            "closing_3f": 39.5,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 56.0,
           "recent_rating": 51.7,
@@ -480,6 +489,45 @@
             "class": 1.0,
             "bracket": 1.0,
             "stable": 1.0
+          },
+          "mark": "☆"
+        },
+        {
+          "horse_id": "2024108368",
+          "horse_num": "11",
+          "bracket_num": "6",
+          "horse_name": "レクリドジョワ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "☆田山",
+          "stable": "栗東新谷",
+          "score": 58.5,
+          "predicted_time": "1:26.3",
+          "time_diff": -0.5,
+          "max_time_index": 57.0,
+          "reasons": [
+            "ベース能力(予測タイム:1:26.3 / 指数:57.0): 57.0点",
+            "近5走掲示板級(複勝率0%/平均5.3位) +0pt",
+            "接戦好走歴(着差0.5s) +1pt",
+            "ダート外枠優位(6枠) +1.0pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.246,
+            "front_rate": 0.8,
+            "closing_3f": 36.36,
+            "style_runs": 5
+          },
+          "raw_reasons": [],
+          "peak_rating": 60.0,
+          "recent_rating": 53.0,
+          "score_components": {
+            "base": 57.0,
+            "close_finish": 1.0,
+            "bracket": 1.0,
+            "other": -1.0,
+            "unparsed": 0.5
           },
           "mark": "−"
         },
@@ -502,6 +550,12 @@
             "トップ厩舎・リーディング上位(栗東松下) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東松下) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.577,
+            "front_rate": 0.0,
+            "closing_3f": 36.8,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 56.0,
           "recent_rating": 49.5,
@@ -530,6 +584,12 @@
             "近5走安定(複勝率0%/平均4.0位) +1pt",
             "A評価騎手(吉村) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.438,
+            "front_rate": 0.0,
+            "closing_3f": 37.4,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 59.0,
           "recent_rating": 53.0,
@@ -538,7 +598,7 @@
             "place_rate": 1.0,
             "jockey": 1.0
           },
-          "mark": "✕"
+          "mark": "−"
         },
         {
           "horse_id": "2024108364",
@@ -561,6 +621,12 @@
             "トップ厩舎・リーディング上位(栗東小栗) +1.0pt",
             "前日(20261122)同会場好調騎手(松若) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.555,
+            "front_rate": 0.5,
+            "closing_3f": 38.85,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 55.8,
           "recent_rating": 49.9,
@@ -570,7 +636,7 @@
             "jockey": 2.0,
             "stable": 1.0
           },
-          "mark": "✕"
+          "mark": "−"
         },
         {
           "horse_id": "2024104661",
@@ -590,43 +656,17 @@
             "ベース能力(予測タイム:1:26.6 / 指数:55.2): 55.2点",
             "近5走掲示板級(複勝率0%/平均6.5位) +0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.455,
+            "front_rate": 0.0,
+            "closing_3f": 36.4,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 57.0,
           "recent_rating": 53.5,
           "score_components": {
             "base": 55.2,
-            "unparsed": 0.5
-          },
-          "mark": "✕"
-        },
-        {
-          "horse_id": "2024100726",
-          "horse_num": "4",
-          "bracket_num": "2",
-          "horse_name": "ムーンパッセ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "▲和田陽",
-          "stable": "栗東杉山晴",
-          "score": 54.7,
-          "predicted_time": "1:26.7",
-          "time_diff": -0.97,
-          "max_time_index": 54.2,
-          "reasons": [
-            "ベース能力(予測タイム:1:26.7 / 指数:54.2): 54.2点",
-            "近5走掲示板級(複勝率0%/平均6.0位) +0pt",
-            "トップ厩舎・リーディング上位(栗東杉山晴) +1.0pt",
-            "前日(20261122)同会場好調厩舎(栗東杉山晴) +1.0pt",
-            "【自動検出負け要因】急激な距離変更(過去走平均1920m➔今回1400m)適応失速リスク -2.0pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 61.0,
-          "recent_rating": 54.3,
-          "score_components": {
-            "base": 54.2,
-            "stable": 2.0,
-            "penalty": -2.0,
             "unparsed": 0.5
           },
           "mark": "✕"
@@ -651,6 +691,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "【自動検出負け要因】前走大敗(11着)理由なき不振継続リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.458,
+            "front_rate": 0.0,
+            "closing_3f": 39.68,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 59.0,
           "recent_rating": 52.3,
@@ -658,6 +704,46 @@
             "base": 55.1,
             "class": 1.0,
             "prev_race": -2.0,
+            "unparsed": 0.5
+          },
+          "mark": "✕"
+        },
+        {
+          "horse_id": "2024100726",
+          "horse_num": "4",
+          "bracket_num": "2",
+          "horse_name": "ムーンパッセ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "▲和田陽",
+          "stable": "栗東杉山晴",
+          "score": 53.7,
+          "predicted_time": "1:26.7",
+          "time_diff": -0.97,
+          "max_time_index": 54.2,
+          "reasons": [
+            "ベース能力(予測タイム:1:26.7 / 指数:54.2): 54.2点",
+            "近5走掲示板級(複勝率0%/平均6.0位) +0pt",
+            "トップ厩舎・リーディング上位(栗東杉山晴) +1.0pt",
+            "前日(20261122)同会場好調厩舎(栗東杉山晴) +1.0pt",
+            "【自動検出負け要因】急激な距離変更(過去走平均1920m➔今回1400m)適応失速リスク -2.0pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.149,
+            "front_rate": 1.0,
+            "closing_3f": 37.0,
+            "style_runs": 5
+          },
+          "raw_reasons": [],
+          "peak_rating": 61.0,
+          "recent_rating": 54.3,
+          "score_components": {
+            "base": 54.2,
+            "stable": 2.0,
+            "penalty": -2.0,
+            "other": -1.0,
             "unparsed": 0.5
           },
           "mark": "✕"
@@ -683,6 +769,12 @@
             "A評価騎手(田口) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東宮本) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.583,
+            "front_rate": 0.0,
+            "closing_3f": 39.1,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 45.0,
           "recent_rating": 45.0,
@@ -705,21 +797,29 @@
           "popularity": "0",
           "jockey": "菱田",
           "stable": "栗東岡田",
-          "score": 47.6,
+          "score": 46.6,
           "predicted_time": "1:27.6",
           "time_diff": -1.81,
           "max_time_index": 49.1,
           "reasons": [
             "ベース能力(予測タイム:1:27.6 / 指数:49.1): 49.1点",
             "近5走掲示板級(複勝率0%/平均7.0位) +0pt",
-            "【自動検出負け要因】前走大敗(10着)理由なき不振継続リスク -2.0pt"
+            "【自動検出負け要因】前走大敗(10着)理由なき不振継続リスク -2.0pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.232,
+            "front_rate": 0.5,
+            "closing_3f": 41.6,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 55.0,
           "recent_rating": 49.0,
           "score_components": {
             "base": 49.1,
             "prev_race": -2.0,
+            "other": -1.0,
             "unparsed": 0.5
           },
           "mark": "✕"
@@ -743,6 +843,12 @@
             "【自動検出負け要因】急激な距離変更(過去走平均1800m➔今回1400m)適応失速リスク -2.0pt",
             "【自動検出負け要因】前走大敗(11着)理由なき不振継続リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.32,
+            "front_rate": 0.0,
+            "closing_3f": 40.85,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 47.0,
           "recent_rating": 47.0,
@@ -756,8 +862,8 @@
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 15 (ドラゴンジョルノ) 1点",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算500円)】 馬単1着固定: 15 ➔ 10, 12, 05, 13, 11 (計 5点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 15 / 2頭目: 10,12 / 3頭目: 10,12,05,13,11 (計 8点)"
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算500円)】 馬単1着固定: 15 ➔ 10, 12, 05, 13, 14 (計 5点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 15 / 2頭目: 10,12 / 3頭目: 10,12,05,13,14 (計 8点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "DOMINANT_AXIS",
@@ -776,7 +882,7 @@
             "12",
             "05",
             "13",
-            "11"
+            "14"
           ]
         },
         "plan_c": {
@@ -793,7 +899,7 @@
             "12",
             "05",
             "13",
-            "11"
+            "14"
           ]
         }
       },
@@ -815,7 +921,7 @@
                 "horse_name": "センチュリースカイ",
                 "bracket_num": "6",
                 "jockey": "坂井",
-                "score": 67.7,
+                "score": 66.7,
                 "mark": "▲",
                 "tactic": "逃げ",
                 "speed_score": 8.8
@@ -825,7 +931,7 @@
                 "horse_name": "ドラゴンジョルノ",
                 "bracket_num": "8",
                 "jockey": "Ｃデムーロ",
-                "score": 77.6,
+                "score": 76.6,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.333333333333334
@@ -835,8 +941,8 @@
                 "horse_name": "レクリドジョワ",
                 "bracket_num": "6",
                 "jockey": "☆田山",
-                "score": 59.5,
-                "mark": "☆",
+                "score": 58.5,
+                "mark": "−",
                 "tactic": "先行",
                 "speed_score": 5.0
               }
@@ -860,7 +966,7 @@
                 "horse_name": "センチュリースカイ",
                 "bracket_num": "6",
                 "jockey": "坂井",
-                "score": 67.7,
+                "score": 66.7,
                 "mark": "▲",
                 "tactic": "逃げ",
                 "speed_score": 8.8
@@ -885,7 +991,7 @@
                 "horse_name": "センチュリースカイ",
                 "bracket_num": "6",
                 "jockey": "坂井",
-                "score": 67.7,
+                "score": 66.7,
                 "mark": "▲",
                 "tactic": "逃げ",
                 "speed_score": 8.8
@@ -895,7 +1001,7 @@
                 "horse_name": "ドラゴンジョルノ",
                 "bracket_num": "8",
                 "jockey": "Ｃデムーロ",
-                "score": 77.6,
+                "score": 76.6,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.333333333333334
@@ -908,8 +1014,8 @@
       "race_diagnosis": {
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
-        "score_gap_1_2": 5.8,
-        "score_gap_5": 13.3,
+        "score_gap_1_2": 4.8,
+        "score_gap_5": 12.3,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
         "bet_style": "【最適マトリクス推奨: 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△) (実績ROI:284.4%)】",
         "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 平場・前半(1-8R) × 1強型 (DOMINANT)では 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 284.4%) および 馬連2頭軸 (◎○−相手)(ROI 124.9%) が最高パフォーマンスを記録]"
@@ -1098,7 +1204,7 @@
           "popularity": "0",
           "jockey": "北村友",
           "stable": "栗東上村",
-          "score": 75.9,
+          "score": 74.9,
           "predicted_time": "1:54.7",
           "time_diff": 0.07,
           "max_time_index": 60.4,
@@ -1114,8 +1220,15 @@
             "S評価騎手(北村友) +2.0pt",
             "トップ厩舎・リーディング上位(栗東上村) +1.0pt",
             "前日(20261122)同会場好調騎手(北村友) +1.0pt",
-            "スローペース想定(単騎前残り恵まれ) +1.5pt"
+            "スローペース想定(単騎前残り恵まれ) +1.5pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.143,
+            "front_rate": 1.0,
+            "closing_3f": 36.8,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 65.0,
           "recent_rating": 65.0,
@@ -1127,7 +1240,8 @@
             "bracket": 1.0,
             "jockey": 3.0,
             "stable": 1.0,
-            "pace": 1.5
+            "pace": 1.5,
+            "other": -1.0
           },
           "mark": "◎"
         },
@@ -1141,7 +1255,7 @@
           "popularity": "0",
           "jockey": "坂井",
           "stable": "栗東斉藤崇",
-          "score": 66.2,
+          "score": 67.2,
           "predicted_time": "1:54.6",
           "time_diff": 0.11,
           "max_time_index": 60.7,
@@ -1151,8 +1265,15 @@
             "S評価騎手(坂井) +2.0pt",
             "トップ厩舎・リーディング上位(栗東斉藤崇) +1.0pt",
             "前日(20261122)同会場好調騎手(坂井) +1.0pt",
-            "前日(20261122)同会場好調厩舎(栗東斉藤崇) +1.0pt"
+            "前日(20261122)同会場好調厩舎(栗東斉藤崇) +1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.727,
+            "front_rate": 0.0,
+            "closing_3f": 34.4,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 56.0,
           "recent_rating": 51.5,
@@ -1160,45 +1281,10 @@
             "base": 60.7,
             "jockey": 3.0,
             "stable": 2.0,
+            "pace": 1.0,
             "unparsed": 0.5
           },
           "mark": "○"
-        },
-        {
-          "horse_id": "2024100593",
-          "horse_num": "7",
-          "bracket_num": "6",
-          "horse_name": "タイセイブリオン",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "モレイラ",
-          "stable": "栗東西村",
-          "score": 64.3,
-          "predicted_time": "1:55.2",
-          "time_diff": -0.53,
-          "max_time_index": 56.8,
-          "reasons": [
-            "ベース能力(予測タイム:1:55.2 / 指数:56.8): 56.8点",
-            "近5走安定(複勝率0%/平均4.0位) +1pt",
-            "接戦好走歴(着差0.5s) +1pt",
-            "ダート外枠優位(6枠) +1.0pt",
-            "S評価騎手(モレイラ) +2.0pt",
-            "前日(20261122)同会場好調騎手(モレイラ) +1.0pt",
-            "スローペース想定(単騎前残り恵まれ) +1.5pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 62.0,
-          "recent_rating": 61.5,
-          "score_components": {
-            "base": 56.8,
-            "place_rate": 1.0,
-            "close_finish": 1.0,
-            "bracket": 1.0,
-            "jockey": 3.0,
-            "pace": 1.5
-          },
-          "mark": "▲"
         },
         {
           "horse_id": "2024105135",
@@ -1210,7 +1296,7 @@
           "popularity": "0",
           "jockey": "◇永島",
           "stable": "栗東高橋康",
-          "score": 63.3,
+          "score": 64.3,
           "predicted_time": "1:55.3",
           "time_diff": -0.54,
           "max_time_index": 56.8,
@@ -1221,18 +1307,24 @@
             "同コース超得意(複勝率100%) +2.0pt",
             "【右回り超得意】同回り過去走(複勝率100% / 2/2走) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
-            "スローペース想定(後方届かず懸念) -1.0pt"
+            "スローペース想定(後方届かず懸念) -1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.75,
+            "front_rate": 0.0,
+            "closing_3f": 38.6,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 53.0,
           "recent_rating": 49.0,
           "score_components": {
             "base": 56.8,
             "place_rate": 6.5,
-            "class": 1.0,
-            "pace": -1.0
+            "class": 1.0
           },
-          "mark": "☆"
+          "mark": "▲"
         },
         {
           "horse_id": "2024106310",
@@ -1244,7 +1336,7 @@
           "popularity": "0",
           "jockey": "Ｃデムーロ",
           "stable": "栗東秋山",
-          "score": 62.4,
+          "score": 63.4,
           "predicted_time": "1:55.9",
           "time_diff": -1.18,
           "max_time_index": 52.9,
@@ -1257,8 +1349,15 @@
             "ダート外枠優位(6枠) +1.0pt",
             "S評価騎手(Ｃデムーロ) +2.0pt",
             "前日(20261122)同会場好調騎手(Ｃデムーロ) +1.0pt",
-            "前日(20261122)同会場好調厩舎(栗東秋山) +1.0pt"
+            "前日(20261122)同会場好調厩舎(栗東秋山) +1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.757,
+            "front_rate": 0.0,
+            "closing_3f": 36.26,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 64.0,
           "recent_rating": 50.0,
@@ -1269,7 +1368,52 @@
             "class": 1.0,
             "bracket": 1.0,
             "jockey": 3.0,
-            "stable": 1.0
+            "stable": 1.0,
+            "pace": 1.0
+          },
+          "mark": "☆"
+        },
+        {
+          "horse_id": "2024100593",
+          "horse_num": "7",
+          "bracket_num": "6",
+          "horse_name": "タイセイブリオン",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "モレイラ",
+          "stable": "栗東西村",
+          "score": 63.3,
+          "predicted_time": "1:55.2",
+          "time_diff": -0.53,
+          "max_time_index": 56.8,
+          "reasons": [
+            "ベース能力(予測タイム:1:55.2 / 指数:56.8): 56.8点",
+            "近5走安定(複勝率0%/平均4.0位) +1pt",
+            "接戦好走歴(着差0.5s) +1pt",
+            "ダート外枠優位(6枠) +1.0pt",
+            "S評価騎手(モレイラ) +2.0pt",
+            "前日(20261122)同会場好調騎手(モレイラ) +1.0pt",
+            "スローペース想定(単騎前残り恵まれ) +1.5pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.2,
+            "front_rate": 1.0,
+            "closing_3f": 37.8,
+            "style_runs": 2
+          },
+          "raw_reasons": [],
+          "peak_rating": 62.0,
+          "recent_rating": 61.5,
+          "score_components": {
+            "base": 56.8,
+            "place_rate": 1.0,
+            "close_finish": 1.0,
+            "bracket": 1.0,
+            "jockey": 3.0,
+            "pace": 1.5,
+            "other": -1.0
           },
           "mark": "☆"
         },
@@ -1283,7 +1427,7 @@
           "popularity": "0",
           "jockey": "☆田山",
           "stable": "栗東藤岡健",
-          "score": 60.5,
+          "score": 59.5,
           "predicted_time": "1:55.4",
           "time_diff": -0.67,
           "max_time_index": 56.0,
@@ -1292,8 +1436,15 @@
             "近5走安定(複勝率0%/平均4.0位) +1pt",
             "ダート外枠優位(8枠) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東藤岡健) +1.0pt",
-            "スローペース想定(単騎前残り恵まれ) +1.5pt"
+            "スローペース想定(単騎前残り恵まれ) +1.5pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.25,
+            "front_rate": 1.0,
+            "closing_3f": 40.0,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 54.6,
           "recent_rating": 53.3,
@@ -1302,7 +1453,8 @@
             "place_rate": 1.0,
             "bracket": 1.0,
             "stable": 1.0,
-            "pace": 1.5
+            "pace": 1.5,
+            "other": -1.0
           },
           "mark": "☆"
         },
@@ -1316,7 +1468,7 @@
           "popularity": "0",
           "jockey": "松山",
           "stable": "栗東武英",
-          "score": 57.3,
+          "score": 58.3,
           "predicted_time": "1:56.0",
           "time_diff": -1.28,
           "max_time_index": 52.3,
@@ -1327,8 +1479,15 @@
             "S評価騎手(松山) +2.0pt",
             "トップ厩舎・リーディング上位(栗東武英) +1.0pt",
             "前日(20261122)同会場好調騎手(松山) +1.0pt",
-            "スローペース想定(後方届かず懸念) -1.0pt"
+            "スローペース想定(後方届かず懸念) -1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.938,
+            "front_rate": 1.0,
+            "closing_3f": 40.0,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 57.0,
           "recent_rating": 55.9,
@@ -1337,8 +1496,7 @@
             "place_rate": 1.0,
             "bracket": 1.0,
             "jockey": 3.0,
-            "stable": 1.0,
-            "pace": -1.0
+            "stable": 1.0
           },
           "mark": "−"
         },
@@ -1352,20 +1510,26 @@
           "popularity": "0",
           "jockey": "菱田",
           "stable": "栗東吉田",
-          "score": 56.5,
+          "score": 57.5,
           "predicted_time": "1:55.1",
           "time_diff": -0.41,
           "max_time_index": 57.5,
           "reasons": [
             "ベース能力(予測タイム:1:55.1 / 指数:57.5): 57.5点",
-            "スローペース想定(後方届かず懸念) -1.0pt"
+            "スローペース想定(後方届かず懸念) -1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.901,
+            "front_rate": 0.0,
+            "closing_3f": 35.35,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 56.0,
           "recent_rating": 50.7,
           "score_components": {
-            "base": 57.5,
-            "pace": -1.0
+            "base": 57.5
           },
           "mark": "−"
         },
@@ -1389,6 +1553,12 @@
             "ダート外枠優位(5枠) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東北出) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.569,
+            "front_rate": 0.0,
+            "closing_3f": 38.7,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 52.0,
           "recent_rating": 48.7,
@@ -1422,6 +1592,12 @@
             "トップ厩舎・リーディング上位(栗東大根田) +1.0pt",
             "前日(20261122)同会場好調騎手(幸) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.595,
+            "front_rate": 1.0,
+            "closing_3f": 36.6,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 59.0,
           "recent_rating": 58.5,
@@ -1444,22 +1620,28 @@
           "popularity": "0",
           "jockey": "▲河原田",
           "stable": "栗東羽月",
-          "score": 49.6,
+          "score": 50.6,
           "predicted_time": "1:56.0",
           "time_diff": -1.23,
           "max_time_index": 52.6,
           "reasons": [
             "ベース能力(予測タイム:1:56.0 / 指数:52.6): 52.6点",
             "【自動検出負け要因】急激な距離変更(過去走平均1167m➔今回1800m)適応失速リスク -2.0pt",
-            "スローペース想定(後方届かず懸念) -1.0pt"
+            "スローペース想定(後方届かず懸念) -1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.771,
+            "front_rate": 0.0,
+            "closing_3f": 37.13,
+            "style_runs": 3
+          },
           "raw_reasons": [],
           "peak_rating": 52.0,
           "recent_rating": 48.5,
           "score_components": {
             "base": 52.6,
-            "penalty": -2.0,
-            "pace": -1.0
+            "penalty": -2.0
           },
           "mark": "✕"
         },
@@ -1473,7 +1655,7 @@
           "popularity": "0",
           "jockey": "▲森田",
           "stable": "栗東森田",
-          "score": 49.4,
+          "score": 50.4,
           "predicted_time": "1:56.7",
           "time_diff": -2.01,
           "max_time_index": 47.9,
@@ -1482,8 +1664,15 @@
             "近5走掲示板級(複勝率0%/平均6.0位) +0pt",
             "ダート外枠優位(7枠) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東森田) +1.0pt",
-            "スローペース想定(後方届かず懸念) -1.0pt"
+            "スローペース想定(後方届かず懸念) -1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.85,
+            "front_rate": 0.0,
+            "closing_3f": 38.6,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 50.8,
           "recent_rating": 46.4,
@@ -1491,7 +1680,6 @@
             "base": 47.9,
             "bracket": 1.0,
             "stable": 1.0,
-            "pace": -1.0,
             "unparsed": 0.5
           },
           "mark": "✕"
@@ -1499,8 +1687,8 @@
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 05 (ベラジオアゲーラ) 1点",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算500円)】 馬単1着固定: 05 ➔ 03, 07, 01, 08, 12 (計 5点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 05 / 2頭目: 03,07 / 3頭目: 03,07,01,08,12 (計 8点)"
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算500円)】 馬単1着固定: 05 ➔ 03, 01, 08, 07, 12 (計 5点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 05 / 2頭目: 03,01 / 3頭目: 03,01,08,07,12 (計 8点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "DOMINANT_AXIS",
@@ -1516,9 +1704,9 @@
           "axis": "05",
           "partners": [
             "03",
-            "07",
             "01",
             "08",
+            "07",
             "12"
           ]
         },
@@ -1529,13 +1717,13 @@
           ],
           "second": [
             "03",
-            "07"
+            "01"
           ],
           "third": [
             "03",
-            "07",
             "01",
             "08",
+            "07",
             "12"
           ]
         }
@@ -1558,7 +1746,7 @@
                 "horse_name": "ベラジオアゲーラ",
                 "bracket_num": "5",
                 "jockey": "北村友",
-                "score": 75.9,
+                "score": 74.9,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.333333333333334
@@ -1568,7 +1756,7 @@
                 "horse_name": "アブソリュートガイ",
                 "bracket_num": "8",
                 "jockey": "☆田山",
-                "score": 60.5,
+                "score": 59.5,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 4.0
@@ -1578,8 +1766,8 @@
                 "horse_name": "タイセイブリオン",
                 "bracket_num": "6",
                 "jockey": "モレイラ",
-                "score": 64.3,
-                "mark": "▲",
+                "score": 63.3,
+                "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 3.666666666666667
               }
@@ -1603,7 +1791,7 @@
                 "horse_name": "ベラジオアゲーラ",
                 "bracket_num": "5",
                 "jockey": "北村友",
-                "score": 75.9,
+                "score": 74.9,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.333333333333334
@@ -1616,7 +1804,7 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 35,
           "target_time": "1:54.7",
-          "suitable_horses": "5番ベラジオアゲーラ、3番サウンドホープ、7番タイセイブリオン、1番サイモンホライズン、8番ハルカカナタ",
+          "suitable_horses": "5番ベラジオアゲーラ、3番サウンドホープ、1番サイモンホライズン、8番ハルカカナタ、7番タイセイブリオン",
           "formation": {
             "escape": "5ベラジオアゲーラ, 12アブソリュートガイ",
             "leading": "7タイセイブリオン, 8ハルカカナタ, 6ドリームアムニス, 3サウンドホープ",
@@ -1628,7 +1816,7 @@
                 "horse_name": "ベラジオアゲーラ",
                 "bracket_num": "5",
                 "jockey": "北村友",
-                "score": 75.9,
+                "score": 74.9,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.333333333333334
@@ -1638,7 +1826,7 @@
                 "horse_name": "アブソリュートガイ",
                 "bracket_num": "8",
                 "jockey": "☆田山",
-                "score": 60.5,
+                "score": 59.5,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 4.0
@@ -1651,8 +1839,8 @@
       "race_diagnosis": {
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
-        "score_gap_1_2": 9.7,
-        "score_gap_5": 13.5,
+        "score_gap_1_2": 7.7,
+        "score_gap_5": 11.6,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
         "bet_style": "【最適マトリクス推奨: 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△) (実績ROI:284.4%)】",
         "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 平場・前半(1-8R) × 1強型 (DOMINANT)では 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 284.4%) および 馬連2頭軸 (◎○−相手)(ROI 124.9%) が最高パフォーマンスを記録]"
@@ -1909,6 +2097,12 @@
             "前日(20261122)同会場好調騎手(モレイラ) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東藤岡健) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.278,
+            "front_rate": 0.5,
+            "closing_3f": 34.2,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 64.0,
           "recent_rating": 60.6,
@@ -1946,6 +2140,12 @@
             "トップ厩舎・リーディング上位(栗東佐藤悠) +1.0pt",
             "前日(20261122)同会場好調騎手(岩田望) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.489,
+            "front_rate": 0.5,
+            "closing_3f": 35.75,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 65.0,
           "recent_rating": 61.5,
@@ -1960,44 +2160,6 @@
           "mark": "○"
         },
         {
-          "horse_id": "2024106469",
-          "horse_num": "1",
-          "bracket_num": "1",
-          "horse_name": "アドマイヤキングス",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "Ｃデムーロ",
-          "stable": "栗東友道",
-          "score": 68.7,
-          "predicted_time": "1:35.1",
-          "time_diff": -0.31,
-          "max_time_index": 58.2,
-          "reasons": [
-            "ベース能力(予測タイム:1:35.1 / 指数:58.2): 58.2点",
-            "近5走好走率極高(複勝率100%/平均2.0位) +2.0pt",
-            "【少出走・キャリア高実績】キャリア2戦(勝率0%/複勝率100%)潜在能力評価 +1.0pt",
-            "最高スピード(接戦差0.0s) +1.5pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "S評価騎手(Ｃデムーロ) +2.0pt",
-            "トップ厩舎・リーディング上位(栗東友道) +1.0pt",
-            "前日(20261122)同会場好調騎手(Ｃデムーロ) +1.0pt",
-            "前日(20261122)同会場好調厩舎(栗東友道) +1.0pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 65.0,
-          "recent_rating": 65.0,
-          "score_components": {
-            "base": 58.2,
-            "place_rate": 3.0,
-            "close_finish": 1.5,
-            "class": 1.0,
-            "jockey": 3.0,
-            "stable": 2.0
-          },
-          "mark": "▲"
-        },
-        {
           "horse_id": "2024103440",
           "horse_num": "7",
           "bracket_num": "4",
@@ -2007,7 +2169,7 @@
           "popularity": "0",
           "jockey": "松山",
           "stable": "栗東角田",
-          "score": 68.3,
+          "score": 69.3,
           "predicted_time": "1:35.3",
           "time_diff": -0.45,
           "max_time_index": 57.3,
@@ -2021,8 +2183,15 @@
             "同クラス1~3着実績あり +1.0pt",
             "S評価騎手(松山) +2.0pt",
             "前日(20261122)同会場好調騎手(松山) +1.0pt",
-            "スローペース想定(後方届かず懸念) -1.0pt"
+            "スローペース想定(後方届かず懸念) -1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.778,
+            "front_rate": 0.0,
+            "closing_3f": 35.4,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 65.0,
           "recent_rating": 65.0,
@@ -2031,44 +2200,53 @@
             "place_rate": 6.5,
             "close_finish": 1.5,
             "class": 1.0,
-            "jockey": 3.0,
-            "pace": -1.0
+            "jockey": 3.0
           },
-          "mark": "☆"
+          "mark": "▲"
         },
         {
-          "horse_id": "2024103330",
-          "horse_num": "10",
-          "bracket_num": "5",
-          "horse_name": "ピースオーカー",
+          "horse_id": "2024106469",
+          "horse_num": "1",
+          "bracket_num": "1",
+          "horse_name": "アドマイヤキングス",
           "rank": "",
           "odds": "0",
           "popularity": "0",
-          "jockey": "坂井",
-          "stable": "栗東渡辺",
-          "score": 67.2,
-          "predicted_time": "1:34.4",
-          "time_diff": 0.44,
-          "max_time_index": 62.7,
+          "jockey": "Ｃデムーロ",
+          "stable": "栗東友道",
+          "score": 67.7,
+          "predicted_time": "1:35.1",
+          "time_diff": -0.31,
+          "max_time_index": 58.2,
           "reasons": [
-            "ベース能力(予測タイム:1:34.4 / 指数:62.7): 62.7点",
-            "近5走安定(複勝率0%/平均4.0位) +1pt",
-            "芝好走枠(5枠) +1.0pt",
-            "S評価騎手(坂井) +2.0pt",
-            "前日(20261122)同会場好調騎手(坂井) +1.0pt",
-            "【自動検出負け要因】急激な距離変更(過去走平均2000m➔今回1600m)適応失速リスク -2.0pt",
-            "スローペース想定(単騎前残り恵まれ) +1.5pt"
+            "ベース能力(予測タイム:1:35.1 / 指数:58.2): 58.2点",
+            "近5走好走率極高(複勝率100%/平均2.0位) +2.0pt",
+            "【少出走・キャリア高実績】キャリア2戦(勝率0%/複勝率100%)潜在能力評価 +1.0pt",
+            "最高スピード(接戦差0.0s) +1.5pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "S評価騎手(Ｃデムーロ) +2.0pt",
+            "トップ厩舎・リーディング上位(栗東友道) +1.0pt",
+            "前日(20261122)同会場好調騎手(Ｃデムーロ) +1.0pt",
+            "前日(20261122)同会場好調厩舎(栗東友道) +1.0pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.223,
+            "front_rate": 1.0,
+            "closing_3f": 34.0,
+            "style_runs": 2
+          },
           "raw_reasons": [],
-          "peak_rating": 61.0,
-          "recent_rating": 60.5,
+          "peak_rating": 65.0,
+          "recent_rating": 65.0,
           "score_components": {
-            "base": 62.7,
-            "place_rate": 1.0,
-            "bracket": 1.0,
+            "base": 58.2,
+            "place_rate": 3.0,
+            "close_finish": 1.5,
+            "class": 1.0,
             "jockey": 3.0,
-            "penalty": -2.0,
-            "pace": 1.5
+            "stable": 2.0,
+            "other": -1.0
           },
           "mark": "☆"
         },
@@ -2093,6 +2271,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "S評価騎手(浜中) +2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.343,
+            "front_rate": 0.667,
+            "closing_3f": 35.13,
+            "style_runs": 3
+          },
           "raw_reasons": [],
           "peak_rating": 64.0,
           "recent_rating": 62.3,
@@ -2106,6 +2290,50 @@
           "mark": "☆"
         },
         {
+          "horse_id": "2024103330",
+          "horse_num": "10",
+          "bracket_num": "5",
+          "horse_name": "ピースオーカー",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "坂井",
+          "stable": "栗東渡辺",
+          "score": 66.2,
+          "predicted_time": "1:34.4",
+          "time_diff": 0.44,
+          "max_time_index": 62.7,
+          "reasons": [
+            "ベース能力(予測タイム:1:34.4 / 指数:62.7): 62.7点",
+            "近5走安定(複勝率0%/平均4.0位) +1pt",
+            "芝好走枠(5枠) +1.0pt",
+            "S評価騎手(坂井) +2.0pt",
+            "前日(20261122)同会場好調騎手(坂井) +1.0pt",
+            "【自動検出負け要因】急激な距離変更(過去走平均2000m➔今回1600m)適応失速リスク -2.0pt",
+            "スローペース想定(単騎前残り恵まれ) +1.5pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.182,
+            "front_rate": 1.0,
+            "closing_3f": 34.6,
+            "style_runs": 2
+          },
+          "raw_reasons": [],
+          "peak_rating": 61.0,
+          "recent_rating": 60.5,
+          "score_components": {
+            "base": 62.7,
+            "place_rate": 1.0,
+            "bracket": 1.0,
+            "jockey": 3.0,
+            "penalty": -2.0,
+            "pace": 1.5,
+            "other": -1.0
+          },
+          "mark": "☆"
+        },
+        {
           "horse_id": "2024102496",
           "horse_num": "4",
           "bracket_num": "2",
@@ -2115,7 +2343,7 @@
           "popularity": "0",
           "jockey": "富田",
           "stable": "栗東石橋",
-          "score": 63.7,
+          "score": 62.7,
           "predicted_time": "1:35.9",
           "time_diff": -1.04,
           "max_time_index": 53.7,
@@ -2128,8 +2356,15 @@
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(富田) +1.0pt",
             "トップ厩舎・リーディング上位(栗東石橋) +1.0pt",
-            "スローペース想定(単騎前残り恵まれ) +1.5pt"
+            "スローペース想定(単騎前残り恵まれ) +1.5pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.2,
+            "front_rate": 1.0,
+            "closing_3f": 34.7,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 63.0,
           "recent_rating": 62.5,
@@ -2140,7 +2375,8 @@
             "class": 1.0,
             "jockey": 1.0,
             "stable": 1.0,
-            "pace": 1.5
+            "pace": 1.5,
+            "other": -1.0
           },
           "mark": "△"
         },
@@ -2154,7 +2390,7 @@
           "popularity": "0",
           "jockey": "北村友",
           "stable": "栗東小林",
-          "score": 62.7,
+          "score": 61.7,
           "predicted_time": "1:35.5",
           "time_diff": -0.63,
           "max_time_index": 56.2,
@@ -2164,8 +2400,15 @@
             "接戦好走歴(着差0.3s) +1pt",
             "S評価騎手(北村友) +2.0pt",
             "前日(20261122)同会場好調騎手(北村友) +1.0pt",
-            "スローペース想定(単騎前残り恵まれ) +1.5pt"
+            "スローペース想定(単騎前残り恵まれ) +1.5pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.111,
+            "front_rate": 1.0,
+            "closing_3f": 36.4,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 64.0,
           "recent_rating": 55.5,
@@ -2174,7 +2417,8 @@
             "place_rate": 1.0,
             "close_finish": 1.0,
             "jockey": 3.0,
-            "pace": 1.5
+            "pace": 1.5,
+            "other": -1.0
           },
           "mark": "△"
         },
@@ -2201,6 +2445,12 @@
             "芝好走枠(5枠) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {
+            "early_ratio": 0.487,
+            "front_rate": 0.0,
+            "closing_3f": 36.56,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 62.0,
           "recent_rating": 58.7,
@@ -2211,6 +2461,45 @@
             "class": 1.0,
             "bracket": 1.0,
             "pace": 1.5
+          },
+          "mark": "−"
+        },
+        {
+          "horse_id": "2024105248",
+          "horse_num": "5",
+          "bracket_num": "3",
+          "horse_name": "マスリュウオー",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "鮫島駿",
+          "stable": "栗東加藤公",
+          "score": 61.3,
+          "predicted_time": "1:35.3",
+          "time_diff": -0.45,
+          "max_time_index": 57.3,
+          "reasons": [
+            "ベース能力(予測タイム:1:35.3 / 指数:57.3): 57.3点",
+            "近5走安定(複勝率0%/平均4.7位) +1pt",
+            "接戦好走歴(着差0.3s) +1pt",
+            "A評価騎手(鮫島駿) +1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.742,
+            "front_rate": 0.0,
+            "closing_3f": 34.72,
+            "style_runs": 5
+          },
+          "raw_reasons": [],
+          "peak_rating": 62.0,
+          "recent_rating": 53.7,
+          "score_components": {
+            "base": 57.3,
+            "place_rate": 1.0,
+            "close_finish": 1.0,
+            "jockey": 1.0,
+            "pace": 1.0
           },
           "mark": "−"
         },
@@ -2236,6 +2525,12 @@
             "トップ厩舎・リーディング上位(栗東松永幹) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {
+            "early_ratio": 0.333,
+            "front_rate": 0.4,
+            "closing_3f": 37.14,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 64.0,
           "recent_rating": 49.3,
@@ -2246,37 +2541,6 @@
             "stable": 1.0,
             "pace": 1.5,
             "unparsed": 0.5
-          },
-          "mark": "−"
-        },
-        {
-          "horse_id": "2024105248",
-          "horse_num": "5",
-          "bracket_num": "3",
-          "horse_name": "マスリュウオー",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "鮫島駿",
-          "stable": "栗東加藤公",
-          "score": 60.3,
-          "predicted_time": "1:35.3",
-          "time_diff": -0.45,
-          "max_time_index": 57.3,
-          "reasons": [
-            "ベース能力(予測タイム:1:35.3 / 指数:57.3): 57.3点",
-            "近5走安定(複勝率0%/平均4.7位) +1pt",
-            "接戦好走歴(着差0.3s) +1pt",
-            "A評価騎手(鮫島駿) +1.0pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 62.0,
-          "recent_rating": 53.7,
-          "score_components": {
-            "base": 57.3,
-            "place_rate": 1.0,
-            "close_finish": 1.0,
-            "jockey": 1.0
           },
           "mark": "−"
         },
@@ -2299,6 +2563,12 @@
             "近5走掲示板級(複勝率0%/平均6.0位) +0pt",
             "A評価騎手(斎藤) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.388,
+            "front_rate": 0.333,
+            "closing_3f": 36.5,
+            "style_runs": 3
+          },
           "raw_reasons": [],
           "peak_rating": 60.0,
           "recent_rating": 57.7,
@@ -2319,7 +2589,7 @@
           "popularity": "0",
           "jockey": "西村淳",
           "stable": "栗東小栗",
-          "score": 55.1,
+          "score": 56.1,
           "predicted_time": "1:36.7",
           "time_diff": -1.82,
           "max_time_index": 49.1,
@@ -2331,8 +2601,15 @@
             "S評価騎手(西村淳) +2.0pt",
             "トップ厩舎・リーディング上位(栗東小栗) +1.0pt",
             "前日(20261122)同会場好調騎手(西村淳) +1.0pt",
-            "スローペース想定(後方届かず懸念) -1.0pt"
+            "スローペース想定(後方届かず懸念) -1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.867,
+            "front_rate": 0.0,
+            "closing_3f": 35.9,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 62.0,
           "recent_rating": 52.3,
@@ -2342,8 +2619,42 @@
             "close_finish": 1.0,
             "class": 1.0,
             "jockey": 3.0,
-            "stable": 1.0,
-            "pace": -1.0
+            "stable": 1.0
+          },
+          "mark": "−"
+        },
+        {
+          "horse_id": "2024104737",
+          "horse_num": "8",
+          "bracket_num": "4",
+          "horse_name": "ボウアンドアロー",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "川又",
+          "stable": "栗東吉村",
+          "score": 55.2,
+          "predicted_time": "1:35.7",
+          "time_diff": -0.88,
+          "max_time_index": 54.7,
+          "reasons": [
+            "ベース能力(予測タイム:1:35.7 / 指数:54.7): 54.7点",
+            "近5走掲示板級(複勝率0%/平均7.0位) +0pt",
+            "スローペース想定(後方届かず懸念) -1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.833,
+            "front_rate": 0.0,
+            "closing_3f": 33.8,
+            "style_runs": 2
+          },
+          "raw_reasons": [],
+          "peak_rating": 56.0,
+          "recent_rating": 51.5,
+          "score_components": {
+            "base": 54.7,
+            "unparsed": 0.5
           },
           "mark": "✕"
         },
@@ -2369,6 +2680,12 @@
             "前日(20261122)同会場好調騎手(松若) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東東田) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.283,
+            "front_rate": 0.667,
+            "closing_3f": 36.73,
+            "style_runs": 3
+          },
           "raw_reasons": [],
           "peak_rating": 55.0,
           "recent_rating": 50.0,
@@ -2377,35 +2694,6 @@
             "bracket": 1.0,
             "jockey": 2.0,
             "stable": 2.0
-          },
-          "mark": "✕"
-        },
-        {
-          "horse_id": "2024104737",
-          "horse_num": "8",
-          "bracket_num": "4",
-          "horse_name": "ボウアンドアロー",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "川又",
-          "stable": "栗東吉村",
-          "score": 54.2,
-          "predicted_time": "1:35.7",
-          "time_diff": -0.88,
-          "max_time_index": 54.7,
-          "reasons": [
-            "ベース能力(予測タイム:1:35.7 / 指数:54.7): 54.7点",
-            "近5走掲示板級(複勝率0%/平均7.0位) +0pt",
-            "スローペース想定(後方届かず懸念) -1.0pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 56.0,
-          "recent_rating": 51.5,
-          "score_components": {
-            "base": 54.7,
-            "pace": -1.0,
-            "unparsed": 0.5
           },
           "mark": "✕"
         },
@@ -2419,7 +2707,7 @@
           "popularity": "0",
           "jockey": "川須",
           "stable": "栗東秋山",
-          "score": 46.0,
+          "score": 47.0,
           "predicted_time": "1:37.3",
           "time_diff": -2.5,
           "max_time_index": 45.0,
@@ -2430,8 +2718,15 @@
             "芝好走枠(7枠) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東秋山) +1.0pt",
             "【自動検出負け要因】前走大敗(10着)理由なき不振継続リスク -2.0pt",
-            "スローペース想定(後方届かず懸念) -1.0pt"
+            "スローペース想定(後方届かず懸念) -1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.675,
+            "front_rate": 0.0,
+            "closing_3f": 39.34,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 53.0,
           "recent_rating": 47.3,
@@ -2441,16 +2736,15 @@
             "class": 1.0,
             "bracket": 1.0,
             "stable": 1.0,
-            "prev_race": -2.0,
-            "pace": -1.0
+            "prev_race": -2.0
           },
           "mark": "✕"
         }
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 15 (ブロッサムスピア) 1点",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算700円)】 馬単1着固定: 15 ➔ 02, 01, 07, 10, 11, 04, 16 (計 7点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 15 / 2頭目: 02,01 / 3頭目: 02,01,07,10,11 (計 8点)"
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算700円)】 馬単1着固定: 15 ➔ 02, 07, 01, 11, 10, 04, 16 (計 7点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 15 / 2頭目: 02,07 / 3頭目: 02,07,01,11,10 (計 8点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "DOMINANT_AXIS",
@@ -2466,10 +2760,10 @@
           "axis": "15",
           "partners": [
             "02",
-            "01",
             "07",
-            "10",
+            "01",
             "11",
+            "10",
             "04",
             "16"
           ]
@@ -2481,14 +2775,14 @@
           ],
           "second": [
             "02",
-            "01"
+            "07"
           ],
           "third": [
             "02",
-            "01",
             "07",
-            "10",
-            "11"
+            "01",
+            "11",
+            "10"
           ]
         }
       },
@@ -2498,7 +2792,7 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 20,
           "target_time": "1:34.0",
-          "suitable_horses": "15番ブロッサムスピア、2番ムッチリスタイル、1番アドマイヤキングス、7番ナジュム",
+          "suitable_horses": "15番ブロッサムスピア、2番ムッチリスタイル、7番ナジュム、1番アドマイヤキングス",
           "formation": {
             "escape": "16レイヨンラゼール, 10ピースオーカー, 9ロンリーマン",
             "leading": "4ランゲ, 6ブラックミューズ, 15ブロッサムスピア, 1アドマイヤキングス",
@@ -2510,7 +2804,7 @@
                 "horse_name": "レイヨンラゼール",
                 "bracket_num": "8",
                 "jockey": "北村友",
-                "score": 62.7,
+                "score": 61.7,
                 "mark": "△",
                 "tactic": "逃げ",
                 "speed_score": 8.333333333333334
@@ -2520,7 +2814,7 @@
                 "horse_name": "ピースオーカー",
                 "bracket_num": "5",
                 "jockey": "坂井",
-                "score": 67.2,
+                "score": 66.2,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 5.666666666666666
@@ -2555,7 +2849,7 @@
                 "horse_name": "レイヨンラゼール",
                 "bracket_num": "8",
                 "jockey": "北村友",
-                "score": 62.7,
+                "score": 61.7,
                 "mark": "△",
                 "tactic": "逃げ",
                 "speed_score": 8.333333333333334
@@ -2568,7 +2862,7 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 35,
           "target_time": "1:34.8",
-          "suitable_horses": "15番ブロッサムスピア、2番ムッチリスタイル、1番アドマイヤキングス、7番ナジュム、10番ピースオーカー",
+          "suitable_horses": "15番ブロッサムスピア、2番ムッチリスタイル、7番ナジュム、1番アドマイヤキングス、11番フクノブルースカイ",
           "formation": {
             "escape": "16レイヨンラゼール, 10ピースオーカー",
             "leading": "9ロンリーマン, 4ランゲ, 6ブラックミューズ, 15ブロッサムスピア",
@@ -2580,7 +2874,7 @@
                 "horse_name": "レイヨンラゼール",
                 "bracket_num": "8",
                 "jockey": "北村友",
-                "score": 62.7,
+                "score": 61.7,
                 "mark": "△",
                 "tactic": "逃げ",
                 "speed_score": 8.333333333333334
@@ -2590,7 +2884,7 @@
                 "horse_name": "ピースオーカー",
                 "bracket_num": "5",
                 "jockey": "坂井",
-                "score": 67.2,
+                "score": 66.2,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 5.666666666666666
@@ -2604,7 +2898,7 @@
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
         "score_gap_1_2": 2.3,
-        "score_gap_5": 8.5,
+        "score_gap_5": 9.1,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
         "bet_style": "【最適マトリクス推奨: 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△) (実績ROI:284.4%)】",
         "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 平場・前半(1-8R) × 1強型 (DOMINANT)では 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 284.4%) および 馬連2頭軸 (◎○−相手)(ROI 124.9%) が最高パフォーマンスを記録]"
@@ -2742,6 +3036,7 @@
             "A評価騎手(中村) +1.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均1620m➔今回2910m)適応失速リスク -2.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 66.0,
           "recent_rating": 53.5,
@@ -2779,6 +3074,7 @@
             "前日(20261122)同会場好調厩舎(栗東中内田) +1.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均2084m➔今回2910m)適応失速リスク -2.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 71.0,
           "recent_rating": 59.0,
@@ -2814,6 +3110,7 @@
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(小野寺) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 65.0,
           "recent_rating": 59.0,
@@ -2848,6 +3145,7 @@
             "S評価騎手(△坂口) +2.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均2080m➔今回2910m)適応失速リスク -2.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 71.0,
           "recent_rating": 63.5,
@@ -2881,6 +3179,7 @@
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(大江圭) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 57.0,
           "recent_rating": 51.0,
@@ -2914,6 +3213,7 @@
             "同クラス1~3着実績あり +1.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均2064m➔今回2910m)適応失速リスク -2.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 86.0,
           "recent_rating": 60.7,
@@ -2944,6 +3244,7 @@
             "ベース能力(過去走基本点): 60.0点",
             "S評価騎手(森一) +2.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 64.0,
           "recent_rating": 53.7,
@@ -3316,6 +3617,7 @@
             "前日(20261122)同会場好調厩舎(栗東藤原) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3349,6 +3651,7 @@
             "前日(20261122)同会場好調厩舎(栗東長谷川) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3382,6 +3685,7 @@
             "トップ厩舎・リーディング上位(栗東福永) +1.0pt",
             "前日(20261122)同会場好調騎手(モレイラ) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3414,6 +3718,7 @@
             "前日(20261122)同会場好調厩舎(栗東宮地) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3444,6 +3749,7 @@
             "S評価騎手(武豊) +2.0pt",
             "前日(20261122)同会場好調騎手(武豊) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3472,6 +3778,7 @@
             "A評価騎手(斎藤) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3503,6 +3810,7 @@
             "トップ厩舎・リーディング上位(栗東野中) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3534,6 +3842,7 @@
             "A評価騎手(松若) +1.0pt",
             "前日(20261122)同会場好調騎手(松若) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3562,6 +3871,7 @@
             "A評価騎手(Ｍデムーロ) +1.0pt",
             "トップ厩舎・リーディング上位(栗東武幸) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3590,6 +3900,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3618,6 +3929,7 @@
             "芝好走枠(5枠) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3646,6 +3958,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3673,6 +3986,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4084,6 +4398,7 @@
             "前日(20261122)同会場好調厩舎(栗東藤原) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4118,6 +4433,7 @@
             "前日(20261122)同会場好調厩舎(栗東千田) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4151,6 +4467,7 @@
             "トップ厩舎・リーディング上位(栗東野中) +1.0pt",
             "前日(20261122)同会場好調騎手(岩田望) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4182,6 +4499,7 @@
             "トップ厩舎・リーディング上位(栗東武幸) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4215,6 +4533,7 @@
             "前日(20261122)同会場好調騎手(西村淳) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4248,6 +4567,7 @@
             "トップ厩舎・リーディング上位(栗東大根田) +1.0pt",
             "前日(20261122)同会場好調騎手(幸) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4280,6 +4600,7 @@
             "トップ厩舎・リーディング上位(栗東高橋一) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東高橋一) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4310,6 +4631,7 @@
             "S評価騎手(坂井) +2.0pt",
             "前日(20261122)同会場好調騎手(坂井) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4338,6 +4660,7 @@
             "トップ厩舎・リーディング上位(栗東高橋忠) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4367,6 +4690,7 @@
             "A評価騎手(田口) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4396,6 +4720,7 @@
             "前日(20261122)同会場好調騎手(△柴田裕) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東中竹) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4425,6 +4750,7 @@
             "ダート外枠優位(7枠) +1.0pt",
             "A評価騎手(Ｍデムーロ) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4455,6 +4781,7 @@
             "A評価騎手(吉村) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4486,6 +4813,7 @@
             "トップ厩舎・リーディング上位(栗東鈴木孝) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4515,6 +4843,7 @@
             "ベース能力(新馬・想定点): 60.0点",
             "トップ厩舎・リーディング上位(栗東上村) +1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4543,6 +4872,7 @@
             "トップ厩舎・リーディング上位(栗東小椋) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {},
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4985,6 +5315,12 @@
             "前日(20261122)同会場好調騎手(川田) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東中内田) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.565,
+            "front_rate": 0.4,
+            "closing_3f": 34.4,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 64.0,
           "recent_rating": 62.3,
@@ -5025,6 +5361,12 @@
             "前日(20261122)同会場好調騎手(Ｃデムーロ) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東友道) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.398,
+            "front_rate": 0.6,
+            "closing_3f": 36.0,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 69.0,
           "recent_rating": 62.0,
@@ -5065,6 +5407,12 @@
             "前日(20261122)同会場好調騎手(武豊) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.528,
+            "front_rate": 0.0,
+            "closing_3f": 34.44,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 69.0,
           "recent_rating": 60.3,
@@ -5104,6 +5452,12 @@
             "前日(20261122)同会場好調厩舎(栗東北出) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {
+            "early_ratio": 0.109,
+            "front_rate": 0.6,
+            "closing_3f": 35.16,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 67.0,
           "recent_rating": 60.3,
@@ -5141,6 +5495,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(鮫島駿) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.522,
+            "front_rate": 0.0,
+            "closing_3f": 34.2,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 74.0,
           "recent_rating": 72.0,
@@ -5178,6 +5538,12 @@
             "トップ厩舎・リーディング上位(栗東石橋) +1.0pt",
             "前日(20261122)同会場好調騎手(岩田望) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.371,
+            "front_rate": 0.0,
+            "closing_3f": 34.26,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 67.0,
           "recent_rating": 60.7,
@@ -5215,6 +5581,12 @@
             "前日(20261122)同会場好調騎手(松山) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東斉藤崇) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.477,
+            "front_rate": 0.4,
+            "closing_3f": 35.14,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 71.0,
           "recent_rating": 64.3,
@@ -5247,6 +5619,12 @@
             "最高スピード(接戦差0.1s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.679,
+            "front_rate": 0.0,
+            "closing_3f": 37.02,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 72.0,
           "recent_rating": 66.0,
@@ -5282,6 +5660,12 @@
             "前日(20261122)同会場好調騎手(坂井) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東杉山晴) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.367,
+            "front_rate": 0.2,
+            "closing_3f": 37.1,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 68.0,
           "recent_rating": 59.3,
@@ -5320,6 +5704,12 @@
             "前日(20261122)同会場好調厩舎(栗東高野) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.588,
+            "front_rate": 0.2,
+            "closing_3f": 34.04,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 69.0,
           "recent_rating": 65.6,
@@ -5358,6 +5748,12 @@
             "前日(20261122)同会場好調騎手(西村淳) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.802,
+            "front_rate": 0.0,
+            "closing_3f": 34.44,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 74.0,
           "recent_rating": 68.3,
@@ -5392,6 +5788,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(吉村) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.528,
+            "front_rate": 0.4,
+            "closing_3f": 34.58,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 74.0,
           "recent_rating": 62.3,
@@ -5428,6 +5830,12 @@
             "トップ厩舎・リーディング上位(栗東高柳大) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.861,
+            "front_rate": 0.0,
+            "closing_3f": 34.66,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 68.0,
           "recent_rating": 65.6,
@@ -5464,6 +5872,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(Ｍデムーロ) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.639,
+            "front_rate": 0.2,
+            "closing_3f": 36.14,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 65.0,
           "recent_rating": 56.0,
@@ -5498,6 +5912,12 @@
             "A評価騎手(◇小林美) +1.0pt",
             "トップ厩舎・リーディング上位(美浦鈴木伸) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.267,
+            "front_rate": 0.4,
+            "closing_3f": 34.5,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 68.0,
           "recent_rating": 65.3,
@@ -5531,6 +5951,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.652,
+            "front_rate": 0.0,
+            "closing_3f": 35.92,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 67.0,
           "recent_rating": 62.3,
@@ -5565,6 +5991,12 @@
             "【自動検出負け要因】急激な距離変更(過去走平均2240m➔今回1800m)適応失速リスク -2.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.784,
+            "front_rate": 0.0,
+            "closing_3f": 34.7,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 73.0,
           "recent_rating": 67.9,
@@ -5602,6 +6034,12 @@
             "前日(20261122)同会場好調厩舎(栗東森田) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {
+            "early_ratio": 0.116,
+            "front_rate": 0.6,
+            "closing_3f": 37.0,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 67.0,
           "recent_rating": 60.9,
@@ -6002,7 +6440,7 @@
           "popularity": "0",
           "jockey": "北村友",
           "stable": "栗東中竹",
-          "score": 71.6,
+          "score": 72.6,
           "predicted_time": "1:11.3",
           "time_diff": 0.18,
           "max_time_index": 61.1,
@@ -6017,8 +6455,15 @@
             "S評価騎手(北村友) +2.0pt",
             "前日(20261122)同会場好調騎手(北村友) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東中竹) +1.0pt",
-            "スローペース想定(後方届かず懸念) -1.0pt"
+            "スローペース想定(後方届かず懸念) -1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.618,
+            "front_rate": 0.0,
+            "closing_3f": 34.48,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 78.0,
           "recent_rating": 77.3,
@@ -6029,8 +6474,7 @@
             "class": 1.0,
             "bracket": 1.0,
             "jockey": 3.0,
-            "stable": 1.0,
-            "pace": -1.0
+            "stable": 1.0
           },
           "mark": "◎"
         },
@@ -6058,6 +6502,12 @@
             "A評価騎手(田口) +1.0pt",
             "トップ厩舎・リーディング上位(栗東大橋) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.492,
+            "front_rate": 0.2,
+            "closing_3f": 35.72,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 80.0,
           "recent_rating": 71.7,
@@ -6072,45 +6522,46 @@
           "mark": "○"
         },
         {
-          "horse_id": "2023104700",
-          "horse_num": "11",
-          "bracket_num": "6",
-          "horse_name": "カナタコナタ",
+          "horse_id": "2023102567",
+          "horse_num": "6",
+          "bracket_num": "4",
+          "horse_name": "フェアリーライズ",
           "rank": "",
           "odds": "0",
           "popularity": "0",
-          "jockey": "西村淳",
-          "stable": "栗東高橋一",
-          "score": 70.0,
-          "predicted_time": "1:12.1",
-          "time_diff": -0.58,
-          "max_time_index": 56.5,
+          "jockey": "川須",
+          "stable": "栗東秋山",
+          "score": 70.7,
+          "predicted_time": "1:11.4",
+          "time_diff": 0.12,
+          "max_time_index": 60.7,
           "reasons": [
-            "ベース能力(予測タイム:1:12.1 / 指数:56.5): 56.5点",
-            "近5走安定(複勝率38%/平均4.8位) +1pt",
-            "接戦好走歴(着差0.3s) +1pt",
-            "同コース超得意(複勝率50%) +2.0pt",
-            "【右回り適性良好】同回り過去走(複勝率50% / 2/4走) +1pt",
+            "ベース能力(予測タイム:1:11.4 / 指数:60.7): 60.7点",
+            "近5走安定(複勝率44%/平均5.2位) +1pt",
+            "最高スピード(接戦差0.1s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
-            "ダート外枠優位(6枠) +1.0pt",
-            "S評価騎手(西村淳) +2.0pt",
-            "トップ厩舎・リーディング上位(栗東高橋一) +1.0pt",
-            "前日(20261122)同会場好調騎手(西村淳) +1.0pt",
-            "前日(20261122)同会場好調厩舎(栗東高橋一) +1.0pt",
-            "スローペース想定(単騎前残り恵まれ) +1.5pt"
+            "重賞・グレード競走実績あり(5着以内/接戦) +2.0pt",
+            "前日(20261122)同会場好調厩舎(栗東秋山) +1.0pt",
+            "【3勝/A級レイティング保持(Peak:94.0)】 +1.0pt",
+            "【メンバー単独最上位レイティング(Peak:94.0 / 2位差:12.0)】 +2.5pt",
+            "スローペース想定(後方届かず懸念) -1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.661,
+            "front_rate": 0.0,
+            "closing_3f": 35.32,
+            "style_runs": 5
+          },
           "raw_reasons": [],
-          "peak_rating": 72.0,
-          "recent_rating": 66.5,
+          "peak_rating": 94.0,
+          "recent_rating": 71.0,
           "score_components": {
-            "base": 56.5,
-            "place_rate": 4.0,
-            "close_finish": 1.0,
-            "class": 1.0,
-            "bracket": 1.0,
-            "jockey": 3.0,
-            "stable": 2.0,
-            "pace": 1.5
+            "base": 60.7,
+            "place_rate": 1.0,
+            "close_finish": 3.5,
+            "class": 4.5,
+            "stable": 1.0
           },
           "mark": "▲"
         },
@@ -6140,6 +6591,12 @@
             "前日(20261122)同会場好調厩舎(栗東茶木) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.589,
+            "front_rate": 0.0,
+            "closing_3f": 36.16,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 82.0,
           "recent_rating": 72.7,
@@ -6156,40 +6613,53 @@
           "mark": "☆"
         },
         {
-          "horse_id": "2023102567",
-          "horse_num": "6",
-          "bracket_num": "4",
-          "horse_name": "フェアリーライズ",
+          "horse_id": "2023104700",
+          "horse_num": "11",
+          "bracket_num": "6",
+          "horse_name": "カナタコナタ",
           "rank": "",
           "odds": "0",
           "popularity": "0",
-          "jockey": "川須",
-          "stable": "栗東秋山",
-          "score": 69.7,
-          "predicted_time": "1:11.4",
-          "time_diff": 0.12,
-          "max_time_index": 60.7,
+          "jockey": "西村淳",
+          "stable": "栗東高橋一",
+          "score": 69.0,
+          "predicted_time": "1:12.1",
+          "time_diff": -0.58,
+          "max_time_index": 56.5,
           "reasons": [
-            "ベース能力(予測タイム:1:11.4 / 指数:60.7): 60.7点",
-            "近5走安定(複勝率44%/平均5.2位) +1pt",
-            "最高スピード(接戦差0.1s) +1.5pt",
+            "ベース能力(予測タイム:1:12.1 / 指数:56.5): 56.5点",
+            "近5走安定(複勝率38%/平均4.8位) +1pt",
+            "接戦好走歴(着差0.3s) +1pt",
+            "同コース超得意(複勝率50%) +2.0pt",
+            "【右回り適性良好】同回り過去走(複勝率50% / 2/4走) +1pt",
             "同クラス1~3着実績あり +1.0pt",
-            "重賞・グレード競走実績あり(5着以内/接戦) +2.0pt",
-            "前日(20261122)同会場好調厩舎(栗東秋山) +1.0pt",
-            "【3勝/A級レイティング保持(Peak:94.0)】 +1.0pt",
-            "【メンバー単独最上位レイティング(Peak:94.0 / 2位差:12.0)】 +2.5pt",
-            "スローペース想定(後方届かず懸念) -1.0pt"
+            "ダート外枠優位(6枠) +1.0pt",
+            "S評価騎手(西村淳) +2.0pt",
+            "トップ厩舎・リーディング上位(栗東高橋一) +1.0pt",
+            "前日(20261122)同会場好調騎手(西村淳) +1.0pt",
+            "前日(20261122)同会場好調厩舎(栗東高橋一) +1.0pt",
+            "スローペース想定(単騎前残り恵まれ) +1.5pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.096,
+            "front_rate": 1.0,
+            "closing_3f": 38.02,
+            "style_runs": 5
+          },
           "raw_reasons": [],
-          "peak_rating": 94.0,
-          "recent_rating": 71.0,
+          "peak_rating": 72.0,
+          "recent_rating": 66.5,
           "score_components": {
-            "base": 60.7,
-            "place_rate": 1.0,
-            "close_finish": 3.5,
-            "class": 4.5,
-            "stable": 1.0,
-            "pace": -1.0
+            "base": 56.5,
+            "place_rate": 4.0,
+            "close_finish": 1.0,
+            "class": 1.0,
+            "bracket": 1.0,
+            "jockey": 3.0,
+            "stable": 2.0,
+            "pace": 1.5,
+            "other": -1.0
           },
           "mark": "☆"
         },
@@ -6217,6 +6687,12 @@
             "前日(20261122)同会場好調騎手(松山) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {
+            "early_ratio": 0.287,
+            "front_rate": 0.4,
+            "closing_3f": 36.66,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 74.0,
           "recent_rating": 71.3,
@@ -6240,7 +6716,7 @@
           "popularity": "0",
           "jockey": "武豊",
           "stable": "栗東庄野",
-          "score": 67.7,
+          "score": 68.7,
           "predicted_time": "1:11.8",
           "time_diff": -0.3,
           "max_time_index": 58.2,
@@ -6255,8 +6731,15 @@
             "S評価騎手(武豊) +2.0pt",
             "前日(20261122)同会場好調騎手(武豊) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東庄野) +1.0pt",
-            "スローペース想定(後方届かず懸念) -1.0pt"
+            "スローペース想定(後方届かず懸念) -1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.662,
+            "front_rate": 0.0,
+            "closing_3f": 36.04,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 72.0,
           "recent_rating": 68.0,
@@ -6267,8 +6750,7 @@
             "class": 1.0,
             "bracket": 1.0,
             "jockey": 3.0,
-            "stable": 1.0,
-            "pace": -1.0
+            "stable": 1.0
           },
           "mark": "△"
         },
@@ -6295,6 +6777,12 @@
             "A評価騎手(高杉) +1.0pt",
             "トップ厩舎・リーディング上位(栗東小栗) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.325,
+            "front_rate": 0.4,
+            "closing_3f": 36.14,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 77.0,
           "recent_rating": 66.5,
@@ -6319,7 +6807,7 @@
           "popularity": "0",
           "jockey": "▲河原田",
           "stable": "美浦村田",
-          "score": 64.5,
+          "score": 65.5,
           "predicted_time": "1:11.4",
           "time_diff": 0.09,
           "max_time_index": 60.5,
@@ -6328,8 +6816,15 @@
             "近5走掲示板級(複勝率30%/平均7.1位) +0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
-            "ダート外枠優位(8枠) +1.0pt"
+            "ダート外枠優位(8枠) +1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.63,
+            "front_rate": 0.0,
+            "closing_3f": 35.1,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 71.0,
           "recent_rating": 67.9,
@@ -6338,45 +6833,50 @@
             "close_finish": 1.5,
             "class": 1.0,
             "bracket": 1.0,
+            "pace": 1.0,
             "unparsed": 0.5
           },
           "mark": "△"
         },
         {
-          "horse_id": "2023103929",
-          "horse_num": "1",
-          "bracket_num": "1",
-          "horse_name": "ウーマンズパワー",
+          "horse_id": "2023105806",
+          "horse_num": "7",
+          "bracket_num": "4",
+          "horse_name": "ロードヴィゴラス",
           "rank": "",
           "odds": "0",
           "popularity": "0",
-          "jockey": "☆田山",
-          "stable": "栗東中尾",
-          "score": 63.9,
+          "jockey": "▲和田陽",
+          "stable": "栗東四位",
+          "score": 64.2,
           "predicted_time": "1:11.5",
-          "time_diff": -0.01,
-          "max_time_index": 59.9,
+          "time_diff": -0.04,
+          "max_time_index": 59.7,
           "reasons": [
-            "ベース能力(予測タイム:1:11.5 / 指数:59.9): 59.9点",
-            "近5走安定(複勝率40%/平均5.6位) +1pt",
-            "最高スピード(接戦差0.1s) +1.5pt",
+            "ベース能力(予測タイム:1:11.5 / 指数:59.7): 59.7点",
+            "近5走安定(複勝率43%/平均4.1位) +1pt",
+            "最高スピード(接戦差0.0s) +1.5pt",
             "【右回り適性良好】同回り過去走(複勝率43% / 3/7走) +1pt",
             "同クラス1~3着実績あり +1.0pt",
-            "【自動検出負け要因】前走大敗(15着)理由なき不振継続リスク -2.0pt",
-            "スローペース想定(単騎前残り恵まれ) +1.5pt"
+            "スローペース想定(後方届かず懸念) -1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.913,
+            "front_rate": 0.0,
+            "closing_3f": 35.68,
+            "style_runs": 5
+          },
           "raw_reasons": [],
-          "peak_rating": 73.0,
-          "recent_rating": 65.3,
+          "peak_rating": 76.0,
+          "recent_rating": 69.3,
           "score_components": {
-            "base": 59.9,
+            "base": 59.7,
             "place_rate": 2.0,
             "close_finish": 1.5,
-            "class": 1.0,
-            "prev_race": -2.0,
-            "pace": 1.5
+            "class": 1.0
           },
-          "mark": "−"
+          "mark": "△"
         },
         {
           "horse_id": "2022106169",
@@ -6400,6 +6900,12 @@
             "トップ厩舎・リーディング上位(栗東杉山佳) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東杉山佳) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.428,
+            "front_rate": 0.2,
+            "closing_3f": 36.42,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 79.0,
           "recent_rating": 64.3,
@@ -6413,36 +6919,46 @@
           "mark": "−"
         },
         {
-          "horse_id": "2023105806",
-          "horse_num": "7",
-          "bracket_num": "4",
-          "horse_name": "ロードヴィゴラス",
+          "horse_id": "2023103929",
+          "horse_num": "1",
+          "bracket_num": "1",
+          "horse_name": "ウーマンズパワー",
           "rank": "",
           "odds": "0",
           "popularity": "0",
-          "jockey": "▲和田陽",
-          "stable": "栗東四位",
-          "score": 63.2,
+          "jockey": "☆田山",
+          "stable": "栗東中尾",
+          "score": 62.9,
           "predicted_time": "1:11.5",
-          "time_diff": -0.04,
-          "max_time_index": 59.7,
+          "time_diff": -0.01,
+          "max_time_index": 59.9,
           "reasons": [
-            "ベース能力(予測タイム:1:11.5 / 指数:59.7): 59.7点",
-            "近5走安定(複勝率43%/平均4.1位) +1pt",
-            "最高スピード(接戦差0.0s) +1.5pt",
+            "ベース能力(予測タイム:1:11.5 / 指数:59.9): 59.9点",
+            "近5走安定(複勝率40%/平均5.6位) +1pt",
+            "最高スピード(接戦差0.1s) +1.5pt",
             "【右回り適性良好】同回り過去走(複勝率43% / 3/7走) +1pt",
             "同クラス1~3着実績あり +1.0pt",
-            "スローペース想定(後方届かず懸念) -1.0pt"
+            "【自動検出負け要因】前走大敗(15着)理由なき不振継続リスク -2.0pt",
+            "スローペース想定(単騎前残り恵まれ) +1.5pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.173,
+            "front_rate": 0.6,
+            "closing_3f": 34.94,
+            "style_runs": 5
+          },
           "raw_reasons": [],
-          "peak_rating": 76.0,
-          "recent_rating": 69.3,
+          "peak_rating": 73.0,
+          "recent_rating": 65.3,
           "score_components": {
-            "base": 59.7,
+            "base": 59.9,
             "place_rate": 2.0,
             "close_finish": 1.5,
             "class": 1.0,
-            "pace": -1.0
+            "prev_race": -2.0,
+            "pace": 1.5,
+            "other": -1.0
           },
           "mark": "−"
         },
@@ -6469,6 +6985,12 @@
             "トップ厩舎・リーディング上位(栗東大久保) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {
+            "early_ratio": 0.337,
+            "front_rate": 0.6,
+            "closing_3f": 36.68,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 61.7,
@@ -6504,6 +7026,12 @@
             "ダート外枠優位(6枠) +1.0pt",
             "A評価騎手(吉村) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.35,
+            "front_rate": 0.0,
+            "closing_3f": 37.26,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 71.6,
           "recent_rating": 70.5,
@@ -6527,7 +7055,7 @@
           "popularity": "0",
           "jockey": "秋山稔",
           "stable": "美浦的場",
-          "score": 56.5,
+          "score": 55.5,
           "predicted_time": "1:12.4",
           "time_diff": -0.92,
           "max_time_index": 54.5,
@@ -6537,8 +7065,15 @@
             "最高スピード(接戦差0.0s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(8枠) +1.0pt",
-            "【自動検出負け要因】前走大敗(16着)理由なき不振継続リスク -2.0pt"
+            "【自動検出負け要因】前走大敗(16着)理由なき不振継続リスク -2.0pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.227,
+            "front_rate": 0.75,
+            "closing_3f": 41.67,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 72.0,
           "recent_rating": 64.7,
@@ -6548,57 +7083,45 @@
             "class": 1.0,
             "bracket": 1.0,
             "prev_race": -2.0,
+            "other": -1.0,
             "unparsed": 0.5
           },
           "mark": "−"
         }
       ],
       "recommended_bets": {
-        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイド軸流し: 12 − 02, 11, 09 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算800円)】 馬単2頭軸裏表: 本線 12 ⇄ 02 (2点) ＋ 相手 12,02 ➔ 11, 09, 06 (計 8点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算800円)】 3連複フォーメーション: 1頭目: 12 / 2頭目: 02,11 / 3頭目: 02,11,09,06,03 (計 8点) (実績ROI: 104.3%)"
+        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 12, 02, 06 (計 3点)",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 12, 02, 06, 09 (計 6点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 12, 02, 06, 09, 11 (計 10点)"
       },
       "recommended_bets_detail": {
-        "bet_pattern": "DUO_BATTLE",
-        "matrix_label": "京都 × 平場・前半(1-8R) × 2強型 (DUO_BATTLE)",
+        "bet_pattern": "CHAOS_BOX",
+        "matrix_label": "京都 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)",
         "plan_a": {
-          "type": "nagashi",
-          "axis": [
-            "12"
-          ],
-          "partners": [
-            "02",
-            "11",
-            "09"
-          ]
-        },
-        "plan_b": {
-          "type": "umatan_duo",
-          "axes": [
+          "type": "box",
+          "horses": [
             "12",
-            "02"
-          ],
-          "partners": [
-            "11",
-            "09",
+            "02",
             "06"
           ]
         },
-        "plan_c": {
-          "type": "formation",
-          "first": [
-            "12"
-          ],
-          "second": [
+        "plan_b": {
+          "type": "box",
+          "horses": [
+            "12",
             "02",
-            "11"
-          ],
-          "third": [
-            "02",
-            "11",
-            "09",
             "06",
-            "03"
+            "09"
+          ]
+        },
+        "plan_c": {
+          "type": "box",
+          "horses": [
+            "12",
+            "02",
+            "06",
+            "09",
+            "11"
           ]
         }
       },
@@ -6608,7 +7131,7 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 20,
           "target_time": "1:10.3",
-          "suitable_horses": "2番リアルアルバ、12番モンサンゴールデン、9番ダノンモンテローザ、6番フェアリーライズ",
+          "suitable_horses": "12番モンサンゴールデン、2番リアルアルバ、6番フェアリーライズ、9番ダノンモンテローザ",
           "formation": {
             "escape": "11カナタコナタ, 1ウーマンズパワー, 4エコロレバン",
             "leading": "3オプティモ, 8エスカレイト, 2リアルアルバ, 14ヒナアラレ",
@@ -6620,8 +7143,8 @@
                 "horse_name": "カナタコナタ",
                 "bracket_num": "6",
                 "jockey": "西村淳",
-                "score": 70.0,
-                "mark": "▲",
+                "score": 69.0,
+                "mark": "☆",
                 "tactic": "逃げ",
                 "speed_score": 8.4
               },
@@ -6630,7 +7153,7 @@
                 "horse_name": "ウーマンズパワー",
                 "bracket_num": "1",
                 "jockey": "☆田山",
-                "score": 63.9,
+                "score": 62.9,
                 "mark": "−",
                 "tactic": "先行",
                 "speed_score": 5.2
@@ -6647,7 +7170,7 @@
               }
             ]
           },
-          "insight": "テンの速度を誇る11カナタコナタ、1ウーマンズパワー、4エコロレバンが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す2リアルアルバ、12モンサンゴールデンらに絶好の展開が向きます。"
+          "insight": "テンの速度を誇る11カナタコナタ、1ウーマンズパワー、4エコロレバンが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す12モンサンゴールデン、2リアルアルバらに絶好の展開が向きます。"
         },
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
@@ -6665,8 +7188,8 @@
                 "horse_name": "カナタコナタ",
                 "bracket_num": "6",
                 "jockey": "西村淳",
-                "score": 70.0,
-                "mark": "▲",
+                "score": 69.0,
+                "mark": "☆",
                 "tactic": "逃げ",
                 "speed_score": 8.4
               }
@@ -6678,7 +7201,7 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 35,
           "target_time": "1:11.1",
-          "suitable_horses": "2番リアルアルバ、12番モンサンゴールデン、11番カナタコナタ、9番ダノンモンテローザ、6番フェアリーライズ",
+          "suitable_horses": "12番モンサンゴールデン、2番リアルアルバ、6番フェアリーライズ、9番ダノンモンテローザ、11番カナタコナタ",
           "formation": {
             "escape": "11カナタコナタ, 1ウーマンズパワー",
             "leading": "4エコロレバン, 3オプティモ, 8エスカレイト, 2リアルアルバ",
@@ -6690,8 +7213,8 @@
                 "horse_name": "カナタコナタ",
                 "bracket_num": "6",
                 "jockey": "西村淳",
-                "score": 70.0,
-                "mark": "▲",
+                "score": 69.0,
+                "mark": "☆",
                 "tactic": "逃げ",
                 "speed_score": 8.4
               },
@@ -6700,7 +7223,7 @@
                 "horse_name": "ウーマンズパワー",
                 "bracket_num": "1",
                 "jockey": "☆田山",
-                "score": 63.9,
+                "score": 62.9,
                 "mark": "−",
                 "tactic": "先行",
                 "speed_score": 5.2
@@ -6711,13 +7234,13 @@
         }
       },
       "race_diagnosis": {
-        "chaos_type": "標準〜好カード (2強・一騎討ち)",
-        "chaos_stars": "★★☆☆☆ (中)",
-        "score_gap_1_2": 0.0,
-        "score_gap_5": 1.9,
-        "axis_confidence": "【Aランク】有力2強 (◎○接戦)",
-        "bet_style": "【最適マトリクス推奨: 3連複フォーメーション (1:◎/2:○▲/3:○▲☆△) (実績ROI:104.3%)】",
-        "short_summary": "◎と○の指数が拮抗している【2強・一騎討ち型】レースです。◎・○の単勝2頭押さえおよび馬単折り返し・3連単裏表フォーメーションで効率よく高配当を狙います。 [過去データ検証: 京都 × 平場・前半(1-8R) × 2強型 (DUO_BATTLE)では 3連複フォーメーション (1:◎/2:○▲/3:○▲☆△)(ROI 104.3%) が最高パフォーマンスを記録]"
+        "chaos_type": "大混戦レース (波乱警戒・ヒモ荒れ)",
+        "chaos_stars": "★★★★★ (高)",
+        "score_gap_1_2": 1.0,
+        "score_gap_5": 3.6,
+        "axis_confidence": "【Cランク】混戦軸 (軸崩れ警戒)",
+        "bet_style": "【最適マトリクス推奨: 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△) (実績ROI:266.8%)】",
+        "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 京都 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)では 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 266.8%) および 単勝1点 (◎)(ROI 199.1%) が最高パフォーマンスを記録]"
       }
     },
     {
@@ -6931,6 +7454,12 @@
             "トップ厩舎・リーディング上位(栗東宮地) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東宮地) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.386,
+            "front_rate": 0.4,
+            "closing_3f": 36.78,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 74.0,
           "recent_rating": 73.7,
@@ -6969,6 +7498,12 @@
             "S評価騎手(モレイラ) +2.0pt",
             "前日(20261122)同会場好調騎手(モレイラ) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.552,
+            "front_rate": 0.0,
+            "closing_3f": 37.28,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 82.0,
           "recent_rating": 73.3,
@@ -7007,6 +7542,12 @@
             "前日(20261122)同会場好調騎手(松若) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {
+            "early_ratio": 0.257,
+            "front_rate": 0.8,
+            "closing_3f": 39.26,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 80.0,
           "recent_rating": 68.3,
@@ -7046,6 +7587,12 @@
             "S評価騎手(浜中) +2.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.858,
+            "front_rate": 0.2,
+            "closing_3f": 37.02,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 78.0,
           "recent_rating": 71.7,
@@ -7081,6 +7628,12 @@
             "ダート外枠優位(5枠) +1.0pt",
             "A評価騎手(高杉) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.512,
+            "front_rate": 0.0,
+            "closing_3f": 36.8,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 81.0,
           "recent_rating": 76.0,
@@ -7090,6 +7643,53 @@
             "class": 1.0,
             "bracket": 1.0,
             "jockey": 1.0,
+            "unparsed": 0.5
+          },
+          "mark": "☆"
+        },
+        {
+          "horse_id": "2022103775",
+          "horse_num": "2",
+          "bracket_num": "2",
+          "horse_name": "テイエムパイロット",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "柴田裕",
+          "stable": "栗東秋山",
+          "score": 63.5,
+          "predicted_time": "1:52.6",
+          "time_diff": -0.84,
+          "max_time_index": 55.0,
+          "reasons": [
+            "ベース能力(予測タイム:1:52.6 / 指数:55.0): 55.0点",
+            "近5走掲示板級(複勝率20%/平均6.2位) +0pt",
+            "接戦好走歴(着差0.3s) +1pt",
+            "同コース適性高(複勝率33%) +1pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "前日(20261122)同会場好調騎手(柴田裕) +1.0pt",
+            "前日(20261122)同会場好調厩舎(栗東秋山) +1.0pt",
+            "スローペース想定(単騎前残り恵まれ) +1.5pt",
+            "位置取り指数: 単騎逃げ想定 +1.5pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.203,
+            "front_rate": 0.6,
+            "closing_3f": 39.26,
+            "style_runs": 5
+          },
+          "raw_reasons": [],
+          "peak_rating": 75.0,
+          "recent_rating": 68.0,
+          "score_components": {
+            "base": 55.0,
+            "place_rate": 1.0,
+            "close_finish": 1.0,
+            "class": 1.0,
+            "jockey": 1.0,
+            "stable": 1.0,
+            "pace": 1.5,
+            "other": 1.5,
             "unparsed": 0.5
           },
           "mark": "☆"
@@ -7118,6 +7718,12 @@
             "S評価騎手(Ｃデムーロ) +2.0pt",
             "前日(20261122)同会場好調騎手(Ｃデムーロ) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.28,
+            "front_rate": 0.0,
+            "closing_3f": 38.3,
+            "style_runs": 3
+          },
           "raw_reasons": [],
           "peak_rating": 83.0,
           "recent_rating": 77.3,
@@ -7128,45 +7734,6 @@
             "class": 1.0,
             "bracket": 1.0,
             "jockey": 3.0
-          },
-          "mark": "☆"
-        },
-        {
-          "horse_id": "2022103775",
-          "horse_num": "2",
-          "bracket_num": "2",
-          "horse_name": "テイエムパイロット",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "柴田裕",
-          "stable": "栗東秋山",
-          "score": 62.0,
-          "predicted_time": "1:52.6",
-          "time_diff": -0.84,
-          "max_time_index": 55.0,
-          "reasons": [
-            "ベース能力(予測タイム:1:52.6 / 指数:55.0): 55.0点",
-            "近5走掲示板級(複勝率20%/平均6.2位) +0pt",
-            "接戦好走歴(着差0.3s) +1pt",
-            "同コース適性高(複勝率33%) +1pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "前日(20261122)同会場好調騎手(柴田裕) +1.0pt",
-            "前日(20261122)同会場好調厩舎(栗東秋山) +1.0pt",
-            "スローペース想定(単騎前残り恵まれ) +1.5pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 75.0,
-          "recent_rating": 68.0,
-          "score_components": {
-            "base": 55.0,
-            "place_rate": 1.0,
-            "close_finish": 1.0,
-            "class": 1.0,
-            "jockey": 1.0,
-            "stable": 1.0,
-            "pace": 1.5,
-            "unparsed": 0.5
           },
           "mark": "△"
         },
@@ -7194,6 +7761,12 @@
             "トップ厩舎・リーディング上位(美浦平岩) +1.0pt",
             "前日(20261122)同会場好調騎手(幸) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.485,
+            "front_rate": 0.6,
+            "closing_3f": 38.8,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 75.0,
           "recent_rating": 63.2,
@@ -7229,6 +7802,12 @@
             "S評価騎手(西村淳) +2.0pt",
             "前日(20261122)同会場好調騎手(西村淳) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.6,
+            "front_rate": 0.2,
+            "closing_3f": 38.62,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 79.0,
           "recent_rating": 65.7,
@@ -7260,6 +7839,12 @@
             "ダート外枠優位(7枠) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.826,
+            "front_rate": 0.0,
+            "closing_3f": 37.78,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 71.0,
           "recent_rating": 63.3,
@@ -7290,6 +7875,12 @@
             "【自動検出負け要因】前走大敗(12着)理由なき不振継続リスク -2.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.938,
+            "front_rate": 0.0,
+            "closing_3f": 37.46,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 71.0,
           "recent_rating": 63.3,
@@ -7323,6 +7914,12 @@
             "【自動検出負け要因】前走大敗(11着)理由なき不振継続リスク -2.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.974,
+            "front_rate": 0.0,
+            "closing_3f": 37.86,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 73.0,
           "recent_rating": 56.7,
@@ -7357,6 +7954,12 @@
             "【自動検出負け要因】前走大敗(14着)理由なき不振継続リスク -2.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.904,
+            "front_rate": 0.0,
+            "closing_3f": 37.38,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 77.0,
           "recent_rating": 62.3,
@@ -7433,8 +8036,8 @@
                 "horse_name": "テイエムパイロット",
                 "bracket_num": "2",
                 "jockey": "柴田裕",
-                "score": 62.0,
-                "mark": "△",
+                "score": 63.5,
+                "mark": "☆",
                 "tactic": "逃げ",
                 "speed_score": 7.8
               },
@@ -7478,8 +8081,8 @@
                 "horse_name": "テイエムパイロット",
                 "bracket_num": "2",
                 "jockey": "柴田裕",
-                "score": 62.0,
-                "mark": "△",
+                "score": 63.5,
+                "mark": "☆",
                 "tactic": "逃げ",
                 "speed_score": 7.8
               }
@@ -7503,8 +8106,8 @@
                 "horse_name": "テイエムパイロット",
                 "bracket_num": "2",
                 "jockey": "柴田裕",
-                "score": 62.0,
-                "mark": "△",
+                "score": 63.5,
+                "mark": "☆",
                 "tactic": "逃げ",
                 "speed_score": 7.8
               },
@@ -7775,6 +8378,12 @@
             "【メンバー上位レイティング(Peak:88.0)】 +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.555,
+            "front_rate": 0.0,
+            "closing_3f": 33.82,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 88.0,
           "recent_rating": 76.7,
@@ -7816,6 +8425,12 @@
             "【3勝/A級レイティング保持(Peak:90.0)】 +1.0pt",
             "【メンバー上位レイティング(Peak:90.0)】 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.382,
+            "front_rate": 0.0,
+            "closing_3f": 33.74,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 90.0,
           "recent_rating": 81.3,
@@ -7857,6 +8472,12 @@
             "前日(20261122)同会場好調厩舎(栗東安田) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.487,
+            "front_rate": 0.6,
+            "closing_3f": 34.28,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 82.0,
           "recent_rating": 68.0,
@@ -7900,6 +8521,12 @@
             "【自動検出負け要因】前走大敗(11着)理由なき不振継続リスク -2.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.677,
+            "front_rate": 0.0,
+            "closing_3f": 33.42,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 88.0,
           "recent_rating": 71.3,
@@ -7941,6 +8568,12 @@
             "【メンバー上位レイティング(Peak:88.0)】 +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.691,
+            "front_rate": 0.0,
+            "closing_3f": 33.38,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 88.0,
           "recent_rating": 75.3,
@@ -7977,6 +8610,12 @@
             "トップ厩舎・リーディング上位(栗東高橋亮) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {
+            "early_ratio": 0.12,
+            "front_rate": 1.0,
+            "closing_3f": 34.94,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 83.0,
           "recent_rating": 69.7,
@@ -8014,6 +8653,12 @@
             "前日(20261122)同会場好調騎手(松若) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.694,
+            "front_rate": 0.0,
+            "closing_3f": 33.18,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 84.0,
           "recent_rating": 68.0,
@@ -8048,6 +8693,12 @@
             "【自動検出負け要因】前走大敗(11着)理由なき不振継続リスク -2.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.516,
+            "front_rate": 0.4,
+            "closing_3f": 34.44,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 86.0,
           "recent_rating": 70.0,
@@ -8082,6 +8733,12 @@
             "トップ厩舎・リーディング上位(栗東中村) +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.774,
+            "front_rate": 0.0,
+            "closing_3f": 33.3,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 86.0,
           "recent_rating": 76.3,
@@ -8114,6 +8771,12 @@
             "OP・上級クラス好走実績あり(3着以内/接戦) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {
+            "early_ratio": 0.174,
+            "front_rate": 0.6,
+            "closing_3f": 34.82,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 87.0,
           "recent_rating": 73.2,
@@ -8141,6 +8804,12 @@
           "reasons": [
             "ベース能力(予測タイム:1:20.5 / 指数:63.4): 63.4点"
           ],
+          "style_features": {
+            "early_ratio": 0.533,
+            "front_rate": 0.2,
+            "closing_3f": 34.12,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 85.0,
           "recent_rating": 77.3,
@@ -8173,6 +8842,12 @@
             "【メンバー上位レイティング(Peak:88.0)】 +1.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.673,
+            "front_rate": 0.0,
+            "closing_3f": 33.86,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 88.0,
           "recent_rating": 77.0,
@@ -8212,6 +8887,12 @@
             "【3勝/A級レイティング保持(Peak:88.0)】 +1.0pt",
             "【メンバー上位レイティング(Peak:88.0)】 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.463,
+            "front_rate": 0.2,
+            "closing_3f": 38.02,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 88.0,
           "recent_rating": 65.7,
@@ -8244,6 +8925,12 @@
             "S評価騎手(鮫島良) +2.0pt",
             "トップ厩舎・リーディング上位(栗東河嶋) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.392,
+            "front_rate": 0.4,
+            "closing_3f": 37.04,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 82.0,
           "recent_rating": 68.7,
@@ -8278,6 +8965,12 @@
             "【自動検出負け要因】前走大敗(12着)理由なき不振継続リスク -2.0pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.941,
+            "front_rate": 0.0,
+            "closing_3f": 35.25,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 91.0,
           "recent_rating": 62.7,
@@ -8625,7 +9318,7 @@
           "popularity": "0",
           "jockey": "北村友",
           "stable": "栗東上村",
-          "score": 80.0,
+          "score": 79.0,
           "predicted_time": "1:57.4",
           "time_diff": 1.41,
           "max_time_index": 68.5,
@@ -8639,8 +9332,15 @@
             "S評価騎手(北村友) +2.0pt",
             "トップ厩舎・リーディング上位(栗東上村) +1.0pt",
             "前日(20261122)同会場好調騎手(北村友) +1.0pt",
-            "スローペース想定(単騎前残り恵まれ) +1.5pt"
+            "スローペース想定(単騎前残り恵まれ) +1.5pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.2,
+            "front_rate": 1.0,
+            "closing_3f": 34.4,
+            "style_runs": 1
+          },
           "raw_reasons": [],
           "peak_rating": 60.0,
           "recent_rating": 60.0,
@@ -8652,7 +9352,8 @@
             "bracket": 1.0,
             "jockey": 3.0,
             "stable": 1.0,
-            "pace": 1.5
+            "pace": 1.5,
+            "other": -1.0
           },
           "mark": "◎"
         },
@@ -8684,6 +9385,12 @@
             "前日(20261122)同会場好調厩舎(栗東矢作) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {
+            "early_ratio": 0.479,
+            "front_rate": 0.5,
+            "closing_3f": 34.0,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 67.0,
           "recent_rating": 64.0,
@@ -8697,6 +9404,54 @@
             "pace": 1.5
           },
           "mark": "○"
+        },
+        {
+          "horse_id": "2024100737",
+          "horse_num": "5",
+          "bracket_num": "5",
+          "horse_name": "エトワールハマー",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "武豊",
+          "stable": "栗東武幸",
+          "score": 67.2,
+          "predicted_time": "1:59.9",
+          "time_diff": -1.13,
+          "max_time_index": 53.2,
+          "reasons": [
+            "ベース能力(予測タイム:1:59.9 / 指数:53.2): 53.2点",
+            "近5走好走率極高(複勝率100%/平均1.7位) +2.0pt",
+            "最高スピード(接戦差0.1s) +1.5pt",
+            "同コース超得意(複勝率100%) +2.0pt",
+            "【右回り超得意】同回り過去走(複勝率100% / 4/4走) +1.5pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "芝好走枠(5枠) +1.0pt",
+            "S評価騎手(武豊) +2.0pt",
+            "トップ厩舎・リーディング上位(栗東武幸) +1.0pt",
+            "前日(20261122)同会場好調騎手(武豊) +1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.625,
+            "front_rate": 0.8,
+            "closing_3f": 35.22,
+            "style_runs": 5
+          },
+          "raw_reasons": [],
+          "peak_rating": 67.0,
+          "recent_rating": 64.3,
+          "score_components": {
+            "base": 53.2,
+            "place_rate": 5.5,
+            "close_finish": 1.5,
+            "class": 1.0,
+            "bracket": 1.0,
+            "jockey": 3.0,
+            "stable": 1.0,
+            "pace": 1.0
+          },
+          "mark": "▲"
         },
         {
           "horse_id": "2024106649",
@@ -8725,6 +9480,12 @@
             "前日(20261122)同会場好調騎手(モレイラ) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {
+            "early_ratio": 0.521,
+            "front_rate": 1.0,
+            "closing_3f": 33.75,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 71.0,
           "recent_rating": 68.7,
@@ -8736,46 +9497,6 @@
             "jockey": 3.0,
             "stable": 1.0,
             "pace": 1.5
-          },
-          "mark": "▲"
-        },
-        {
-          "horse_id": "2024100737",
-          "horse_num": "5",
-          "bracket_num": "5",
-          "horse_name": "エトワールハマー",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "武豊",
-          "stable": "栗東武幸",
-          "score": 66.2,
-          "predicted_time": "1:59.9",
-          "time_diff": -1.13,
-          "max_time_index": 53.2,
-          "reasons": [
-            "ベース能力(予測タイム:1:59.9 / 指数:53.2): 53.2点",
-            "近5走好走率極高(複勝率100%/平均1.7位) +2.0pt",
-            "最高スピード(接戦差0.1s) +1.5pt",
-            "同コース超得意(複勝率100%) +2.0pt",
-            "【右回り超得意】同回り過去走(複勝率100% / 4/4走) +1.5pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "芝好走枠(5枠) +1.0pt",
-            "S評価騎手(武豊) +2.0pt",
-            "トップ厩舎・リーディング上位(栗東武幸) +1.0pt",
-            "前日(20261122)同会場好調騎手(武豊) +1.0pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 67.0,
-          "recent_rating": 64.3,
-          "score_components": {
-            "base": 53.2,
-            "place_rate": 5.5,
-            "close_finish": 1.5,
-            "class": 1.0,
-            "bracket": 1.0,
-            "jockey": 3.0,
-            "stable": 1.0
           },
           "mark": "☆"
         },
@@ -8806,6 +9527,12 @@
             "前日(20261122)同会場好調騎手(岩田望) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東矢作) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.286,
+            "front_rate": 0.5,
+            "closing_3f": 34.4,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 67.0,
           "recent_rating": 64.3,
@@ -8846,6 +9573,12 @@
             "前日(20261122)同会場好調厩舎(栗東高野) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {
+            "early_ratio": 0.33,
+            "front_rate": 0.5,
+            "closing_3f": 33.9,
+            "style_runs": 4
+          },
           "raw_reasons": [],
           "peak_rating": 66.0,
           "recent_rating": 65.3,
@@ -8870,7 +9603,7 @@
           "popularity": "0",
           "jockey": "Ｃデムーロ",
           "stable": "栗東安田",
-          "score": 62.7,
+          "score": 63.7,
           "predicted_time": "2:00.3",
           "time_diff": -1.55,
           "max_time_index": 50.7,
@@ -8884,8 +9617,15 @@
             "S評価騎手(Ｃデムーロ) +2.0pt",
             "トップ厩舎・リーディング上位(栗東安田) +1.0pt",
             "前日(20261122)同会場好調騎手(Ｃデムーロ) +1.0pt",
-            "前日(20261122)同会場好調厩舎(栗東安田) +1.0pt"
+            "前日(20261122)同会場好調厩舎(栗東安田) +1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.643,
+            "front_rate": 0.333,
+            "closing_3f": 34.9,
+            "style_runs": 3
+          },
           "raw_reasons": [],
           "peak_rating": 66.0,
           "recent_rating": 63.7,
@@ -8895,7 +9635,8 @@
             "close_finish": 1.5,
             "class": 1.0,
             "jockey": 3.0,
-            "stable": 2.0
+            "stable": 2.0,
+            "pace": 1.0
           },
           "mark": "−"
         },
@@ -8909,7 +9650,7 @@
           "popularity": "0",
           "jockey": "川田",
           "stable": "栗東斉藤崇",
-          "score": 60.1,
+          "score": 61.1,
           "predicted_time": "2:00.7",
           "time_diff": -1.91,
           "max_time_index": 48.6,
@@ -8925,8 +9666,15 @@
             "トップ厩舎・リーディング上位(栗東斉藤崇) +1.0pt",
             "前日(20261122)同会場好調騎手(川田) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東斉藤崇) +1.0pt",
-            "スローペース想定(後方届かず懸念) -1.0pt"
+            "スローペース想定(後方届かず懸念) -1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.967,
+            "front_rate": 0.0,
+            "closing_3f": 34.9,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 66.0,
           "recent_rating": 64.0,
@@ -8937,8 +9685,7 @@
             "class": 1.0,
             "bracket": 1.0,
             "jockey": 3.0,
-            "stable": 2.0,
-            "pace": -1.0
+            "stable": 2.0
           },
           "mark": "−"
         },
@@ -8952,7 +9699,7 @@
           "popularity": "0",
           "jockey": "小林美",
           "stable": "美浦尾形",
-          "score": 59.7,
+          "score": 58.7,
           "predicted_time": "1:59.9",
           "time_diff": -1.14,
           "max_time_index": 53.2,
@@ -8964,8 +9711,15 @@
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(小林美) +1.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均1600m➔今回2000m)適応失速リスク -2.0pt",
-            "スローペース想定(単騎前残り恵まれ) +1.5pt"
+            "スローペース想定(単騎前残り恵まれ) +1.5pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.167,
+            "front_rate": 0.6,
+            "closing_3f": 35.7,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 67.0,
           "recent_rating": 66.0,
@@ -8976,7 +9730,8 @@
             "class": 1.0,
             "jockey": 1.0,
             "penalty": -2.0,
-            "pace": 1.5
+            "pace": 1.5,
+            "other": -1.0
           },
           "mark": "✕"
         },
@@ -9003,6 +9758,12 @@
             "前日(20261122)同会場好調騎手(西村淳) +1.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
+          "style_features": {
+            "early_ratio": 0.361,
+            "front_rate": 1.0,
+            "closing_3f": 35.0,
+            "style_runs": 3
+          },
           "raw_reasons": [],
           "peak_rating": 69.0,
           "recent_rating": 60.7,
@@ -9026,7 +9787,7 @@
           "popularity": "0",
           "jockey": "杉原",
           "stable": "美浦大和田",
-          "score": 51.0,
+          "score": 50.0,
           "predicted_time": "2:01.7",
           "time_diff": -2.91,
           "max_time_index": 42.5,
@@ -9037,8 +9798,15 @@
             "最高スピード(接戦差0.2s) +1.5pt",
             "【右回り超得意】同回り過去走(複勝率100% / 2/2走) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
-            "スローペース想定(単騎前残り恵まれ) +1.5pt"
+            "スローペース想定(単騎前残り恵まれ) +1.5pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.143,
+            "front_rate": 1.0,
+            "closing_3f": 36.0,
+            "style_runs": 2
+          },
           "raw_reasons": [],
           "peak_rating": 66.0,
           "recent_rating": 65.0,
@@ -9047,15 +9815,16 @@
             "place_rate": 4.5,
             "close_finish": 1.5,
             "class": 1.0,
-            "pace": 1.5
+            "pace": 1.5,
+            "other": -1.0
           },
           "mark": "✕"
         }
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 08 (ノヴァヴェローチェ) 1点",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算500円)】 馬単1着固定: 08 ➔ 06, 10, 05, 01, 03 (計 5点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 08 / 2頭目: 06,10 / 3頭目: 06,10,05,01,03 (計 8点)"
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算500円)】 馬単1着固定: 08 ➔ 06, 05, 10, 01, 03 (計 5点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 08 / 2頭目: 06,05 / 3頭目: 06,05,10,01,03 (計 8点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "DOMINANT_AXIS",
@@ -9071,8 +9840,8 @@
           "axis": "08",
           "partners": [
             "06",
-            "10",
             "05",
+            "10",
             "01",
             "03"
           ]
@@ -9084,12 +9853,12 @@
           ],
           "second": [
             "06",
-            "10"
+            "05"
           ],
           "third": [
             "06",
-            "10",
             "05",
+            "10",
             "01",
             "03"
           ]
@@ -9123,7 +9892,7 @@
                 "horse_name": "ノヴァヴェローチェ",
                 "bracket_num": "7",
                 "jockey": "北村友",
-                "score": 80.0,
+                "score": 79.0,
                 "mark": "◎",
                 "tactic": "先行",
                 "speed_score": 6.0
@@ -9133,7 +9902,7 @@
                 "horse_name": "フェイマスジャズ",
                 "bracket_num": "4",
                 "jockey": "杉原",
-                "score": 51.0,
+                "score": 50.0,
                 "mark": "✕",
                 "tactic": "先行",
                 "speed_score": 6.0
@@ -9171,7 +9940,7 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 35,
           "target_time": "2:00.5",
-          "suitable_horses": "8番ノヴァヴェローチェ、6番ゴールデンプロミス、10番ドラゴンバルド、5番エトワールハマー、1番アーケントレイル",
+          "suitable_horses": "8番ノヴァヴェローチェ、6番ゴールデンプロミス、5番エトワールハマー、10番ドラゴンバルド、1番アーケントレイル",
           "formation": {
             "escape": "7ポルトブルー, 8ノヴァヴェローチェ",
             "leading": "4フェイマスジャズ, 3ショウナンバトレニ, 11サノノキセキ, 10ドラゴンバルド",
@@ -9193,7 +9962,7 @@
                 "horse_name": "ノヴァヴェローチェ",
                 "bracket_num": "7",
                 "jockey": "北村友",
-                "score": 80.0,
+                "score": 79.0,
                 "mark": "◎",
                 "tactic": "先行",
                 "speed_score": 6.0
@@ -9206,8 +9975,8 @@
       "race_diagnosis": {
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
-        "score_gap_1_2": 11.5,
-        "score_gap_5": 15.5,
+        "score_gap_1_2": 10.5,
+        "score_gap_5": 14.5,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
         "bet_style": "【最適マトリクス推奨: 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△) (実績ROI:1659.6%)】",
         "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: メイン・後半(9-12R) × 1強型 (DOMINANT)では 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 1659.6%) および 3連複2頭軸 (◎○−▲☆△)(ROI 595.8%) が最高パフォーマンスを記録]"
@@ -9474,7 +10243,7 @@
           "popularity": "0",
           "jockey": "モレイラ",
           "stable": "栗東坂口",
-          "score": 71.2,
+          "score": 70.2,
           "predicted_time": "1:08.1",
           "time_diff": 0.21,
           "max_time_index": 61.2,
@@ -9486,8 +10255,15 @@
             "同クラス1~3着実績あり +1.0pt",
             "芝好走枠(7枠) +1.0pt",
             "S評価騎手(モレイラ) +2.0pt",
-            "前日(20261122)同会場好調騎手(モレイラ) +1.0pt"
+            "前日(20261122)同会場好調騎手(モレイラ) +1.0pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.147,
+            "front_rate": 1.0,
+            "closing_3f": 34.48,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 72.0,
           "recent_rating": 70.7,
@@ -9497,7 +10273,8 @@
             "close_finish": 1.5,
             "class": 1.0,
             "bracket": 1.0,
-            "jockey": 3.0
+            "jockey": 3.0,
+            "other": -1.0
           },
           "mark": "◎"
         },
@@ -9525,6 +10302,12 @@
             "S評価騎手(川田) +2.0pt",
             "前日(20261122)同会場好調騎手(川田) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.338,
+            "front_rate": 0.4,
+            "closing_3f": 34.46,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 76.0,
           "recent_rating": 67.3,
@@ -9561,6 +10344,12 @@
             "トップ厩舎・リーディング上位(栗東東田) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東東田) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.544,
+            "front_rate": 0.0,
+            "closing_3f": 33.9,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 81.0,
           "recent_rating": 74.7,
@@ -9596,6 +10385,12 @@
             "同コース超得意(複勝率50%) +2.0pt",
             "同クラス1~3着実績あり +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.348,
+            "front_rate": 0.4,
+            "closing_3f": 33.58,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 79.0,
           "recent_rating": 76.3,
@@ -9605,40 +10400,6 @@
             "close_finish": 1.5,
             "class": 1.0,
             "unparsed": 0.5
-          },
-          "mark": "☆"
-        },
-        {
-          "horse_id": "2022103291",
-          "horse_num": "16",
-          "bracket_num": "8",
-          "horse_name": "ラインピクシー",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "▲河原田",
-          "stable": "栗東長谷川",
-          "score": 66.4,
-          "predicted_time": "1:08.2",
-          "time_diff": 0.14,
-          "max_time_index": 60.9,
-          "reasons": [
-            "ベース能力(予測タイム:1:08.2 / 指数:60.9): 60.9点",
-            "近5走安定(複勝率40%/平均4.8位) +1pt",
-            "最高スピード(接戦差0.1s) +1.5pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "トップ厩舎・リーディング上位(栗東長谷川) +1.0pt",
-            "前日(20261122)同会場好調厩舎(栗東長谷川) +1.0pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 69.0,
-          "recent_rating": 68.3,
-          "score_components": {
-            "base": 60.9,
-            "place_rate": 1.0,
-            "close_finish": 1.5,
-            "class": 1.0,
-            "stable": 2.0
           },
           "mark": "☆"
         },
@@ -9665,6 +10426,12 @@
             "前日(20261122)同会場好調騎手(幸) +1.0pt",
             "前日(20261122)同会場好調厩舎(栗東森田) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.287,
+            "front_rate": 0.6,
+            "closing_3f": 34.48,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 80.0,
           "recent_rating": 70.0,
@@ -9675,6 +10442,48 @@
             "jockey": 2.0,
             "stable": 1.0,
             "unparsed": 0.5
+          },
+          "mark": "☆"
+        },
+        {
+          "horse_id": "2022103291",
+          "horse_num": "16",
+          "bracket_num": "8",
+          "horse_name": "ラインピクシー",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "▲河原田",
+          "stable": "栗東長谷川",
+          "score": 65.4,
+          "predicted_time": "1:08.2",
+          "time_diff": 0.14,
+          "max_time_index": 60.9,
+          "reasons": [
+            "ベース能力(予測タイム:1:08.2 / 指数:60.9): 60.9点",
+            "近5走安定(複勝率40%/平均4.8位) +1pt",
+            "最高スピード(接戦差0.1s) +1.5pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "トップ厩舎・リーディング上位(栗東長谷川) +1.0pt",
+            "前日(20261122)同会場好調厩舎(栗東長谷川) +1.0pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.1,
+            "front_rate": 1.0,
+            "closing_3f": 34.14,
+            "style_runs": 5
+          },
+          "raw_reasons": [],
+          "peak_rating": 69.0,
+          "recent_rating": 68.3,
+          "score_components": {
+            "base": 60.9,
+            "place_rate": 1.0,
+            "close_finish": 1.5,
+            "class": 1.0,
+            "stable": 2.0,
+            "other": -1.0
           },
           "mark": "☆"
         },
@@ -9700,6 +10509,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "芝好走枠(5枠) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.537,
+            "front_rate": 0.2,
+            "closing_3f": 35.16,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 79.0,
           "recent_rating": 74.0,
@@ -9735,6 +10550,12 @@
             "芝好走枠(7枠) +1.0pt",
             "前日(20261122)同会場好調騎手(吉田隼) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.579,
+            "front_rate": 0.2,
+            "closing_3f": 35.48,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 79.0,
           "recent_rating": 65.3,
@@ -9749,39 +10570,86 @@
           "mark": "△"
         },
         {
-          "horse_id": "2021100476",
-          "horse_num": "6",
-          "bracket_num": "3",
-          "horse_name": "ファイツオン",
+          "horse_id": "2021103278",
+          "horse_num": "4",
+          "bracket_num": "2",
+          "horse_name": "メイショウミリオレ",
           "rank": "",
           "odds": "0",
           "popularity": "0",
-          "jockey": "鮫島駿",
+          "jockey": "☆田山",
           "stable": "栗東藤岡健",
-          "score": 62.2,
-          "predicted_time": "1:08.8",
-          "time_diff": -0.47,
-          "max_time_index": 57.2,
+          "score": 62.1,
+          "predicted_time": "1:08.2",
+          "time_diff": 0.09,
+          "max_time_index": 60.6,
           "reasons": [
-            "ベース能力(予測タイム:1:08.8 / 指数:57.2): 57.2点",
-            "近5走掲示板級(複勝率20%/平均10.0位) +0pt",
+            "ベース能力(予測タイム:1:08.2 / 指数:60.6): 60.6点",
             "最高スピード(接戦差0.1s) +1.5pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "A評価騎手(鮫島駿) +1.0pt",
-            "前日(20261122)同会場好調厩舎(栗東藤岡健) +1.0pt"
+            "前日(20261122)同会場好調厩舎(栗東藤岡健) +1.0pt",
+            "【自動検出負け要因】前走大敗(10着)理由なき不振継続リスク -2.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.888,
+            "front_rate": 0.0,
+            "closing_3f": 34.3,
+            "style_runs": 5
+          },
           "raw_reasons": [],
-          "peak_rating": 82.0,
-          "recent_rating": 70.0,
+          "peak_rating": 80.0,
+          "recent_rating": 74.7,
           "score_components": {
-            "base": 57.2,
+            "base": 60.6,
+            "close_finish": 1.5,
+            "stable": 1.0,
+            "prev_race": -2.0,
+            "pace": 1.0
+          },
+          "mark": "△"
+        },
+        {
+          "horse_id": "2022103880",
+          "horse_num": "12",
+          "bracket_num": "6",
+          "horse_name": "ユメシバイ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "Ｍデムーロ",
+          "stable": "栗東松永幹",
+          "score": 61.9,
+          "predicted_time": "1:09.0",
+          "time_diff": -0.69,
+          "max_time_index": 55.9,
+          "reasons": [
+            "ベース能力(予測タイム:1:09.0 / 指数:55.9): 55.9点",
+            "近5走掲示板級(複勝率30%/平均6.5位) +0pt",
+            "最高スピード(接戦差0.2s) +1.5pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "A評価騎手(Ｍデムーロ) +1.0pt",
+            "トップ厩舎・リーディング上位(栗東松永幹) +1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.878,
+            "front_rate": 0.0,
+            "closing_3f": 35.38,
+            "style_runs": 5
+          },
+          "raw_reasons": [],
+          "peak_rating": 71.0,
+          "recent_rating": 65.3,
+          "score_components": {
+            "base": 55.9,
             "close_finish": 1.5,
             "class": 1.0,
             "jockey": 1.0,
             "stable": 1.0,
+            "pace": 1.0,
             "unparsed": 0.5
           },
-          "mark": "△"
+          "mark": "−"
         },
         {
           "horse_id": "2021100297",
@@ -9804,6 +10672,12 @@
             "A評価騎手(松若) +1.0pt",
             "前日(20261122)同会場好調騎手(松若) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.492,
+            "front_rate": 0.2,
+            "closing_3f": 35.48,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 80.0,
           "recent_rating": 66.0,
@@ -9812,72 +10686,6 @@
             "close_finish": 1.5,
             "class": 1.0,
             "jockey": 2.0
-          },
-          "mark": "−"
-        },
-        {
-          "horse_id": "2021103278",
-          "horse_num": "4",
-          "bracket_num": "2",
-          "horse_name": "メイショウミリオレ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "☆田山",
-          "stable": "栗東藤岡健",
-          "score": 61.1,
-          "predicted_time": "1:08.2",
-          "time_diff": 0.09,
-          "max_time_index": 60.6,
-          "reasons": [
-            "ベース能力(予測タイム:1:08.2 / 指数:60.6): 60.6点",
-            "最高スピード(接戦差0.1s) +1.5pt",
-            "前日(20261122)同会場好調厩舎(栗東藤岡健) +1.0pt",
-            "【自動検出負け要因】前走大敗(10着)理由なき不振継続リスク -2.0pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 80.0,
-          "recent_rating": 74.7,
-          "score_components": {
-            "base": 60.6,
-            "close_finish": 1.5,
-            "stable": 1.0,
-            "prev_race": -2.0
-          },
-          "mark": "−"
-        },
-        {
-          "horse_id": "2022103880",
-          "horse_num": "12",
-          "bracket_num": "6",
-          "horse_name": "ユメシバイ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "Ｍデムーロ",
-          "stable": "栗東松永幹",
-          "score": 60.9,
-          "predicted_time": "1:09.0",
-          "time_diff": -0.69,
-          "max_time_index": 55.9,
-          "reasons": [
-            "ベース能力(予測タイム:1:09.0 / 指数:55.9): 55.9点",
-            "近5走掲示板級(複勝率30%/平均6.5位) +0pt",
-            "最高スピード(接戦差0.2s) +1.5pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "A評価騎手(Ｍデムーロ) +1.0pt",
-            "トップ厩舎・リーディング上位(栗東松永幹) +1.0pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 71.0,
-          "recent_rating": 65.3,
-          "score_components": {
-            "base": 55.9,
-            "close_finish": 1.5,
-            "class": 1.0,
-            "jockey": 1.0,
-            "stable": 1.0,
-            "unparsed": 0.5
           },
           "mark": "−"
         },
@@ -9891,22 +10699,73 @@
           "popularity": "0",
           "jockey": "斎藤",
           "stable": "栗東畑端",
-          "score": 60.6,
+          "score": 61.6,
           "predicted_time": "1:08.5",
           "time_diff": -0.23,
           "max_time_index": 58.6,
           "reasons": [
             "ベース能力(予測タイム:1:08.5 / 指数:58.6): 58.6点",
             "接戦好走歴(着差0.3s) +1pt",
-            "A評価騎手(斎藤) +1.0pt"
+            "A評価騎手(斎藤) +1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.6,
+            "front_rate": 0.2,
+            "closing_3f": 34.58,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 78.0,
           "recent_rating": 69.3,
           "score_components": {
             "base": 58.6,
             "close_finish": 1.0,
-            "jockey": 1.0
+            "jockey": 1.0,
+            "pace": 1.0
+          },
+          "mark": "−"
+        },
+        {
+          "horse_id": "2021100476",
+          "horse_num": "6",
+          "bracket_num": "3",
+          "horse_name": "ファイツオン",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "鮫島駿",
+          "stable": "栗東藤岡健",
+          "score": 61.2,
+          "predicted_time": "1:08.8",
+          "time_diff": -0.47,
+          "max_time_index": 57.2,
+          "reasons": [
+            "ベース能力(予測タイム:1:08.8 / 指数:57.2): 57.2点",
+            "近5走掲示板級(複勝率20%/平均10.0位) +0pt",
+            "最高スピード(接戦差0.1s) +1.5pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "A評価騎手(鮫島駿) +1.0pt",
+            "前日(20261122)同会場好調厩舎(栗東藤岡健) +1.0pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.125,
+            "front_rate": 1.0,
+            "closing_3f": 34.8,
+            "style_runs": 5
+          },
+          "raw_reasons": [],
+          "peak_rating": 82.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 57.2,
+            "close_finish": 1.5,
+            "class": 1.0,
+            "jockey": 1.0,
+            "stable": 1.0,
+            "other": -1.0,
+            "unparsed": 0.5
           },
           "mark": "−"
         },
@@ -9920,7 +10779,7 @@
           "popularity": "0",
           "jockey": "北村友",
           "stable": "栗東浜田",
-          "score": 59.9,
+          "score": 60.9,
           "predicted_time": "1:08.7",
           "time_diff": -0.44,
           "max_time_index": 57.4,
@@ -9929,8 +10788,15 @@
             "最高スピード(接戦差0.1s) +1.5pt",
             "S評価騎手(北村友) +2.0pt",
             "前日(20261122)同会場好調騎手(北村友) +1.0pt",
-            "【自動検出負け要因】急激な距離変更(過去走平均1680m➔今回1200m)適応失速リスク -2.0pt"
+            "【自動検出負け要因】急激な距離変更(過去走平均1680m➔今回1200m)適応失速リスク -2.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.631,
+            "front_rate": 0.2,
+            "closing_3f": 36.16,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 80.0,
           "recent_rating": 66.5,
@@ -9938,7 +10804,8 @@
             "base": 57.4,
             "close_finish": 1.5,
             "jockey": 3.0,
-            "penalty": -2.0
+            "penalty": -2.0,
+            "pace": 1.0
           },
           "mark": "−"
         },
@@ -9952,7 +10819,7 @@
           "popularity": "0",
           "jockey": "▲森田",
           "stable": "栗東寺島",
-          "score": 58.4,
+          "score": 59.4,
           "predicted_time": "1:09.2",
           "time_diff": -0.94,
           "max_time_index": 54.4,
@@ -9961,8 +10828,15 @@
             "近5走掲示板級(複勝率30%/平均5.1位) +0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
-            "トップ厩舎・リーディング上位(栗東寺島) +1.0pt"
+            "トップ厩舎・リーディング上位(栗東寺島) +1.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.675,
+            "front_rate": 0.0,
+            "closing_3f": 35.14,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 80.0,
           "recent_rating": 66.3,
@@ -9971,6 +10845,48 @@
             "close_finish": 1.5,
             "class": 1.0,
             "stable": 1.0,
+            "pace": 1.0,
+            "unparsed": 0.5
+          },
+          "mark": "−"
+        },
+        {
+          "horse_id": "2022105583",
+          "horse_num": "1",
+          "bracket_num": "1",
+          "horse_name": "セイプリーズ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "古川吉",
+          "stable": "栗東宮",
+          "score": 58.7,
+          "predicted_time": "1:08.8",
+          "time_diff": -0.55,
+          "max_time_index": 56.7,
+          "reasons": [
+            "ベース能力(予測タイム:1:08.8 / 指数:56.7): 56.7点",
+            "近5走掲示板級(複勝率30%/平均5.6位) +0pt",
+            "最高スピード(接戦差0.1s) +1.5pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "【自動検出負け要因】前走大敗(10着)理由なき不振継続リスク -2.0pt",
+            "位置取り指数: 前崩れ展開想定 +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.75,
+            "front_rate": 0.0,
+            "closing_3f": 34.64,
+            "style_runs": 5
+          },
+          "raw_reasons": [],
+          "peak_rating": 80.0,
+          "recent_rating": 66.7,
+          "score_components": {
+            "base": 56.7,
+            "close_finish": 1.5,
+            "class": 1.0,
+            "prev_race": -2.0,
+            "pace": 1.0,
             "unparsed": 0.5
           },
           "mark": "−"
@@ -9995,6 +10911,12 @@
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(◇小林美) +1.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.411,
+            "front_rate": 0.2,
+            "closing_3f": 35.42,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 76.0,
           "recent_rating": 62.3,
@@ -10003,39 +10925,6 @@
             "close_finish": 1.5,
             "class": 1.0,
             "jockey": 1.0
-          },
-          "mark": "−"
-        },
-        {
-          "horse_id": "2022105583",
-          "horse_num": "1",
-          "bracket_num": "1",
-          "horse_name": "セイプリーズ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "古川吉",
-          "stable": "栗東宮",
-          "score": 57.7,
-          "predicted_time": "1:08.8",
-          "time_diff": -0.55,
-          "max_time_index": 56.7,
-          "reasons": [
-            "ベース能力(予測タイム:1:08.8 / 指数:56.7): 56.7点",
-            "近5走掲示板級(複勝率30%/平均5.6位) +0pt",
-            "最高スピード(接戦差0.1s) +1.5pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "【自動検出負け要因】前走大敗(10着)理由なき不振継続リスク -2.0pt"
-          ],
-          "raw_reasons": [],
-          "peak_rating": 80.0,
-          "recent_rating": 66.7,
-          "score_components": {
-            "base": 56.7,
-            "close_finish": 1.5,
-            "class": 1.0,
-            "prev_race": -2.0,
-            "unparsed": 0.5
           },
           "mark": "−"
         },
@@ -10060,6 +10949,12 @@
             "前日(20261122)同会場好調厩舎(栗東本田) +1.0pt",
             "【自動検出負け要因】前走大敗(16着)理由なき不振継続リスク -2.0pt"
           ],
+          "style_features": {
+            "early_ratio": 0.388,
+            "front_rate": 0.4,
+            "closing_3f": 37.9,
+            "style_runs": 5
+          },
           "raw_reasons": [],
           "peak_rating": 74.0,
           "recent_rating": 59.7,
@@ -10076,7 +10971,7 @@
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイド軸流し: 13 − 02, 09, 05 (計 3点)",
         "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (★マトリクス推奨/予算600円)】 馬連BOX: 13, 02, 09, 05 (計 6点) (実績ROI: 53.3%)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算600円)】 3連単裏表フォーメーション: 1・2着: 13,02 ➔ 3着: 09, 05, 16 (計 6点)"
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算600円)】 3連単裏表フォーメーション: 1・2着: 13,02 ➔ 3着: 09, 05, 08 (計 6点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "DUO_BATTLE",
@@ -10114,7 +11009,7 @@
           "third": [
             "09",
             "05",
-            "16"
+            "08"
           ]
         }
       },
@@ -10136,7 +11031,7 @@
                 "horse_name": "フロムレイブン",
                 "bracket_num": "7",
                 "jockey": "モレイラ",
-                "score": 71.2,
+                "score": 70.2,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.2
@@ -10146,8 +11041,8 @@
                 "horse_name": "ファイツオン",
                 "bracket_num": "3",
                 "jockey": "鮫島駿",
-                "score": 62.2,
-                "mark": "△",
+                "score": 61.2,
+                "mark": "−",
                 "tactic": "逃げ",
                 "speed_score": 8.0
               },
@@ -10156,7 +11051,7 @@
                 "horse_name": "ラインピクシー",
                 "bracket_num": "8",
                 "jockey": "▲河原田",
-                "score": 66.4,
+                "score": 65.4,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 4.6
@@ -10181,7 +11076,7 @@
                 "horse_name": "フロムレイブン",
                 "bracket_num": "7",
                 "jockey": "モレイラ",
-                "score": 71.2,
+                "score": 70.2,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.2
@@ -10194,7 +11089,7 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
           "target_time": "1:08.2",
-          "suitable_horses": "13番フロムレイブン、2番マウンテンバローズ、9番サンライズプルート、5番クイーンズデイ、16番ラインピクシー",
+          "suitable_horses": "13番フロムレイブン、2番マウンテンバローズ、9番サンライズプルート、5番クイーンズデイ、8番スネーフリンガ",
           "formation": {
             "escape": "13フロムレイブン, 6ファイツオン",
             "leading": "16ラインピクシー, 2マウンテンバローズ, 5クイーンズデイ, 15エルサトアナ",
@@ -10206,7 +11101,7 @@
                 "horse_name": "フロムレイブン",
                 "bracket_num": "7",
                 "jockey": "モレイラ",
-                "score": 71.2,
+                "score": 70.2,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.2
@@ -10216,8 +11111,8 @@
                 "horse_name": "ファイツオン",
                 "bracket_num": "3",
                 "jockey": "鮫島駿",
-                "score": 62.2,
-                "mark": "△",
+                "score": 61.2,
+                "mark": "−",
                 "tactic": "逃げ",
                 "speed_score": 8.0
               }
@@ -10229,15 +11124,15 @@
       "race_diagnosis": {
         "chaos_type": "標準〜好カード (2強・一騎討ち)",
         "chaos_stars": "★★☆☆☆ (中)",
-        "score_gap_1_2": 1.4,
-        "score_gap_5": 4.8,
+        "score_gap_1_2": 0.4,
+        "score_gap_5": 4.3,
         "axis_confidence": "【Aランク】有力2強 (◎○接戦)",
         "bet_style": "【最適マトリクス推奨: 馬連BOX (上位4頭) (実績ROI:53.3%)】",
         "short_summary": "◎と○の指数が拮抗している【2強・一騎討ち型】レースです。◎・○の単勝2頭押さえおよび馬単折り返し・3連単裏表フォーメーションで効率よく高配当を狙います。 [過去データ検証: 京都 × メイン・後半(9-12R) × 2強型 (DUO_BATTLE)では 馬連BOX (上位4頭)(ROI 53.3%) および 馬単1着固定 (◎➔○▲☆△)(ROI 30.4%) が最高パフォーマンスを記録]"
       }
     }
   ],
-  "logic_version": "2026.12.13-2",
+  "logic_version": "2026.12.13-3",
   "protocol_snapshot": {
     "protocol_version": "v1.8-20261210",
     "config_hash": "eaa332342a3d"
