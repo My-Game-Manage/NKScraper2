@@ -33,6 +33,110 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
+# 加点カテゴリ分類 (配点自動探索 tools/optimize_weights.py と対応)
+_COMPONENT_CATEGORIES = [
+    ("place_rate", r"好走率|複勝率\d|安定"),
+    ("close_finish", r"接戦|最高スピード|着差"),
+    ("course_apt", r"同コース|コース適性|距離適性|同距離"),
+    ("turn_apt", r"回り|右回り|左回り"),
+    ("bracket", r"外枠|内枠|枠"),
+    ("prev_race", r"前走"),
+    ("class", r"重賞|上位クラス|格上|クラス|レイティング|ポテンシャル"),
+    ("jockey", r"騎手"),
+    ("stable", r"厩舎"),
+    ("bias", r"バイアス|前日"),
+    ("pace", r"ペース想定|展開"),
+    ("penalty", r"負け要因|リスク|不振"),
+]
+
+
+def score_components_from_reasons(reasons):
+    """理由テキストからカテゴリ別加点内訳 {カテゴリ: 点数} を作る。
+
+    配点の自動探索で使うため、予想JSONに数値として記録する。
+    合計が score と一致しない分は "unparsed" に入れる。
+    """
+    comp = {}
+    for r in reasons or []:
+        m = re.search(r"ベース能力\(.*?\): ([\d.]+)点", r)
+        if m:
+            comp["base"] = comp.get("base", 0.0) + float(m.group(1))
+            continue
+        m = re.search(r"([+-][\d.]+)pt", r)
+        if not m:
+            continue
+        cat = "other"
+        for name, pat in _COMPONENT_CATEGORIES:
+            if re.search(pat, r):
+                cat = name
+                break
+        comp[cat] = comp.get(cat, 0.0) + float(m.group(1))
+    return {k: round(v, 2) for k, v in comp.items() if v != 0}
+
+
+def style_features_from_history(history):
+    """過去走の通過順位・上がりから脚質特徴を作る。
+
+    early_ratio: 序盤位置/頭数 (小さいほど前)。closing: 上がり3F平均秒。
+    front_rate: 4角3番手以内だった割合。
+    """
+    early, closing, front, n = [], [], 0, 0
+    for h in (history or [])[:5]:
+        passing = str(h.get("通過", "") or "")
+        parts = [x for x in passing.split("-") if x.strip().isdigit()]
+        field = str(h.get("頭数", "") or "")
+        if parts and field.isdigit() and int(field) > 0:
+            early.append(int(parts[0]) / int(field))
+            if int(parts[-1]) <= 3:
+                front += 1
+            n += 1
+        up = str(h.get("上り", "") or h.get("上がり", "") or "")
+        try:
+            v = float(up)
+            if 30.0 < v < 45.0:
+                closing.append(v)
+        except ValueError:
+            pass
+    if not early:
+        return {}
+    return {
+        "early_ratio": round(sum(early) / len(early), 3),
+        "front_rate": round(front / n, 3) if n else 0.0,
+        "closing_3f": round(sum(closing) / len(closing), 2) if closing else None,
+        "style_runs": n,
+    }
+
+
+def apply_position_index(evaluated_horses):
+    """メンバー構成から隊列を想定し、位置取り指数を加減点する。
+
+    - 前に行く馬 (early_ratio<=0.25) が1頭だけ: 単騎逃げ +1.5
+    - 前に行く馬が3頭以上: 逃げ争いで前は -1.0、差し (early>=0.6) は +1.0
+    - 前に行く馬が0頭: スローペース想定で前目 (early<=0.4) +1.0、追込 -0.5
+    """
+    styled = [h for h in evaluated_horses if h.get("style_features")]
+    if len(styled) < 4:
+        return
+    front = [h for h in styled if h["style_features"]["early_ratio"] <= 0.25]
+    for h in styled:
+        er = h["style_features"]["early_ratio"]
+        adj, msg = 0.0, ""
+        if len(front) == 1 and h is front[0]:
+            adj, msg = 1.5, "位置取り指数: 単騎逃げ想定 +1.5pt"
+        elif len(front) >= 3 and er <= 0.25:
+            adj, msg = -1.0, "位置取り指数: 逃げ争い想定 -1.0pt"
+        elif len(front) >= 3 and er >= 0.6:
+            adj, msg = 1.0, "位置取り指数: 前崩れ展開想定 +1.0pt"
+        elif len(front) == 0 and er <= 0.4:
+            adj, msg = 1.0, "位置取り指数: スローペース前残り想定 +1.0pt"
+        elif len(front) == 0 and er >= 0.75:
+            adj, msg = -0.5, "位置取り指数: スローペース後方不利 -0.5pt"
+        if adj:
+            h["score"] = round(h["score"] + adj, 1)
+            h["reasons"].append(msg)
+    evaluated_horses.sort(key=lambda x: x["score"], reverse=True)
+
+
 class RaceEvaluator:
     """出走馬の各種実績・能力・陣営・枠順・バイアス等を統合し100点満点スコアリングを実施する評価クラス"""
     DEFAULT_S_JOCKEYS = DEFAULT_S_JOCKEYS
@@ -626,6 +730,7 @@ class RaceEvaluator:
                 "time_diff": time_diff_sec,
                 "max_time_index": speed_idx,
                 "reasons": reasons,
+                "style_features": style_features_from_history(matching_history),
                 "raw_reasons": horse.get("reasons", []),
                 "peak_rating": peak_r,
                 "recent_rating": recent_r
@@ -686,5 +791,14 @@ class RaceEvaluator:
                         evaluated_horses.sort(key=lambda x: x["score"], reverse=True)
             except Exception as e:
                 logger.error(f"Pace score adjustment error: {e}")
+
+        apply_position_index(evaluated_horses)
+
+        for h in evaluated_horses:
+            comp = score_components_from_reasons(h.get("reasons"))
+            diff = round(h["score"] - sum(comp.values()), 2)
+            if diff != 0:
+                comp["unparsed"] = diff
+            h["score_components"] = comp
 
         return evaluated_horses
