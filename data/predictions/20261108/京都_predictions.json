@@ -161,36 +161,6 @@
       },
       "predictions": [
         {
-          "horse_id": "2024106344",
-          "horse_num": "2",
-          "bracket_num": "2",
-          "horse_name": "テリオスベラ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "松山",
-          "stable": "栗東松下",
-          "score": 63.0,
-          "predicted_time": "-",
-          "time_diff": null,
-          "max_time_index": null,
-          "reasons": [
-            "ベース能力(新馬・想定点): 60.0点",
-            "S評価騎手(松山) +2.0pt",
-            "トップ厩舎・リーディング上位(栗東松下) +1.0pt"
-          ],
-          "style_features": {},
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 70.0,
-          "score_components": {
-            "base": 60.0,
-            "jockey": 2.0,
-            "stable": 1.0
-          },
-          "mark": "◎"
-        },
-        {
           "horse_id": "2024104520",
           "horse_num": "5",
           "bracket_num": "4",
@@ -210,6 +180,22 @@
             "トップ厩舎・リーディング上位(栗東石坂) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -218,7 +204,7 @@
             "jockey": 2.0,
             "stable": 1.0
           },
-          "mark": "○"
+          "mark": "◎"
         },
         {
           "horse_id": "2024103368",
@@ -241,6 +227,22 @@
             "トップ厩舎・リーディング上位(栗東寺島) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 50.0,
+            "avg_rank_5": 4.5,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -249,6 +251,50 @@
             "bracket": 1.0,
             "jockey": 1.0,
             "stable": 1.0
+          },
+          "mark": "○"
+        },
+        {
+          "horse_id": "2024106344",
+          "horse_num": "2",
+          "bracket_num": "2",
+          "horse_name": "テリオスベラ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "松山",
+          "stable": "栗東松下",
+          "score": 62.0,
+          "predicted_time": "-",
+          "time_diff": null,
+          "max_time_index": null,
+          "reasons": [
+            "ベース能力(新馬・想定点): 60.0点",
+            "S評価騎手(松山) +2.0pt"
+          ],
+          "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 60.0,
+            "jockey": 2.0
           },
           "mark": "▲"
         },
@@ -272,6 +318,22 @@
             "トップ厩舎・リーディング上位(栗東大橋) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -302,6 +364,22 @@
             "トップ厩舎・リーディング上位(栗東松永幹) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -332,6 +410,22 @@
             "A評価騎手(幸) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -362,6 +456,22 @@
             "A評価騎手(鮫島駿) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -392,6 +502,22 @@
             "A評価騎手(斎藤) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -421,6 +547,22 @@
             "トップ厩舎・リーディング上位(栗東小栗) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -449,6 +591,22 @@
             "ダート外枠優位(6枠) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -477,6 +635,22 @@
             "ダート外枠優位(6枠) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -505,6 +679,22 @@
             "ダート外枠優位(8枠) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 50.0,
+            "avg_rank_5": 4.5,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -532,6 +722,22 @@
             "ベース能力(新馬・想定点): 60.0点"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -556,8 +762,8 @@
           "max_time_index": 53.6,
           "reasons": [
             "ベース能力(予測タイム:1:39.6 / 指数:53.6): 53.6点",
-            "近5走安定(複勝率50%/平均4.5位) +1pt",
-            "【右回り適性良好】同回り過去走(複勝率50% / 2/4走) +1pt",
+            "近5走安定(複勝率50%/平均4.5位) +1.0pt",
+            "【右回り適性良好】同回り過去走(複勝率50% / 2/4走) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(7枠) +1.0pt",
             "S評価騎手(浜中) +2.0pt",
@@ -568,6 +774,22 @@
             "front_rate": 1.0,
             "closing_3f": 38.25,
             "style_runs": 4
+          },
+          "features": {
+            "base_index": 53.6,
+            "place_rate_5": 50.0,
+            "avg_rank_5": 4.5,
+            "peak_rating": 57.0,
+            "recent_rating": 56.6,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": 6,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": false
           },
           "raw_reasons": [],
           "peak_rating": 57.0,
@@ -584,9 +806,9 @@
         }
       ],
       "recommended_bets": {
-        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 02, 05, 13 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 02, 05, 13, 03 (計 6点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 02, 05, 13, 03, 06 (計 10点)"
+        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 05, 13, 02 (計 3点)",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 05, 13, 02, 03 (計 6点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 05, 13, 02, 03, 06 (計 10点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "CHAOS_BOX",
@@ -594,26 +816,26 @@
         "plan_a": {
           "type": "box",
           "horses": [
-            "02",
             "05",
-            "13"
+            "13",
+            "02"
           ]
         },
         "plan_b": {
           "type": "box",
           "horses": [
-            "02",
             "05",
             "13",
+            "02",
             "03"
           ]
         },
         "plan_c": {
           "type": "box",
           "horses": [
-            "02",
             "05",
             "13",
+            "02",
             "03",
             "06"
           ]
@@ -625,10 +847,10 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
           "target_time": "1:25.0",
-          "suitable_horses": "2番テリオスベラ、5番スマートメモリー、13番ツーハーツ、3番ナムラポピー",
+          "suitable_horses": "5番スマートメモリー、13番ツーハーツ、2番テリオスベラ、3番ナムラポピー",
           "formation": {
-            "escape": "12レグルスロウ, 2テリオスベラ, 5スマートメモリー",
-            "leading": "13ツーハーツ, 3ナムラポピー, 6ナンヨーカルチャー, 7リワナグ",
+            "escape": "12レグルスロウ, 5スマートメモリー, 13ツーハーツ",
+            "leading": "2テリオスベラ, 3ナムラポピー, 6ナンヨーカルチャー, 7リワナグ",
             "middle": "8ベイビーブラザー, 11ワイドウィンザー, 1シュライアハフト, 9ランスオブナイト",
             "rear": "10ゼイン, 14キタノゲートウェイ, 4リケアワルツ",
             "esc_horses": [
@@ -643,20 +865,20 @@
                 "speed_score": 4.4
               },
               {
-                "horse_num": 2,
-                "horse_name": "テリオスベラ",
-                "bracket_num": "2",
-                "jockey": "松山",
+                "horse_num": 5,
+                "horse_name": "スマートメモリー",
+                "bracket_num": "4",
+                "jockey": "武豊",
                 "score": 63.0,
                 "mark": "◎",
                 "tactic": "差し",
                 "speed_score": 2.6
               },
               {
-                "horse_num": 5,
-                "horse_name": "スマートメモリー",
-                "bracket_num": "4",
-                "jockey": "武豊",
+                "horse_num": 13,
+                "horse_name": "ツーハーツ",
+                "bracket_num": "8",
+                "jockey": "◇今村",
                 "score": 63.0,
                 "mark": "○",
                 "tactic": "差し",
@@ -664,16 +886,16 @@
               }
             ]
           },
-          "insight": "テンの速度を誇る12レグルスロウ、2テリオスベラ、5スマートメモリーが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す2テリオスベラ、5スマートメモリーらに絶好の展開が向きます。"
+          "insight": "テンの速度を誇る12レグルスロウ、5スマートメモリー、13ツーハーツが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す5スマートメモリー、13ツーハーツらに絶好の展開が向きます。"
         },
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 25,
           "target_time": "1:27.0",
-          "suitable_horses": "12番レグルスロウ、2番テリオスベラ、5番スマートメモリー、13番ツーハーツ",
+          "suitable_horses": "12番レグルスロウ、5番スマートメモリー、13番ツーハーツ、2番テリオスベラ",
           "formation": {
             "escape": "12レグルスロウ",
-            "leading": "2テリオスベラ, 5スマートメモリー, 13ツーハーツ, 3ナムラポピー",
+            "leading": "5スマートメモリー, 13ツーハーツ, 2テリオスベラ, 3ナムラポピー",
             "middle": "6ナンヨーカルチャー, 7リワナグ, 8ベイビーブラザー, 11ワイドウィンザー",
             "rear": "1シュライアハフト, 9ランスオブナイト, 10ゼイン, 14キタノゲートウェイ, 4リケアワルツ",
             "esc_horses": [
@@ -695,10 +917,10 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
           "target_time": "1:25.8",
-          "suitable_horses": "2番テリオスベラ、5番スマートメモリー、13番ツーハーツ、3番ナムラポピー、6番ナンヨーカルチャー",
+          "suitable_horses": "5番スマートメモリー、13番ツーハーツ、2番テリオスベラ、3番ナムラポピー、6番ナンヨーカルチャー",
           "formation": {
-            "escape": "12レグルスロウ, 2テリオスベラ",
-            "leading": "5スマートメモリー, 13ツーハーツ, 3ナムラポピー, 6ナンヨーカルチャー",
+            "escape": "12レグルスロウ, 5スマートメモリー",
+            "leading": "13ツーハーツ, 2テリオスベラ, 3ナムラポピー, 6ナンヨーカルチャー",
             "middle": "7リワナグ, 8ベイビーブラザー, 11ワイドウィンザー, 1シュライアハフト",
             "rear": "9ランスオブナイト, 10ゼイン, 14キタノゲートウェイ, 4リケアワルツ",
             "esc_horses": [
@@ -713,10 +935,10 @@
                 "speed_score": 4.4
               },
               {
-                "horse_num": 2,
-                "horse_name": "テリオスベラ",
-                "bracket_num": "2",
-                "jockey": "松山",
+                "horse_num": 5,
+                "horse_name": "スマートメモリー",
+                "bracket_num": "4",
+                "jockey": "武豊",
                 "score": 63.0,
                 "mark": "◎",
                 "tactic": "差し",
@@ -905,6 +1127,22 @@
             "トップ厩舎・リーディング上位(栗東安田) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 16.666666666666664,
+            "avg_rank_5": 4.0,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -936,6 +1174,22 @@
             "トップ厩舎・リーディング上位(栗東上村) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -967,6 +1221,22 @@
             "トップ厩舎・リーディング上位(栗東前川) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 16.666666666666664,
+            "avg_rank_5": 4.0,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -994,8 +1264,8 @@
           "max_time_index": 56.5,
           "reasons": [
             "ベース能力(予測タイム:1:39.1 / 指数:56.5): 56.5点",
-            "近5走安定(複勝率50%/平均4.5位) +1pt",
-            "接戦好走歴(着差0.3s) +1pt",
+            "近5走安定(複勝率50%/平均4.5位) +1.0pt",
+            "接戦好走歴(着差0.3s) +1.0pt",
             "同コース超得意(複勝率100%) +2.0pt",
             "【右回り超得意】同回り過去走(複勝率100% / 2/2走) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -1007,6 +1277,22 @@
             "front_rate": 0.0,
             "closing_3f": 36.8,
             "style_runs": 4
+          },
+          "features": {
+            "base_index": 56.5,
+            "place_rate_5": 50.0,
+            "avg_rank_5": 4.5,
+            "peak_rating": 64.0,
+            "recent_rating": 57.3,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": 6,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
           },
           "raw_reasons": [],
           "peak_rating": 64.0,
@@ -1041,6 +1327,22 @@
             "A評価騎手(Ｍデムーロ) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 8.0,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1070,6 +1372,22 @@
             "トップ厩舎・リーディング上位(栗東河嶋) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1098,6 +1416,22 @@
             "ダート外枠優位(6枠) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 16.666666666666664,
+            "avg_rank_5": 4.0,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1126,6 +1460,22 @@
             "ダート外枠優位(7枠) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 16.666666666666664,
+            "avg_rank_5": 4.0,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1153,6 +1503,22 @@
             "ベース能力(新馬・想定点): 60.0点"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1179,6 +1545,22 @@
             "ベース能力(新馬・想定点): 60.0点"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 50.0,
+            "avg_rank_5": 4.5,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1203,8 +1585,8 @@
           "max_time_index": 55.4,
           "reasons": [
             "ベース能力(予測タイム:1:39.3 / 指数:55.4): 55.4点",
-            "近5走安定(複勝率17%/平均4.0位) +1pt",
-            "接戦好走歴(着差0.4s) +1pt",
+            "近5走安定(複勝率17%/平均4.0位) +1.0pt",
+            "接戦好走歴(着差0.4s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(5枠) +1.0pt",
             "S評価騎手(坂井) +2.0pt",
@@ -1215,6 +1597,22 @@
             "front_rate": 0.0,
             "closing_3f": 35.34,
             "style_runs": 5
+          },
+          "features": {
+            "base_index": 55.4,
+            "place_rate_5": 16.666666666666664,
+            "avg_rank_5": 4.0,
+            "peak_rating": 60.0,
+            "recent_rating": 56.5,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": 4,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": false
           },
           "raw_reasons": [],
           "peak_rating": 60.0,
@@ -1257,6 +1655,22 @@
             "closing_3f": 38.7,
             "style_runs": 2
           },
+          "features": {
+            "base_index": 48.5,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 8.0,
+            "peak_rating": 52.8,
+            "recent_rating": 50.4,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": 8,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 52.8,
           "recent_rating": 50.4,
@@ -1279,13 +1693,13 @@
           "popularity": "0",
           "jockey": "鮫島駿",
           "stable": "栗東柴田",
-          "score": 46.2,
+          "score": 46.3,
           "predicted_time": "1:41.2",
-          "time_diff": -2.71,
-          "max_time_index": 43.7,
+          "time_diff": -2.7,
+          "max_time_index": 43.8,
           "reasons": [
-            "ベース能力(予測タイム:1:41.2 / 指数:43.7): 43.7点",
-            "近5走掲示板級(複勝率0%/平均7.0位) +0pt",
+            "ベース能力(予測タイム:1:41.2 / 指数:43.8): 43.8点",
+            "近5走掲示板級(複勝率0%/平均7.0位) +0.5pt",
             "ダート外枠優位(5枠) +1.0pt",
             "A評価騎手(鮫島駿) +1.0pt"
           ],
@@ -1295,14 +1709,30 @@
             "closing_3f": 40.2,
             "style_runs": 2
           },
+          "features": {
+            "base_index": 43.8,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 7.0,
+            "peak_rating": 46.0,
+            "recent_rating": 46.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": 7,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 46.0,
           "recent_rating": 46.0,
           "score_components": {
-            "base": 43.7,
+            "base": 43.8,
+            "place_rate": 0.5,
             "bracket": 1.0,
-            "jockey": 1.0,
-            "unparsed": 0.5
+            "jockey": 1.0
           },
           "mark": "−"
         }
@@ -1558,6 +1988,22 @@
             "トップ厩舎・リーディング上位(栗東寺島) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1588,6 +2034,22 @@
             "トップ厩舎・リーディング上位(栗東杉山晴) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1617,6 +2079,22 @@
             "S評価騎手(横山和) +2.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1646,6 +2124,22 @@
             "トップ厩舎・リーディング上位(栗東井上) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1675,6 +2169,22 @@
             "芝好走枠(5枠) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -1714,6 +2224,22 @@
             "front_rate": 0.0,
             "closing_3f": 34.1,
             "style_runs": 2
+          },
+          "features": {
+            "base_index": 44.8,
+            "place_rate_5": 100.0,
+            "avg_rank_5": 3.0,
+            "peak_rating": 65.0,
+            "recent_rating": 64.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": 3,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
           },
           "raw_reasons": [],
           "peak_rating": 65.0,
@@ -2050,16 +2576,16 @@
           "popularity": "0",
           "jockey": "松若",
           "stable": "栗東渡辺",
-          "score": 65.0,
+          "score": 65.1,
           "predicted_time": "1:38.9",
-          "time_diff": -0.42,
-          "max_time_index": 57.5,
+          "time_diff": -0.4,
+          "max_time_index": 57.6,
           "reasons": [
-            "ベース能力(予測タイム:1:38.9 / 指数:57.5): 57.5点",
-            "近5走安定(複勝率44%/平均5.7位) +1pt",
+            "ベース能力(予測タイム:1:38.9 / 指数:57.6): 57.6点",
+            "近5走安定(複勝率44%/平均5.7位) +1.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
-            "同コース適性高(複勝率40%) +1pt",
-            "【右回り適性良好】同回り過去走(複勝率50% / 4/8走) +1pt",
+            "同コース適性高(複勝率40%) +1.0pt",
+            "【右回り適性良好】同回り過去走(複勝率50% / 4/8走) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(7枠) +1.0pt",
             "A評価騎手(松若) +1.0pt"
@@ -2070,11 +2596,27 @@
             "closing_3f": 38.06,
             "style_runs": 5
           },
+          "features": {
+            "base_index": 57.6,
+            "place_rate_5": 44.44444444444444,
+            "avg_rank_5": 5.666666666666667,
+            "peak_rating": 68.0,
+            "recent_rating": 58.7,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": 7,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 68.0,
           "recent_rating": 58.7,
           "score_components": {
-            "base": 57.5,
+            "base": 57.6,
             "place_rate": 3.0,
             "close_finish": 1.5,
             "class": 1.0,
@@ -2104,6 +2646,22 @@
             "トップ厩舎・リーディング上位(栗東藤原) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 11.11111111111111,
+            "avg_rank_5": 10.11111111111111,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2114,38 +2672,6 @@
             "stable": 1.0
           },
           "mark": "○"
-        },
-        {
-          "horse_id": "2023104939",
-          "horse_num": "9",
-          "bracket_num": "6",
-          "horse_name": "クリュギスト",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "松山",
-          "stable": "栗東松下",
-          "score": 64.0,
-          "predicted_time": "-",
-          "time_diff": null,
-          "max_time_index": null,
-          "reasons": [
-            "ベース能力(新馬・想定点): 60.0点",
-            "ダート外枠優位(6枠) +1.0pt",
-            "S評価騎手(松山) +2.0pt",
-            "トップ厩舎・リーディング上位(栗東松下) +1.0pt"
-          ],
-          "style_features": {},
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 70.0,
-          "score_components": {
-            "base": 60.0,
-            "bracket": 1.0,
-            "jockey": 2.0,
-            "stable": 1.0
-          },
-          "mark": "▲"
         },
         {
           "horse_id": "2023104411",
@@ -2168,6 +2694,22 @@
             "トップ厩舎・リーディング上位(栗東矢作) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 11.11111111111111,
+            "avg_rank_5": 10.11111111111111,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2177,7 +2719,7 @@
             "jockey": 2.0,
             "stable": 1.0
           },
-          "mark": "☆"
+          "mark": "▲"
         },
         {
           "horse_id": "2023107141",
@@ -2199,6 +2741,22 @@
             "トップ厩舎・リーディング上位(栗東上村) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2229,6 +2787,22 @@
             "トップ厩舎・リーディング上位(栗東友道) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 11.11111111111111,
+            "avg_rank_5": 10.11111111111111,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2260,6 +2834,22 @@
             "トップ厩舎・リーディング上位(栗東高野) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 11.11111111111111,
+            "avg_rank_5": 10.11111111111111,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2268,6 +2858,52 @@
             "bracket": 1.0,
             "jockey": 1.0,
             "stable": 1.0
+          },
+          "mark": "☆"
+        },
+        {
+          "horse_id": "2023104939",
+          "horse_num": "9",
+          "bracket_num": "6",
+          "horse_name": "クリュギスト",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "松山",
+          "stable": "栗東松下",
+          "score": 63.0,
+          "predicted_time": "-",
+          "time_diff": null,
+          "max_time_index": null,
+          "reasons": [
+            "ベース能力(新馬・想定点): 60.0点",
+            "ダート外枠優位(6枠) +1.0pt",
+            "S評価騎手(松山) +2.0pt"
+          ],
+          "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 11.11111111111111,
+            "avg_rank_5": 10.11111111111111,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 60.0,
+            "bracket": 1.0,
+            "jockey": 2.0
           },
           "mark": "△"
         },
@@ -2292,6 +2928,22 @@
             "トップ厩舎・リーディング上位(栗東池江) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 44.44444444444444,
+            "avg_rank_5": 5.666666666666667,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2323,6 +2975,22 @@
             "A評価騎手(幸) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 44.44444444444444,
+            "avg_rank_5": 5.666666666666667,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2352,6 +3020,22 @@
             "A評価騎手(斎藤) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2380,6 +3064,22 @@
             "A評価騎手(Ｍデムーロ) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2408,6 +3108,22 @@
             "ダート外枠優位(7枠) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 11.11111111111111,
+            "avg_rank_5": 10.11111111111111,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2435,6 +3151,22 @@
             "ベース能力(新馬・想定点): 60.0点"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2453,12 +3185,12 @@
           "popularity": "0",
           "jockey": "中井",
           "stable": "栗東笹田",
-          "score": 54.6,
+          "score": 54.7,
           "predicted_time": "1:39.5",
-          "time_diff": -0.98,
-          "max_time_index": 54.1,
+          "time_diff": -0.97,
+          "max_time_index": 54.2,
           "reasons": [
-            "ベース能力(予測タイム:1:39.5 / 指数:54.1): 54.1点",
+            "ベース能力(予測タイム:1:39.5 / 指数:54.2): 54.2点",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "【自動検出負け要因】前走大敗(12着)理由なき不振継続リスク -2.0pt"
@@ -2469,11 +3201,27 @@
             "closing_3f": 38.44,
             "style_runs": 5
           },
+          "features": {
+            "base_index": 54.2,
+            "place_rate_5": 11.11111111111111,
+            "avg_rank_5": 10.11111111111111,
+            "peak_rating": 65.0,
+            "recent_rating": 53.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": 12,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 65.0,
           "recent_rating": 53.0,
           "score_components": {
-            "base": 54.1,
+            "base": 54.2,
             "close_finish": 1.5,
             "class": 1.0,
             "prev_race": -2.0
@@ -2482,9 +3230,9 @@
         }
       ],
       "recommended_bets": {
-        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 12, 07, 09 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 12, 07, 09, 10 (計 6点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 12, 07, 09, 10, 01 (計 10点)"
+        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 12, 07, 10 (計 3点)",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 12, 07, 10, 01 (計 6点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 12, 07, 10, 01, 06 (計 10点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "CHAOS_BOX",
@@ -2494,7 +3242,7 @@
           "horses": [
             "12",
             "07",
-            "09"
+            "10"
           ]
         },
         "plan_b": {
@@ -2502,8 +3250,8 @@
           "horses": [
             "12",
             "07",
-            "09",
-            "10"
+            "10",
+            "01"
           ]
         },
         "plan_c": {
@@ -2511,9 +3259,9 @@
           "horses": [
             "12",
             "07",
-            "09",
             "10",
-            "01"
+            "01",
+            "06"
           ]
         }
       },
@@ -2523,10 +3271,10 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
           "target_time": "1:23.0",
-          "suitable_horses": "12番アミラル、7番アメリカンスタイル、9番クリュギスト、10番コルヴァス",
+          "suitable_horses": "12番アミラル、7番アメリカンスタイル、10番コルヴァス、1番ペトリコール",
           "formation": {
-            "escape": "7アメリカンスタイル, 9クリュギスト, 10コルヴァス",
-            "leading": "1ペトリコール, 6サトノグロリア, 8トラッドロア, 13アメリカンイズム",
+            "escape": "7アメリカンスタイル, 10コルヴァス, 1ペトリコール",
+            "leading": "6サトノグロリア, 8トラッドロア, 9クリュギスト, 13アメリカンイズム",
             "middle": "14ビナハイバン, 3ダノンストラーダ, 4ゴーントゥファー, 11メイショウサッソウ",
             "rear": "2ガイラルディア, 5アルビオン, 12アミラル",
             "esc_horses": [
@@ -2541,38 +3289,38 @@
                 "speed_score": 2.6
               },
               {
-                "horse_num": 9,
-                "horse_name": "クリュギスト",
+                "horse_num": 10,
+                "horse_name": "コルヴァス",
                 "bracket_num": "6",
-                "jockey": "松山",
+                "jockey": "坂井",
                 "score": 64.0,
                 "mark": "▲",
                 "tactic": "差し",
                 "speed_score": 2.6
               },
               {
-                "horse_num": 10,
-                "horse_name": "コルヴァス",
-                "bracket_num": "6",
-                "jockey": "坂井",
-                "score": 64.0,
+                "horse_num": 1,
+                "horse_name": "ペトリコール",
+                "bracket_num": "1",
+                "jockey": "Ｃデムーロ",
+                "score": 63.0,
                 "mark": "☆",
                 "tactic": "差し",
                 "speed_score": 2.6
               }
             ]
           },
-          "insight": "テンの速度を誇る7アメリカンスタイル、9クリュギスト、10コルヴァスが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す12アミラル、7アメリカンスタイルらに絶好の展開が向きます。"
+          "insight": "テンの速度を誇る7アメリカンスタイル、10コルヴァス、1ペトリコールが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す12アミラル、7アメリカンスタイルらに絶好の展開が向きます。"
         },
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 25,
           "target_time": "1:25.0",
-          "suitable_horses": "12番アミラル、7番アメリカンスタイル、9番クリュギスト、10番コルヴァス",
+          "suitable_horses": "12番アミラル、7番アメリカンスタイル、10番コルヴァス、1番ペトリコール",
           "formation": {
             "escape": "7アメリカンスタイル",
-            "leading": "9クリュギスト, 10コルヴァス, 1ペトリコール, 6サトノグロリア",
-            "middle": "8トラッドロア, 13アメリカンイズム, 14ビナハイバン, 3ダノンストラーダ",
+            "leading": "10コルヴァス, 1ペトリコール, 6サトノグロリア, 8トラッドロア",
+            "middle": "9クリュギスト, 13アメリカンイズム, 14ビナハイバン, 3ダノンストラーダ",
             "rear": "4ゴーントゥファー, 11メイショウサッソウ, 2ガイラルディア, 5アルビオン, 12アミラル",
             "esc_horses": [
               {
@@ -2593,10 +3341,10 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
           "target_time": "1:23.8",
-          "suitable_horses": "12番アミラル、7番アメリカンスタイル、9番クリュギスト、10番コルヴァス、1番ペトリコール",
+          "suitable_horses": "12番アミラル、7番アメリカンスタイル、10番コルヴァス、1番ペトリコール、6番サトノグロリア",
           "formation": {
-            "escape": "7アメリカンスタイル, 9クリュギスト",
-            "leading": "10コルヴァス, 1ペトリコール, 6サトノグロリア, 8トラッドロア",
+            "escape": "7アメリカンスタイル, 10コルヴァス",
+            "leading": "1ペトリコール, 6サトノグロリア, 8トラッドロア, 9クリュギスト",
             "middle": "13アメリカンイズム, 14ビナハイバン, 3ダノンストラーダ, 4ゴーントゥファー",
             "rear": "11メイショウサッソウ, 2ガイラルディア, 5アルビオン, 12アミラル",
             "esc_horses": [
@@ -2611,10 +3359,10 @@
                 "speed_score": 2.6
               },
               {
-                "horse_num": 9,
-                "horse_name": "クリュギスト",
+                "horse_num": 10,
+                "horse_name": "コルヴァス",
                 "bracket_num": "6",
-                "jockey": "松山",
+                "jockey": "坂井",
                 "score": 64.0,
                 "mark": "▲",
                 "tactic": "差し",
@@ -2628,8 +3376,8 @@
       "race_diagnosis": {
         "chaos_type": "大混戦レース (波乱警戒・ヒモ荒れ)",
         "chaos_stars": "★★★★★ (高)",
-        "score_gap_1_2": 1.0,
-        "score_gap_5": 2.0,
+        "score_gap_1_2": 1.1,
+        "score_gap_5": 2.1,
         "axis_confidence": "【Cランク】混戦軸 (軸崩れ警戒)",
         "bet_style": "【最適マトリクス推奨: 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△) (実績ROI:266.8%)】",
         "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 京都 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)では 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 266.8%) および 単勝1点 (◎)(ROI 199.1%) が最高パフォーマンスを記録]"
@@ -2783,6 +3531,22 @@
             "トップ厩舎・リーディング上位(栗東須貝) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2793,6 +3557,54 @@
             "stable": 1.0
           },
           "mark": "◎"
+        },
+        {
+          "horse_id": "2024104290",
+          "horse_num": "8",
+          "bracket_num": "7",
+          "horse_name": "エクレアカミング",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "坂井",
+          "stable": "栗東吉村",
+          "score": 64.0,
+          "predicted_time": "-",
+          "time_diff": null,
+          "max_time_index": null,
+          "reasons": [
+            "ベース能力(新馬・想定点): 60.0点",
+            "芝好走枠(7枠) +1.0pt",
+            "S評価騎手(坂井) +2.0pt",
+            "トップ厩舎・リーディング上位(栗東吉村) +1.0pt"
+          ],
+          "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 60.0,
+            "bracket": 1.0,
+            "jockey": 2.0,
+            "stable": 1.0
+          },
+          "mark": "○"
         },
         {
           "horse_id": "2024102234",
@@ -2814,6 +3626,22 @@
             "トップ厩舎・リーディング上位(栗東杉山晴) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2822,7 +3650,7 @@
             "jockey": 2.0,
             "stable": 1.0
           },
-          "mark": "○"
+          "mark": "▲"
         },
         {
           "horse_id": "2024106313",
@@ -2844,6 +3672,22 @@
             "トップ厩舎・リーディング上位(栗東中内田) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2851,36 +3695,6 @@
             "base": 60.0,
             "jockey": 2.0,
             "stable": 1.0
-          },
-          "mark": "▲"
-        },
-        {
-          "horse_id": "2024104290",
-          "horse_num": "8",
-          "bracket_num": "7",
-          "horse_name": "エクレアカミング",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "坂井",
-          "stable": "栗東吉村",
-          "score": 63.0,
-          "predicted_time": "-",
-          "time_diff": null,
-          "max_time_index": null,
-          "reasons": [
-            "ベース能力(新馬・想定点): 60.0点",
-            "芝好走枠(7枠) +1.0pt",
-            "S評価騎手(坂井) +2.0pt"
-          ],
-          "style_features": {},
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 70.0,
-          "score_components": {
-            "base": 60.0,
-            "bracket": 1.0,
-            "jockey": 2.0
           },
           "mark": "☆"
         },
@@ -2903,6 +3717,22 @@
             "S評価騎手(武豊) +2.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2932,6 +3762,22 @@
             "A評価騎手(富田) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2961,6 +3807,22 @@
             "A評価騎手(田口) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -2989,6 +3851,22 @@
             "A評価騎手(松若) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3017,6 +3895,22 @@
             "A評価騎手(鮫島駿) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3045,6 +3939,22 @@
             "A評価騎手(幸) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3073,6 +3983,22 @@
             "トップ厩舎・リーディング上位(栗東大久保) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3084,9 +4010,9 @@
         }
       ],
       "recommended_bets": {
-        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 05, 03, 06 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 05, 03, 06, 08 (計 6点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 05, 03, 06, 08, 04 (計 10点)"
+        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 05, 08, 03 (計 3点)",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 05, 08, 03, 06 (計 6点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 05, 08, 03, 06, 04 (計 10点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "CHAOS_BOX",
@@ -3095,26 +4021,26 @@
           "type": "box",
           "horses": [
             "05",
-            "03",
-            "06"
+            "08",
+            "03"
           ]
         },
         "plan_b": {
           "type": "box",
           "horses": [
             "05",
+            "08",
             "03",
-            "06",
-            "08"
+            "06"
           ]
         },
         "plan_c": {
           "type": "box",
           "horses": [
             "05",
+            "08",
             "03",
             "06",
-            "08",
             "04"
           ]
         }
@@ -3125,11 +4051,11 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
           "target_time": "1:20.2",
-          "suitable_horses": "5番ミラクルミナクル、3番オネスティ、6番ダノンデスティニー、8番エクレアカミング",
+          "suitable_horses": "5番ミラクルミナクル、8番エクレアカミング、3番オネスティ、6番ダノンデスティニー",
           "formation": {
-            "escape": "5ミラクルミナクル, 3オネスティ, 6ダノンデスティニー",
-            "leading": "8エクレアカミング, 4トレヴァンクール, 1ポッドベローチェ, 7ロードフィエロ",
-            "middle": "10テムカラヴァ, 11エイシンルゼン, 2キララハピネス, 9ジョーヌナルシス",
+            "escape": "5ミラクルミナクル, 8エクレアカミング, 3オネスティ",
+            "leading": "6ダノンデスティニー, 4トレヴァンクール, 1ポッドベローチェ, 7ロードフィエロ",
+            "middle": "10テムカラヴァ, 11エイシンルゼン, 9ジョーヌナルシス, 2キララハピネス",
             "rear": "",
             "esc_horses": [
               {
@@ -3143,20 +4069,20 @@
                 "speed_score": 2.6
               },
               {
-                "horse_num": 3,
-                "horse_name": "オネスティ",
-                "bracket_num": "3",
-                "jockey": "松山",
-                "score": 63.0,
+                "horse_num": 8,
+                "horse_name": "エクレアカミング",
+                "bracket_num": "7",
+                "jockey": "坂井",
+                "score": 64.0,
                 "mark": "○",
                 "tactic": "差し",
                 "speed_score": 2.6
               },
               {
-                "horse_num": 6,
-                "horse_name": "ダノンデスティニー",
-                "bracket_num": "6",
-                "jockey": "Ｃデムーロ",
+                "horse_num": 3,
+                "horse_name": "オネスティ",
+                "bracket_num": "3",
+                "jockey": "松山",
                 "score": 63.0,
                 "mark": "▲",
                 "tactic": "差し",
@@ -3164,18 +4090,18 @@
               }
             ]
           },
-          "insight": "テンの速度を誇る5ミラクルミナクル、3オネスティ、6ダノンデスティニーが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す5ミラクルミナクル、3オネスティらに絶好の展開が向きます。"
+          "insight": "テンの速度を誇る5ミラクルミナクル、8エクレアカミング、3オネスティが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す5ミラクルミナクル、8エクレアカミングらに絶好の展開が向きます。"
         },
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 25,
           "target_time": "1:22.2",
-          "suitable_horses": "5番ミラクルミナクル、3番オネスティ、6番ダノンデスティニー、8番エクレアカミング",
+          "suitable_horses": "5番ミラクルミナクル、8番エクレアカミング、3番オネスティ、6番ダノンデスティニー",
           "formation": {
             "escape": "5ミラクルミナクル",
-            "leading": "3オネスティ, 6ダノンデスティニー, 8エクレアカミング, 4トレヴァンクール",
+            "leading": "8エクレアカミング, 3オネスティ, 6ダノンデスティニー, 4トレヴァンクール",
             "middle": "1ポッドベローチェ, 7ロードフィエロ, 10テムカラヴァ, 11エイシンルゼン",
-            "rear": "2キララハピネス, 9ジョーヌナルシス",
+            "rear": "9ジョーヌナルシス, 2キララハピネス",
             "esc_horses": [
               {
                 "horse_num": 5,
@@ -3195,12 +4121,12 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
           "target_time": "1:21.0",
-          "suitable_horses": "5番ミラクルミナクル、3番オネスティ、6番ダノンデスティニー、8番エクレアカミング、4番トレヴァンクール",
+          "suitable_horses": "5番ミラクルミナクル、8番エクレアカミング、3番オネスティ、6番ダノンデスティニー、4番トレヴァンクール",
           "formation": {
-            "escape": "5ミラクルミナクル, 3オネスティ",
-            "leading": "6ダノンデスティニー, 8エクレアカミング, 4トレヴァンクール, 1ポッドベローチェ",
-            "middle": "7ロードフィエロ, 10テムカラヴァ, 11エイシンルゼン, 2キララハピネス",
-            "rear": "9ジョーヌナルシス",
+            "escape": "5ミラクルミナクル, 8エクレアカミング",
+            "leading": "3オネスティ, 6ダノンデスティニー, 4トレヴァンクール, 1ポッドベローチェ",
+            "middle": "7ロードフィエロ, 10テムカラヴァ, 11エイシンルゼン, 9ジョーヌナルシス",
+            "rear": "2キララハピネス",
             "esc_horses": [
               {
                 "horse_num": 5,
@@ -3213,11 +4139,11 @@
                 "speed_score": 2.6
               },
               {
-                "horse_num": 3,
-                "horse_name": "オネスティ",
-                "bracket_num": "3",
-                "jockey": "松山",
-                "score": 63.0,
+                "horse_num": 8,
+                "horse_name": "エクレアカミング",
+                "bracket_num": "7",
+                "jockey": "坂井",
+                "score": 64.0,
                 "mark": "○",
                 "tactic": "差し",
                 "speed_score": 2.6
@@ -3230,7 +4156,7 @@
       "race_diagnosis": {
         "chaos_type": "大混戦レース (波乱警戒・ヒモ荒れ)",
         "chaos_stars": "★★★★★ (高)",
-        "score_gap_1_2": 1.0,
+        "score_gap_1_2": 0.0,
         "score_gap_5": 2.0,
         "axis_confidence": "【Cランク】混戦軸 (軸崩れ警戒)",
         "bet_style": "【最適マトリクス推奨: 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△) (実績ROI:266.8%)】",
@@ -3435,40 +4361,6 @@
       },
       "predictions": [
         {
-          "horse_id": "2024106552",
-          "horse_num": "14",
-          "bracket_num": "7",
-          "horse_name": "ルージュセレーノ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "Ｃデムーロ",
-          "stable": "栗東松永幹",
-          "score": 65.5,
-          "predicted_time": "-",
-          "time_diff": null,
-          "max_time_index": null,
-          "reasons": [
-            "ベース能力(新馬・想定点): 60.0点",
-            "芝好走枠(7枠) +1.0pt",
-            "S評価騎手(Ｃデムーロ) +2.0pt",
-            "トップ厩舎・リーディング上位(栗東松永幹) +1.0pt",
-            "スローペース想定(単騎前残り恵まれ) +1.5pt"
-          ],
-          "style_features": {},
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 70.0,
-          "score_components": {
-            "base": 60.0,
-            "bracket": 1.0,
-            "jockey": 2.0,
-            "stable": 1.0,
-            "pace": 1.5
-          },
-          "mark": "◎"
-        },
-        {
           "horse_id": "2024100921",
           "horse_num": "10",
           "bracket_num": "5",
@@ -3489,6 +4381,70 @@
             "トップ厩舎・リーディング上位(栗東昆) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 60.0,
+            "bracket": 1.0,
+            "jockey": 2.0,
+            "stable": 1.0
+          },
+          "mark": "◎"
+        },
+        {
+          "horse_id": "2024106552",
+          "horse_num": "14",
+          "bracket_num": "7",
+          "horse_name": "ルージュセレーノ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "Ｃデムーロ",
+          "stable": "栗東松永幹",
+          "score": 64.0,
+          "predicted_time": "-",
+          "time_diff": null,
+          "max_time_index": null,
+          "reasons": [
+            "ベース能力(新馬・想定点): 60.0点",
+            "芝好走枠(7枠) +1.0pt",
+            "S評価騎手(Ｃデムーロ) +2.0pt",
+            "トップ厩舎・リーディング上位(栗東松永幹) +1.0pt"
+          ],
+          "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3499,6 +4455,52 @@
             "stable": 1.0
           },
           "mark": "○"
+        },
+        {
+          "horse_id": "2024103996",
+          "horse_num": "2",
+          "bracket_num": "1",
+          "horse_name": "タントスペランツァ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "坂井",
+          "stable": "栗東吉村",
+          "score": 63.0,
+          "predicted_time": "-",
+          "time_diff": null,
+          "max_time_index": null,
+          "reasons": [
+            "ベース能力(新馬・想定点): 60.0点",
+            "S評価騎手(坂井) +2.0pt",
+            "トップ厩舎・リーディング上位(栗東吉村) +1.0pt"
+          ],
+          "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 60.0,
+            "jockey": 2.0,
+            "stable": 1.0
+          },
+          "mark": "▲"
         },
         {
           "horse_id": "2024101941",
@@ -3521,6 +4523,22 @@
             "トップ厩舎・リーディング上位(栗東長谷川) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3529,66 +4547,6 @@
             "bracket": 1.0,
             "jockey": 1.0,
             "stable": 1.0
-          },
-          "mark": "▲"
-        },
-        {
-          "horse_id": "2024109075",
-          "horse_num": "13",
-          "bracket_num": "7",
-          "horse_name": "ビップルミナス",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "松若",
-          "stable": "美浦高柳瑞",
-          "score": 63.0,
-          "predicted_time": "-",
-          "time_diff": null,
-          "max_time_index": null,
-          "reasons": [
-            "ベース能力(新馬・想定点): 60.0点",
-            "芝好走枠(7枠) +1.0pt",
-            "A評価騎手(松若) +1.0pt",
-            "トップ厩舎・リーディング上位(美浦高柳瑞) +1.0pt"
-          ],
-          "style_features": {},
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 70.0,
-          "score_components": {
-            "base": 60.0,
-            "bracket": 1.0,
-            "jockey": 1.0,
-            "stable": 1.0
-          },
-          "mark": "☆"
-        },
-        {
-          "horse_id": "2024103996",
-          "horse_num": "2",
-          "bracket_num": "1",
-          "horse_name": "タントスペランツァ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "坂井",
-          "stable": "栗東吉村",
-          "score": 62.0,
-          "predicted_time": "-",
-          "time_diff": null,
-          "max_time_index": null,
-          "reasons": [
-            "ベース能力(新馬・想定点): 60.0点",
-            "S評価騎手(坂井) +2.0pt"
-          ],
-          "style_features": {},
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 70.0,
-          "score_components": {
-            "base": 60.0,
-            "jockey": 2.0
           },
           "mark": "☆"
         },
@@ -3611,6 +4569,22 @@
             "S評価騎手(北村友) +2.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3640,6 +4614,22 @@
             "トップ厩舎・リーディング上位(栗東杉山佳) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3647,6 +4637,52 @@
             "base": 60.0,
             "jockey": 1.0,
             "stable": 1.0
+          },
+          "mark": "☆"
+        },
+        {
+          "horse_id": "2024109075",
+          "horse_num": "13",
+          "bracket_num": "7",
+          "horse_name": "ビップルミナス",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "松若",
+          "stable": "美浦高柳瑞",
+          "score": 62.0,
+          "predicted_time": "-",
+          "time_diff": null,
+          "max_time_index": null,
+          "reasons": [
+            "ベース能力(新馬・想定点): 60.0点",
+            "芝好走枠(7枠) +1.0pt",
+            "A評価騎手(松若) +1.0pt"
+          ],
+          "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 60.0,
+            "bracket": 1.0,
+            "jockey": 1.0
           },
           "mark": "△"
         },
@@ -3670,6 +4706,22 @@
             "A評価騎手(幸) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3700,6 +4752,22 @@
             "トップ厩舎・リーディング上位(栗東奥村豊) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3729,6 +4797,22 @@
             "S評価騎手(松山) +2.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3757,12 +4841,72 @@
             "S評価騎手(川田) +2.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
           "score_components": {
             "base": 60.0,
             "jockey": 2.0
+          },
+          "mark": "−"
+        },
+        {
+          "horse_id": "2024101234",
+          "horse_num": "3",
+          "bracket_num": "2",
+          "horse_name": "スターオブファイア",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "池添",
+          "stable": "栗東武英",
+          "score": 61.0,
+          "predicted_time": "-",
+          "time_diff": null,
+          "max_time_index": null,
+          "reasons": [
+            "ベース能力(新馬・想定点): 60.0点",
+            "トップ厩舎・リーディング上位(栗東武英) +1.0pt"
+          ],
+          "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 60.0,
+            "stable": 1.0
           },
           "mark": "−"
         },
@@ -3785,6 +4929,22 @@
             "A評価騎手(Ｍデムーロ) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3813,42 +4973,28 @@
             "A評価騎手(田口) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
           "score_components": {
             "base": 60.0,
             "jockey": 1.0
-          },
-          "mark": "−"
-        },
-        {
-          "horse_id": "2024101234",
-          "horse_num": "3",
-          "bracket_num": "2",
-          "horse_name": "スターオブファイア",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "池添",
-          "stable": "栗東武英",
-          "score": 60.0,
-          "predicted_time": "-",
-          "time_diff": null,
-          "max_time_index": null,
-          "reasons": [
-            "ベース能力(新馬・想定点): 60.0点",
-            "トップ厩舎・リーディング上位(栗東武英) +1.0pt",
-            "スローペース想定(後方届かず懸念) -1.0pt"
-          ],
-          "style_features": {},
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 70.0,
-          "score_components": {
-            "base": 60.0,
-            "stable": 1.0,
-            "pace": -1.0
           },
           "mark": "−"
         },
@@ -3870,6 +5016,22 @@
             "ベース能力(新馬・想定点): 60.0点"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3896,6 +5058,22 @@
             "ベース能力(新馬・想定点): 60.0点"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3922,6 +5100,22 @@
             "ベース能力(新馬・想定点): 60.0点"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3948,6 +5142,22 @@
             "ベース能力(新馬・想定点): 60.0点"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -3958,9 +5168,9 @@
         }
       ],
       "recommended_bets": {
-        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 14, 10, 09 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 14, 10, 09, 13 (計 6点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 14, 10, 09, 13, 02 (計 10点)"
+        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 10, 14, 02 (計 3点)",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 10, 14, 02, 09 (計 6点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 10, 14, 02, 09, 11 (計 10点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "CHAOS_BOX",
@@ -3968,28 +5178,28 @@
         "plan_a": {
           "type": "box",
           "horses": [
-            "14",
             "10",
-            "09"
+            "14",
+            "02"
           ]
         },
         "plan_b": {
           "type": "box",
           "horses": [
-            "14",
             "10",
-            "09",
-            "13"
+            "14",
+            "02",
+            "09"
           ]
         },
         "plan_c": {
           "type": "box",
           "horses": [
-            "14",
             "10",
+            "14",
+            "02",
             "09",
-            "13",
-            "02"
+            "11"
           ]
         }
       },
@@ -3997,12 +5207,12 @@
       "pace_result": {
         "scenario_a": {
           "name": "ハイペース（前崩れ・スタミナ戦）",
-          "probability": 20,
+          "probability": 35,
           "target_time": "1:20.2",
-          "suitable_horses": "10番グランヴァレイ、9番マリアネーラ、13番ビップルミナス、2番タントスペランツァ",
+          "suitable_horses": "10番グランヴァレイ、2番タントスペランツァ、9番マリアネーラ、11番フォルトナレガーロ",
           "formation": {
             "escape": "14ルージュセレーノ, 10グランヴァレイ, 2タントスペランツァ",
-            "leading": "9マリアネーラ, 13ビップルミナス, 11フォルトナレガーロ, 12ヴォーギング",
+            "leading": "9マリアネーラ, 11フォルトナレガーロ, 12ヴォーギング, 13ビップルミナス",
             "middle": "15アートップ, 16テイクアショット, 17テーオーレコード, 18マテンロウヒルズ",
             "rear": "7アンスラレイ, 8ミスティ, 1キーサポート, 4カセノシルク, 5ゴッドブルーローズ, 6メイショウチハル, 3スターオブファイア",
             "esc_horses": [
@@ -4011,10 +5221,10 @@
                 "horse_name": "ルージュセレーノ",
                 "bracket_num": "7",
                 "jockey": "Ｃデムーロ",
-                "score": 65.5,
-                "mark": "◎",
-                "tactic": "逃げ",
-                "speed_score": 9.0
+                "score": 64.0,
+                "mark": "○",
+                "tactic": "先行",
+                "speed_score": 6.0
               },
               {
                 "horse_num": 10,
@@ -4022,7 +5232,7 @@
                 "bracket_num": "5",
                 "jockey": "横山和",
                 "score": 64.0,
-                "mark": "○",
+                "mark": "◎",
                 "tactic": "差し",
                 "speed_score": 3.5999999999999996
               },
@@ -4031,24 +5241,24 @@
                 "horse_name": "タントスペランツァ",
                 "bracket_num": "1",
                 "jockey": "坂井",
-                "score": 62.0,
-                "mark": "☆",
+                "score": 63.0,
+                "mark": "▲",
                 "tactic": "差し",
                 "speed_score": 2.9
               }
             ]
           },
-          "insight": "テンの速度を誇る14ルージュセレーノ、10グランヴァレイ、2タントスペランツァが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す10グランヴァレイ、9マリアネーラらに絶好の展開が向きます。"
+          "insight": "テンの速度を誇る14ルージュセレーノ、10グランヴァレイ、2タントスペランツァが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す10グランヴァレイ、2タントスペランツァらに絶好の展開が向きます。"
         },
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
-          "probability": 45,
+          "probability": 25,
           "target_time": "1:22.2",
-          "suitable_horses": "14番ルージュセレーノ、10番グランヴァレイ、9番マリアネーラ、13番ビップルミナス",
+          "suitable_horses": "14番ルージュセレーノ、10番グランヴァレイ、2番タントスペランツァ、9番マリアネーラ",
           "formation": {
             "escape": "14ルージュセレーノ",
-            "leading": "10グランヴァレイ, 2タントスペランツァ, 9マリアネーラ, 13ビップルミナス",
-            "middle": "11フォルトナレガーロ, 12ヴォーギング, 15アートップ, 16テイクアショット",
+            "leading": "10グランヴァレイ, 2タントスペランツァ, 9マリアネーラ, 11フォルトナレガーロ",
+            "middle": "12ヴォーギング, 13ビップルミナス, 15アートップ, 16テイクアショット",
             "rear": "17テーオーレコード, 18マテンロウヒルズ, 7アンスラレイ, 8ミスティ, 1キーサポート, 4カセノシルク, 5ゴッドブルーローズ, 6メイショウチハル, 3スターオブファイア",
             "esc_horses": [
               {
@@ -4056,10 +5266,10 @@
                 "horse_name": "ルージュセレーノ",
                 "bracket_num": "7",
                 "jockey": "Ｃデムーロ",
-                "score": 65.5,
-                "mark": "◎",
-                "tactic": "逃げ",
-                "speed_score": 9.0
+                "score": 64.0,
+                "mark": "○",
+                "tactic": "先行",
+                "speed_score": 6.0
               }
             ]
           },
@@ -4067,13 +5277,13 @@
         },
         "scenario_c": {
           "name": "ミドルペース（標準・実力戦）",
-          "probability": 35,
+          "probability": 40,
           "target_time": "1:21.0",
-          "suitable_horses": "14番ルージュセレーノ、10番グランヴァレイ、9番マリアネーラ、13番ビップルミナス、2番タントスペランツァ",
+          "suitable_horses": "14番ルージュセレーノ、10番グランヴァレイ、2番タントスペランツァ、9番マリアネーラ、11番フォルトナレガーロ",
           "formation": {
             "escape": "14ルージュセレーノ, 10グランヴァレイ",
-            "leading": "2タントスペランツァ, 9マリアネーラ, 13ビップルミナス, 11フォルトナレガーロ",
-            "middle": "12ヴォーギング, 15アートップ, 16テイクアショット, 17テーオーレコード",
+            "leading": "2タントスペランツァ, 9マリアネーラ, 11フォルトナレガーロ, 12ヴォーギング",
+            "middle": "13ビップルミナス, 15アートップ, 16テイクアショット, 17テーオーレコード",
             "rear": "18マテンロウヒルズ, 7アンスラレイ, 8ミスティ, 1キーサポート, 4カセノシルク, 5ゴッドブルーローズ, 6メイショウチハル, 3スターオブファイア",
             "esc_horses": [
               {
@@ -4081,10 +5291,10 @@
                 "horse_name": "ルージュセレーノ",
                 "bracket_num": "7",
                 "jockey": "Ｃデムーロ",
-                "score": 65.5,
-                "mark": "◎",
-                "tactic": "逃げ",
-                "speed_score": 9.0
+                "score": 64.0,
+                "mark": "○",
+                "tactic": "先行",
+                "speed_score": 6.0
               },
               {
                 "horse_num": 10,
@@ -4092,7 +5302,7 @@
                 "bracket_num": "5",
                 "jockey": "横山和",
                 "score": 64.0,
-                "mark": "○",
+                "mark": "◎",
                 "tactic": "差し",
                 "speed_score": 3.5999999999999996
               }
@@ -4104,8 +5314,8 @@
       "race_diagnosis": {
         "chaos_type": "大混戦レース (波乱警戒・ヒモ荒れ)",
         "chaos_stars": "★★★★★ (高)",
-        "score_gap_1_2": 1.5,
-        "score_gap_5": 3.5,
+        "score_gap_1_2": 0.0,
+        "score_gap_5": 2.0,
         "axis_confidence": "【Cランク】混戦軸 (軸崩れ警戒)",
         "bet_style": "【最適マトリクス推奨: 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△) (実績ROI:266.8%)】",
         "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 京都 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)では 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 266.8%) および 単勝1点 (◎)(ROI 199.1%) が最高パフォーマンスを記録]"
@@ -4289,6 +5499,22 @@
             "closing_3f": 38.16,
             "style_runs": 5
           },
+          "features": {
+            "base_index": 59.8,
+            "place_rate_5": 60.0,
+            "avg_rank_5": 3.9,
+            "peak_rating": 80.0,
+            "recent_rating": 79.7,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": 2,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 80.0,
           "recent_rating": 79.7,
@@ -4319,10 +5545,10 @@
           "max_time_index": 60.2,
           "reasons": [
             "ベース能力(予測タイム:1:38.5 / 指数:60.2): 60.2点",
-            "近5走安定(複勝率40%/平均4.1位) +1pt",
+            "近5走安定(複勝率40%/平均4.1位) +1.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同コース超得意(複勝率50%) +2.0pt",
-            "【右回り適性良好】同回り過去走(複勝率44% / 4/9走) +1pt",
+            "【右回り適性良好】同回り過去走(複勝率44% / 4/9走) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(6枠) +1.0pt",
             "A評価騎手(幸) +1.0pt",
@@ -4333,6 +5559,22 @@
             "front_rate": 0.2,
             "closing_3f": 37.0,
             "style_runs": 5
+          },
+          "features": {
+            "base_index": 60.2,
+            "place_rate_5": 40.0,
+            "avg_rank_5": 4.1,
+            "peak_rating": 80.0,
+            "recent_rating": 75.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": 5,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
           },
           "raw_reasons": [],
           "peak_rating": 80.0,
@@ -4358,15 +5600,15 @@
           "popularity": "0",
           "jockey": "浜中",
           "stable": "栗東笹田",
-          "score": 65.9,
-          "predicted_time": "1:38.5",
-          "time_diff": -0.01,
-          "max_time_index": 59.9,
+          "score": 65.7,
+          "predicted_time": "1:38.6",
+          "time_diff": -0.06,
+          "max_time_index": 59.7,
           "reasons": [
-            "ベース能力(予測タイム:1:38.5 / 指数:59.9): 59.9点",
-            "近5走掲示板級(複勝率29%/平均5.4位) +0pt",
+            "ベース能力(予測タイム:1:38.6 / 指数:59.7): 59.7点",
+            "近5走掲示板級(複勝率29%/平均5.4位) +0.5pt",
             "最高スピード(接戦差0.0s) +1.5pt",
-            "【右回り適性良好】同回り過去走(複勝率40% / 2/5走) +1pt",
+            "【右回り適性良好】同回り過去走(複勝率40% / 2/5走) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(6枠) +1.0pt",
             "S評価騎手(浜中) +2.0pt",
@@ -4378,18 +5620,33 @@
             "closing_3f": 38.5,
             "style_runs": 5
           },
+          "features": {
+            "base_index": 59.7,
+            "place_rate_5": 28.57142857142857,
+            "avg_rank_5": 5.428571428571429,
+            "peak_rating": 78.0,
+            "recent_rating": 74.7,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": 4,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 78.0,
           "recent_rating": 74.7,
           "score_components": {
-            "base": 59.9,
-            "place_rate": 1.0,
+            "base": 59.7,
+            "place_rate": 1.5,
             "close_finish": 1.5,
             "class": 1.0,
             "bracket": 1.0,
             "jockey": 2.0,
-            "pace": -1.0,
-            "unparsed": 0.5
+            "pace": -1.0
           },
           "mark": "▲"
         },
@@ -4414,6 +5671,22 @@
             "トップ厩舎・リーディング上位(栗東前川) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 28.57142857142857,
+            "avg_rank_5": 5.428571428571429,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4445,6 +5718,22 @@
             "トップ厩舎・リーディング上位(栗東宮地) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4475,6 +5764,22 @@
             "トップ厩舎・リーディング上位(栗東佐藤悠) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4506,6 +5811,22 @@
             "トップ厩舎・リーディング上位(栗東野中) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4538,6 +5859,22 @@
             "トップ厩舎・リーディング上位(栗東大久保) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4570,6 +5907,22 @@
             "トップ厩舎・リーディング上位(栗東河嶋) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 28.57142857142857,
+            "avg_rank_5": 5.428571428571429,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4601,6 +5954,22 @@
             "トップ厩舎・リーディング上位(栗東鈴木孝) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4631,6 +6000,22 @@
             "A評価騎手(斎藤) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 28.57142857142857,
+            "avg_rank_5": 5.428571428571429,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4660,6 +6045,22 @@
             "A評価騎手(◇今村) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4687,6 +6088,22 @@
             "ベース能力(新馬・想定点): 60.0点"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -4967,48 +6384,6 @@
       },
       "predictions": [
         {
-          "horse_id": "2022104624",
-          "horse_num": "8",
-          "bracket_num": "8",
-          "horse_name": "アロマフェリス",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "川田",
-          "stable": "栗東辻野",
-          "score": 72.5,
-          "predicted_time": "1:33.2",
-          "time_diff": 1.08,
-          "max_time_index": 66.5,
-          "reasons": [
-            "ベース能力(予測タイム:1:33.2 / 指数:66.5): 66.5点",
-            "近5走好走率極高(複勝率80%/平均2.6位) +2.0pt",
-            "最高スピード(接戦差0.1s) +1.5pt",
-            "【右回り超得意】同回り過去走(複勝率75% / 6/8走) +1.5pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "S評価騎手(川田) +2.0pt",
-            "【自動検出負け要因】急激な距離変更(過去走平均2200m➔今回1600m)適応失速リスク -2.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.5,
-            "front_rate": 0.6,
-            "closing_3f": 34.72,
-            "style_runs": 5
-          },
-          "raw_reasons": [],
-          "peak_rating": 73.0,
-          "recent_rating": 72.0,
-          "score_components": {
-            "base": 66.5,
-            "place_rate": 3.5,
-            "close_finish": 1.5,
-            "class": 1.0,
-            "jockey": 2.0,
-            "penalty": -2.0
-          },
-          "mark": "◎"
-        },
-        {
           "horse_id": "2022105290",
           "horse_num": "2",
           "bracket_num": "2",
@@ -5024,7 +6399,7 @@
           "max_time_index": 61.8,
           "reasons": [
             "ベース能力(予測タイム:1:34.0 / 指数:61.8): 61.8点",
-            "近5走安定(複勝率40%/平均3.8位) +1pt",
+            "近5走安定(複勝率40%/平均3.8位) +1.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "【右回り超得意】同回り過去走(複勝率67% / 2/3走) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -5037,6 +6412,22 @@
             "closing_3f": 34.24,
             "style_runs": 5
           },
+          "features": {
+            "base_index": 61.8,
+            "place_rate_5": 40.0,
+            "avg_rank_5": 3.8,
+            "peak_rating": 75.0,
+            "recent_rating": 74.0,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": 1,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 75.0,
           "recent_rating": 74.0,
@@ -5048,7 +6439,7 @@
             "jockey": 2.0,
             "penalty": -2.0
           },
-          "mark": "○"
+          "mark": "◎"
         },
         {
           "horse_id": "2022105577",
@@ -5066,10 +6457,10 @@
           "max_time_index": 57.4,
           "reasons": [
             "ベース能力(予測タイム:1:34.7 / 指数:57.4): 57.4点",
-            "近5走掲示板級(複勝率38%/平均5.6位) +0pt",
+            "近5走掲示板級(複勝率38%/平均5.6位) +0.5pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同コース超得意(複勝率100%) +2.0pt",
-            "【右回り適性良好】同回り過去走(複勝率50% / 2/4走) +1pt",
+            "【右回り適性良好】同回り過去走(複勝率50% / 2/4走) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(Ｍデムーロ) +1.0pt",
             "トップ厩舎・リーディング上位(栗東大久保) +1.0pt",
@@ -5081,20 +6472,35 @@
             "closing_3f": 36.6,
             "style_runs": 5
           },
+          "features": {
+            "base_index": 57.4,
+            "place_rate_5": 37.5,
+            "avg_rank_5": 5.625,
+            "peak_rating": 73.0,
+            "recent_rating": 68.7,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": 11,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 73.0,
           "recent_rating": 68.7,
           "score_components": {
             "base": 57.4,
-            "place_rate": 3.0,
+            "place_rate": 3.5,
             "close_finish": 1.5,
             "class": 1.0,
             "jockey": 1.0,
             "stable": 1.0,
-            "penalty": -2.0,
-            "unparsed": 0.5
+            "penalty": -2.0
           },
-          "mark": "▲"
+          "mark": "○"
         },
         {
           "horse_id": "2022105068",
@@ -5116,6 +6522,22 @@
             "トップ厩舎・リーディング上位(栗東池江) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5124,7 +6546,7 @@
             "jockey": 2.0,
             "stable": 1.0
           },
-          "mark": "☆"
+          "mark": "▲"
         },
         {
           "horse_id": "2019105051",
@@ -5147,6 +6569,22 @@
             "トップ厩舎・リーディング上位(栗東小椋) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 9.4,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5179,6 +6617,22 @@
             "トップ厩舎・リーディング上位(栗東小椋) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 9.4,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5210,6 +6664,22 @@
             "トップ厩舎・リーディング上位(栗東寺島) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 9.4,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5217,6 +6687,50 @@
             "base": 60.0,
             "jockey": 1.0,
             "stable": 1.0
+          },
+          "mark": "☆"
+        },
+        {
+          "horse_id": "2022104624",
+          "horse_num": "8",
+          "bracket_num": "8",
+          "horse_name": "アロマフェリス",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "川田",
+          "stable": "栗東辻野",
+          "score": 62.0,
+          "predicted_time": "-",
+          "time_diff": null,
+          "max_time_index": null,
+          "reasons": [
+            "ベース能力(新馬・想定点): 60.0点",
+            "S評価騎手(川田) +2.0pt"
+          ],
+          "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 9.4,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 60.0,
+            "jockey": 2.0
           },
           "mark": "△"
         },
@@ -5239,6 +6753,22 @@
             "A評価騎手(松若) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 9.4,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5258,15 +6788,14 @@
           "popularity": "0",
           "jockey": "池添",
           "stable": "栗東松下",
-          "score": 55.0,
-          "predicted_time": "1:34.8",
-          "time_diff": -0.58,
-          "max_time_index": 56.5,
+          "score": 52.4,
+          "predicted_time": "1:34.9",
+          "time_diff": -0.6,
+          "max_time_index": 56.4,
           "reasons": [
-            "ベース能力(予測タイム:1:34.8 / 指数:56.5): 56.5点",
-            "トップ厩舎・リーディング上位(栗東松下) +1.0pt",
+            "ベース能力(予測タイム:1:34.9 / 指数:56.4): 56.4点",
             "【自動検出負け要因】急激な距離変更(過去走平均2080m➔今回1600m)適応失速リスク -2.0pt",
-            "位置取り指数: スローペース後方不利 -0.5pt"
+            "【自動検出負け要因】前走大敗(15着)理由なき不振継続リスク -2.0pt"
           ],
           "style_features": {
             "early_ratio": 0.955,
@@ -5274,22 +6803,37 @@
             "closing_3f": 34.8,
             "style_runs": 5
           },
+          "features": {
+            "base_index": 56.4,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 9.4,
+            "peak_rating": 75.0,
+            "recent_rating": 68.2,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": 15,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 75.0,
           "recent_rating": 68.2,
           "score_components": {
-            "base": 56.5,
-            "stable": 1.0,
+            "base": 56.4,
             "penalty": -2.0,
-            "other": -0.5
+            "prev_race": -2.0
           },
           "mark": "−"
         }
       ],
       "recommended_bets": {
-        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 08 (アロマフェリス) 1点",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算700円)】 馬単1着固定: 08 ➔ 02, 09, 01, 05, 07, 06, 04 (計 7点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 08 / 2頭目: 02,09 / 3頭目: 02,09,01,05,07 (計 8点)"
+        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 02 (レッドヴァリアート) 1点",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算700円)】 馬単1着固定: 02 ➔ 09, 01, 05, 07, 06, 08, 04 (計 7点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 02 / 2頭目: 09,01 / 3頭目: 09,01,05,07,06 (計 8点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "DOMINANT_AXIS",
@@ -5297,37 +6841,37 @@
         "plan_a": {
           "type": "single",
           "horses": [
-            "08"
+            "02"
           ]
         },
         "plan_b": {
           "type": "umatan_1axis",
-          "axis": "08",
+          "axis": "02",
           "partners": [
-            "02",
             "09",
             "01",
             "05",
             "07",
             "06",
+            "08",
             "04"
           ]
         },
         "plan_c": {
           "type": "formation",
           "first": [
-            "08"
+            "02"
           ],
           "second": [
-            "02",
-            "09"
+            "09",
+            "01"
           ],
           "third": [
-            "02",
             "09",
             "01",
             "05",
-            "07"
+            "07",
+            "06"
           ]
         }
       },
@@ -5337,7 +6881,7 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
           "target_time": "1:19.9",
-          "suitable_horses": "8番アロマフェリス、2番レッドヴァリアート、9番ランツフート、1番メディテラニアン",
+          "suitable_horses": "2番レッドヴァリアート、9番ランツフート、1番メディテラニアン、5番アメジストブラック",
           "formation": {
             "escape": "8アロマフェリス, 9ランツフート, 1メディテラニアン",
             "leading": "5アメジストブラック, 7アットアブラスト, 6ナウオアネヴァー, 4ウインヘリオドール",
@@ -5349,8 +6893,8 @@
                 "horse_name": "アロマフェリス",
                 "bracket_num": "8",
                 "jockey": "川田",
-                "score": 72.5,
-                "mark": "◎",
+                "score": 62.0,
+                "mark": "△",
                 "tactic": "差し",
                 "speed_score": 3.5
               },
@@ -5360,7 +6904,7 @@
                 "bracket_num": "8",
                 "jockey": "Ｍデムーロ",
                 "score": 63.4,
-                "mark": "▲",
+                "mark": "○",
                 "tactic": "差し",
                 "speed_score": 3.44
               },
@@ -5370,19 +6914,19 @@
                 "bracket_num": "1",
                 "jockey": "Ｃデムーロ",
                 "score": 63.0,
-                "mark": "☆",
+                "mark": "▲",
                 "tactic": "差し",
                 "speed_score": 2.6
               }
             ]
           },
-          "insight": "テンの速度を誇る8アロマフェリス、9ランツフート、1メディテラニアンが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す8アロマフェリス、2レッドヴァリアートらに絶好の展開が向きます。"
+          "insight": "テンの速度を誇る8アロマフェリス、9ランツフート、1メディテラニアンが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す2レッドヴァリアート、9ランツフートらに絶好の展開が向きます。"
         },
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 25,
           "target_time": "1:21.9",
-          "suitable_horses": "8番アロマフェリス、2番レッドヴァリアート、9番ランツフート、1番メディテラニアン",
+          "suitable_horses": "2番レッドヴァリアート、9番ランツフート、1番メディテラニアン、5番アメジストブラック",
           "formation": {
             "escape": "8アロマフェリス",
             "leading": "9ランツフート, 1メディテラニアン, 5アメジストブラック, 7アットアブラスト",
@@ -5394,8 +6938,8 @@
                 "horse_name": "アロマフェリス",
                 "bracket_num": "8",
                 "jockey": "川田",
-                "score": 72.5,
-                "mark": "◎",
+                "score": 62.0,
+                "mark": "△",
                 "tactic": "差し",
                 "speed_score": 3.5
               }
@@ -5407,7 +6951,7 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
           "target_time": "1:20.7",
-          "suitable_horses": "8番アロマフェリス、2番レッドヴァリアート、9番ランツフート、1番メディテラニアン、5番アメジストブラック",
+          "suitable_horses": "2番レッドヴァリアート、9番ランツフート、1番メディテラニアン、5番アメジストブラック、7番アットアブラスト",
           "formation": {
             "escape": "8アロマフェリス, 9ランツフート",
             "leading": "1メディテラニアン, 5アメジストブラック, 7アットアブラスト, 6ナウオアネヴァー",
@@ -5419,8 +6963,8 @@
                 "horse_name": "アロマフェリス",
                 "bracket_num": "8",
                 "jockey": "川田",
-                "score": 72.5,
-                "mark": "◎",
+                "score": 62.0,
+                "mark": "△",
                 "tactic": "差し",
                 "speed_score": 3.5
               },
@@ -5430,7 +6974,7 @@
                 "bracket_num": "8",
                 "jockey": "Ｍデムーロ",
                 "score": 63.4,
-                "mark": "▲",
+                "mark": "○",
                 "tactic": "差し",
                 "speed_score": 3.44
               }
@@ -5442,8 +6986,8 @@
       "race_diagnosis": {
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
-        "score_gap_1_2": 5.7,
-        "score_gap_5": 9.5,
+        "score_gap_1_2": 3.4,
+        "score_gap_5": 3.8,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
         "bet_style": "【最適マトリクス推奨: 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△) (実績ROI:284.4%)】",
         "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 平場・前半(1-8R) × 1強型 (DOMINANT)では 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 284.4%) および 馬連2頭軸 (◎○−相手)(ROI 124.9%) が最高パフォーマンスを記録]"
@@ -5624,7 +7168,7 @@
             "ベース能力(予測タイム:1:38.4 / 指数:60.4): 60.4点",
             "近5走好走率極高(複勝率100%/平均1.0位) +2.0pt",
             "【少出走・キャリア高実績】キャリア2戦(勝率100%/複勝率100%)潜在能力評価 +1.0pt",
-            "接戦好走歴(着差0.5s) +1pt",
+            "接戦好走歴(着差0.5s) +1.0pt",
             "同コース超得意(複勝率100%) +2.0pt",
             "【右回り超得意】同回り過去走(複勝率100% / 2/2走) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -5637,6 +7181,22 @@
             "front_rate": 1.0,
             "closing_3f": 37.7,
             "style_runs": 2
+          },
+          "features": {
+            "base_index": 60.4,
+            "place_rate_5": 100.0,
+            "avg_rank_5": 1.0,
+            "peak_rating": 67.0,
+            "recent_rating": 64.5,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": 1,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
           },
           "raw_reasons": [],
           "peak_rating": 67.0,
@@ -5670,7 +7230,7 @@
             "ベース能力(予測タイム:1:38.9 / 指数:57.8): 57.8点",
             "近5走好走率極高(複勝率100%/平均1.5位) +2.0pt",
             "【少出走・キャリア高実績】キャリア4戦(勝率50%/複勝率100%)潜在能力評価 +1.0pt",
-            "接戦好走歴(着差0.4s) +1pt",
+            "接戦好走歴(着差0.4s) +1.0pt",
             "【右回り超得意】同回り過去走(複勝率100% / 4/4走) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(富田) +1.0pt",
@@ -5682,6 +7242,22 @@
             "front_rate": 1.0,
             "closing_3f": 38.0,
             "style_runs": 4
+          },
+          "features": {
+            "base_index": 57.8,
+            "place_rate_5": 100.0,
+            "avg_rank_5": 1.5,
+            "peak_rating": 66.0,
+            "recent_rating": 62.7,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": 1,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
           },
           "raw_reasons": [],
           "peak_rating": 66.0,
@@ -5715,7 +7291,7 @@
             "ベース能力(予測タイム:1:38.7 / 指数:58.9): 58.9点",
             "近5走好走率極高(複勝率100%/平均1.0位) +2.0pt",
             "【少出走・キャリア高実績】キャリア2戦(勝率100%/複勝率100%)潜在能力評価 +1.0pt",
-            "接戦好走歴(着差0.3s) +1pt",
+            "接戦好走歴(着差0.3s) +1.0pt",
             "【右回り超得意】同回り過去走(複勝率100% / 2/2走) +1.5pt",
             "同クラス1~3着実績あり +1.0pt"
           ],
@@ -5724,6 +7300,22 @@
             "front_rate": 1.0,
             "closing_3f": 40.0,
             "style_runs": 2
+          },
+          "features": {
+            "base_index": 58.9,
+            "place_rate_5": 100.0,
+            "avg_rank_5": 1.0,
+            "peak_rating": 66.0,
+            "recent_rating": 64.5,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": 1,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
           },
           "raw_reasons": [],
           "peak_rating": 66.0,
@@ -5756,6 +7348,22 @@
             "トップ厩舎・リーディング上位(栗東高野) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5786,6 +7394,22 @@
             "トップ厩舎・リーディング上位(美浦加藤征) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5815,6 +7439,22 @@
             "S評価騎手(横山和) +2.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5844,6 +7484,22 @@
             "トップ厩舎・リーディング上位(栗東前川) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5873,6 +7529,22 @@
             "S評価騎手(松山) +2.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 100.0,
+            "avg_rank_5": 1.5,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5902,6 +7574,22 @@
             "トップ厩舎・リーディング上位(栗東佐藤悠) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 100.0,
+            "avg_rank_5": 1.5,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5931,6 +7619,22 @@
             "S評価騎手(北村友) +2.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 100.0,
+            "avg_rank_5": 1.0,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5960,6 +7664,22 @@
             "トップ厩舎・リーディング上位(栗東前川) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 100.0,
+            "avg_rank_5": 1.0,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -5989,6 +7709,22 @@
             "A評価騎手(三浦) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 100.0,
+            "avg_rank_5": 1.5,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6017,6 +7753,22 @@
             "A評価騎手(Ｍデムーロ) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 100.0,
+            "avg_rank_5": 1.5,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6044,6 +7796,22 @@
             "ベース能力(新馬・想定点): 60.0点"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6349,9 +8117,9 @@
           "max_time_index": 66.3,
           "reasons": [
             "ベース能力(予測タイム:1:33.2 / 指数:66.3): 66.3点",
-            "近5走安定(複勝率50%/平均4.9位) +1pt",
+            "近5走安定(複勝率50%/平均4.9位) +1.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
-            "【右回り適性良好】同回り過去走(複勝率50% / 4/8走) +1pt",
+            "【右回り適性良好】同回り過去走(複勝率50% / 4/8走) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "OP・上級クラス好走実績あり(3着以内/接戦) +1.0pt",
             "芝好走枠(5枠) +1.0pt",
@@ -6365,6 +8133,22 @@
             "front_rate": 0.0,
             "closing_3f": 34.06,
             "style_runs": 5
+          },
+          "features": {
+            "base_index": 66.3,
+            "place_rate_5": 50.0,
+            "avg_rank_5": 4.9,
+            "peak_rating": 88.0,
+            "recent_rating": 81.7,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": 6,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
           },
           "raw_reasons": [],
           "peak_rating": 88.0,
@@ -6390,12 +8174,12 @@
           "popularity": "0",
           "jockey": "武豊",
           "stable": "栗東笹田",
-          "score": 77.2,
+          "score": 77.3,
           "predicted_time": "1:33.1",
-          "time_diff": 1.12,
-          "max_time_index": 66.7,
+          "time_diff": 1.14,
+          "max_time_index": 66.8,
           "reasons": [
-            "ベース能力(予測タイム:1:33.1 / 指数:66.7): 66.7点",
+            "ベース能力(予測タイム:1:33.1 / 指数:66.8): 66.8点",
             "近5走好走率極高(複勝率70%/平均3.6位) +2.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース超得意(複勝率100%) +2.0pt",
@@ -6411,11 +8195,27 @@
             "closing_3f": 33.34,
             "style_runs": 5
           },
+          "features": {
+            "base_index": 66.8,
+            "place_rate_5": 70.0,
+            "avg_rank_5": 3.6,
+            "peak_rating": 84.0,
+            "recent_rating": 77.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": 3,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 84.0,
           "recent_rating": 77.0,
           "score_components": {
-            "base": 66.7,
+            "base": 66.8,
             "place_rate": 5.5,
             "close_finish": 2.5,
             "class": 1.0,
@@ -6436,7 +8236,7 @@
           "stable": "栗東高野",
           "score": 73.6,
           "predicted_time": "1:33.5",
-          "time_diff": 0.77,
+          "time_diff": 0.76,
           "max_time_index": 64.6,
           "reasons": [
             "ベース能力(予測タイム:1:33.5 / 指数:64.6): 64.6点",
@@ -6453,6 +8253,22 @@
             "front_rate": 0.0,
             "closing_3f": 33.64,
             "style_runs": 5
+          },
+          "features": {
+            "base_index": 64.6,
+            "place_rate_5": 80.0,
+            "avg_rank_5": 2.2,
+            "peak_rating": 79.0,
+            "recent_rating": 73.3,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": 1,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
           },
           "raw_reasons": [],
           "peak_rating": 79.0,
@@ -6484,7 +8300,7 @@
           "max_time_index": 63.2,
           "reasons": [
             "ベース能力(予測タイム:1:33.7 / 指数:63.2): 63.2点",
-            "接戦好走歴(着差0.3s) +1pt",
+            "接戦好走歴(着差0.3s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "OP・上級クラス好走実績あり(3着以内/接戦) +1.0pt",
             "S評価騎手(浜中) +2.0pt",
@@ -6496,6 +8312,22 @@
             "front_rate": 0.0,
             "closing_3f": 34.14,
             "style_runs": 5
+          },
+          "features": {
+            "base_index": 63.2,
+            "place_rate_5": 10.0,
+            "avg_rank_5": 8.9,
+            "peak_rating": 88.0,
+            "recent_rating": 74.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": 6,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": false
           },
           "raw_reasons": [],
           "peak_rating": 88.0,
@@ -6529,6 +8361,22 @@
             "トップ厩舎・リーディング上位(美浦黒岩) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 50.0,
+            "avg_rank_5": 4.9,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6560,6 +8408,22 @@
             "トップ厩舎・リーディング上位(栗東福永) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 70.0,
+            "avg_rank_5": 3.6,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6589,6 +8453,22 @@
             "S評価騎手(松山) +2.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 50.0,
+            "avg_rank_5": 4.9,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6618,6 +8498,22 @@
             "A評価騎手(田口) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 50.0,
+            "avg_rank_5": 4.9,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6647,6 +8543,22 @@
             "A評価騎手(幸) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 10.0,
+            "avg_rank_5": 8.9,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6674,6 +8586,22 @@
             "ベース能力(新馬・想定点): 60.0点"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 80.0,
+            "avg_rank_5": 2.2,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -6839,7 +8767,7 @@
       "race_diagnosis": {
         "chaos_type": "標準〜好カード (2強・一騎討ち)",
         "chaos_stars": "★★☆☆☆ (中)",
-        "score_gap_1_2": 0.6,
+        "score_gap_1_2": 0.5,
         "score_gap_5": 13.8,
         "axis_confidence": "【Aランク】有力2強 (◎○接戦)",
         "bet_style": "【最適マトリクス推奨: 馬連BOX (上位4頭) (実績ROI:53.3%)】",
@@ -7058,6 +8986,22 @@
             "closing_3f": 37.0,
             "style_runs": 5
           },
+          "features": {
+            "base_index": 70.5,
+            "place_rate_5": 80.0,
+            "avg_rank_5": 1.9,
+            "peak_rating": 103.0,
+            "recent_rating": 92.7,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": 2,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 103.0,
           "recent_rating": 92.7,
@@ -7107,6 +9051,22 @@
             "closing_3f": 37.38,
             "style_runs": 5
           },
+          "features": {
+            "base_index": 67.7,
+            "place_rate_5": 80.0,
+            "avg_rank_5": 3.4,
+            "peak_rating": 104.0,
+            "recent_rating": 100.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": 3,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 104.0,
           "recent_rating": 100.0,
@@ -7131,20 +9091,19 @@
           "popularity": "0",
           "jockey": "斎藤",
           "stable": "美浦高木",
-          "score": 76.9,
+          "score": 75.7,
           "predicted_time": "1:38.1",
-          "time_diff": 0.4,
-          "max_time_index": 62.4,
+          "time_diff": 0.37,
+          "max_time_index": 62.2,
           "reasons": [
-            "ベース能力(予測タイム:1:38.1 / 指数:62.4): 62.4点",
-            "近5走安定(複勝率50%/平均4.6位) +1pt",
+            "ベース能力(予測タイム:1:38.1 / 指数:62.2): 62.2点",
+            "近5走安定(複勝率50%/平均4.6位) +1.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同コース超得意(複勝率50%) +2.0pt",
-            "【右回り適性良好】同回り過去走(複勝率56% / 5/9走) +1pt",
+            "【右回り適性良好】同回り過去走(複勝率56% / 5/9走) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "OP・上級クラス好走実績あり(3着以内/接戦) +1.0pt",
             "A評価騎手(斎藤) +1.0pt",
-            "トップ厩舎・リーディング上位(美浦高木) +1.0pt",
             "【G1/超抜レイティング保持(Peak:106.5)】 +2.0pt",
             "【メンバー上位レイティング(Peak:106.5)】 +1.0pt",
             "【近走高レイティングパフォーマンス(近走平均:102.0)】 +1.0pt",
@@ -7156,16 +9115,31 @@
             "closing_3f": 37.06,
             "style_runs": 5
           },
+          "features": {
+            "base_index": 62.2,
+            "place_rate_5": 50.0,
+            "avg_rank_5": 4.6,
+            "peak_rating": 106.5,
+            "recent_rating": 102.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": 1,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 106.5,
           "recent_rating": 102.0,
           "score_components": {
-            "base": 62.4,
+            "base": 62.2,
             "place_rate": 4.0,
             "close_finish": 2.5,
             "class": 5.0,
             "jockey": 1.0,
-            "stable": 1.0,
             "pace": 1.0
           },
           "mark": "▲"
@@ -7180,14 +9154,14 @@
           "popularity": "0",
           "jockey": "三浦",
           "stable": "栗東松永幹",
-          "score": 73.5,
+          "score": 73.4,
           "predicted_time": "1:37.9",
-          "time_diff": 0.58,
-          "max_time_index": 63.5,
+          "time_diff": 0.57,
+          "max_time_index": 63.4,
           "reasons": [
-            "ベース能力(予測タイム:1:37.9 / 指数:63.5): 63.5点",
-            "近5走掲示板級(複勝率20%/平均5.8位) +0pt",
-            "接戦好走歴(着差0.4s) +1pt",
+            "ベース能力(予測タイム:1:37.9 / 指数:63.4): 63.4点",
+            "近5走掲示板級(複勝率20%/平均5.8位) +0.5pt",
+            "接戦好走歴(着差0.4s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(5枠) +1.0pt",
             "A評価騎手(三浦) +1.0pt",
@@ -7202,17 +9176,33 @@
             "closing_3f": 36.68,
             "style_runs": 5
           },
+          "features": {
+            "base_index": 63.4,
+            "place_rate_5": 20.0,
+            "avg_rank_5": 5.8,
+            "peak_rating": 109.0,
+            "recent_rating": 100.7,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": 7,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 109.0,
           "recent_rating": 100.7,
           "score_components": {
-            "base": 63.5,
+            "base": 63.4,
+            "place_rate": 0.5,
             "close_finish": 1.0,
             "class": 5.5,
             "bracket": 1.0,
             "jockey": 1.0,
-            "stable": 1.0,
-            "unparsed": 0.5
+            "stable": 1.0
           },
           "mark": "☆"
         },
@@ -7237,6 +9227,22 @@
             "トップ厩舎・リーディング上位(栗東矢作) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 80.0,
+            "avg_rank_5": 3.4,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7264,7 +9270,7 @@
           "max_time_index": 58.2,
           "reasons": [
             "ベース能力(予測タイム:1:38.8 / 指数:58.2): 58.2点",
-            "近5走掲示板級(複勝率30%/平均7.8位) +0pt",
+            "近5走掲示板級(複勝率30%/平均7.8位) +0.5pt",
             "最高スピード(接戦差0.2s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "OP・上級クラス好走実績あり(3着以内/接戦) +1.0pt",
@@ -7278,16 +9284,32 @@
             "closing_3f": 38.98,
             "style_runs": 5
           },
+          "features": {
+            "base_index": 58.2,
+            "place_rate_5": 30.0,
+            "avg_rank_5": 7.8,
+            "peak_rating": 95.5,
+            "recent_rating": 76.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": 14,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 95.5,
           "recent_rating": 76.0,
           "score_components": {
             "base": 58.2,
+            "place_rate": 0.5,
             "close_finish": 2.5,
             "class": 2.5,
             "stable": 1.0,
-            "other": -1.0,
-            "unparsed": 0.5
+            "other": -1.0
           },
           "mark": "☆"
         },
@@ -7311,6 +9333,22 @@
             "トップ厩舎・リーディング上位(栗東上村) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7341,6 +9379,22 @@
             "トップ厩舎・リーディング上位(栗東野中) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7372,6 +9426,22 @@
             "トップ厩舎・リーディング上位(栗東矢作) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 80.0,
+            "avg_rank_5": 3.4,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7403,6 +9473,22 @@
             "S評価騎手(浜中) +2.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 80.0,
+            "avg_rank_5": 3.4,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7433,6 +9519,22 @@
             "トップ厩舎・リーディング上位(栗東鈴木孝) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7462,42 +9564,28 @@
             "S評価騎手(武豊) +2.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 30.0,
+            "avg_rank_5": 7.8,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
           "score_components": {
             "base": 60.0,
             "jockey": 2.0
-          },
-          "mark": "✕"
-        },
-        {
-          "horse_id": "2022103686",
-          "horse_num": "8",
-          "bracket_num": "4",
-          "horse_name": "テスティモーネ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "幸",
-          "stable": "栗東大根田",
-          "score": 62.0,
-          "predicted_time": "-",
-          "time_diff": null,
-          "max_time_index": null,
-          "reasons": [
-            "ベース能力(新馬・想定点): 60.0点",
-            "A評価騎手(幸) +1.0pt",
-            "トップ厩舎・リーディング上位(栗東大根田) +1.0pt"
-          ],
-          "style_features": {},
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 70.0,
-          "score_components": {
-            "base": 60.0,
-            "jockey": 1.0,
-            "stable": 1.0
           },
           "mark": "✕"
         },
@@ -7521,12 +9609,72 @@
             "A評価騎手(富田) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 80.0,
+            "avg_rank_5": 3.4,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
           "score_components": {
             "base": 60.0,
             "bracket": 1.0,
+            "jockey": 1.0
+          },
+          "mark": "✕"
+        },
+        {
+          "horse_id": "2022103686",
+          "horse_num": "8",
+          "bracket_num": "4",
+          "horse_name": "テスティモーネ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "幸",
+          "stable": "栗東大根田",
+          "score": 61.0,
+          "predicted_time": "-",
+          "time_diff": null,
+          "max_time_index": null,
+          "reasons": [
+            "ベース能力(新馬・想定点): 60.0点",
+            "A評価騎手(幸) +1.0pt"
+          ],
+          "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 30.0,
+            "avg_rank_5": 7.8,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 60.0,
             "jockey": 1.0
           },
           "mark": "✕"
@@ -7541,23 +9689,37 @@
           "popularity": "0",
           "jockey": "池添",
           "stable": "栗東松下",
-          "score": 62.0,
+          "score": 61.0,
           "predicted_time": "-",
           "time_diff": null,
           "max_time_index": null,
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点",
-            "ダート外枠優位(8枠) +1.0pt",
-            "トップ厩舎・リーディング上位(栗東松下) +1.0pt"
+            "ダート外枠優位(8枠) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 80.0,
+            "avg_rank_5": 3.4,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
           "score_components": {
             "base": 60.0,
-            "bracket": 1.0,
-            "stable": 1.0
+            "bracket": 1.0
           },
           "mark": "✕"
         },
@@ -7579,6 +9741,22 @@
             "ベース能力(新馬・想定点): 60.0点"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -7641,8 +9819,8 @@
           "formation": {
             "escape": "10ムルソー, 11ロードクロンヌ, 6シゲルショウグン",
             "leading": "14ルシュヴァルドール, 1トリポリタニア, 4ビービークローサー, 13レヴォントゥレット",
-            "middle": "16シリウスコルト, 3パシアンジャン, 7マイノワール, 8テスティモーネ",
-            "rear": "12サイモンザナドゥ, 15ショウナンバンライ, 2バスタードサフラン, 5ヴァルツァーシャル, 9ラムジェット",
+            "middle": "16シリウスコルト, 3パシアンジャン, 7マイノワール, 12サイモンザナドゥ",
+            "rear": "8テスティモーネ, 15ショウナンバンライ, 2バスタードサフラン, 5ヴァルツァーシャル, 9ラムジェット",
             "esc_horses": [
               {
                 "horse_num": 10,
@@ -7687,7 +9865,7 @@
             "escape": "10ムルソー",
             "leading": "11ロードクロンヌ, 6シゲルショウグン, 14ルシュヴァルドール, 1トリポリタニア",
             "middle": "4ビービークローサー, 13レヴォントゥレット, 16シリウスコルト, 3パシアンジャン",
-            "rear": "7マイノワール, 8テスティモーネ, 12サイモンザナドゥ, 15ショウナンバンライ, 2バスタードサフラン, 5ヴァルツァーシャル, 9ラムジェット",
+            "rear": "7マイノワール, 12サイモンザナドゥ, 8テスティモーネ, 15ショウナンバンライ, 2バスタードサフラン, 5ヴァルツァーシャル, 9ラムジェット",
             "esc_horses": [
               {
                 "horse_num": 10,
@@ -7712,7 +9890,7 @@
             "escape": "10ムルソー, 11ロードクロンヌ",
             "leading": "6シゲルショウグン, 14ルシュヴァルドール, 1トリポリタニア, 4ビービークローサー",
             "middle": "13レヴォントゥレット, 16シリウスコルト, 3パシアンジャン, 7マイノワール",
-            "rear": "8テスティモーネ, 12サイモンザナドゥ, 15ショウナンバンライ, 2バスタードサフラン, 5ヴァルツァーシャル, 9ラムジェット",
+            "rear": "12サイモンザナドゥ, 8テスティモーネ, 15ショウナンバンライ, 2バスタードサフラン, 5ヴァルツァーシャル, 9ラムジェット",
             "esc_horses": [
               {
                 "horse_num": 10,
@@ -7962,9 +10140,9 @@
           "max_time_index": 62.0,
           "reasons": [
             "ベース能力(予測タイム:1:33.9 / 指数:62.0): 62.0点",
-            "近5走安定(複勝率40%/平均4.6位) +1pt",
+            "近5走安定(複勝率40%/平均4.6位) +1.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
-            "【右回り適性良好】同回り過去走(複勝率40% / 4/10走) +1pt",
+            "【右回り適性良好】同回り過去走(複勝率40% / 4/10走) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(田口) +1.0pt",
             "トップ厩舎・リーディング上位(栗東奥村豊) +1.0pt"
@@ -7974,6 +10152,22 @@
             "front_rate": 0.4,
             "closing_3f": 35.48,
             "style_runs": 5
+          },
+          "features": {
+            "base_index": 62.0,
+            "place_rate_5": 40.0,
+            "avg_rank_5": 4.6,
+            "peak_rating": 67.0,
+            "recent_rating": 62.3,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": 5,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
           },
           "raw_reasons": [],
           "peak_rating": 67.0,
@@ -8004,7 +10198,7 @@
           "max_time_index": 61.5,
           "reasons": [
             "ベース能力(予測タイム:1:34.0 / 指数:61.5): 61.5点",
-            "近5走掲示板級(複勝率30%/平均6.2位) +0pt",
+            "近5走掲示板級(複勝率30%/平均6.2位) +0.5pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "S評価騎手(浜中) +2.0pt",
@@ -8016,16 +10210,32 @@
             "closing_3f": 34.2,
             "style_runs": 5
           },
+          "features": {
+            "base_index": 61.5,
+            "place_rate_5": 30.0,
+            "avg_rank_5": 6.2,
+            "peak_rating": 74.0,
+            "recent_rating": 64.7,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": 12,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 74.0,
           "recent_rating": 64.7,
           "score_components": {
             "base": 61.5,
+            "place_rate": 0.5,
             "close_finish": 1.5,
             "class": 1.0,
             "jockey": 2.0,
-            "stable": 1.0,
-            "unparsed": 0.5
+            "stable": 1.0
           },
           "mark": "○"
         },
@@ -8039,15 +10249,15 @@
           "popularity": "0",
           "jockey": "古川吉",
           "stable": "栗東柴田",
-          "score": 67.0,
+          "score": 67.3,
           "predicted_time": "1:33.8",
-          "time_diff": 0.42,
-          "max_time_index": 62.5,
+          "time_diff": 0.47,
+          "max_time_index": 62.8,
           "reasons": [
-            "ベース能力(予測タイム:1:33.8 / 指数:62.5): 62.5点",
-            "近5走安定(複勝率30%/平均4.2位) +1pt",
+            "ベース能力(予測タイム:1:33.8 / 指数:62.8): 62.8点",
+            "近5走安定(複勝率30%/平均4.2位) +1.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
-            "【右回り適性良好】同回り過去走(複勝率43% / 3/7走) +1pt",
+            "【右回り適性良好】同回り過去走(複勝率43% / 3/7走) +1.0pt",
             "同クラス1~3着実績あり +1.0pt"
           ],
           "style_features": {
@@ -8056,11 +10266,27 @@
             "closing_3f": 34.6,
             "style_runs": 5
           },
+          "features": {
+            "base_index": 62.8,
+            "place_rate_5": 30.0,
+            "avg_rank_5": 4.2,
+            "peak_rating": 74.0,
+            "recent_rating": 71.7,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": 4,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 74.0,
           "recent_rating": 71.7,
           "score_components": {
-            "base": 62.5,
+            "base": 62.8,
             "place_rate": 2.0,
             "close_finish": 1.5,
             "class": 1.0
@@ -8083,7 +10309,7 @@
           "max_time_index": 58.6,
           "reasons": [
             "ベース能力(予測タイム:1:34.5 / 指数:58.6): 58.6点",
-            "近5走掲示板級(複勝率33%/平均9.0位) +0pt",
+            "近5走掲示板級(複勝率33%/平均9.0位) +0.5pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "芝好走枠(7枠) +1.0pt",
@@ -8096,17 +10322,33 @@
             "closing_3f": 35.44,
             "style_runs": 5
           },
+          "features": {
+            "base_index": 58.6,
+            "place_rate_5": 33.33333333333333,
+            "avg_rank_5": 9.0,
+            "peak_rating": 68.0,
+            "recent_rating": 58.7,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": 18,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 68.0,
           "recent_rating": 58.7,
           "score_components": {
             "base": 58.6,
+            "place_rate": 0.5,
             "close_finish": 1.5,
             "class": 1.0,
             "bracket": 1.0,
             "stable": 1.0,
-            "other": 1.5,
-            "unparsed": 0.5
+            "other": 1.5
           },
           "mark": "☆"
         },
@@ -8130,6 +10372,22 @@
             "トップ厩舎・リーディング上位(栗東小椋) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 40.0,
+            "avg_rank_5": 4.6,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8160,6 +10418,22 @@
             "トップ厩舎・リーディング上位(栗東高橋一) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 40.0,
+            "avg_rank_5": 4.6,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8191,6 +10465,22 @@
             "トップ厩舎・リーディング上位(栗東井上) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 40.0,
+            "avg_rank_5": 4.6,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8222,6 +10512,22 @@
             "S評価騎手(北村友) +2.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 33.33333333333333,
+            "avg_rank_5": 9.0,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8251,6 +10557,22 @@
             "S評価騎手(Ｃデムーロ) +2.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8279,6 +10601,22 @@
             "S評価騎手(武豊) +2.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8308,6 +10646,22 @@
             "トップ厩舎・リーディング上位(栗東福永) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 40.0,
+            "avg_rank_5": 4.6,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 4,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8338,6 +10692,22 @@
             "A評価騎手(◇今村) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 40.0,
+            "avg_rank_5": 4.6,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 5,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8368,6 +10738,22 @@
             "トップ厩舎・リーディング上位(栗東井上) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 30.0,
+            "avg_rank_5": 6.2,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 6,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8398,6 +10784,22 @@
             "トップ厩舎・リーディング上位(栗東矢作) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 33.33333333333333,
+            "avg_rank_5": 9.0,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8428,6 +10830,22 @@
             "トップ厩舎・リーディング上位(栗東宮地) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 33.33333333333333,
+            "avg_rank_5": 9.0,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8458,6 +10876,22 @@
             "トップ厩舎・リーディング上位(栗東佐藤悠) +1.0pt"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 33.33333333333333,
+            "avg_rank_5": 9.0,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8486,6 +10920,22 @@
             "ベース能力(新馬・想定点): 60.0点"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8512,6 +10962,22 @@
             "ベース能力(新馬・想定点): 60.0点"
           ],
           "style_features": {},
+          "features": {
+            "base_index": null,
+            "place_rate_5": 40.0,
+            "avg_rank_5": 4.6,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": null,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
           "raw_reasons": [],
           "peak_rating": 70.0,
           "recent_rating": 70.0,
@@ -8678,7 +11144,7 @@
   ],
   "logic_version": "2026.12.13-3",
   "protocol_snapshot": {
-    "protocol_version": "v1.8-20261210",
+    "protocol_version": "v1.8-20261212",
     "config_hash": "eaa332342a3d"
   }
 }
