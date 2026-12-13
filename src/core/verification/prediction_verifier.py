@@ -63,7 +63,16 @@ class NkPredictionVerifier:
                     h_name = cols[3].replace("**", "").strip()
                     jockey = cols[4].strip()
                     score_str = cols[5].replace("`", "").replace("点", "").strip()
-                    reasons = cols[6].strip() if len(cols) > 6 else ""
+                    # 表は9列 (印|馬番|枠|馬名|騎手|スコア|予測タイム|タイム指数|主な評価根拠)。
+                    # 旧パーサーは cols[6] (予測タイム) を理由として取り違えていた。
+                    if len(cols) >= 9:
+                        predicted_time = cols[6].replace("`", "").strip()
+                        time_index = cols[7].replace("`", "").strip()
+                        reasons = cols[8].strip()
+                    else:
+                        predicted_time = ""
+                        time_index = ""
+                        reasons = cols[6].strip() if len(cols) > 6 else ""
 
                     try:
                         score = float(score_str)
@@ -77,6 +86,8 @@ class NkPredictionVerifier:
                         "horse_name": h_name,
                         "jockey": jockey,
                         "score": score,
+                        "predicted_time": predicted_time,
+                        "time_index": time_index,
                         "reasons": reasons
                     })
             elif in_table and not line_str.startswith("|"):
