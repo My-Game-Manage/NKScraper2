@@ -151,9 +151,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 41.42857142857143,
-            "jockey_rides": 210,
-            "stable_fukusho_rate": 42.66666666666667,
+            "jockey_fukusho_rate": 41.66666666666667,
+            "jockey_rides": 108,
+            "stable_fukusho_rate": 40.0,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -198,9 +198,9 @@
             "bracket": 3,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 21.782178217821784,
-            "jockey_rides": 101,
-            "stable_fukusho_rate": 10.16949152542373,
+            "jockey_fukusho_rate": 13.725490196078432,
+            "jockey_rides": 51,
+            "stable_fukusho_rate": 12.903225806451612,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -244,9 +244,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 24.528301886792452,
-            "jockey_rides": 53,
-            "stable_fukusho_rate": 10.0,
+            "jockey_fukusho_rate": 23.25581395348837,
+            "jockey_rides": 43,
+            "stable_fukusho_rate": 8.333333333333332,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -261,66 +261,6 @@
             "turn_apt": -2.0
           },
           "mark": "▲"
-        },
-        {
-          "horse_id": "2019100496",
-          "horse_num": "8",
-          "bracket_num": "7",
-          "horse_name": "ニシノフォーリーフ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "南部楓馬",
-          "stable": "兵庫山口浩幸",
-          "score": 57.6,
-          "predicted_time": "1:39.6",
-          "time_diff": -1.06,
-          "max_time_index": 53.6,
-          "reasons": [
-            "ベース能力(予測タイム:1:39.6 / 指数:53.6): 53.6点",
-            "近5走安定(複勝率30%/平均4.6位) +1.0pt",
-            "接戦好走歴(着差0.3s) +1.0pt",
-            "同コース適性高(複勝率30%) +1.0pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "ダート外枠優位(7枠) +1.0pt",
-            "A評価騎手(南部楓馬) +1.0pt",
-            "【自動検出負け要因】小回り会場(園田)大外枠(7枠)被せられ・距離ロスリスク -2.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.624,
-            "front_rate": 0.0,
-            "closing_3f": 40.58,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 53.6,
-            "place_rate_5": 30.0,
-            "avg_rank_5": 4.6,
-            "peak_rating": 68.0,
-            "recent_rating": 62.0,
-            "bracket": 7,
-            "weight_diff": 0.0,
-            "prev_rank": 3,
-            "jockey_fukusho_rate": 33.33333333333333,
-            "jockey_rides": 3,
-            "stable_fukusho_rate": 22.22222222222222,
-            "is_s_jockey": false,
-            "is_a_jockey": true,
-            "is_top_stable": false
-          },
-          "raw_reasons": [],
-          "peak_rating": 68.0,
-          "recent_rating": 62.0,
-          "score_components": {
-            "base": 53.6,
-            "place_rate": 2.0,
-            "close_finish": 1.0,
-            "class": 1.0,
-            "bracket": 1.0,
-            "jockey": 1.0,
-            "turn_apt": -2.0
-          },
-          "mark": "☆"
         },
         {
           "horse_id": "2020103022",
@@ -359,9 +299,9 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": 5,
-            "jockey_fukusho_rate": 0.0,
-            "jockey_rides": 2,
-            "stable_fukusho_rate": 10.126582278481013,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": 7.6923076923076925,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -415,9 +355,9 @@
             "bracket": 5,
             "weight_diff": 0.0,
             "prev_rank": 4,
-            "jockey_fukusho_rate": 22.162162162162165,
-            "jockey_rides": 185,
-            "stable_fukusho_rate": 25.0,
+            "jockey_fukusho_rate": 16.483516483516482,
+            "jockey_rides": 91,
+            "stable_fukusho_rate": 21.875,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -435,6 +375,64 @@
           "mark": "☆"
         },
         {
+          "horse_id": "2019100496",
+          "horse_num": "8",
+          "bracket_num": "7",
+          "horse_name": "ニシノフォーリーフ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "南部楓馬",
+          "stable": "兵庫山口浩幸",
+          "score": 56.6,
+          "predicted_time": "1:39.6",
+          "time_diff": -1.06,
+          "max_time_index": 53.6,
+          "reasons": [
+            "ベース能力(予測タイム:1:39.6 / 指数:53.6): 53.6点",
+            "近5走安定(複勝率30%/平均4.6位) +1.0pt",
+            "接戦好走歴(着差0.3s) +1.0pt",
+            "同コース適性高(複勝率30%) +1.0pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "ダート外枠優位(7枠) +1.0pt",
+            "【自動検出負け要因】小回り会場(園田)大外枠(7枠)被せられ・距離ロスリスク -2.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.624,
+            "front_rate": 0.0,
+            "closing_3f": 40.58,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 53.6,
+            "place_rate_5": 30.0,
+            "avg_rank_5": 4.6,
+            "peak_rating": 68.0,
+            "recent_rating": 62.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": 3,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": 19.642857142857142,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 68.0,
+          "recent_rating": 62.0,
+          "score_components": {
+            "base": 53.6,
+            "place_rate": 2.0,
+            "close_finish": 1.0,
+            "class": 1.0,
+            "bracket": 1.0,
+            "turn_apt": -2.0
+          },
+          "mark": "☆"
+        },
+        {
           "horse_id": "2019102036",
           "horse_num": "4",
           "bracket_num": "4",
@@ -444,7 +442,7 @@
           "popularity": "0",
           "jockey": "塩津璃菜",
           "stable": "兵庫稻田彰宏",
-          "score": 55.4,
+          "score": 56.4,
           "predicted_time": "1:39.8",
           "time_diff": -1.26,
           "max_time_index": 52.4,
@@ -452,7 +450,8 @@
             "ベース能力(予測タイム:1:39.8 / 指数:52.4): 52.4点",
             "近5走掲示板級(複勝率10%/平均5.6位) +0.5pt",
             "最高スピード(接戦差0.2s) +1.5pt",
-            "同クラス1~3着実績あり +1.0pt"
+            "同クラス1~3着実績あり +1.0pt",
+            "トップ厩舎・リーディング上位(兵庫稻田彰宏) +1.0pt"
           ],
           "style_features": {
             "early_ratio": 0.467,
@@ -470,11 +469,11 @@
             "weight_diff": 0.0,
             "prev_rank": 4,
             "jockey_fukusho_rate": 0.0,
-            "jockey_rides": 6,
-            "stable_fukusho_rate": 23.809523809523807,
+            "jockey_rides": 4,
+            "stable_fukusho_rate": 29.03225806451613,
             "is_s_jockey": false,
             "is_a_jockey": false,
-            "is_top_stable": false
+            "is_top_stable": true
           },
           "raw_reasons": [],
           "peak_rating": 71.0,
@@ -483,7 +482,8 @@
             "base": 52.4,
             "place_rate": 0.5,
             "close_finish": 1.5,
-            "class": 1.0
+            "class": 1.0,
+            "stable": 1.0
           },
           "mark": "△"
         },
@@ -526,9 +526,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": 8,
-            "jockey_fukusho_rate": 34.74178403755869,
-            "jockey_rides": 213,
-            "stable_fukusho_rate": 26.0,
+            "jockey_fukusho_rate": 32.97872340425532,
+            "jockey_rides": 94,
+            "stable_fukusho_rate": 18.181818181818183,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -584,9 +584,9 @@
             "bracket": 1,
             "weight_diff": 0.0,
             "prev_rank": 6,
-            "jockey_fukusho_rate": 9.523809523809524,
-            "jockey_rides": 105,
-            "stable_fukusho_rate": 14.516129032258066,
+            "jockey_fukusho_rate": 5.88235294117647,
+            "jockey_rides": 51,
+            "stable_fukusho_rate": 3.571428571428571,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -636,9 +636,9 @@
             "bracket": 2,
             "weight_diff": 0.0,
             "prev_rank": 9,
-            "jockey_fukusho_rate": 5.434782608695652,
-            "jockey_rides": 92,
-            "stable_fukusho_rate": 8.571428571428571,
+            "jockey_fukusho_rate": 9.523809523809524,
+            "jockey_rides": 42,
+            "stable_fukusho_rate": 8.823529411764707,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -655,8 +655,8 @@
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 09, 03, 07 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 09, 03, 07, 08 (計 6点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 09, 03, 07, 08, 06 (計 10点)"
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 09, 03, 07, 06 (計 6点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 09, 03, 07, 06, 05 (計 10点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "CHAOS_BOX",
@@ -675,7 +675,7 @@
             "09",
             "03",
             "07",
-            "08"
+            "06"
           ]
         },
         "plan_c": {
@@ -684,8 +684,8 @@
             "09",
             "03",
             "07",
-            "08",
-            "06"
+            "06",
+            "05"
           ]
         }
       },
@@ -695,7 +695,7 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 20,
           "target_time": "1:32.6",
-          "suitable_horses": "9番パハロアスール、3番バイアスペクター、7番フィーロ、8番ニシノフォーリーフ",
+          "suitable_horses": "9番パハロアスール、3番バイアスペクター、7番フィーロ、6番アウトサイドベット",
           "formation": {
             "escape": "10アラジャイ, 5タスマンハイウェイ, 8ニシノフォーリーフ",
             "leading": "4ウルティマン, 2エコロアモーレ, 9パハロアスール, 3バイアスペクター",
@@ -727,7 +727,7 @@
                 "horse_name": "ニシノフォーリーフ",
                 "bracket_num": "7",
                 "jockey": "南部楓馬",
-                "score": 57.6,
+                "score": 56.6,
                 "mark": "☆",
                 "tactic": "差し",
                 "speed_score": 3.26
@@ -765,7 +765,7 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 35,
           "target_time": "1:33.4",
-          "suitable_horses": "9番パハロアスール、3番バイアスペクター、7番フィーロ、8番ニシノフォーリーフ、6番アウトサイドベット",
+          "suitable_horses": "9番パハロアスール、3番バイアスペクター、7番フィーロ、6番アウトサイドベット、5番タスマンハイウェイ",
           "formation": {
             "escape": "10アラジャイ, 5タスマンハイウェイ",
             "leading": "8ニシノフォーリーフ, 4ウルティマン, 2エコロアモーレ, 9パハロアスール",
@@ -801,7 +801,7 @@
         "chaos_type": "大混戦レース (波乱警戒・ヒモ荒れ)",
         "chaos_stars": "★★★★★ (高)",
         "score_gap_1_2": 1.0,
-        "score_gap_5": 4.8,
+        "score_gap_5": 5.2,
         "axis_confidence": "【Cランク】混戦軸 (軸崩れ警戒)",
         "bet_style": "【最適マトリクス推奨: 単勝2頭 (◎,○) (実績ROI:73.1%)】",
         "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 園田 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)では 単勝2頭 (◎,○)(ROI 73.1%) および 3連複BOX (上位5頭)(ROI 70.0%) が最高パフォーマンスを記録]"
@@ -954,9 +954,9 @@
             "bracket": 5,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 46.69421487603306,
-            "jockey_rides": 242,
-            "stable_fukusho_rate": 46.75324675324675,
+            "jockey_fukusho_rate": 46.55172413793103,
+            "jockey_rides": 116,
+            "stable_fukusho_rate": 55.26315789473685,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -1002,9 +1002,9 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 56.086956521739125,
-            "jockey_rides": 230,
-            "stable_fukusho_rate": 27.083333333333332,
+            "jockey_fukusho_rate": 58.4070796460177,
+            "jockey_rides": 113,
+            "stable_fukusho_rate": 39.130434782608695,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -1049,9 +1049,9 @@
             "bracket": 3,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 34.74178403755869,
-            "jockey_rides": 213,
-            "stable_fukusho_rate": 67.90123456790124,
+            "jockey_fukusho_rate": 32.97872340425532,
+            "jockey_rides": 94,
+            "stable_fukusho_rate": 71.73913043478261,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -1108,9 +1108,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": 6,
-            "jockey_fukusho_rate": 21.428571428571427,
-            "jockey_rides": 14,
-            "stable_fukusho_rate": 45.20547945205479,
+            "jockey_fukusho_rate": 12.5,
+            "jockey_rides": 8,
+            "stable_fukusho_rate": 44.11764705882353,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -1140,7 +1140,7 @@
           "popularity": "0",
           "jockey": "南部楓馬",
           "stable": "兵庫田村彰啓",
-          "score": 49.4,
+          "score": 48.4,
           "predicted_time": "1:40.5",
           "time_diff": -2.02,
           "max_time_index": 47.9,
@@ -1149,7 +1149,6 @@
             "近5走掲示板級(複勝率25%/平均5.5位) +0.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(7枠) +1.0pt",
-            "A評価騎手(南部楓馬) +1.0pt",
             "【自動検出負け要因】小回り会場(園田)大外枠(7枠)被せられ・距離ロスリスク -2.0pt"
           ],
           "style_features": {
@@ -1167,11 +1166,11 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": 6,
-            "jockey_fukusho_rate": 33.33333333333333,
-            "jockey_rides": 3,
-            "stable_fukusho_rate": 17.77777777777778,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": 13.953488372093023,
             "is_s_jockey": false,
-            "is_a_jockey": true,
+            "is_a_jockey": false,
             "is_top_stable": false
           },
           "raw_reasons": [],
@@ -1182,7 +1181,6 @@
             "place_rate": 0.5,
             "class": 1.0,
             "bracket": 1.0,
-            "jockey": 1.0,
             "turn_apt": -2.0
           },
           "mark": "☆"
@@ -1222,9 +1220,9 @@
             "bracket": 2,
             "weight_diff": 0.0,
             "prev_rank": 10,
-            "jockey_fukusho_rate": 22.162162162162165,
-            "jockey_rides": 185,
-            "stable_fukusho_rate": 25.423728813559322,
+            "jockey_fukusho_rate": 16.483516483516482,
+            "jockey_rides": 91,
+            "stable_fukusho_rate": 32.142857142857146,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -1277,9 +1275,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": 11,
-            "jockey_fukusho_rate": 29.88505747126437,
-            "jockey_rides": 174,
-            "stable_fukusho_rate": 36.206896551724135,
+            "jockey_fukusho_rate": 30.37974683544304,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 39.285714285714285,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -1307,13 +1305,13 @@
           "popularity": "0",
           "jockey": "田野豊三",
           "stable": "兵庫大塚信次",
-          "score": 44.0,
+          "score": 45.0,
           "predicted_time": "1:41.2",
           "time_diff": -2.67,
           "max_time_index": 44.0,
           "reasons": [
             "ベース能力(予測タイム:1:41.2 / 指数:44.0): 44.0点",
-            "A評価騎手(田野豊三) +1.0pt",
+            "S評価騎手(田野豊三) +2.0pt",
             "トップ厩舎・リーディング上位(兵庫大塚信次) +1.0pt",
             "【自動検出負け要因】急激な距離変更(過去走平均1184m➔今回1600m)適応失速リスク -2.0pt"
           ],
@@ -1332,10 +1330,10 @@
             "bracket": 4,
             "weight_diff": 0.0,
             "prev_rank": 10,
-            "jockey_fukusho_rate": 28.870292887029287,
-            "jockey_rides": 239,
-            "stable_fukusho_rate": 25.0,
-            "is_s_jockey": false,
+            "jockey_fukusho_rate": 36.206896551724135,
+            "jockey_rides": 116,
+            "stable_fukusho_rate": 21.875,
+            "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
           },
@@ -1344,11 +1342,11 @@
           "recent_rating": 46.0,
           "score_components": {
             "base": 44.0,
-            "jockey": 1.0,
+            "jockey": 2.0,
             "stable": 1.0,
             "penalty": -2.0
           },
-          "mark": "✕"
+          "mark": "−"
         },
         {
           "horse_id": "2024104249",
@@ -1384,9 +1382,9 @@
             "bracket": 1,
             "weight_diff": 0.0,
             "prev_rank": 12,
-            "jockey_fukusho_rate": 21.782178217821784,
-            "jockey_rides": 101,
-            "stable_fukusho_rate": 10.16949152542373,
+            "jockey_fukusho_rate": 13.725490196078432,
+            "jockey_rides": 51,
+            "stable_fukusho_rate": 12.903225806451612,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -1437,9 +1435,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": 9,
-            "jockey_fukusho_rate": 9.523809523809524,
-            "jockey_rides": 105,
-            "stable_fukusho_rate": 32.53012048192771,
+            "jockey_fukusho_rate": 5.88235294117647,
+            "jockey_rides": 51,
+            "stable_fukusho_rate": 36.11111111111111,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -1531,7 +1529,7 @@
                 "horse_name": "ダランダダーン",
                 "bracket_num": "7",
                 "jockey": "南部楓馬",
-                "score": 49.4,
+                "score": 48.4,
                 "mark": "☆",
                 "tactic": "差し",
                 "speed_score": 2.975
@@ -1605,7 +1603,7 @@
         "chaos_type": "大混戦レース (波乱警戒・ヒモ荒れ)",
         "chaos_stars": "★★★★★ (高)",
         "score_gap_1_2": 0.0,
-        "score_gap_5": 14.6,
+        "score_gap_5": 15.6,
         "axis_confidence": "【Cランク】混戦軸 (軸崩れ警戒)",
         "bet_style": "【最適マトリクス推奨: 単勝2頭 (◎,○) (実績ROI:73.1%)】",
         "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 園田 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)では 単勝2頭 (◎,○)(ROI 73.1%) および 3連複BOX (上位5頭)(ROI 70.0%) が最高パフォーマンスを記録]"
@@ -1777,9 +1775,9 @@
             "bracket": 1,
             "weight_diff": 0.0,
             "prev_rank": 2,
-            "jockey_fukusho_rate": 34.74178403755869,
-            "jockey_rides": 213,
-            "stable_fukusho_rate": 35.82089552238806,
+            "jockey_fukusho_rate": 32.97872340425532,
+            "jockey_rides": 94,
+            "stable_fukusho_rate": 34.375,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -1835,9 +1833,9 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": 4,
-            "jockey_fukusho_rate": 56.52173913043478,
-            "jockey_rides": 161,
-            "stable_fukusho_rate": 36.206896551724135,
+            "jockey_fukusho_rate": 65.27777777777779,
+            "jockey_rides": 72,
+            "stable_fukusho_rate": 39.285714285714285,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -1886,9 +1884,9 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 41.42857142857143,
-            "jockey_rides": 210,
-            "stable_fukusho_rate": 44.285714285714285,
+            "jockey_fukusho_rate": 41.66666666666667,
+            "jockey_rides": 108,
+            "stable_fukusho_rate": 44.827586206896555,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -1932,9 +1930,9 @@
             "bracket": 2,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 9.523809523809524,
-            "jockey_rides": 105,
-            "stable_fukusho_rate": 32.53012048192771,
+            "jockey_fukusho_rate": 5.88235294117647,
+            "jockey_rides": 51,
+            "stable_fukusho_rate": 36.11111111111111,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -1945,56 +1943,6 @@
           "score_components": {
             "base": 60.0,
             "stable": 1.0
-          },
-          "mark": "☆"
-        },
-        {
-          "horse_id": "2024104204",
-          "horse_num": "9",
-          "bracket_num": "7",
-          "horse_name": "ベリルブレード",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "南部楓馬",
-          "stable": "兵庫永島太郎",
-          "score": 61.0,
-          "predicted_time": "-",
-          "time_diff": null,
-          "max_time_index": null,
-          "reasons": [
-            "ベース能力(新馬・想定点): 60.0点",
-            "ダート外枠優位(7枠) +1.0pt",
-            "A評価騎手(南部楓馬) +1.0pt",
-            "トップ厩舎・リーディング上位(兵庫永島太郎) +1.0pt",
-            "【自動検出負け要因】小回り会場(園田)大外枠(7枠)被せられ・距離ロスリスク -2.0pt"
-          ],
-          "style_features": {},
-          "features": {
-            "base_index": 60.0,
-            "place_rate_5": 0.0,
-            "avg_rank_5": 9.0,
-            "peak_rating": 70.0,
-            "recent_rating": 70.0,
-            "bracket": 7,
-            "weight_diff": 0.0,
-            "prev_rank": null,
-            "jockey_fukusho_rate": 33.33333333333333,
-            "jockey_rides": 3,
-            "stable_fukusho_rate": 44.285714285714285,
-            "is_s_jockey": false,
-            "is_a_jockey": true,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 70.0,
-          "score_components": {
-            "base": 60.0,
-            "bracket": 1.0,
-            "jockey": 1.0,
-            "stable": 1.0,
-            "turn_apt": -2.0
           },
           "mark": "☆"
         },
@@ -2037,9 +1985,9 @@
             "bracket": 5,
             "weight_diff": 0.0,
             "prev_rank": 4,
-            "jockey_fukusho_rate": 16.853932584269664,
-            "jockey_rides": 89,
-            "stable_fukusho_rate": 44.565217391304344,
+            "jockey_fukusho_rate": 20.51282051282051,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 38.63636363636363,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -2056,6 +2004,54 @@
             "jockey": 1.0,
             "stable": 1.0,
             "penalty": -2.0
+          },
+          "mark": "☆"
+        },
+        {
+          "horse_id": "2024104204",
+          "horse_num": "9",
+          "bracket_num": "7",
+          "horse_name": "ベリルブレード",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "南部楓馬",
+          "stable": "兵庫永島太郎",
+          "score": 60.0,
+          "predicted_time": "-",
+          "time_diff": null,
+          "max_time_index": null,
+          "reasons": [
+            "ベース能力(新馬・想定点): 60.0点",
+            "ダート外枠優位(7枠) +1.0pt",
+            "トップ厩舎・リーディング上位(兵庫永島太郎) +1.0pt",
+            "【自動検出負け要因】小回り会場(園田)大外枠(7枠)被せられ・距離ロスリスク -2.0pt"
+          ],
+          "style_features": {},
+          "features": {
+            "base_index": 60.0,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 9.0,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": 44.827586206896555,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 60.0,
+            "bracket": 1.0,
+            "stable": 1.0,
+            "turn_apt": -2.0
           },
           "mark": "☆"
         },
@@ -2089,9 +2085,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 22.162162162162165,
-            "jockey_rides": 185,
-            "stable_fukusho_rate": 7.462686567164178,
+            "jockey_fukusho_rate": 16.483516483516482,
+            "jockey_rides": 91,
+            "stable_fukusho_rate": 9.375,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -2137,9 +2133,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 16.7741935483871,
-            "jockey_rides": 155,
-            "stable_fukusho_rate": 38.095238095238095,
+            "jockey_fukusho_rate": 17.72151898734177,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 41.46341463414634,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -2187,9 +2183,9 @@
             "bracket": 4,
             "weight_diff": 0.0,
             "prev_rank": 9,
-            "jockey_fukusho_rate": 15.11627906976744,
-            "jockey_rides": 86,
-            "stable_fukusho_rate": 19.672131147540984,
+            "jockey_fukusho_rate": 10.256410256410255,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 14.814814814814813,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -2199,6 +2195,57 @@
           "recent_rating": 51.0,
           "score_components": {
             "base": 42.8
+          },
+          "mark": "✕"
+        },
+        {
+          "horse_id": "2024105086",
+          "horse_num": "3",
+          "bracket_num": "3",
+          "horse_name": "リュコス",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "田野豊三",
+          "stable": "兵庫寺地誠一",
+          "score": 42.0,
+          "predicted_time": "1:41.5",
+          "time_diff": -3.0,
+          "max_time_index": 42.0,
+          "reasons": [
+            "ベース能力(予測タイム:1:41.5 / 指数:42.0): 42.0点",
+            "S評価騎手(田野豊三) +2.0pt",
+            "【自動検出負け要因】急激な距離変更(過去走平均1200m➔今回1600m)適応失速リスク -2.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.867,
+            "front_rate": 0.0,
+            "closing_3f": 40.8,
+            "style_runs": 2
+          },
+          "features": {
+            "base_index": 42.0,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 14.0,
+            "peak_rating": 51.8,
+            "recent_rating": 47.4,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": 14,
+            "jockey_fukusho_rate": 36.206896551724135,
+            "jockey_rides": 116,
+            "stable_fukusho_rate": 14.814814814814813,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 51.8,
+          "recent_rating": 47.4,
+          "score_components": {
+            "base": 42.0,
+            "jockey": 2.0,
+            "penalty": -2.0
           },
           "mark": "✕"
         },
@@ -2236,9 +2283,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": 9,
-            "jockey_fukusho_rate": 0.0,
-            "jockey_rides": 2,
-            "stable_fukusho_rate": 10.0,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": 8.333333333333332,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -2252,63 +2299,12 @@
             "turn_apt": -2.0
           },
           "mark": "✕"
-        },
-        {
-          "horse_id": "2024105086",
-          "horse_num": "3",
-          "bracket_num": "3",
-          "horse_name": "リュコス",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "田野豊三",
-          "stable": "兵庫寺地誠一",
-          "score": 41.0,
-          "predicted_time": "1:41.5",
-          "time_diff": -3.0,
-          "max_time_index": 42.0,
-          "reasons": [
-            "ベース能力(予測タイム:1:41.5 / 指数:42.0): 42.0点",
-            "A評価騎手(田野豊三) +1.0pt",
-            "【自動検出負け要因】急激な距離変更(過去走平均1200m➔今回1600m)適応失速リスク -2.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.867,
-            "front_rate": 0.0,
-            "closing_3f": 40.8,
-            "style_runs": 2
-          },
-          "features": {
-            "base_index": 42.0,
-            "place_rate_5": 0.0,
-            "avg_rank_5": 14.0,
-            "peak_rating": 51.8,
-            "recent_rating": 47.4,
-            "bracket": 3,
-            "weight_diff": 0.0,
-            "prev_rank": 14,
-            "jockey_fukusho_rate": 28.870292887029287,
-            "jockey_rides": 239,
-            "stable_fukusho_rate": 14.285714285714285,
-            "is_s_jockey": false,
-            "is_a_jockey": true,
-            "is_top_stable": false
-          },
-          "raw_reasons": [],
-          "peak_rating": 51.8,
-          "recent_rating": 47.4,
-          "score_components": {
-            "base": 42.0,
-            "jockey": 1.0,
-            "penalty": -2.0
-          },
-          "mark": "✕"
         }
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 01, 06, 07 (計 3点)",
         "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 01, 06, 07, 02 (計 6点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 01, 06, 07, 02, 09 (計 10点)"
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 01, 06, 07, 02, 05 (計 10点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "CHAOS_BOX",
@@ -2337,7 +2333,7 @@
             "06",
             "07",
             "02",
-            "09"
+            "05"
           ]
         }
       },
@@ -2417,7 +2413,7 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
           "target_time": "1:35.0",
-          "suitable_horses": "1番アオイノイコロ、6番スマイルトークン、7番スマートクラッセ、2番エイシンフルビーム、9番ベリルブレード",
+          "suitable_horses": "1番アオイノイコロ、6番スマイルトークン、7番スマートクラッセ、2番エイシンフルビーム、5番サマサマ",
           "formation": {
             "escape": "5サマサマ, 6スマイルトークン",
             "leading": "1アオイノイコロ, 7スマートクラッセ, 2エイシンフルビーム, 9ベリルブレード",
@@ -2453,7 +2449,7 @@
         "chaos_type": "大混戦レース (波乱警戒・ヒモ荒れ)",
         "chaos_stars": "★★★★★ (高)",
         "score_gap_1_2": 2.0,
-        "score_gap_5": 5.1,
+        "score_gap_5": 5.9,
         "axis_confidence": "【Cランク】混戦軸 (軸崩れ警戒)",
         "bet_style": "【最適マトリクス推奨: 単勝2頭 (◎,○) (実績ROI:73.1%)】",
         "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 園田 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)では 単勝2頭 (◎,○)(ROI 73.1%) および 3連複BOX (上位5頭)(ROI 70.0%) が最高パフォーマンスを記録]"
@@ -2586,7 +2582,7 @@
           "popularity": "0",
           "jockey": "田野豊三",
           "stable": "兵庫野田忍",
-          "score": 67.1,
+          "score": 68.1,
           "predicted_time": "1:38.7",
           "time_diff": -0.23,
           "max_time_index": 58.6,
@@ -2597,7 +2593,7 @@
             "同コース適性高(複勝率30%) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(5枠) +1.0pt",
-            "A評価騎手(田野豊三) +1.0pt",
+            "S評価騎手(田野豊三) +2.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt",
             "位置取り指数: スローペース前残り想定 +1.0pt"
           ],
@@ -2616,10 +2612,10 @@
             "bracket": 5,
             "weight_diff": 0.0,
             "prev_rank": 2,
-            "jockey_fukusho_rate": 28.870292887029287,
-            "jockey_rides": 239,
-            "stable_fukusho_rate": 10.16949152542373,
-            "is_s_jockey": false,
+            "jockey_fukusho_rate": 36.206896551724135,
+            "jockey_rides": 116,
+            "stable_fukusho_rate": 12.903225806451612,
+            "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": false
           },
@@ -2632,7 +2628,7 @@
             "close_finish": 1.5,
             "class": 1.0,
             "bracket": 1.0,
-            "jockey": 1.0,
+            "jockey": 2.0,
             "pace": 1.5,
             "other": 1.0
           },
@@ -2677,9 +2673,9 @@
             "bracket": 1,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 21.428571428571427,
-            "jockey_rides": 14,
-            "stable_fukusho_rate": 30.909090909090907,
+            "jockey_fukusho_rate": 12.5,
+            "jockey_rides": 8,
+            "stable_fukusho_rate": 24.137931034482758,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -2727,9 +2723,9 @@
             "bracket": 3,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 46.69421487603306,
-            "jockey_rides": 242,
-            "stable_fukusho_rate": 10.126582278481013,
+            "jockey_fukusho_rate": 46.55172413793103,
+            "jockey_rides": 116,
+            "stable_fukusho_rate": 7.6923076923076925,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -2782,9 +2778,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": 10,
-            "jockey_fukusho_rate": 17.431192660550458,
-            "jockey_rides": 109,
-            "stable_fukusho_rate": 52.0,
+            "jockey_fukusho_rate": 17.02127659574468,
+            "jockey_rides": 47,
+            "stable_fukusho_rate": 50.0,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -2834,9 +2830,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 15.11627906976744,
-            "jockey_rides": 86,
-            "stable_fukusho_rate": 40.0,
+            "jockey_fukusho_rate": 10.256410256410255,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 37.5,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -2889,9 +2885,9 @@
             "bracket": 2,
             "weight_diff": 0.0,
             "prev_rank": 11,
-            "jockey_fukusho_rate": 34.74178403755869,
-            "jockey_rides": 213,
-            "stable_fukusho_rate": 35.82089552238806,
+            "jockey_fukusho_rate": 32.97872340425532,
+            "jockey_rides": 94,
+            "stable_fukusho_rate": 34.375,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -2945,9 +2941,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": 7,
-            "jockey_fukusho_rate": 16.853932584269664,
-            "jockey_rides": 89,
-            "stable_fukusho_rate": 11.11111111111111,
+            "jockey_fukusho_rate": 20.51282051282051,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 9.375,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -3003,9 +2999,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": 10,
-            "jockey_fukusho_rate": 19.62025316455696,
-            "jockey_rides": 158,
-            "stable_fukusho_rate": 25.423728813559322,
+            "jockey_fukusho_rate": 20.0,
+            "jockey_rides": 65,
+            "stable_fukusho_rate": 32.142857142857146,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -3061,9 +3057,9 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": 6,
-            "jockey_fukusho_rate": 5.434782608695652,
-            "jockey_rides": 92,
-            "stable_fukusho_rate": 8.955223880597014,
+            "jockey_fukusho_rate": 9.523809523809524,
+            "jockey_rides": 42,
+            "stable_fukusho_rate": 12.5,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -3078,7 +3074,7 @@
             "bracket": 1.0,
             "pace": -1.0
           },
-          "mark": "△"
+          "mark": "−"
         },
         {
           "horse_id": "2022106979",
@@ -3115,8 +3111,8 @@
             "weight_diff": 0.0,
             "prev_rank": 9,
             "jockey_fukusho_rate": 0.0,
-            "jockey_rides": 6,
-            "stable_fukusho_rate": 8.571428571428571,
+            "jockey_rides": 4,
+            "stable_fukusho_rate": 8.823529411764707,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -3133,22 +3129,17 @@
         }
       ],
       "recommended_bets": {
-        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイド軸流し: 05 − 01, 03, 09 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算800円)】 馬単1着固定: 05 ➔ 01, 03, 09, 10, 02, 07, 08, 06 (計 8点)",
+        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 05 (サクラグラシュー) 1点",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算700円)】 馬単1着固定: 05 ➔ 01, 03, 09, 10, 02, 07, 08 (計 7点)",
         "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 05 / 2頭目: 01,03 / 3頭目: 01,03,09,10,02 (計 8点)"
       },
       "recommended_bets_detail": {
-        "bet_pattern": "STANDARD",
-        "matrix_label": "平場・前半(1-8R) × 標準型 (STANDARD)",
+        "bet_pattern": "DOMINANT_AXIS",
+        "matrix_label": "園田 × 平場・前半(1-8R) × 1強型 (DOMINANT)",
         "plan_a": {
-          "type": "nagashi",
-          "axis": [
+          "type": "single",
+          "horses": [
             "05"
-          ],
-          "partners": [
-            "01",
-            "03",
-            "09"
           ]
         },
         "plan_b": {
@@ -3161,8 +3152,7 @@
             "10",
             "02",
             "07",
-            "08",
-            "06"
+            "08"
           ]
         },
         "plan_c": {
@@ -3292,13 +3282,13 @@
         }
       },
       "race_diagnosis": {
-        "chaos_type": "標準レース (平穏〜中波乱)",
-        "chaos_stars": "★★★☆☆ (中)",
-        "score_gap_1_2": 2.1,
-        "score_gap_5": 7.1,
-        "axis_confidence": "【Bランク】標準軸 (展開次第)",
-        "bet_style": "【最適マトリクス推奨: 3連複BOX (上位5頭) (実績ROI:226.8%)】",
-        "short_summary": "標準的な混戦模様です。◎からの馬単流しおよび展開に対応した基本馬券構成で臨みます。 [過去データ検証: 平場・前半(1-8R) × 標準型 (STANDARD)では 3連複BOX (上位5頭)(ROI 226.8%) および ワイドBOX (上位4頭)(ROI 157.1%) が最高パフォーマンスを記録]"
+        "chaos_type": "堅調レース (1強・軸不動)",
+        "chaos_stars": "★☆☆☆☆ (低)",
+        "score_gap_1_2": 3.1,
+        "score_gap_5": 8.1,
+        "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
+        "bet_style": "【最適マトリクス推奨: ワイドBOX (上位4頭) (実績ROI:20.0%)】",
+        "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 園田 × 平場・前半(1-8R) × 1強型 (DOMINANT)では ワイドBOX (上位4頭)(ROI 20.0%) および 馬単BOX (上位4頭)(ROI 16.4%) が最高パフォーマンスを記録]"
       }
     },
     {
@@ -3480,9 +3470,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": 2,
-            "jockey_fukusho_rate": 26.25,
-            "jockey_rides": 160,
-            "stable_fukusho_rate": 36.206896551724135,
+            "jockey_fukusho_rate": 24.050632911392405,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 39.285714285714285,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -3543,9 +3533,9 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": 2,
-            "jockey_fukusho_rate": 22.162162162162165,
-            "jockey_rides": 185,
-            "stable_fukusho_rate": 17.77777777777778,
+            "jockey_fukusho_rate": 16.483516483516482,
+            "jockey_rides": 91,
+            "stable_fukusho_rate": 13.953488372093023,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -3605,9 +3595,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": 1,
-            "jockey_fukusho_rate": 24.528301886792452,
-            "jockey_rides": 53,
-            "stable_fukusho_rate": 22.22222222222222,
+            "jockey_fukusho_rate": 23.25581395348837,
+            "jockey_rides": 43,
+            "stable_fukusho_rate": 19.642857142857142,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -3656,9 +3646,9 @@
             "bracket": 5,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 46.69421487603306,
-            "jockey_rides": 242,
-            "stable_fukusho_rate": 22.22222222222222,
+            "jockey_fukusho_rate": 46.55172413793103,
+            "jockey_rides": 116,
+            "stable_fukusho_rate": 19.642857142857142,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -3701,9 +3691,9 @@
             "bracket": 2,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 41.42857142857143,
-            "jockey_rides": 210,
-            "stable_fukusho_rate": 22.22222222222222,
+            "jockey_fukusho_rate": 41.66666666666667,
+            "jockey_rides": 108,
+            "stable_fukusho_rate": 19.642857142857142,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -3754,9 +3744,9 @@
             "bracket": 1,
             "weight_diff": 0.0,
             "prev_rank": 2,
-            "jockey_fukusho_rate": 0.0,
-            "jockey_rides": 2,
-            "stable_fukusho_rate": 6.122448979591836,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": 13.043478260869565,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -3812,9 +3802,9 @@
             "bracket": 5,
             "weight_diff": 0.0,
             "prev_rank": 8,
-            "jockey_fukusho_rate": 29.88505747126437,
-            "jockey_rides": 174,
-            "stable_fukusho_rate": 9.523809523809524,
+            "jockey_fukusho_rate": 30.37974683544304,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 13.636363636363635,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -3864,9 +3854,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 21.428571428571427,
-            "jockey_rides": 14,
-            "stable_fukusho_rate": 35.82089552238806,
+            "jockey_fukusho_rate": 12.5,
+            "jockey_rides": 8,
+            "stable_fukusho_rate": 34.375,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -3879,67 +3869,6 @@
             "bracket": 1.0,
             "jockey": 1.0,
             "stable": 1.0,
-            "turn_apt": -2.0
-          },
-          "mark": "△"
-        },
-        {
-          "horse_id": "2020103497",
-          "horse_num": "9",
-          "bracket_num": "7",
-          "horse_name": "シャンディエン",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "南部楓馬",
-          "stable": "兵庫田中道夫",
-          "score": 60.3,
-          "predicted_time": "1:38.7",
-          "time_diff": -0.21,
-          "max_time_index": 58.8,
-          "reasons": [
-            "ベース能力(予測タイム:1:38.7 / 指数:58.8): 58.8点",
-            "近5走安定(複勝率30%/平均4.9位) +1.0pt",
-            "最高スピード(接戦差0.0s) +1.5pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "ダート外枠優位(7枠) +1.0pt",
-            "A評価騎手(南部楓馬) +1.0pt",
-            "【自動検出負け要因】急激な距離変更(過去走平均1018m➔今回1600m)適応失速リスク -2.0pt",
-            "【自動検出負け要因】小回り会場(園田)大外枠(7枠)被せられ・距離ロスリスク -2.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.428,
-            "front_rate": 0.0,
-            "closing_3f": 39.04,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 58.8,
-            "place_rate_5": 30.0,
-            "avg_rank_5": 4.9,
-            "peak_rating": 72.0,
-            "recent_rating": 63.0,
-            "bracket": 7,
-            "weight_diff": 0.0,
-            "prev_rank": 6,
-            "jockey_fukusho_rate": 33.33333333333333,
-            "jockey_rides": 3,
-            "stable_fukusho_rate": 17.46031746031746,
-            "is_s_jockey": false,
-            "is_a_jockey": true,
-            "is_top_stable": false
-          },
-          "raw_reasons": [],
-          "peak_rating": 72.0,
-          "recent_rating": 63.0,
-          "score_components": {
-            "base": 58.8,
-            "place_rate": 1.0,
-            "close_finish": 1.5,
-            "class": 1.0,
-            "bracket": 1.0,
-            "jockey": 1.0,
-            "penalty": -2.0,
             "turn_apt": -2.0
           },
           "mark": "△"
@@ -3982,9 +3911,9 @@
             "bracket": 3,
             "weight_diff": 0.0,
             "prev_rank": 4,
-            "jockey_fukusho_rate": 24.137931034482758,
-            "jockey_rides": 58,
-            "stable_fukusho_rate": 42.66666666666667,
+            "jockey_fukusho_rate": 30.76923076923077,
+            "jockey_rides": 26,
+            "stable_fukusho_rate": 40.0,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -4000,6 +3929,65 @@
             "jockey": 1.0,
             "stable": 1.0,
             "penalty": -2.0
+          },
+          "mark": "△"
+        },
+        {
+          "horse_id": "2020103497",
+          "horse_num": "9",
+          "bracket_num": "7",
+          "horse_name": "シャンディエン",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "南部楓馬",
+          "stable": "兵庫田中道夫",
+          "score": 59.3,
+          "predicted_time": "1:38.7",
+          "time_diff": -0.21,
+          "max_time_index": 58.8,
+          "reasons": [
+            "ベース能力(予測タイム:1:38.7 / 指数:58.8): 58.8点",
+            "近5走安定(複勝率30%/平均4.9位) +1.0pt",
+            "最高スピード(接戦差0.0s) +1.5pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "ダート外枠優位(7枠) +1.0pt",
+            "【自動検出負け要因】急激な距離変更(過去走平均1018m➔今回1600m)適応失速リスク -2.0pt",
+            "【自動検出負け要因】小回り会場(園田)大外枠(7枠)被せられ・距離ロスリスク -2.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.428,
+            "front_rate": 0.0,
+            "closing_3f": 39.04,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 58.8,
+            "place_rate_5": 30.0,
+            "avg_rank_5": 4.9,
+            "peak_rating": 72.0,
+            "recent_rating": 63.0,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": 6,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": 21.428571428571427,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 72.0,
+          "recent_rating": 63.0,
+          "score_components": {
+            "base": 58.8,
+            "place_rate": 1.0,
+            "close_finish": 1.5,
+            "class": 1.0,
+            "bracket": 1.0,
+            "penalty": -2.0,
+            "turn_apt": -2.0
           },
           "mark": "−"
         },
@@ -4040,9 +4028,9 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": 6,
-            "jockey_fukusho_rate": 9.523809523809524,
-            "jockey_rides": 105,
-            "stable_fukusho_rate": 14.516129032258066,
+            "jockey_fukusho_rate": 5.88235294117647,
+            "jockey_rides": 51,
+            "stable_fukusho_rate": 3.571428571428571,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -4094,9 +4082,9 @@
             "bracket": 4,
             "weight_diff": 0.0,
             "prev_rank": 11,
-            "jockey_fukusho_rate": 16.7741935483871,
-            "jockey_rides": 155,
-            "stable_fukusho_rate": 2.564102564102564,
+            "jockey_fukusho_rate": 17.72151898734177,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 0.0,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -4183,7 +4171,7 @@
                 "bracket_num": "3",
                 "jockey": "川原正一",
                 "score": 60.2,
-                "mark": "−",
+                "mark": "△",
                 "tactic": "先行",
                 "speed_score": 5.0
               },
@@ -4253,7 +4241,7 @@
                 "bracket_num": "3",
                 "jockey": "川原正一",
                 "score": 60.2,
-                "mark": "−",
+                "mark": "△",
                 "tactic": "先行",
                 "speed_score": 5.0
               }
@@ -4429,9 +4417,9 @@
             "bracket": 1,
             "weight_diff": 0.0,
             "prev_rank": 1,
-            "jockey_fukusho_rate": 56.086956521739125,
-            "jockey_rides": 230,
-            "stable_fukusho_rate": 52.0,
+            "jockey_fukusho_rate": 58.4070796460177,
+            "jockey_rides": 113,
+            "stable_fukusho_rate": 50.0,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -4491,9 +4479,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": 1,
-            "jockey_fukusho_rate": 40.909090909090914,
-            "jockey_rides": 132,
-            "stable_fukusho_rate": 40.476190476190474,
+            "jockey_fukusho_rate": 40.74074074074074,
+            "jockey_rides": 54,
+            "stable_fukusho_rate": 45.94594594594595,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -4552,9 +4540,9 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": 6,
-            "jockey_fukusho_rate": 26.25,
-            "jockey_rides": 160,
-            "stable_fukusho_rate": 44.565217391304344,
+            "jockey_fukusho_rate": 24.050632911392405,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 38.63636363636363,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -4602,9 +4590,9 @@
             "bracket": 4,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 41.42857142857143,
-            "jockey_rides": 210,
-            "stable_fukusho_rate": 44.70588235294118,
+            "jockey_fukusho_rate": 41.66666666666667,
+            "jockey_rides": 108,
+            "stable_fukusho_rate": 48.837209302325576,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -4657,9 +4645,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": 1,
-            "jockey_fukusho_rate": 46.69421487603306,
-            "jockey_rides": 242,
-            "stable_fukusho_rate": 14.285714285714285,
+            "jockey_fukusho_rate": 46.55172413793103,
+            "jockey_rides": 116,
+            "stable_fukusho_rate": 14.814814814814813,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -4719,9 +4707,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": 8,
-            "jockey_fukusho_rate": 21.782178217821784,
-            "jockey_rides": 101,
-            "stable_fukusho_rate": 9.523809523809524,
+            "jockey_fukusho_rate": 13.725490196078432,
+            "jockey_rides": 51,
+            "stable_fukusho_rate": 13.636363636363635,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -4781,9 +4769,9 @@
             "bracket": 5,
             "weight_diff": 0.0,
             "prev_rank": 3,
-            "jockey_fukusho_rate": 34.74178403755869,
-            "jockey_rides": 213,
-            "stable_fukusho_rate": 30.18867924528302,
+            "jockey_fukusho_rate": 32.97872340425532,
+            "jockey_rides": 94,
+            "stable_fukusho_rate": 24.0,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -4831,9 +4819,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 16.7741935483871,
-            "jockey_rides": 155,
-            "stable_fukusho_rate": 14.516129032258066,
+            "jockey_fukusho_rate": 17.72151898734177,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 3.571428571428571,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -4885,8 +4873,8 @@
             "weight_diff": 0.0,
             "prev_rank": 6,
             "jockey_fukusho_rate": 14.285714285714285,
-            "jockey_rides": 28,
-            "stable_fukusho_rate": 19.672131147540984,
+            "jockey_rides": 14,
+            "stable_fukusho_rate": 14.814814814814813,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -4938,9 +4926,9 @@
             "bracket": 3,
             "weight_diff": 0.0,
             "prev_rank": 12,
-            "jockey_fukusho_rate": 24.137931034482758,
-            "jockey_rides": 58,
-            "stable_fukusho_rate": 30.909090909090907,
+            "jockey_fukusho_rate": 30.76923076923077,
+            "jockey_rides": 26,
+            "stable_fukusho_rate": 24.137931034482758,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -5237,6 +5225,50 @@
       },
       "predictions": [
         {
+          "horse_id": "2022104029",
+          "horse_num": "1",
+          "bracket_num": "1",
+          "horse_name": "フェアリータイザン",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "田野豊三",
+          "stable": "兵庫大山寿文",
+          "score": 62.0,
+          "predicted_time": "-",
+          "time_diff": null,
+          "max_time_index": null,
+          "reasons": [
+            "ベース能力(新馬・想定点): 60.0点",
+            "S評価騎手(田野豊三) +2.0pt"
+          ],
+          "style_features": {},
+          "features": {
+            "base_index": 60.0,
+            "place_rate_5": null,
+            "avg_rank_5": null,
+            "peak_rating": 70.0,
+            "recent_rating": 70.0,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": null,
+            "jockey_fukusho_rate": 36.206896551724135,
+            "jockey_rides": 116,
+            "stable_fukusho_rate": 15.384615384615385,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 70.0,
+          "recent_rating": 70.0,
+          "score_components": {
+            "base": 60.0,
+            "jockey": 2.0
+          },
+          "mark": "◎"
+        },
+        {
           "horse_id": "2020105420",
           "horse_num": "3",
           "bracket_num": "3",
@@ -5265,9 +5297,9 @@
             "bracket": 3,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 26.25,
-            "jockey_rides": 160,
-            "stable_fukusho_rate": 44.565217391304344,
+            "jockey_fukusho_rate": 24.050632911392405,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 38.63636363636363,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -5280,7 +5312,7 @@
             "jockey": 1.0,
             "stable": 1.0
           },
-          "mark": "◎"
+          "mark": "○"
         },
         {
           "horse_id": "2022101555",
@@ -5310,9 +5342,9 @@
             "bracket": 4,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 46.69421487603306,
-            "jockey_rides": 242,
-            "stable_fukusho_rate": 14.285714285714285,
+            "jockey_fukusho_rate": 46.55172413793103,
+            "jockey_rides": 116,
+            "stable_fukusho_rate": 14.814814814814813,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -5323,50 +5355,6 @@
           "score_components": {
             "base": 60.0,
             "jockey": 2.0
-          },
-          "mark": "○"
-        },
-        {
-          "horse_id": "2022104029",
-          "horse_num": "1",
-          "bracket_num": "1",
-          "horse_name": "フェアリータイザン",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "田野豊三",
-          "stable": "兵庫大山寿文",
-          "score": 61.0,
-          "predicted_time": "-",
-          "time_diff": null,
-          "max_time_index": null,
-          "reasons": [
-            "ベース能力(新馬・想定点): 60.0点",
-            "A評価騎手(田野豊三) +1.0pt"
-          ],
-          "style_features": {},
-          "features": {
-            "base_index": 60.0,
-            "place_rate_5": null,
-            "avg_rank_5": null,
-            "peak_rating": 70.0,
-            "recent_rating": 70.0,
-            "bracket": 1,
-            "weight_diff": 0.0,
-            "prev_rank": null,
-            "jockey_fukusho_rate": 28.870292887029287,
-            "jockey_rides": 239,
-            "stable_fukusho_rate": 15.686274509803921,
-            "is_s_jockey": false,
-            "is_a_jockey": true,
-            "is_top_stable": false
-          },
-          "raw_reasons": [],
-          "peak_rating": 70.0,
-          "recent_rating": 70.0,
-          "score_components": {
-            "base": 60.0,
-            "jockey": 1.0
           },
           "mark": "▲"
         },
@@ -5399,8 +5387,8 @@
             "weight_diff": 0.0,
             "prev_rank": null,
             "jockey_fukusho_rate": 14.285714285714285,
-            "jockey_rides": 28,
-            "stable_fukusho_rate": 10.0,
+            "jockey_rides": 14,
+            "stable_fukusho_rate": 8.333333333333332,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -5444,9 +5432,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 40.909090909090914,
-            "jockey_rides": 132,
-            "stable_fukusho_rate": 24.285714285714285,
+            "jockey_fukusho_rate": 40.74074074074074,
+            "jockey_rides": 54,
+            "stable_fukusho_rate": 22.857142857142858,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -5492,9 +5480,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 29.88505747126437,
-            "jockey_rides": 174,
-            "stable_fukusho_rate": 9.523809523809524,
+            "jockey_fukusho_rate": 30.37974683544304,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 13.636363636363635,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -5547,9 +5535,9 @@
             "bracket": 2,
             "weight_diff": 0.0,
             "prev_rank": 8,
-            "jockey_fukusho_rate": 16.853932584269664,
-            "jockey_rides": 89,
-            "stable_fukusho_rate": 8.571428571428571,
+            "jockey_fukusho_rate": 20.51282051282051,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 8.823529411764707,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -5601,9 +5589,9 @@
             "bracket": 5,
             "weight_diff": 0.0,
             "prev_rank": 8,
-            "jockey_fukusho_rate": 21.428571428571427,
-            "jockey_rides": 14,
-            "stable_fukusho_rate": 10.126582278481013,
+            "jockey_fukusho_rate": 12.5,
+            "jockey_rides": 8,
+            "stable_fukusho_rate": 7.6923076923076925,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -5652,9 +5640,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": 9,
-            "jockey_fukusho_rate": 19.62025316455696,
-            "jockey_rides": 158,
-            "stable_fukusho_rate": 24.285714285714285,
+            "jockey_fukusho_rate": 20.0,
+            "jockey_rides": 65,
+            "stable_fukusho_rate": 22.857142857142858,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -5706,9 +5694,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": 11,
-            "jockey_fukusho_rate": 5.434782608695652,
-            "jockey_rides": 92,
-            "stable_fukusho_rate": 6.122448979591836,
+            "jockey_fukusho_rate": 9.523809523809524,
+            "jockey_rides": 42,
+            "stable_fukusho_rate": 13.043478260869565,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -5728,9 +5716,9 @@
         }
       ],
       "recommended_bets": {
-        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 03, 04, 01 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 03, 04, 01, 06 (計 6点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 03, 04, 01, 06, 09 (計 10点)"
+        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 01, 03, 04 (計 3点)",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 01, 03, 04, 06 (計 6点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 01, 03, 04, 06, 09 (計 10点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "CHAOS_BOX",
@@ -5738,26 +5726,26 @@
         "plan_a": {
           "type": "box",
           "horses": [
+            "01",
             "03",
-            "04",
-            "01"
+            "04"
           ]
         },
         "plan_b": {
           "type": "box",
           "horses": [
+            "01",
             "03",
             "04",
-            "01",
             "06"
           ]
         },
         "plan_c": {
           "type": "box",
           "horses": [
+            "01",
             "03",
             "04",
-            "01",
             "06",
             "09"
           ]
@@ -5769,10 +5757,10 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
           "target_time": "1:30.7",
-          "suitable_horses": "3番カンタウッドテール、4番スマートビビット、1番フェアリータイザン、6番ビスケット",
+          "suitable_horses": "1番フェアリータイザン、3番カンタウッドテール、4番スマートビビット、6番ビスケット",
           "formation": {
-            "escape": "5エスオーライジング, 3カンタウッドテール, 4スマートビビット",
-            "leading": "1フェアリータイザン, 6ビスケット, 9ギフトバスケット, 10アオイアルザード",
+            "escape": "5エスオーライジング, 1フェアリータイザン, 3カンタウッドテール",
+            "leading": "4スマートビビット, 6ビスケット, 9ギフトバスケット, 10アオイアルザード",
             "middle": "7プレジールミノル, 2ルヴァンヴェール, 8ビヨンドザシーン",
             "rear": "",
             "esc_horses": [
@@ -5787,20 +5775,20 @@
                 "speed_score": 2.84
               },
               {
-                "horse_num": 3,
-                "horse_name": "カンタウッドテール",
-                "bracket_num": "3",
-                "jockey": "竹村達也",
+                "horse_num": 1,
+                "horse_name": "フェアリータイザン",
+                "bracket_num": "1",
+                "jockey": "田野豊三",
                 "score": 62.0,
                 "mark": "◎",
                 "tactic": "差し",
                 "speed_score": 2.6
               },
               {
-                "horse_num": 4,
-                "horse_name": "スマートビビット",
-                "bracket_num": "4",
-                "jockey": "廣瀬航",
+                "horse_num": 3,
+                "horse_name": "カンタウッドテール",
+                "bracket_num": "3",
+                "jockey": "竹村達也",
                 "score": 62.0,
                 "mark": "○",
                 "tactic": "差し",
@@ -5808,16 +5796,16 @@
               }
             ]
           },
-          "insight": "テンの速度を誇る5エスオーライジング、3カンタウッドテール、4スマートビビットが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す3カンタウッドテール、4スマートビビットらに絶好の展開が向きます。"
+          "insight": "テンの速度を誇る5エスオーライジング、1フェアリータイザン、3カンタウッドテールが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す1フェアリータイザン、3カンタウッドテールらに絶好の展開が向きます。"
         },
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 25,
           "target_time": "1:32.7",
-          "suitable_horses": "3番カンタウッドテール、4番スマートビビット、1番フェアリータイザン、6番ビスケット",
+          "suitable_horses": "1番フェアリータイザン、3番カンタウッドテール、4番スマートビビット、6番ビスケット",
           "formation": {
             "escape": "5エスオーライジング",
-            "leading": "3カンタウッドテール, 4スマートビビット, 1フェアリータイザン, 6ビスケット",
+            "leading": "1フェアリータイザン, 3カンタウッドテール, 4スマートビビット, 6ビスケット",
             "middle": "9ギフトバスケット, 10アオイアルザード, 7プレジールミノル, 2ルヴァンヴェール",
             "rear": "8ビヨンドザシーン",
             "esc_horses": [
@@ -5839,10 +5827,10 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
           "target_time": "1:31.5",
-          "suitable_horses": "3番カンタウッドテール、4番スマートビビット、1番フェアリータイザン、6番ビスケット、9番ギフトバスケット",
+          "suitable_horses": "1番フェアリータイザン、3番カンタウッドテール、4番スマートビビット、6番ビスケット、9番ギフトバスケット",
           "formation": {
-            "escape": "5エスオーライジング, 3カンタウッドテール",
-            "leading": "4スマートビビット, 1フェアリータイザン, 6ビスケット, 9ギフトバスケット",
+            "escape": "5エスオーライジング, 1フェアリータイザン",
+            "leading": "3カンタウッドテール, 4スマートビビット, 6ビスケット, 9ギフトバスケット",
             "middle": "10アオイアルザード, 7プレジールミノル, 2ルヴァンヴェール, 8ビヨンドザシーン",
             "rear": "",
             "esc_horses": [
@@ -5857,10 +5845,10 @@
                 "speed_score": 2.84
               },
               {
-                "horse_num": 3,
-                "horse_name": "カンタウッドテール",
-                "bracket_num": "3",
-                "jockey": "竹村達也",
+                "horse_num": 1,
+                "horse_name": "フェアリータイザン",
+                "bracket_num": "1",
+                "jockey": "田野豊三",
                 "score": 62.0,
                 "mark": "◎",
                 "tactic": "差し",
@@ -6039,9 +6027,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": 5,
-            "jockey_fukusho_rate": 17.431192660550458,
-            "jockey_rides": 109,
-            "stable_fukusho_rate": 30.18867924528302,
+            "jockey_fukusho_rate": 17.02127659574468,
+            "jockey_rides": 47,
+            "stable_fukusho_rate": 24.0,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -6101,9 +6089,9 @@
             "bracket": 3,
             "weight_diff": 0.0,
             "prev_rank": 7,
-            "jockey_fukusho_rate": 56.086956521739125,
-            "jockey_rides": 230,
-            "stable_fukusho_rate": 47.19101123595505,
+            "jockey_fukusho_rate": 58.4070796460177,
+            "jockey_rides": 113,
+            "stable_fukusho_rate": 46.15384615384615,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -6133,7 +6121,7 @@
           "popularity": "0",
           "jockey": "田野豊三",
           "stable": "兵庫保利幸作",
-          "score": 67.2,
+          "score": 68.2,
           "predicted_time": "1:38.4",
           "time_diff": 0.11,
           "max_time_index": 60.7,
@@ -6143,7 +6131,7 @@
             "最高スピード(接戦差0.2s) +1.5pt",
             "同コース適性高(複勝率33%) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
-            "A評価騎手(田野豊三) +1.0pt",
+            "S評価騎手(田野豊三) +2.0pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
           "style_features": {
@@ -6161,10 +6149,10 @@
             "bracket": 4,
             "weight_diff": 0.0,
             "prev_rank": 4,
-            "jockey_fukusho_rate": 28.870292887029287,
-            "jockey_rides": 239,
-            "stable_fukusho_rate": 15.789473684210526,
-            "is_s_jockey": false,
+            "jockey_fukusho_rate": 36.206896551724135,
+            "jockey_rides": 116,
+            "stable_fukusho_rate": 23.333333333333332,
+            "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": false
           },
@@ -6176,7 +6164,7 @@
             "place_rate": 1.5,
             "close_finish": 1.5,
             "class": 1.0,
-            "jockey": 1.0,
+            "jockey": 2.0,
             "pace": 1.5
           },
           "mark": "▲"
@@ -6211,9 +6199,9 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 22.162162162162165,
-            "jockey_rides": 185,
-            "stable_fukusho_rate": 37.5,
+            "jockey_fukusho_rate": 16.483516483516482,
+            "jockey_rides": 91,
+            "stable_fukusho_rate": 40.0,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -6269,9 +6257,9 @@
             "bracket": 5,
             "weight_diff": 0.0,
             "prev_rank": 7,
-            "jockey_fukusho_rate": 56.52173913043478,
-            "jockey_rides": 161,
-            "stable_fukusho_rate": 39.189189189189186,
+            "jockey_fukusho_rate": 65.27777777777779,
+            "jockey_rides": 72,
+            "stable_fukusho_rate": 37.142857142857146,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -6319,9 +6307,9 @@
             "bracket": 1,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 46.69421487603306,
-            "jockey_rides": 242,
-            "stable_fukusho_rate": 14.285714285714285,
+            "jockey_fukusho_rate": 46.55172413793103,
+            "jockey_rides": 116,
+            "stable_fukusho_rate": 14.814814814814813,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -6345,13 +6333,12 @@
           "popularity": "0",
           "jockey": "南部楓馬",
           "stable": "兵庫永島太郎",
-          "score": 62.0,
+          "score": 61.0,
           "predicted_time": "-",
           "time_diff": null,
           "max_time_index": null,
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点",
-            "A評価騎手(南部楓馬) +1.0pt",
             "トップ厩舎・リーディング上位(兵庫永島太郎) +1.0pt"
           ],
           "style_features": {},
@@ -6364,11 +6351,11 @@
             "bracket": 2,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 33.33333333333333,
-            "jockey_rides": 3,
-            "stable_fukusho_rate": 44.285714285714285,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": 44.827586206896555,
             "is_s_jockey": false,
-            "is_a_jockey": true,
+            "is_a_jockey": false,
             "is_top_stable": true
           },
           "raw_reasons": [],
@@ -6376,7 +6363,6 @@
           "recent_rating": 70.0,
           "score_components": {
             "base": 60.0,
-            "jockey": 1.0,
             "stable": 1.0
           },
           "mark": "△"
@@ -6420,9 +6406,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": 6,
-            "jockey_fukusho_rate": 26.25,
-            "jockey_rides": 160,
-            "stable_fukusho_rate": 17.77777777777778,
+            "jockey_fukusho_rate": 24.050632911392405,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 13.953488372093023,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -6480,9 +6466,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": 4,
-            "jockey_fukusho_rate": 16.7741935483871,
-            "jockey_rides": 155,
-            "stable_fukusho_rate": 22.22222222222222,
+            "jockey_fukusho_rate": 17.72151898734177,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 26.31578947368421,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -6538,8 +6524,8 @@
             "weight_diff": 0.0,
             "prev_rank": 10,
             "jockey_fukusho_rate": 0.0,
-            "jockey_rides": 6,
-            "stable_fukusho_rate": 2.564102564102564,
+            "jockey_rides": 4,
+            "stable_fukusho_rate": 0.0,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -6558,53 +6544,38 @@
         }
       ],
       "recommended_bets": {
-        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイド軸流し: 09 − 03, 04, 06 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算800円)】 馬単1着固定: 09 ➔ 03, 04, 06, 05, 01, 02, 08, 10 (計 8点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 09 / 2頭目: 03,04 / 3頭目: 03,04,06,05,01 (計 8点)"
+        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 09, 03, 04 (計 3点)",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 09, 03, 04, 06 (計 6点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 09, 03, 04, 06, 05 (計 10点)"
       },
       "recommended_bets_detail": {
-        "bet_pattern": "STANDARD",
-        "matrix_label": "平場・前半(1-8R) × 標準型 (STANDARD)",
+        "bet_pattern": "CHAOS_BOX",
+        "matrix_label": "園田 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)",
         "plan_a": {
-          "type": "nagashi",
-          "axis": [
-            "09"
-          ],
-          "partners": [
+          "type": "box",
+          "horses": [
+            "09",
+            "03",
+            "04"
+          ]
+        },
+        "plan_b": {
+          "type": "box",
+          "horses": [
+            "09",
             "03",
             "04",
             "06"
           ]
         },
-        "plan_b": {
-          "type": "umatan_1axis",
-          "axis": "09",
-          "partners": [
-            "03",
-            "04",
-            "06",
-            "05",
-            "01",
-            "02",
-            "08",
-            "10"
-          ]
-        },
         "plan_c": {
-          "type": "formation",
-          "first": [
-            "09"
-          ],
-          "second": [
-            "03",
-            "04"
-          ],
-          "third": [
+          "type": "box",
+          "horses": [
+            "09",
             "03",
             "04",
             "06",
-            "05",
-            "01"
+            "05"
           ]
         }
       },
@@ -6717,13 +6688,13 @@
         }
       },
       "race_diagnosis": {
-        "chaos_type": "標準レース (平穏〜中波乱)",
-        "chaos_stars": "★★★☆☆ (中)",
+        "chaos_type": "大混戦レース (波乱警戒・ヒモ荒れ)",
+        "chaos_stars": "★★★★★ (高)",
         "score_gap_1_2": 1.7,
         "score_gap_5": 8.1,
-        "axis_confidence": "【Bランク】標準軸 (展開次第)",
-        "bet_style": "【最適マトリクス推奨: 3連複BOX (上位5頭) (実績ROI:226.8%)】",
-        "short_summary": "標準的な混戦模様です。◎からの馬単流しおよび展開に対応した基本馬券構成で臨みます。 [過去データ検証: 平場・前半(1-8R) × 標準型 (STANDARD)では 3連複BOX (上位5頭)(ROI 226.8%) および ワイドBOX (上位4頭)(ROI 157.1%) が最高パフォーマンスを記録]"
+        "axis_confidence": "【Cランク】混戦軸 (軸崩れ警戒)",
+        "bet_style": "【最適マトリクス推奨: 単勝2頭 (◎,○) (実績ROI:73.1%)】",
+        "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 園田 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)では 単勝2頭 (◎,○)(ROI 73.1%) および 3連複BOX (上位5頭)(ROI 70.0%) が最高パフォーマンスを記録]"
       }
     },
     {
@@ -6884,9 +6855,9 @@
             "bracket": 5,
             "weight_diff": 0.0,
             "prev_rank": 1,
-            "jockey_fukusho_rate": 41.42857142857143,
-            "jockey_rides": 210,
-            "stable_fukusho_rate": 44.565217391304344,
+            "jockey_fukusho_rate": 41.66666666666667,
+            "jockey_rides": 108,
+            "stable_fukusho_rate": 38.63636363636363,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -6945,9 +6916,9 @@
             "bracket": 1,
             "weight_diff": 0.0,
             "prev_rank": 1,
-            "jockey_fukusho_rate": 34.74178403755869,
-            "jockey_rides": 213,
-            "stable_fukusho_rate": 20.967741935483872,
+            "jockey_fukusho_rate": 32.97872340425532,
+            "jockey_rides": 94,
+            "stable_fukusho_rate": 26.666666666666668,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -7008,9 +6979,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": 4,
-            "jockey_fukusho_rate": 22.162162162162165,
-            "jockey_rides": 185,
-            "stable_fukusho_rate": 32.53012048192771,
+            "jockey_fukusho_rate": 16.483516483516482,
+            "jockey_rides": 91,
+            "stable_fukusho_rate": 36.11111111111111,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -7070,9 +7041,9 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": 4,
-            "jockey_fukusho_rate": 19.62025316455696,
-            "jockey_rides": 158,
-            "stable_fukusho_rate": 35.714285714285715,
+            "jockey_fukusho_rate": 20.0,
+            "jockey_rides": 65,
+            "stable_fukusho_rate": 34.61538461538461,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -7129,9 +7100,9 @@
             "bracket": 2,
             "weight_diff": 0.0,
             "prev_rank": 3,
-            "jockey_fukusho_rate": 21.428571428571427,
-            "jockey_rides": 14,
-            "stable_fukusho_rate": 31.48148148148148,
+            "jockey_fukusho_rate": 12.5,
+            "jockey_rides": 8,
+            "stable_fukusho_rate": 25.0,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -7188,9 +7159,9 @@
             "bracket": 3,
             "weight_diff": 0.0,
             "prev_rank": 9,
-            "jockey_fukusho_rate": 16.853932584269664,
-            "jockey_rides": 89,
-            "stable_fukusho_rate": 21.21212121212121,
+            "jockey_fukusho_rate": 20.51282051282051,
+            "jockey_rides": 39,
+            "stable_fukusho_rate": 25.0,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -7207,6 +7178,70 @@
             "pace": 1.0
           },
           "mark": "☆"
+        },
+        {
+          "horse_id": "2023104023",
+          "horse_num": "8",
+          "bracket_num": "7",
+          "horse_name": "コスモアンタレス",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "田野豊三",
+          "stable": "兵庫保利幸作",
+          "score": 64.4,
+          "predicted_time": "1:38.8",
+          "time_diff": -0.34,
+          "max_time_index": 57.9,
+          "reasons": [
+            "ベース能力(予測タイム:1:38.8 / 指数:57.9): 57.9点",
+            "近5走掲示板級(複勝率20%/平均6.7位) +0.5pt",
+            "最高スピード(接戦差0.1s) +1.5pt",
+            "同コース超得意(複勝率50%) +2.0pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "ダート外枠優位(7枠) +1.0pt",
+            "S評価騎手(田野豊三) +2.0pt",
+            "【自動検出負け要因】小回り会場(園田)大外枠(7枠)被せられ・距離ロスリスク -2.0pt",
+            "スローペース想定(単騎前残り恵まれ) +1.5pt",
+            "位置取り指数: 逃げ争い想定 -1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.204,
+            "front_rate": 0.4,
+            "closing_3f": 39.84,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 57.9,
+            "place_rate_5": 20.0,
+            "avg_rank_5": 6.7,
+            "peak_rating": 67.0,
+            "recent_rating": 56.3,
+            "bracket": 7,
+            "weight_diff": 0.0,
+            "prev_rank": 7,
+            "jockey_fukusho_rate": 36.206896551724135,
+            "jockey_rides": 116,
+            "stable_fukusho_rate": 23.333333333333332,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": false
+          },
+          "raw_reasons": [],
+          "peak_rating": 67.0,
+          "recent_rating": 56.3,
+          "score_components": {
+            "base": 57.9,
+            "place_rate": 2.5,
+            "close_finish": 1.5,
+            "class": 1.0,
+            "bracket": 1.0,
+            "jockey": 2.0,
+            "turn_apt": -2.0,
+            "pace": 1.5,
+            "other": -1.0
+          },
+          "mark": "−"
         },
         {
           "horse_id": "2022105819",
@@ -7248,9 +7283,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": 1,
-            "jockey_fukusho_rate": 16.7741935483871,
-            "jockey_rides": 155,
-            "stable_fukusho_rate": 22.22222222222222,
+            "jockey_fukusho_rate": 17.72151898734177,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 26.31578947368421,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -7264,70 +7299,6 @@
             "close_finish": 1.5,
             "class": 1.0,
             "bracket": 1.0,
-            "turn_apt": -2.0,
-            "pace": 1.5,
-            "other": -1.0
-          },
-          "mark": "−"
-        },
-        {
-          "horse_id": "2023104023",
-          "horse_num": "8",
-          "bracket_num": "7",
-          "horse_name": "コスモアンタレス",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "田野豊三",
-          "stable": "兵庫保利幸作",
-          "score": 63.4,
-          "predicted_time": "1:38.8",
-          "time_diff": -0.34,
-          "max_time_index": 57.9,
-          "reasons": [
-            "ベース能力(予測タイム:1:38.8 / 指数:57.9): 57.9点",
-            "近5走掲示板級(複勝率20%/平均6.7位) +0.5pt",
-            "最高スピード(接戦差0.1s) +1.5pt",
-            "同コース超得意(複勝率50%) +2.0pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "ダート外枠優位(7枠) +1.0pt",
-            "A評価騎手(田野豊三) +1.0pt",
-            "【自動検出負け要因】小回り会場(園田)大外枠(7枠)被せられ・距離ロスリスク -2.0pt",
-            "スローペース想定(単騎前残り恵まれ) +1.5pt",
-            "位置取り指数: 逃げ争い想定 -1.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.204,
-            "front_rate": 0.4,
-            "closing_3f": 39.84,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 57.9,
-            "place_rate_5": 20.0,
-            "avg_rank_5": 6.7,
-            "peak_rating": 67.0,
-            "recent_rating": 56.3,
-            "bracket": 7,
-            "weight_diff": 0.0,
-            "prev_rank": 7,
-            "jockey_fukusho_rate": 28.870292887029287,
-            "jockey_rides": 239,
-            "stable_fukusho_rate": 15.789473684210526,
-            "is_s_jockey": false,
-            "is_a_jockey": true,
-            "is_top_stable": false
-          },
-          "raw_reasons": [],
-          "peak_rating": 67.0,
-          "recent_rating": 56.3,
-          "score_components": {
-            "base": 57.9,
-            "place_rate": 2.5,
-            "close_finish": 1.5,
-            "class": 1.0,
-            "bracket": 1.0,
-            "jockey": 1.0,
             "turn_apt": -2.0,
             "pace": 1.5,
             "other": -1.0
@@ -7362,9 +7333,9 @@
             "bracket": 4,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 29.88505747126437,
-            "jockey_rides": 174,
-            "stable_fukusho_rate": 11.11111111111111,
+            "jockey_fukusho_rate": 30.37974683544304,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 9.375,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -7419,9 +7390,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": 12,
-            "jockey_fukusho_rate": 24.528301886792452,
-            "jockey_rides": 53,
-            "stable_fukusho_rate": 8.955223880597014,
+            "jockey_fukusho_rate": 23.25581395348837,
+            "jockey_rides": 43,
+            "stable_fukusho_rate": 12.5,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -7538,7 +7509,7 @@
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 45,
           "target_time": "1:34.6",
-          "suitable_horses": "5番ノリウッドテール、1番ウインソラネル、10番ベストマリア、7番ナッシングベター",
+          "suitable_horses": "5番ノリウッドテール、1番ウインソラネル、10番ベストマリア、8番コスモアンタレス",
           "formation": {
             "escape": "7ナッシングベター",
             "leading": "1ウインソラネル, 10ベストマリア, 8コスモアンタレス, 5ノリウッドテール",
@@ -7783,9 +7754,9 @@
             "bracket": 5,
             "weight_diff": 0.0,
             "prev_rank": 1,
-            "jockey_fukusho_rate": 56.086956521739125,
-            "jockey_rides": 230,
-            "stable_fukusho_rate": 47.19101123595505,
+            "jockey_fukusho_rate": 58.4070796460177,
+            "jockey_rides": 113,
+            "stable_fukusho_rate": 46.15384615384615,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -7815,7 +7786,7 @@
           "popularity": "0",
           "jockey": "田野豊三",
           "stable": "兵庫石橋満",
-          "score": 74.6,
+          "score": 75.6,
           "predicted_time": "1:37.7",
           "time_diff": 0.85,
           "max_time_index": 65.1,
@@ -7827,7 +7798,7 @@
             "【右回り適性良好】同回り過去走(複勝率50% / 5/10走) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(6枠) +1.0pt",
-            "A評価騎手(田野豊三) +1.0pt",
+            "S評価騎手(田野豊三) +2.0pt",
             "トップ厩舎・リーディング上位(兵庫石橋満) +1.0pt"
           ],
           "style_features": {
@@ -7845,10 +7816,10 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": 2,
-            "jockey_fukusho_rate": 28.870292887029287,
-            "jockey_rides": 239,
-            "stable_fukusho_rate": 40.476190476190474,
-            "is_s_jockey": false,
+            "jockey_fukusho_rate": 36.206896551724135,
+            "jockey_rides": 116,
+            "stable_fukusho_rate": 45.94594594594595,
+            "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
           },
@@ -7861,7 +7832,7 @@
             "close_finish": 1.5,
             "class": 1.0,
             "bracket": 1.0,
-            "jockey": 1.0,
+            "jockey": 2.0,
             "stable": 1.0
           },
           "mark": "○"
@@ -7905,9 +7876,9 @@
             "bracket": 4,
             "weight_diff": 0.0,
             "prev_rank": 6,
-            "jockey_fukusho_rate": 56.52173913043478,
-            "jockey_rides": 161,
-            "stable_fukusho_rate": 30.18867924528302,
+            "jockey_fukusho_rate": 65.27777777777779,
+            "jockey_rides": 72,
+            "stable_fukusho_rate": 24.0,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -7962,9 +7933,9 @@
             "bracket": 1,
             "weight_diff": 0.0,
             "prev_rank": 1,
-            "jockey_fukusho_rate": 17.431192660550458,
-            "jockey_rides": 109,
-            "stable_fukusho_rate": 48.23529411764706,
+            "jockey_fukusho_rate": 17.02127659574468,
+            "jockey_rides": 47,
+            "stable_fukusho_rate": 45.94594594594595,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -8020,9 +7991,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": 3,
-            "jockey_fukusho_rate": 19.62025316455696,
-            "jockey_rides": 158,
-            "stable_fukusho_rate": 39.189189189189186,
+            "jockey_fukusho_rate": 20.0,
+            "jockey_rides": 65,
+            "stable_fukusho_rate": 37.142857142857146,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -8070,9 +8041,9 @@
             "bracket": 5,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 40.909090909090914,
-            "jockey_rides": 132,
-            "stable_fukusho_rate": 45.20547945205479,
+            "jockey_fukusho_rate": 40.74074074074074,
+            "jockey_rides": 54,
+            "stable_fukusho_rate": 44.11764705882353,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -8118,9 +8089,9 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 41.42857142857143,
-            "jockey_rides": 210,
-            "stable_fukusho_rate": 45.20547945205479,
+            "jockey_fukusho_rate": 41.66666666666667,
+            "jockey_rides": 108,
+            "stable_fukusho_rate": 44.11764705882353,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -8171,9 +8142,9 @@
             "bracket": 3,
             "weight_diff": 0.0,
             "prev_rank": 6,
-            "jockey_fukusho_rate": 46.69421487603306,
-            "jockey_rides": 242,
-            "stable_fukusho_rate": 38.095238095238095,
+            "jockey_fukusho_rate": 46.55172413793103,
+            "jockey_rides": 116,
+            "stable_fukusho_rate": 41.46341463414634,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -8217,9 +8188,9 @@
             "bracket": 2,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 24.528301886792452,
-            "jockey_rides": 53,
-            "stable_fukusho_rate": 19.672131147540984,
+            "jockey_fukusho_rate": 23.25581395348837,
+            "jockey_rides": 43,
+            "stable_fukusho_rate": 14.814814814814813,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -8263,9 +8234,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 22.162162162162165,
-            "jockey_rides": 185,
-            "stable_fukusho_rate": 17.77777777777778,
+            "jockey_fukusho_rate": 16.483516483516482,
+            "jockey_rides": 91,
+            "stable_fukusho_rate": 13.953488372093023,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -8311,9 +8282,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 0.0,
-            "jockey_rides": 2,
-            "stable_fukusho_rate": 46.75324675324675,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": 55.26315789473685,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -8366,9 +8337,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": 7,
-            "jockey_fukusho_rate": 29.88505747126437,
-            "jockey_rides": 174,
-            "stable_fukusho_rate": 28.000000000000004,
+            "jockey_fukusho_rate": 30.37974683544304,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 37.03703703703704,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -8461,7 +8432,7 @@
                 "horse_name": "ボンヌーヴェル",
                 "bracket_num": "6",
                 "jockey": "田野豊三",
-                "score": 74.6,
+                "score": 75.6,
                 "mark": "○",
                 "tactic": "先行",
                 "speed_score": 5.0
@@ -8531,7 +8502,7 @@
                 "horse_name": "ボンヌーヴェル",
                 "bracket_num": "6",
                 "jockey": "田野豊三",
-                "score": 74.6,
+                "score": 75.6,
                 "mark": "○",
                 "tactic": "先行",
                 "speed_score": 5.0
@@ -8544,7 +8515,7 @@
       "race_diagnosis": {
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
-        "score_gap_1_2": 4.1,
+        "score_gap_1_2": 3.1,
         "score_gap_5": 12.7,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
         "bet_style": "【最適マトリクス推奨: 馬連軸流し (◎−○▲☆△) (実績ROI:150.0%)】",
@@ -8718,9 +8689,9 @@
             "bracket": 2,
             "weight_diff": 0.0,
             "prev_rank": 9,
-            "jockey_fukusho_rate": 46.69421487603306,
-            "jockey_rides": 242,
-            "stable_fukusho_rate": 24.285714285714285,
+            "jockey_fukusho_rate": 46.55172413793103,
+            "jockey_rides": 116,
+            "stable_fukusho_rate": 22.857142857142858,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -8780,9 +8751,9 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": 9,
-            "jockey_fukusho_rate": 24.137931034482758,
-            "jockey_rides": 58,
-            "stable_fukusho_rate": 52.0,
+            "jockey_fukusho_rate": 30.76923076923077,
+            "jockey_rides": 26,
+            "stable_fukusho_rate": 50.0,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -8811,7 +8782,7 @@
           "popularity": "0",
           "jockey": "田野豊三",
           "stable": "兵庫田中範雄",
-          "score": 68.4,
+          "score": 69.4,
           "predicted_time": "1:37.9",
           "time_diff": 0.56,
           "max_time_index": 63.4,
@@ -8821,7 +8792,7 @@
             "【少出走・キャリア高実績】キャリア1戦(勝率0%/複勝率100%)潜在能力評価 +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(7枠) +1.0pt",
-            "A評価騎手(田野豊三) +1.0pt",
+            "S評価騎手(田野豊三) +2.0pt",
             "トップ厩舎・リーディング上位(兵庫田中範雄) +1.0pt",
             "【自動検出負け要因】小回り会場(園田)大外枠(7枠)被せられ・距離ロスリスク -2.0pt"
           ],
@@ -8840,10 +8811,10 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": 3,
-            "jockey_fukusho_rate": 28.870292887029287,
-            "jockey_rides": 239,
-            "stable_fukusho_rate": 31.25,
-            "is_s_jockey": false,
+            "jockey_fukusho_rate": 36.206896551724135,
+            "jockey_rides": 116,
+            "stable_fukusho_rate": 15.0,
+            "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
           },
@@ -8855,7 +8826,7 @@
             "place_rate": 3.0,
             "class": 1.0,
             "bracket": 1.0,
-            "jockey": 1.0,
+            "jockey": 2.0,
             "stable": 1.0,
             "turn_apt": -2.0
           },
@@ -8899,9 +8870,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": 3,
-            "jockey_fukusho_rate": 21.428571428571427,
-            "jockey_rides": 14,
-            "stable_fukusho_rate": 26.0,
+            "jockey_fukusho_rate": 12.5,
+            "jockey_rides": 8,
+            "stable_fukusho_rate": 18.181818181818183,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -8950,9 +8921,9 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 41.42857142857143,
-            "jockey_rides": 210,
-            "stable_fukusho_rate": 67.90123456790124,
+            "jockey_fukusho_rate": 41.66666666666667,
+            "jockey_rides": 108,
+            "stable_fukusho_rate": 71.73913043478261,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -8997,9 +8968,9 @@
             "bracket": 3,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 56.086956521739125,
-            "jockey_rides": 230,
-            "stable_fukusho_rate": 32.53012048192771,
+            "jockey_fukusho_rate": 58.4070796460177,
+            "jockey_rides": 113,
+            "stable_fukusho_rate": 36.11111111111111,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -9043,9 +9014,9 @@
             "bracket": 4,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 34.74178403755869,
-            "jockey_rides": 213,
-            "stable_fukusho_rate": 44.285714285714285,
+            "jockey_fukusho_rate": 32.97872340425532,
+            "jockey_rides": 94,
+            "stable_fukusho_rate": 44.827586206896555,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -9090,9 +9061,9 @@
             "bracket": 5,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 21.782178217821784,
-            "jockey_rides": 101,
-            "stable_fukusho_rate": 44.70588235294118,
+            "jockey_fukusho_rate": 13.725490196078432,
+            "jockey_rides": 51,
+            "stable_fukusho_rate": 48.837209302325576,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -9138,9 +9109,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 19.62025316455696,
-            "jockey_rides": 158,
-            "stable_fukusho_rate": 47.19101123595505,
+            "jockey_fukusho_rate": 20.0,
+            "jockey_rides": 65,
+            "stable_fukusho_rate": 46.15384615384615,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -9190,9 +9161,9 @@
             "bracket": 1,
             "weight_diff": 0.0,
             "prev_rank": 10,
-            "jockey_fukusho_rate": 56.52173913043478,
-            "jockey_rides": 161,
-            "stable_fukusho_rate": 47.19101123595505,
+            "jockey_fukusho_rate": 65.27777777777779,
+            "jockey_rides": 72,
+            "stable_fukusho_rate": 46.15384615384615,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -9244,9 +9215,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": 12,
-            "jockey_fukusho_rate": 17.431192660550458,
-            "jockey_rides": 109,
-            "stable_fukusho_rate": 30.18867924528302,
+            "jockey_fukusho_rate": 17.02127659574468,
+            "jockey_rides": 47,
+            "stable_fukusho_rate": 24.0,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -9350,7 +9321,7 @@
                 "horse_name": "ラピドフィオーレ",
                 "bracket_num": "7",
                 "jockey": "田野豊三",
-                "score": 68.4,
+                "score": 69.4,
                 "mark": "▲",
                 "tactic": "差し",
                 "speed_score": 3.35
@@ -9607,9 +9578,9 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": 3,
-            "jockey_fukusho_rate": 56.52173913043478,
-            "jockey_rides": 161,
-            "stable_fukusho_rate": 39.189189189189186,
+            "jockey_fukusho_rate": 65.27777777777779,
+            "jockey_rides": 72,
+            "stable_fukusho_rate": 37.142857142857146,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -9667,9 +9638,9 @@
             "bracket": 3,
             "weight_diff": 0.0,
             "prev_rank": 2,
-            "jockey_fukusho_rate": 19.62025316455696,
-            "jockey_rides": 158,
-            "stable_fukusho_rate": 31.48148148148148,
+            "jockey_fukusho_rate": 20.0,
+            "jockey_rides": 65,
+            "stable_fukusho_rate": 25.0,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -9725,9 +9696,9 @@
             "bracket": 5,
             "weight_diff": 0.0,
             "prev_rank": 3,
-            "jockey_fukusho_rate": 41.42857142857143,
-            "jockey_rides": 210,
-            "stable_fukusho_rate": 37.5,
+            "jockey_fukusho_rate": 41.66666666666667,
+            "jockey_rides": 108,
+            "stable_fukusho_rate": 40.0,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -9786,9 +9757,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": 1,
-            "jockey_fukusho_rate": 24.137931034482758,
-            "jockey_rides": 58,
-            "stable_fukusho_rate": 53.52112676056338,
+            "jockey_fukusho_rate": 30.76923076923077,
+            "jockey_rides": 26,
+            "stable_fukusho_rate": 50.0,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -9847,9 +9818,9 @@
             "bracket": 4,
             "weight_diff": 0.0,
             "prev_rank": 5,
-            "jockey_fukusho_rate": 29.88505747126437,
-            "jockey_rides": 174,
-            "stable_fukusho_rate": 31.25,
+            "jockey_fukusho_rate": 30.37974683544304,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 15.0,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -9897,9 +9868,9 @@
             "bracket": 5,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 21.428571428571427,
-            "jockey_rides": 14,
-            "stable_fukusho_rate": 19.672131147540984,
+            "jockey_fukusho_rate": 12.5,
+            "jockey_rides": 8,
+            "stable_fukusho_rate": 14.814814814814813,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -9948,9 +9919,9 @@
             "bracket": 2,
             "weight_diff": 0.0,
             "prev_rank": 2,
-            "jockey_fukusho_rate": 16.7741935483871,
-            "jockey_rides": 155,
-            "stable_fukusho_rate": 17.46031746031746,
+            "jockey_fukusho_rate": 17.72151898734177,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 21.428571428571427,
             "is_s_jockey": false,
             "is_a_jockey": false,
             "is_top_stable": false
@@ -9996,9 +9967,9 @@
             "bracket": 7,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 24.528301886792452,
-            "jockey_rides": 53,
-            "stable_fukusho_rate": 31.48148148148148,
+            "jockey_fukusho_rate": 23.25581395348837,
+            "jockey_rides": 43,
+            "stable_fukusho_rate": 25.0,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": true
@@ -10025,14 +9996,13 @@
           "popularity": "0",
           "jockey": "南部楓馬",
           "stable": "兵庫田中範雄",
-          "score": 61.0,
+          "score": 60.0,
           "predicted_time": "-",
           "time_diff": null,
           "max_time_index": null,
           "reasons": [
             "ベース能力(新馬・想定点): 60.0点",
             "ダート外枠優位(8枠) +1.0pt",
-            "A評価騎手(南部楓馬) +1.0pt",
             "トップ厩舎・リーディング上位(兵庫田中範雄) +1.0pt",
             "【自動検出負け要因】小回り会場(園田)大外枠(8枠)被せられ・距離ロスリスク -2.0pt"
           ],
@@ -10046,11 +10016,11 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": null,
-            "jockey_fukusho_rate": 33.33333333333333,
-            "jockey_rides": 3,
-            "stable_fukusho_rate": 31.25,
+            "jockey_fukusho_rate": null,
+            "jockey_rides": null,
+            "stable_fukusho_rate": 15.0,
             "is_s_jockey": false,
-            "is_a_jockey": true,
+            "is_a_jockey": false,
             "is_top_stable": true
           },
           "raw_reasons": [],
@@ -10059,11 +10029,10 @@
           "score_components": {
             "base": 60.0,
             "bracket": 1.0,
-            "jockey": 1.0,
             "stable": 1.0,
             "turn_apt": -2.0
           },
-          "mark": "△"
+          "mark": "−"
         },
         {
           "horse_id": "2023105728",
@@ -10105,9 +10074,9 @@
             "bracket": 8,
             "weight_diff": 0.0,
             "prev_rank": 11,
-            "jockey_fukusho_rate": 40.909090909090914,
-            "jockey_rides": 132,
-            "stable_fukusho_rate": 45.20547945205479,
+            "jockey_fukusho_rate": 40.74074074074074,
+            "jockey_rides": 54,
+            "stable_fukusho_rate": 44.11764705882353,
             "is_s_jockey": true,
             "is_a_jockey": false,
             "is_top_stable": true
@@ -10165,9 +10134,9 @@
             "bracket": 1,
             "weight_diff": 0.0,
             "prev_rank": 11,
-            "jockey_fukusho_rate": 26.25,
-            "jockey_rides": 160,
-            "stable_fukusho_rate": 8.571428571428571,
+            "jockey_fukusho_rate": 24.050632911392405,
+            "jockey_rides": 79,
+            "stable_fukusho_rate": 8.823529411764707,
             "is_s_jockey": false,
             "is_a_jockey": true,
             "is_top_stable": false
@@ -10217,9 +10186,9 @@
             "bracket": 6,
             "weight_diff": 0.0,
             "prev_rank": 5,
-            "jockey_fukusho_rate": 34.74178403755869,
-            "jockey_rides": 213,
-            "stable_fukusho_rate": 31.48148148148148,
+            "jockey_fukusho_rate": 32.97872340425532,
+            "jockey_rides": 94,
+            "stable_fukusho_rate": 25.0,
             "is_s_jockey": true,
             "is_a_jockey": true,
             "is_top_stable": true

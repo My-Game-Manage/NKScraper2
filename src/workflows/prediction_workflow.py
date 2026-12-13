@@ -21,7 +21,7 @@ from src.workflows.summary_workflow import load_shutuba_races, run_shutuba_summa
 
 # 蓄積データが少ない間、騎手・厩舎プロファイルは最新状態で計測する
 # (過去レース再予想では未来の結果を含む点に注意。方針確定後に False へ)
-USE_LATEST_PERSONNEL_PROFILES = True
+USE_LATEST_PERSONNEL_PROFILES = False
 
 NAME_TO_CODE = {v: k for k, v in JYO_NAME_MAP.items()}
 
