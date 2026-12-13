@@ -101,6 +101,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.set_defaults(predict=False)
 
     parser.add_argument("--verify", action="store_true", dest="verify", help="検証レポート生成 (標準検証 + note用検証 + 取りこぼし1番人気馬分析)")
+    parser.add_argument("--with-maintenance", action="store_true", dest="with_maintenance", help="--verify時にブレンド重み更新・人事マスタ生成・券種マトリクス更新も併せて実行")
     parser.set_defaults(verify=False)
 
     parser.add_argument("--analyze_missed", action="store_true", dest="analyze_missed", help="取りこぼし1番人気馬（1番人気1着＆AI低評価）の要因分析レポートを生成")
@@ -195,6 +196,21 @@ def main():
         elif args.verify or args.analyze_missed:
             logging.info("【検証＆取りこぼし分析モード】検証レポートおよび取りこぼし1番人気馬要因分析レポートを出力します...")
             run_verification_workflow(target_date, is_test=args.test)
+            if args.with_maintenance:
+                import subprocess, sys
+                logging.info("【メンテナンス】ブレンド重み更新")
+                subprocess.run([sys.executable, "tools/train_blend_model.py"], check=False)
+                logging.info("【メンテナンス】人事レポート・動的マスタ生成")
+                if generate_daily_personnel_reports is not None:
+                    generate_daily_personnel_reports(target_date, is_test=args.test)
+                logging.info("【メンテナンス】最適券種マトリクス更新")
+                from src.core.simulator.venue_ticket_optimizer import VenueTicketOptimizer
+                from src.utils.date_utils import get_today_jst
+                base_d = "data_test" if args.test else "data"
+                optimizer = VenueTicketOptimizer(base_dir=base_d)
+                optimizer.save_results(optimizer.run_optimization_analysis(),
+                    json_path=f"{base_d}/venue_ticket_matrix.json",
+                    md_path=f"{base_d}/venue_ticket_matrix_report.md")
 
         elif args.predict:
             logging.info("【予想生成モード】自動予想Markdownを生成します...")
