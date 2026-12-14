@@ -447,6 +447,59 @@ class NkParser:
                 results.append(cell_data)
         return results
 
+
+    def parse_lap_times(self, soup: BeautifulSoup) -> Dict[str, Any]:
+        """結果ページのラップタイム表（table.Race_HaronTime）をパースする。
+
+        構造: 1行目=距離見出し(200m,400m,...)、2行目=累計タイム、
+        3行目=200mごとの区間ラップ。表が無い会場では空dict。
+        戻り値: {"distances": [...], "pace": [累計...], "laps": [区間...],
+                 "pace_label": "M"/"H"/"S"等, "first_half": 前半合計,
+                 "second_half": 後半合計, "pace_diff": 前半-後半}
+        pace_diffがマイナスなら前半が速い（ハイペース寄り）。
+        """
+        table = soup.select_one("table.Race_HaronTime")
+        if table is None:
+            return {}
+        rows = []
+        for row in table.select("tr"):
+            cells = [c.get_text(strip=True) for c in row.select("th, td")]
+            if cells:
+                rows.append(cells)
+        if len(rows) < 3:
+            return {}
+
+        def to_sec(c):
+            m = re.fullmatch(r"(?:(\d+):)?(\d+(?:\.\d+)?)", c)
+            return int(m.group(1) or 0) * 60 + float(m.group(2)) if m else None
+
+        distances = [int(re.sub(r"\D", "", c)) for c in rows[0] if re.search(r"\d", c)]
+        pace = [v for v in (to_sec(c) for c in rows[1]) if v is not None]
+        laps = [v for v in (to_sec(c) for c in rows[2]) if v is not None]
+        if not laps:
+            return {}
+        label_el = soup.select_one(".RapPace_Title span")
+        # 前半/後半は距離の半分で分割（区間が奇数個・初区間が100m等でも均等に）
+        total_dist = distances[-1] if distances else len(laps) * 200
+        half_dist = total_dist / 2
+        first = 0.0
+        prev = 0
+        for dist, lap in zip(distances, laps):
+            if dist <= half_dist:
+                first += lap
+            elif prev < half_dist:
+                first += lap * (half_dist - prev) / (dist - prev)
+                break
+            else:
+                break
+            prev = dist
+        first = round(first, 1)
+        second = round(sum(laps) - first, 1)
+        return {"distances": distances, "pace": pace, "laps": laps,
+                "pace_label": label_el.get_text(strip=True) if label_el else "",
+                "first_half": first, "second_half": second,
+                "pace_diff": round(first - second, 1)}
+
     def parse_payouts(self, soup: BeautifulSoup) -> Dict[str, Any]:
         """払い戻し情報のパース"""
         payout_data = {}

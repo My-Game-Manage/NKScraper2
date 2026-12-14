@@ -175,6 +175,10 @@ class NkFetcher:
         try:
             # 1. レース基本情報の取得（共通内部メソッドを利用して重複解消）
             race_info = self._parse_race_info(url, soup)
+            # ラップタイム（中央・南関・園田等、表がある場合のみ）
+            lap = self.parser.parse_lap_times(soup)
+            if lap:
+                race_info["lap_times"] = lap
             results.append(race_info)
 
             # 2. 払い戻しテーブル情報の取得
