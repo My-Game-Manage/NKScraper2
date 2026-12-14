@@ -382,5 +382,35 @@
   "race_held_times": "9回",
   "race_days": "5日目",
   "race_class": "サラ系３歳 3歳",
-  "horses_num": "11頭"
+  "horses_num": "11頭",
+  "lap_times": {
+    "distances": [
+      200,
+      400,
+      600,
+      800,
+      1000,
+      1200
+    ],
+    "pace": [
+      12.9,
+      24.7,
+      36.6,
+      49.3,
+      63.3,
+      76.0
+    ],
+    "laps": [
+      12.9,
+      11.8,
+      11.9,
+      12.7,
+      14.0,
+      12.7
+    ],
+    "pace_label": "H",
+    "first_half": 36.6,
+    "second_half": 39.4,
+    "pace_diff": -2.8
+  }
 }

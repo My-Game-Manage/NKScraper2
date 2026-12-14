@@ -360,5 +360,35 @@
   "race_held_times": "9回",
   "race_days": "5日目",
   "race_class": "サラ系一般 A2B",
-  "horses_num": "110頭"
+  "horses_num": "110頭",
+  "lap_times": {
+    "distances": [
+      200,
+      400,
+      600,
+      800,
+      1000,
+      1200
+    ],
+    "pace": [
+      12.1,
+      23.7,
+      35.2,
+      47.5,
+      60.0,
+      73.0
+    ],
+    "laps": [
+      12.1,
+      11.6,
+      11.5,
+      12.3,
+      12.5,
+      13.0
+    ],
+    "pace_label": "H",
+    "first_half": 35.2,
+    "second_half": 37.8,
+    "pace_diff": -2.6
+  }
 }

@@ -392,5 +392,32 @@
   "race_held_times": "20回",
   "race_days": "3日目",
   "race_class": "サラ系３歳以上 C",
-  "horses_num": "312頭"
+  "horses_num": "312頭",
+  "lap_times": {
+    "distances": [
+      200,
+      400,
+      600,
+      800,
+      1000
+    ],
+    "pace": [
+      2.1,
+      14.1,
+      25.6,
+      38.0,
+      51.3
+    ],
+    "laps": [
+      2.1,
+      12.0,
+      11.5,
+      12.4,
+      13.3
+    ],
+    "pace_label": "S",
+    "first_half": 14.1,
+    "second_half": 37.2,
+    "pace_diff": -23.1
+  }
 }

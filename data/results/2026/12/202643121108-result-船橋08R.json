@@ -404,5 +404,35 @@
   "race_held_times": "9回",
   "race_days": "5日目",
   "race_class": "サラ系一般 C2八",
-  "horses_num": "12頭"
+  "horses_num": "12頭",
+  "lap_times": {
+    "distances": [
+      200,
+      400,
+      600,
+      800,
+      1000,
+      1200
+    ],
+    "pace": [
+      12.6,
+      24.9,
+      37.5,
+      50.0,
+      62.8,
+      76.3
+    ],
+    "laps": [
+      12.6,
+      12.3,
+      12.6,
+      12.5,
+      12.8,
+      13.5
+    ],
+    "pace_label": "M",
+    "first_half": 37.5,
+    "second_half": 38.8,
+    "pace_diff": -1.3
+  }
 }

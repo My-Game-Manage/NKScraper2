@@ -338,5 +338,32 @@
   "race_held_times": "9回",
   "race_days": "5日目",
   "race_class": "サラ系２歳 2歳",
-  "horses_num": "9頭"
+  "horses_num": "9頭",
+  "lap_times": {
+    "distances": [
+      200,
+      400,
+      600,
+      800,
+      1000
+    ],
+    "pace": [
+      12.7,
+      24.2,
+      36.5,
+      49.5,
+      62.5
+    ],
+    "laps": [
+      12.7,
+      11.5,
+      12.3,
+      13.0,
+      13.0
+    ],
+    "pace_label": "H",
+    "first_half": 30.4,
+    "second_half": 32.1,
+    "pace_diff": -1.7
+  }
 }

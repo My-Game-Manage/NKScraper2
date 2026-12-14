@@ -557,8 +557,25 @@ class NkScraper:
         race_num_filter: Optional[List[Union[str, int]]] = None,
     ) -> List[str]:
         results = []
-        for is_nar in [True, False]:
-            results.extend(self.get_kaisai_ids(date, is_nar))
+        # 会場指定がある場合は、関係ない側（中央/地方）の一覧取得自体を省略する。
+        # 中央開催が無い日に race.netkeiba.com の一覧を引くと、要素待ち
+        # タイムアウト（10秒）と警告・デバッグダンプが発生するため。
+        targets = [True, False]
+        if course_filter:
+            codes = [int(str(c).zfill(2)) for c in course_filter if str(c).isdigit()]
+            if codes:
+                targets = []
+                if any(c > 10 for c in codes):
+                    targets.append(True)   # 地方
+                if any(c <= 10 for c in codes):
+                    targets.append(False)  # 中央
+        for is_nar in targets:
+            ids = self.get_kaisai_ids(date, is_nar)
+            if not ids:
+                logger.info(
+                    f"{date} は{'地方' if is_nar else '中央'}競馬の開催がありません（スキップ）"
+                )
+            results.extend(ids)
 
         results = self.exclude_race_ids(results)
 
@@ -794,6 +811,26 @@ class NkScraper:
         weather = str(r_info.get("weather", "晴"))
         num_horses = len(horse_results)
 
+        # ラップから「ペース」欄（前半3F-後半3F）を作成。馬DBの表記に合わせる。
+        pace_str = ""
+        lap = r_info.get("lap_times") or {}
+        if lap.get("distances") and lap.get("pace"):
+            dists, pace = lap["distances"], lap["pace"]
+            total_dist = dists[-1]
+
+            def cum_at(d):
+                prev_d, prev_t = 0, 0.0
+                for dd, tt in zip(dists, pace):
+                    if dd >= d:
+                        return prev_t + (tt - prev_t) * (d - prev_d) / (dd - prev_d) if dd > prev_d else tt
+                    prev_d, prev_t = dd, tt
+                return pace[-1]
+
+            if total_dist >= 600:
+                front3f = cum_at(600)
+                back3f = pace[-1] - cum_at(total_dist - 600)
+                pace_str = f"{front3f:.1f}-{back3f:.1f}"
+
         updated_count = 0
 
         for h_res in horse_results:
@@ -839,6 +876,7 @@ class NkScraper:
                 "タイム": str(h_res.get("time", "")),
                 "着差": str(h_res.get("margin", "")),
                 "通過": str(h_res.get("passing_order", "")),
+                "ペース": pace_str,
                 "上り": str(h_res.get("last3f", "")),
                 "馬体重": w_str,
                 "race_id": race_id,
