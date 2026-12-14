@@ -1,15 +1,21 @@
 {
-  "race_id": "202646112604",
-  "race_track": "金沢",
-  "race_num": "4",
-  "target_date": "20261126",
-  "race_name": "C27",
-  "race_grade": "",
-  "race_type": "(右) 1500m  / ダ",
-  "race_distance": "",
-  "weather": "",
-  "condition": "",
-  "race_class": "",
+  "race_info": {
+    "race_id": "202646112604",
+    "race_num": "04",
+    "race_name": "C27",
+    "start_time": "15:55",
+    "race_grade": "C27",
+    "race_type": "ダ",
+    "race_distance": "1500m",
+    "race_course": "(右)",
+    "weather": "曇",
+    "condition": "不",
+    "race_held_times": "18回",
+    "race_track": "金沢",
+    "race_days": "2日目",
+    "race_class": "サラ系一般 C",
+    "horses_num": "29頭"
+  },
   "shutuba_horses": [
     {
       "bracket_num": "1",
@@ -18,8 +24,13 @@
       "horse_age": "牡3",
       "weight_carried": "57.0",
       "jockey": "中島龍也",
+      "jockey_id": "a02dc",
       "stable": "金沢葛山晃平",
-      "horse_id": "2023106572"
+      "stable_id": "a075d",
+      "horse_id": "2023106572",
+      "horse_url": "https://db.netkeiba.com/horse/2023106572",
+      "horse_weight": "470(-5)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "2",
@@ -28,8 +39,13 @@
       "horse_age": "牡3",
       "weight_carried": "57.0",
       "jockey": "甲賀弘隆",
+      "jockey_id": "a02e3",
       "stable": "金沢室井眞文",
-      "horse_id": "2023102642"
+      "stable_id": "a0116",
+      "horse_id": "2023102642",
+      "horse_url": "https://db.netkeiba.com/horse/2023102642",
+      "horse_weight": "477(-4)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "3",
@@ -38,8 +54,13 @@
       "horse_age": "セ11",
       "weight_carried": "57.0",
       "jockey": "服部大地",
+      "jockey_id": "a0199",
       "stable": "金沢田嶋弘幸",
-      "horse_id": "2015103766"
+      "stable_id": "05308",
+      "horse_id": "2015103766",
+      "horse_url": "https://db.netkeiba.com/horse/2015103766",
+      "horse_weight": "502(-2)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "4",
@@ -48,8 +69,13 @@
       "horse_age": "牡3",
       "weight_carried": "57.0",
       "jockey": "栗原大河",
+      "jockey_id": "05556",
       "stable": "金沢藤田弘治",
-      "horse_id": "2023100784"
+      "stable_id": "a0562",
+      "horse_id": "2023100784",
+      "horse_url": "https://db.netkeiba.com/horse/2023100784",
+      "horse_weight": "479(-5)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "5",
@@ -58,8 +84,13 @@
       "horse_age": "牡3",
       "weight_carried": "57.0",
       "jockey": "平瀬城久",
+      "jockey_id": "05332",
       "stable": "金沢黒木豊",
-      "horse_id": "2023100064"
+      "stable_id": "05553",
+      "horse_id": "2023100064",
+      "horse_url": "https://db.netkeiba.com/horse/2023100064",
+      "horse_weight": "428(+3)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "6",
@@ -68,8 +99,13 @@
       "horse_age": "牝6",
       "weight_carried": "55.0",
       "jockey": "柴田勇真",
+      "jockey_id": "a02fb",
       "stable": "金沢中川雅之",
-      "horse_id": "2020104441"
+      "stable_id": "a02b7",
+      "horse_id": "2020104441",
+      "horse_url": "https://db.netkeiba.com/horse/2020104441",
+      "horse_weight": "427(+3)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "7",
@@ -78,8 +114,13 @@
       "horse_age": "牝3",
       "weight_carried": "55.0",
       "jockey": "田知弘久",
+      "jockey_id": "a0205",
       "stable": "金沢田嶋弘幸",
-      "horse_id": "2023106792"
+      "stable_id": "05308",
+      "horse_id": "2023106792",
+      "horse_url": "https://db.netkeiba.com/horse/2023106792",
+      "horse_weight": "467(-4)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "8",
@@ -88,8 +129,13 @@
       "horse_age": "牝3",
       "weight_carried": "55.0",
       "jockey": "松戸政也",
+      "jockey_id": "05679",
       "stable": "金沢宗綱泰彦",
-      "horse_id": "2023104441"
+      "stable_id": "05425",
+      "horse_id": "2023104441",
+      "horse_url": "https://db.netkeiba.com/horse/2023104441",
+      "horse_weight": "488(-1)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "8",
@@ -98,100 +144,18 @@
       "horse_age": "牝3",
       "weight_carried": "55.0",
       "jockey": "吉田晃浩",
+      "jockey_id": "05301",
       "stable": "金沢野田幸雄",
-      "horse_id": "2023100482"
+      "stable_id": "a0112",
+      "horse_id": "2023100482",
+      "horse_url": "https://db.netkeiba.com/horse/2023100482",
+      "horse_weight": "412(0)",
+      "weight_diff": "0"
     }
   ],
-  "results": [
-    {
-      "bracket_num": "1",
-      "horse_num": "1",
-      "horse_name": "メイショウボンテン",
-      "horse_age": "牡3",
-      "weight_carried": "57.0",
-      "jockey": "中島龍也",
-      "stable": "金沢葛山晃平",
-      "horse_id": "2023106572"
-    },
-    {
-      "bracket_num": "2",
-      "horse_num": "2",
-      "horse_name": "シャインヴィーラ",
-      "horse_age": "牡3",
-      "weight_carried": "57.0",
-      "jockey": "甲賀弘隆",
-      "stable": "金沢室井眞文",
-      "horse_id": "2023102642"
-    },
-    {
-      "bracket_num": "3",
-      "horse_num": "3",
-      "horse_name": "クリノヒビキ",
-      "horse_age": "セ11",
-      "weight_carried": "57.0",
-      "jockey": "服部大地",
-      "stable": "金沢田嶋弘幸",
-      "horse_id": "2015103766"
-    },
-    {
-      "bracket_num": "4",
-      "horse_num": "4",
-      "horse_name": "エースオブゴールド",
-      "horse_age": "牡3",
-      "weight_carried": "57.0",
-      "jockey": "栗原大河",
-      "stable": "金沢藤田弘治",
-      "horse_id": "2023100784"
-    },
-    {
-      "bracket_num": "5",
-      "horse_num": "5",
-      "horse_name": "モーモーインディゴ",
-      "horse_age": "牡3",
-      "weight_carried": "57.0",
-      "jockey": "平瀬城久",
-      "stable": "金沢黒木豊",
-      "horse_id": "2023100064"
-    },
-    {
-      "bracket_num": "6",
-      "horse_num": "6",
-      "horse_name": "フィーユポワソン",
-      "horse_age": "牝6",
-      "weight_carried": "55.0",
-      "jockey": "柴田勇真",
-      "stable": "金沢中川雅之",
-      "horse_id": "2020104441"
-    },
-    {
-      "bracket_num": "7",
-      "horse_num": "7",
-      "horse_name": "ロージーキャンドル",
-      "horse_age": "牝3",
-      "weight_carried": "55.0",
-      "jockey": "田知弘久",
-      "stable": "金沢田嶋弘幸",
-      "horse_id": "2023106792"
-    },
-    {
-      "bracket_num": "8",
-      "horse_num": "8",
-      "horse_name": "ベリベリハッピー",
-      "horse_age": "牝3",
-      "weight_carried": "55.0",
-      "jockey": "松戸政也",
-      "stable": "金沢宗綱泰彦",
-      "horse_id": "2023104441"
-    },
-    {
-      "bracket_num": "8",
-      "horse_num": "9",
-      "horse_name": "ウインドオルフェ",
-      "horse_age": "牝3",
-      "weight_carried": "55.0",
-      "jockey": "吉田晃浩",
-      "stable": "金沢野田幸雄",
-      "horse_id": "2023100482"
-    }
-  ]
+  "horse_infos": [],
+  "target_date": "20261126",
+  "race_track": "金沢",
+  "race_num": "04",
+  "race_id": "202646112604"
 }

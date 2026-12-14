@@ -1,15 +1,21 @@
 {
-  "race_id": "202642112401",
-  "race_track": "浦和",
-  "race_num": "1",
-  "target_date": "20261124",
-  "race_name": "2歳選抜馬",
-  "race_grade": "",
-  "race_type": "(左) 800m  / ダ",
-  "race_distance": "",
-  "weather": "",
-  "condition": "",
-  "race_class": "",
+  "race_info": {
+    "race_id": "202642112401",
+    "race_num": "01",
+    "race_name": "2歳選抜馬",
+    "start_time": "12:20",
+    "race_grade": "2歳選抜馬",
+    "race_type": "ダ",
+    "race_distance": "800m",
+    "race_course": "(左)",
+    "weather": "曇",
+    "condition": "良",
+    "race_held_times": "8回",
+    "race_track": "浦和",
+    "race_days": "1日目",
+    "race_class": "サラ系２歳 2歳",
+    "horses_num": "9頭"
+  },
   "shutuba_horses": [
     {
       "bracket_num": "1",
@@ -18,8 +24,13 @@
       "horse_age": "牡2",
       "weight_carried": "55.0",
       "jockey": "岡村健司",
+      "jockey_id": "05562",
       "stable": "浦和酒井一則",
-      "horse_id": "2024100278"
+      "stable_id": "05789",
+      "horse_id": "2024100278",
+      "horse_url": "https://db.netkeiba.com/horse/2024100278",
+      "horse_weight": "494(+11)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "2",
@@ -28,8 +39,13 @@
       "horse_age": "牡2",
       "weight_carried": "55.0",
       "jockey": "阿部龍",
+      "jockey_id": "05492",
       "stable": "浦和藪口一麻",
-      "horse_id": "2024103808"
+      "stable_id": "a0236",
+      "horse_id": "2024103808",
+      "horse_url": "https://db.netkeiba.com/horse/2024103808",
+      "horse_weight": "461(-6)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "3",
@@ -38,8 +54,13 @@
       "horse_age": "牝2",
       "weight_carried": "54.0",
       "jockey": "室陽一朗",
+      "jockey_id": "05651",
       "stable": "浦和宇野木博",
-      "horse_id": "2024105574"
+      "stable_id": "05780",
+      "horse_id": "2024105574",
+      "horse_url": "https://db.netkeiba.com/horse/2024105574",
+      "horse_weight": "452(+6)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "4",
@@ -48,8 +69,13 @@
       "horse_age": "牝2",
       "weight_carried": "54.0",
       "jockey": "及川烈",
+      "jockey_id": "05629",
       "stable": "浦和酒井一則",
-      "horse_id": "2024103980"
+      "stable_id": "05789",
+      "horse_id": "2024103980",
+      "horse_url": "https://db.netkeiba.com/horse/2024103980",
+      "horse_weight": "430(-9)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "5",
@@ -58,8 +84,13 @@
       "horse_age": "牝2",
       "weight_carried": "54.0",
       "jockey": "中山遥人",
+      "jockey_id": "a05d8",
       "stable": "浦和横山保",
-      "horse_id": "2024104366"
+      "stable_id": "a0185",
+      "horse_id": "2024104366",
+      "horse_url": "https://db.netkeiba.com/horse/2024104366",
+      "horse_weight": "413(+3)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "6",
@@ -68,8 +99,13 @@
       "horse_age": "牝2",
       "weight_carried": "54.0",
       "jockey": "藤江渉",
+      "jockey_id": "a0188",
       "stable": "浦和酒井一則",
-      "horse_id": "2024105130"
+      "stable_id": "05789",
+      "horse_id": "2024105130",
+      "horse_url": "https://db.netkeiba.com/horse/2024105130",
+      "horse_weight": "461(-6)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "7",
@@ -78,8 +114,13 @@
       "horse_age": "牝2",
       "weight_carried": "52.0",
       "jockey": "中島良美",
+      "jockey_id": "05649",
       "stable": "浦和酒井一則",
-      "horse_id": "2024101783"
+      "stable_id": "05789",
+      "horse_id": "2024101783",
+      "horse_url": "https://db.netkeiba.com/horse/2024101783",
+      "horse_weight": "426(-1)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "8",
@@ -88,8 +129,13 @@
       "horse_age": "牝2",
       "weight_carried": "54.0",
       "jockey": "保園翔也",
+      "jockey_id": "05553",
       "stable": "浦和野口寛仁",
-      "horse_id": "2024104858"
+      "stable_id": "05751",
+      "horse_id": "2024104858",
+      "horse_url": "https://db.netkeiba.com/horse/2024104858",
+      "horse_weight": "503(0)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "8",
@@ -98,100 +144,18 @@
       "horse_age": "牝2",
       "weight_carried": "54.0",
       "jockey": "七夕裕次",
+      "jockey_id": "05611",
       "stable": "浦和工藤伸輔",
-      "horse_id": "2024109046"
+      "stable_id": "05591",
+      "horse_id": "2024109046",
+      "horse_url": "https://db.netkeiba.com/horse/2024109046",
+      "horse_weight": "444(-1)",
+      "weight_diff": "0"
     }
   ],
-  "results": [
-    {
-      "bracket_num": "1",
-      "horse_num": "1",
-      "horse_name": "ビナドリーム",
-      "horse_age": "牡2",
-      "weight_carried": "55.0",
-      "jockey": "岡村健司",
-      "stable": "浦和酒井一則",
-      "horse_id": "2024100278"
-    },
-    {
-      "bracket_num": "2",
-      "horse_num": "2",
-      "horse_name": "ワダカツ",
-      "horse_age": "牡2",
-      "weight_carried": "55.0",
-      "jockey": "阿部龍",
-      "stable": "浦和藪口一麻",
-      "horse_id": "2024103808"
-    },
-    {
-      "bracket_num": "3",
-      "horse_num": "3",
-      "horse_name": "カンサッリス",
-      "horse_age": "牝2",
-      "weight_carried": "54.0",
-      "jockey": "室陽一朗",
-      "stable": "浦和宇野木博",
-      "horse_id": "2024105574"
-    },
-    {
-      "bracket_num": "4",
-      "horse_num": "4",
-      "horse_name": "フラワーリボン",
-      "horse_age": "牝2",
-      "weight_carried": "54.0",
-      "jockey": "及川烈",
-      "stable": "浦和酒井一則",
-      "horse_id": "2024103980"
-    },
-    {
-      "bracket_num": "5",
-      "horse_num": "5",
-      "horse_name": "ユウユウカルバドス",
-      "horse_age": "牝2",
-      "weight_carried": "54.0",
-      "jockey": "中山遥人",
-      "stable": "浦和横山保",
-      "horse_id": "2024104366"
-    },
-    {
-      "bracket_num": "6",
-      "horse_num": "6",
-      "horse_name": "ビナエン",
-      "horse_age": "牝2",
-      "weight_carried": "54.0",
-      "jockey": "藤江渉",
-      "stable": "浦和酒井一則",
-      "horse_id": "2024105130"
-    },
-    {
-      "bracket_num": "7",
-      "horse_num": "7",
-      "horse_name": "ユウユウウタゲ",
-      "horse_age": "牝2",
-      "weight_carried": "52.0",
-      "jockey": "中島良美",
-      "stable": "浦和酒井一則",
-      "horse_id": "2024101783"
-    },
-    {
-      "bracket_num": "8",
-      "horse_num": "8",
-      "horse_name": "オーキッドティアラ",
-      "horse_age": "牝2",
-      "weight_carried": "54.0",
-      "jockey": "保園翔也",
-      "stable": "浦和野口寛仁",
-      "horse_id": "2024104858"
-    },
-    {
-      "bracket_num": "8",
-      "horse_num": "9",
-      "horse_name": "アーサフロウジョン",
-      "horse_age": "牝2",
-      "weight_carried": "54.0",
-      "jockey": "七夕裕次",
-      "stable": "浦和工藤伸輔",
-      "horse_id": "2024109046"
-    }
-  ]
+  "horse_infos": [],
+  "target_date": "20261124",
+  "race_track": "浦和",
+  "race_num": "01",
+  "race_id": "202642112401"
 }

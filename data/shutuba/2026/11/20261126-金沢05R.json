@@ -1,15 +1,21 @@
 {
-  "race_id": "202646112605",
-  "race_track": "金沢",
-  "race_num": "5",
-  "target_date": "20261126",
-  "race_name": "C26",
-  "race_grade": "",
-  "race_type": "(右) 1400m  / ダ",
-  "race_distance": "",
-  "weather": "",
-  "condition": "",
-  "race_class": "",
+  "race_info": {
+    "race_id": "202646112605",
+    "race_num": "05",
+    "race_name": "C26",
+    "start_time": "16:30",
+    "race_grade": "C26",
+    "race_type": "ダ",
+    "race_distance": "1400m",
+    "race_course": "(右)",
+    "weather": "曇",
+    "condition": "不",
+    "race_held_times": "18回",
+    "race_track": "金沢",
+    "race_days": "2日目",
+    "race_class": "サラ系一般 C",
+    "horses_num": "28頭"
+  },
   "shutuba_horses": [
     {
       "bracket_num": "1",
@@ -18,8 +24,13 @@
       "horse_age": "牝3",
       "weight_carried": "55.0",
       "jockey": "栗原大河",
+      "jockey_id": "05556",
       "stable": "金沢加藤和宏",
-      "horse_id": "2023102560"
+      "stable_id": "05610",
+      "horse_id": "2023102560",
+      "horse_url": "https://db.netkeiba.com/horse/2023102560",
+      "horse_weight": "441(-4)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "2",
@@ -28,8 +39,13 @@
       "horse_age": "牡3",
       "weight_carried": "57.0",
       "jockey": "柴田勇真",
+      "jockey_id": "a02fb",
       "stable": "金沢田嶋弘幸",
-      "horse_id": "2023101914"
+      "stable_id": "05308",
+      "horse_id": "2023101914",
+      "horse_url": "https://db.netkeiba.com/horse/2023101914",
+      "horse_weight": "483(+5)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "3",
@@ -38,8 +54,13 @@
       "horse_age": "牡3",
       "weight_carried": "57.0",
       "jockey": "田知弘久",
+      "jockey_id": "a0205",
       "stable": "金沢金田一昌",
-      "horse_id": "2023102069"
+      "stable_id": "05235",
+      "horse_id": "2023102069",
+      "horse_url": "https://db.netkeiba.com/horse/2023102069",
+      "horse_weight": "453(-3)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "4",
@@ -48,8 +69,13 @@
       "horse_age": "牡4",
       "weight_carried": "57.0",
       "jockey": "服部大地",
+      "jockey_id": "a0199",
       "stable": "金沢宗綱泰彦",
-      "horse_id": "2022103320"
+      "stable_id": "05425",
+      "horse_id": "2022103320",
+      "horse_url": "https://db.netkeiba.com/horse/2022103320",
+      "horse_weight": "461(+4)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "5",
@@ -58,8 +84,13 @@
       "horse_age": "牝3",
       "weight_carried": "55.0",
       "jockey": "松戸政也",
+      "jockey_id": "05679",
       "stable": "金沢中川雅之",
-      "horse_id": "2023101520"
+      "stable_id": "a02b7",
+      "horse_id": "2023101520",
+      "horse_url": "https://db.netkeiba.com/horse/2023101520",
+      "horse_weight": "447(+8)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "6",
@@ -68,8 +99,13 @@
       "horse_age": "牝3",
       "weight_carried": "52.0",
       "jockey": "浅野登生",
+      "jockey_id": "a06c5",
       "stable": "金沢加藤和義",
-      "horse_id": "2023102570"
+      "stable_id": "05731",
+      "horse_id": "2023102570",
+      "horse_url": "https://db.netkeiba.com/horse/2023102570",
+      "horse_weight": "452(+6)",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "7",
@@ -78,8 +114,13 @@
       "horse_age": "牝3",
       "weight_carried": "55.0",
       "jockey": "青柳正義",
+      "jockey_id": "",
       "stable": "金沢中川雅之",
-      "horse_id": "2023104621"
+      "stable_id": "a02b7",
+      "horse_id": "2023104621",
+      "horse_url": "https://db.netkeiba.com/horse/2023104621",
+      "horse_weight": "55.0",
+      "weight_diff": "0"
     },
     {
       "bracket_num": "8",
@@ -88,90 +129,18 @@
       "horse_age": "牡3",
       "weight_carried": "57.0",
       "jockey": "沖静男",
+      "jockey_id": "a0034",
       "stable": "金沢川添明弘",
-      "horse_id": "2023103270"
+      "stable_id": "a02f5",
+      "horse_id": "2023103270",
+      "horse_url": "https://db.netkeiba.com/horse/2023103270",
+      "horse_weight": "437(+5)",
+      "weight_diff": "0"
     }
   ],
-  "results": [
-    {
-      "bracket_num": "1",
-      "horse_num": "1",
-      "horse_name": "リバージュエル",
-      "horse_age": "牝3",
-      "weight_carried": "55.0",
-      "jockey": "栗原大河",
-      "stable": "金沢加藤和宏",
-      "horse_id": "2023102560"
-    },
-    {
-      "bracket_num": "2",
-      "horse_num": "2",
-      "horse_name": "トンデトンデトンデ",
-      "horse_age": "牡3",
-      "weight_carried": "57.0",
-      "jockey": "柴田勇真",
-      "stable": "金沢田嶋弘幸",
-      "horse_id": "2023101914"
-    },
-    {
-      "bracket_num": "3",
-      "horse_num": "3",
-      "horse_name": "メイショウバリスタ",
-      "horse_age": "牡3",
-      "weight_carried": "57.0",
-      "jockey": "田知弘久",
-      "stable": "金沢金田一昌",
-      "horse_id": "2023102069"
-    },
-    {
-      "bracket_num": "4",
-      "horse_num": "4",
-      "horse_name": "マジックスクロール",
-      "horse_age": "牡4",
-      "weight_carried": "57.0",
-      "jockey": "服部大地",
-      "stable": "金沢宗綱泰彦",
-      "horse_id": "2022103320"
-    },
-    {
-      "bracket_num": "5",
-      "horse_num": "5",
-      "horse_name": "ラブリーネイティブ",
-      "horse_age": "牝3",
-      "weight_carried": "55.0",
-      "jockey": "松戸政也",
-      "stable": "金沢中川雅之",
-      "horse_id": "2023101520"
-    },
-    {
-      "bracket_num": "6",
-      "horse_num": "6",
-      "horse_name": "ローズライズ",
-      "horse_age": "牝3",
-      "weight_carried": "52.0",
-      "jockey": "浅野登生",
-      "stable": "金沢加藤和義",
-      "horse_id": "2023102570"
-    },
-    {
-      "bracket_num": "7",
-      "horse_num": "7",
-      "horse_name": "ナックキャンドル",
-      "horse_age": "牝3",
-      "weight_carried": "55.0",
-      "jockey": "青柳正義",
-      "stable": "金沢中川雅之",
-      "horse_id": "2023104621"
-    },
-    {
-      "bracket_num": "8",
-      "horse_num": "8",
-      "horse_name": "ストロボエッジ",
-      "horse_age": "牡3",
-      "weight_carried": "57.0",
-      "jockey": "沖静男",
-      "stable": "金沢川添明弘",
-      "horse_id": "2023103270"
-    }
-  ]
+  "horse_infos": [],
+  "target_date": "20261126",
+  "race_track": "金沢",
+  "race_num": "05",
+  "race_id": "202646112605"
 }
