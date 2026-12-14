@@ -1,8 +1,8 @@
 {
   "venue_name": "水沢",
-  "updated_at": "20261211",
-  "version": "v1.8-20261211",
-  "race_count": 287,
+  "updated_at": "20261214",
+  "version": "v1.8-20261214",
+  "race_count": 299,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 287,
-    "total_bets": 285,
-    "total_bet_amount": 28500.0,
-    "total_return": 24964.0,
-    "recovery_rate": 87.59,
-    "hit_rate": 65.85
+    "total_races": 299,
+    "total_bets": 297,
+    "total_bet_amount": 29700.0,
+    "total_return": 26244.0,
+    "recovery_rate": 88.36,
+    "hit_rate": 65.89
   },
   "patches": [
     {
@@ -122,7 +122,7 @@
       "rule_id": "JOCKEY_VALUE_BOOST_水沢",
       "title": "【自動検出パッチ】水沢・リーディング上位騎手×中穴(2~4番人気)妙味期待値ブースト",
       "condition": "会場が『水沢』 かつ トップ騎手騎乗 かつ 2〜4番人気",
-      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(48%)の高さを評価し、+2.0点 を自動加算",
+      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(52%)の高さを評価し、+2.0点 を自動加算",
       "score_delta": 2.0
     }
   ]
