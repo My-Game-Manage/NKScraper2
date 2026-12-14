@@ -340,9 +340,9 @@
           "rank": "",
           "odds": "0",
           "popularity": "0",
-          "jockey": "栗原大河",
+          "jockey": "柴田勇真",
           "stable": "金沢堀場裕充",
-          "score": 58.6,
+          "score": 58.7,
           "predicted_time": "1:40.1",
           "time_diff": -0.87,
           "max_time_index": 54.8,
@@ -350,8 +350,9 @@
             "ベース能力(予測タイム:1:40.1 / 指数:54.8): 54.8点",
             "近5走掲示板級(複勝率20%/平均5.9位) +0.5pt",
             "同クラス1~3着実績あり +1.0pt",
-            "S評価騎手(栗原大河) +2.0pt",
+            "S評価騎手(柴田勇真) +2.0pt",
             "トップ厩舎・リーディング上位(金沢堀場裕充) +1.0pt",
+            "前日(20261213)同会場好調騎手(柴田勇真) +1.0pt",
             "前日(20261213)同会場好調厩舎(金沢堀場裕充) +1.0pt",
             "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt",
             "スローペース想定(後方届かず懸念) -1.0pt",
@@ -372,11 +373,11 @@
             "bracket": 1,
             "weight_diff": 0.0,
             "prev_rank": 8,
-            "jockey_fukusho_rate": 37.61904761904762,
-            "jockey_rides": 210,
+            "jockey_fukusho_rate": 31.0126582278481,
+            "jockey_rides": 158,
             "stable_fukusho_rate": 27.536231884057973,
             "is_s_jockey": true,
-            "is_a_jockey": false,
+            "is_a_jockey": true,
             "is_top_stable": true
           },
           "raw_reasons": [],
@@ -386,14 +387,14 @@
             "base": 54.8,
             "place_rate": 0.5,
             "class": 1.0,
-            "jockey": 2.0,
+            "jockey": 3.0,
             "stable": 2.0,
             "bracket": -1.5,
             "pace": -1.0,
             "other": -0.5
           },
-          "original_score": 57.3,
-          "blend_reg": -0.402,
+          "original_score": 58.3,
+          "blend_reg": -0.564,
           "mark": "☆"
         },
         {
@@ -809,70 +810,6 @@
           "mark": "◎"
         },
         {
-          "horse_id": "2021101437",
-          "horse_num": "9",
-          "bracket_num": "8",
-          "horse_name": "ベストベルシック",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "栗原大河",
-          "stable": "金沢菅原欣也",
-          "score": 62.1,
-          "predicted_time": "1:40.5",
-          "time_diff": -1.22,
-          "max_time_index": 52.7,
-          "reasons": [
-            "ベース能力(予測タイム:1:40.5 / 指数:52.7): 52.7点",
-            "近5走掲示板級(複勝率30%/平均5.6位) +0.5pt",
-            "接戦好走歴(着差0.3s) +1.0pt",
-            "同コース適性高(複勝率30%) +1.0pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "ダート外枠優位(8枠) +1.0pt",
-            "S評価騎手(栗原大河) +2.0pt",
-            "トップ厩舎・リーディング上位(金沢菅原欣也) +1.0pt",
-            "スローペース想定(単騎前残り恵まれ) +1.5pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.467,
-            "front_rate": 0.0,
-            "closing_3f": 40.9,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 52.7,
-            "place_rate_5": 30.0,
-            "avg_rank_5": 5.6,
-            "peak_rating": 69.0,
-            "recent_rating": 53.3,
-            "bracket": 8,
-            "weight_diff": 0.0,
-            "prev_rank": 7,
-            "jockey_fukusho_rate": 37.61904761904762,
-            "jockey_rides": 210,
-            "stable_fukusho_rate": 28.467153284671532,
-            "is_s_jockey": true,
-            "is_a_jockey": false,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 69.0,
-          "recent_rating": 53.3,
-          "score_components": {
-            "base": 52.7,
-            "place_rate": 1.5,
-            "close_finish": 1.0,
-            "class": 1.0,
-            "bracket": 1.0,
-            "jockey": 2.0,
-            "stable": 1.0,
-            "pace": 1.5
-          },
-          "original_score": 61.7,
-          "blend_reg": 0.084,
-          "mark": "○"
-        },
-        {
           "horse_id": "2022101099",
           "horse_num": "8",
           "bracket_num": "8",
@@ -932,7 +869,7 @@
           },
           "original_score": 62.2,
           "blend_reg": -0.305,
-          "mark": "▲"
+          "mark": "○"
         },
         {
           "horse_id": "2021110019",
@@ -994,6 +931,68 @@
           },
           "original_score": 58.0,
           "blend_reg": 0.305,
+          "mark": "▲"
+        },
+        {
+          "horse_id": "2021101437",
+          "horse_num": "9",
+          "bracket_num": "8",
+          "horse_name": "ベストベルシック",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "浅野登生",
+          "stable": "金沢菅原欣也",
+          "score": 60.0,
+          "predicted_time": "1:40.5",
+          "time_diff": -1.22,
+          "max_time_index": 52.7,
+          "reasons": [
+            "ベース能力(予測タイム:1:40.5 / 指数:52.7): 52.7点",
+            "近5走掲示板級(複勝率30%/平均5.6位) +0.5pt",
+            "接戦好走歴(着差0.3s) +1.0pt",
+            "同コース適性高(複勝率30%) +1.0pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "ダート外枠優位(8枠) +1.0pt",
+            "トップ厩舎・リーディング上位(金沢菅原欣也) +1.0pt",
+            "スローペース想定(単騎前残り恵まれ) +1.5pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.467,
+            "front_rate": 0.0,
+            "closing_3f": 40.9,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 52.7,
+            "place_rate_5": 30.0,
+            "avg_rank_5": 5.6,
+            "peak_rating": 69.0,
+            "recent_rating": 53.3,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": 7,
+            "jockey_fukusho_rate": 19.58041958041958,
+            "jockey_rides": 143,
+            "stable_fukusho_rate": 28.467153284671532,
+            "is_s_jockey": false,
+            "is_a_jockey": false,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 69.0,
+          "recent_rating": 53.3,
+          "score_components": {
+            "base": 52.7,
+            "place_rate": 1.5,
+            "close_finish": 1.0,
+            "class": 1.0,
+            "bracket": 1.0,
+            "stable": 1.0,
+            "pace": 1.5
+          },
+          "original_score": 59.7,
+          "blend_reg": -0.357,
           "mark": "☆"
         },
         {
@@ -1280,28 +1279,36 @@
         }
       ],
       "recommended_bets": {
-        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 03, 09, 08 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 03, 09, 08, 02 (計 6点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算800円)】 3連単1着固定フォーメーション: 1着: 03 ➔ 2着: 09,08 ➔ 3着: 09,08,02,07,05 (計 8点) (実績ROI: 186.6%)"
+        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイド軸流し: 03 − 08, 02, 09 (計 3点)",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算800円)】 馬単1着固定: 03 ➔ 08, 02, 09, 07, 05, 01, 04, 06 (計 8点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 03 / 2頭目: 08,02 / 3頭目: 08,02,09,07,05 (計 8点)"
       },
       "recommended_bets_detail": {
-        "bet_pattern": "CHAOS_BOX",
-        "matrix_label": "金沢 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)",
+        "bet_pattern": "STANDARD",
+        "matrix_label": "金沢 × 平場・前半(1-8R) × 標準型 (STANDARD)",
         "plan_a": {
-          "type": "box",
-          "horses": [
-            "03",
-            "09",
-            "08"
+          "type": "nagashi",
+          "axis": [
+            "03"
+          ],
+          "partners": [
+            "08",
+            "02",
+            "09"
           ]
         },
         "plan_b": {
-          "type": "box",
-          "horses": [
-            "03",
-            "09",
+          "type": "umatan_1axis",
+          "axis": "03",
+          "partners": [
             "08",
-            "02"
+            "02",
+            "09",
+            "07",
+            "05",
+            "01",
+            "04",
+            "06"
           ]
         },
         "plan_c": {
@@ -1310,13 +1317,13 @@
             "03"
           ],
           "second": [
-            "09",
-            "08"
+            "08",
+            "02"
           ],
           "third": [
-            "09",
             "08",
             "02",
+            "09",
             "07",
             "05"
           ]
@@ -1341,7 +1348,7 @@
                 "bracket_num": "2",
                 "jockey": "甲賀弘隆",
                 "score": 60.8,
-                "mark": "☆",
+                "mark": "▲",
                 "tactic": "逃げ",
                 "speed_score": 8.4
               },
@@ -1349,9 +1356,9 @@
                 "horse_num": 9,
                 "horse_name": "ベストベルシック",
                 "bracket_num": "8",
-                "jockey": "栗原大河",
-                "score": 62.1,
-                "mark": "○",
+                "jockey": "浅野登生",
+                "score": 60.0,
+                "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 3.8
               },
@@ -1373,7 +1380,7 @@
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 45,
           "target_time": "1:41.1",
-          "suitable_horses": "3番デルタニュートラル、9番ベストベルシック、2番アーバンエア、7番ロングサクセション",
+          "suitable_horses": "3番デルタニュートラル、2番アーバンエア、9番ベストベルシック、7番ロングサクセション",
           "formation": {
             "escape": "2アーバンエア",
             "leading": "9ベストベルシック, 3デルタニュートラル, 7ロングサクセション, 5カミノマジック",
@@ -1386,7 +1393,7 @@
                 "bracket_num": "2",
                 "jockey": "甲賀弘隆",
                 "score": 60.8,
-                "mark": "☆",
+                "mark": "▲",
                 "tactic": "逃げ",
                 "speed_score": 8.4
               }
@@ -1398,7 +1405,7 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 35,
           "target_time": "1:39.9",
-          "suitable_horses": "3番デルタニュートラル、9番ベストベルシック、8番ビックゲート、2番アーバンエア、7番ロングサクセション",
+          "suitable_horses": "3番デルタニュートラル、8番ビックゲート、2番アーバンエア、9番ベストベルシック、7番ロングサクセション",
           "formation": {
             "escape": "2アーバンエア, 9ベストベルシック",
             "leading": "3デルタニュートラル, 7ロングサクセション, 5カミノマジック, 6マークオブゾロ",
@@ -1411,7 +1418,7 @@
                 "bracket_num": "2",
                 "jockey": "甲賀弘隆",
                 "score": 60.8,
-                "mark": "☆",
+                "mark": "▲",
                 "tactic": "逃げ",
                 "speed_score": 8.4
               },
@@ -1419,9 +1426,9 @@
                 "horse_num": 9,
                 "horse_name": "ベストベルシック",
                 "bracket_num": "8",
-                "jockey": "栗原大河",
-                "score": 62.1,
-                "mark": "○",
+                "jockey": "浅野登生",
+                "score": 60.0,
+                "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 3.8
               }
@@ -1431,13 +1438,13 @@
         }
       },
       "race_diagnosis": {
-        "chaos_type": "大混戦レース (波乱警戒・ヒモ荒れ)",
-        "chaos_stars": "★★★★★ (高)",
-        "score_gap_1_2": 1.4,
+        "chaos_type": "標準レース (平穏〜中波乱)",
+        "chaos_stars": "★★★☆☆ (中)",
+        "score_gap_1_2": 2.2,
         "score_gap_5": 3.6,
-        "axis_confidence": "【Cランク】混戦軸 (軸崩れ警戒)",
-        "bet_style": "【最適マトリクス推奨: 3連単1着固定 (1:◎/2:○▲/3:○▲☆△) (実績ROI:186.6%)】",
-        "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 金沢 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)では 3連単1着固定 (1:◎/2:○▲/3:○▲☆△)(ROI 186.6%) が最高パフォーマンスを記録]"
+        "axis_confidence": "【Bランク】標準軸 (展開次第)",
+        "bet_style": "【最適マトリクス推奨: 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△) (実績ROI:76.3%)】",
+        "short_summary": "標準的な混戦模様です。◎からの馬単流しおよび展開に対応した基本馬券構成で臨みます。 [過去データ検証: 金沢 × 平場・前半(1-8R) × 標準型 (STANDARD)では 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 76.3%) および 3連複2頭軸 (◎○−▲☆△)(ROI 50.0%) が最高パフォーマンスを記録]"
       }
     },
     {
@@ -1460,9 +1467,9 @@
           "rank": "",
           "odds": "0",
           "popularity": "0",
-          "jockey": "栗原大河",
+          "jockey": "柴田勇真",
           "stable": "金沢菅原欣也",
-          "score": 65.6,
+          "score": 65.7,
           "predicted_time": "1:32.4",
           "time_diff": -0.14,
           "max_time_index": 59.2,
@@ -1472,8 +1479,9 @@
             "同コース適性高(複勝率40%) +1.0pt",
             "【右回り適性良好】同回り過去走(複勝率40% / 4/10走) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
-            "S評価騎手(栗原大河) +2.0pt",
-            "トップ厩舎・リーディング上位(金沢菅原欣也) +1.0pt"
+            "S評価騎手(柴田勇真) +2.0pt",
+            "トップ厩舎・リーディング上位(金沢菅原欣也) +1.0pt",
+            "前日(20261213)同会場好調騎手(柴田勇真) +1.0pt"
           ],
           "style_features": {
             "early_ratio": 0.715,
@@ -1490,11 +1498,11 @@
             "bracket": 3,
             "weight_diff": 0.0,
             "prev_rank": 3,
-            "jockey_fukusho_rate": 37.61904761904762,
-            "jockey_rides": 210,
+            "jockey_fukusho_rate": 31.0126582278481,
+            "jockey_rides": 158,
             "stable_fukusho_rate": 28.467153284671532,
             "is_s_jockey": true,
-            "is_a_jockey": false,
+            "is_a_jockey": true,
             "is_top_stable": true
           },
           "raw_reasons": [],
@@ -1504,11 +1512,11 @@
             "base": 59.2,
             "place_rate": 3.0,
             "class": 1.0,
-            "jockey": 2.0,
+            "jockey": 3.0,
             "stable": 1.0
           },
-          "original_score": 66.2,
-          "blend_reg": 0.608,
+          "original_score": 67.2,
+          "blend_reg": 0.446,
           "mark": "◎"
         },
         {
@@ -2092,8 +2100,8 @@
       "race_diagnosis": {
         "chaos_type": "大混戦レース (波乱警戒・ヒモ荒れ)",
         "chaos_stars": "★★★★★ (高)",
-        "score_gap_1_2": 1.2,
-        "score_gap_5": 4.4,
+        "score_gap_1_2": 1.3,
+        "score_gap_5": 4.5,
         "axis_confidence": "【Cランク】混戦軸 (軸崩れ警戒)",
         "bet_style": "【最適マトリクス推奨: 3連単1着固定 (1:◎/2:○▲/3:○▲☆△) (実績ROI:186.6%)】",
         "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 金沢 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)では 3連単1着固定 (1:◎/2:○▲/3:○▲☆△)(ROI 186.6%) が最高パフォーマンスを記録]"
@@ -2306,6 +2314,67 @@
           "mark": "▲"
         },
         {
+          "horse_id": "2017102952",
+          "horse_num": "3",
+          "bracket_num": "3",
+          "horse_name": "マイネルクロンヌ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "中島龍也",
+          "stable": "金沢堀場裕充",
+          "score": 64.6,
+          "predicted_time": "1:32.9",
+          "time_diff": -0.64,
+          "max_time_index": 56.2,
+          "reasons": [
+            "ベース能力(予測タイム:1:32.9 / 指数:56.2): 56.2点",
+            "近5走掲示板級(複勝率20%/平均5.9位) +0.5pt",
+            "接戦好走歴(着差0.3s) +1.0pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "S評価騎手(中島龍也) +2.0pt",
+            "トップ厩舎・リーディング上位(金沢堀場裕充) +1.0pt",
+            "前日(20261213)同会場好調騎手(中島龍也) +1.0pt",
+            "前日(20261213)同会場好調厩舎(金沢堀場裕充) +1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.727,
+            "front_rate": 0.2,
+            "closing_3f": 40.16,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 56.2,
+            "place_rate_5": 20.0,
+            "avg_rank_5": 5.9,
+            "peak_rating": 71.0,
+            "recent_rating": 58.0,
+            "bracket": 3,
+            "weight_diff": 0.0,
+            "prev_rank": 4,
+            "jockey_fukusho_rate": 54.06976744186046,
+            "jockey_rides": 172,
+            "stable_fukusho_rate": 27.536231884057973,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": true
+          },
+          "raw_reasons": [],
+          "peak_rating": 71.0,
+          "recent_rating": 58.0,
+          "score_components": {
+            "base": 56.2,
+            "place_rate": 0.5,
+            "close_finish": 1.0,
+            "class": 1.0,
+            "jockey": 3.0,
+            "stable": 2.0
+          },
+          "original_score": 63.7,
+          "blend_reg": 0.717,
+          "mark": "☆"
+        },
+        {
           "horse_id": "2023103099",
           "horse_num": "5",
           "bracket_num": "5",
@@ -2364,66 +2433,6 @@
           },
           "original_score": 63.0,
           "blend_reg": 0.398,
-          "mark": "☆"
-        },
-        {
-          "horse_id": "2017102952",
-          "horse_num": "3",
-          "bracket_num": "3",
-          "horse_name": "マイネルクロンヌ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "栗原大河",
-          "stable": "金沢堀場裕充",
-          "score": 63.1,
-          "predicted_time": "1:32.9",
-          "time_diff": -0.64,
-          "max_time_index": 56.2,
-          "reasons": [
-            "ベース能力(予測タイム:1:32.9 / 指数:56.2): 56.2点",
-            "近5走掲示板級(複勝率20%/平均5.9位) +0.5pt",
-            "接戦好走歴(着差0.3s) +1.0pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "S評価騎手(栗原大河) +2.0pt",
-            "トップ厩舎・リーディング上位(金沢堀場裕充) +1.0pt",
-            "前日(20261213)同会場好調厩舎(金沢堀場裕充) +1.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.727,
-            "front_rate": 0.2,
-            "closing_3f": 40.16,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 56.2,
-            "place_rate_5": 20.0,
-            "avg_rank_5": 5.9,
-            "peak_rating": 71.0,
-            "recent_rating": 58.0,
-            "bracket": 3,
-            "weight_diff": 0.0,
-            "prev_rank": 4,
-            "jockey_fukusho_rate": 37.61904761904762,
-            "jockey_rides": 210,
-            "stable_fukusho_rate": 27.536231884057973,
-            "is_s_jockey": true,
-            "is_a_jockey": false,
-            "is_top_stable": true
-          },
-          "raw_reasons": [],
-          "peak_rating": 71.0,
-          "recent_rating": 58.0,
-          "score_components": {
-            "base": 56.2,
-            "place_rate": 0.5,
-            "close_finish": 1.0,
-            "class": 1.0,
-            "jockey": 2.0,
-            "stable": 2.0
-          },
-          "original_score": 62.7,
-          "blend_reg": 0.315,
           "mark": "☆"
         },
         {
@@ -2671,8 +2680,8 @@
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 09 (カキエモン) 1点",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬単1着固定: 09 ➔ 01, 02, 05, 03, 06, 08 (計 6点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算800円)】 3連単1着固定フォーメーション: 1着: 09 ➔ 2着: 01,02 ➔ 3着: 01,02,05,03,06 (計 8点) (実績ROI: 129.7%)"
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬単1着固定: 09 ➔ 01, 02, 03, 05, 06, 08 (計 6点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算800円)】 3連単1着固定フォーメーション: 1着: 09 ➔ 2着: 01,02 ➔ 3着: 01,02,03,05,06 (計 8点) (実績ROI: 129.7%)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "DOMINANT_AXIS",
@@ -2689,8 +2698,8 @@
           "partners": [
             "01",
             "02",
-            "05",
             "03",
+            "05",
             "06",
             "08"
           ]
@@ -2707,8 +2716,8 @@
           "third": [
             "01",
             "02",
-            "05",
             "03",
+            "05",
             "06"
           ]
         }
@@ -2789,7 +2798,7 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
           "target_time": "1:33.3",
-          "suitable_horses": "9番カキエモン、1番アベニンマリア、2番イズジョーアザヤカ、5番イヌボウノユウヒ、3番マイネルクロンヌ",
+          "suitable_horses": "9番カキエモン、1番アベニンマリア、2番イズジョーアザヤカ、3番マイネルクロンヌ、5番イヌボウノユウヒ",
           "formation": {
             "escape": "1アベニンマリア, 5イヌボウノユウヒ",
             "leading": "4ジャンボリクイーン, 3マイネルクロンヌ, 7インテンスフレイム, 6ボルサリーノ",
@@ -2825,7 +2834,7 @@
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
         "score_gap_1_2": 8.4,
-        "score_gap_5": 11.7,
+        "score_gap_5": 11.3,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
         "bet_style": "【最適マトリクス推奨: ワイド軸流し (◎−○▲) (実績ROI:138.2%)】",
         "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 平場・前半(1-8R) × 1強型 (DOMINANT)では ワイド軸流し (◎−○▲)(ROI 138.2%) および 3連単1着固定 (1:◎/2:○▲/3:○▲☆△)(ROI 129.7%) が最高パフォーマンスを記録]"
