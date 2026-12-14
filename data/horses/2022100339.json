@@ -1,14 +1,50 @@
 {
   "horse_id": "2022100339",
   "horse_name": "シャナオウ",
+  "updated_at": "2026-12-14T15:27:10+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫尾林幸二",
+    "stable_id": "a0242"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "10",
+      "レース名": "クリスマスローズ賞C1一",
+      "頭数": "10",
+      "枠番": "6",
+      "馬番": "6",
+      "オッズ": "3.2",
+      "人気": "3",
+      "着順": "4",
+      "騎手": "廣瀬航",
+      "斤量": "57.0",
+      "距離": "ダ1230m",
+      "馬場": "稍",
+      "タイム": "1:20.8",
+      "着差": "クビ",
+      "通過": "4-4-4-5",
+      "上り": "38.8",
+      "馬体重": "493(+3)",
+      "race_id": "202650121110",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "10"
+    },
     {
       "日付": "20261126",
       "開催": "園田",
@@ -113,15 +149,5 @@
       "race_track": "園田",
       "race_num": "10"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

@@ -1,14 +1,50 @@
 {
   "horse_id": "2020105877",
   "horse_name": "ラヴィアン",
+  "updated_at": "2026-12-14T15:27:16+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫保利良平",
+    "stable_id": "05774"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "11",
+      "レース名": "近畿畜産特別AB",
+      "頭数": "11",
+      "枠番": "7",
+      "馬番": "8",
+      "オッズ": "31.9",
+      "人気": "9",
+      "着順": "2",
+      "騎手": "大山真吾",
+      "斤量": "55.0",
+      "距離": "ダ1700m",
+      "馬場": "稍",
+      "タイム": "1:52.6",
+      "着差": "3/4",
+      "通過": "10-12-9-4",
+      "上り": "39.1",
+      "馬体重": "454(-15)",
+      "race_id": "202650121111",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "11"
+    },
     {
       "日付": "20261021",
       "開催": "園田",
@@ -61,15 +97,5 @@
       "race_track": "園田",
       "race_num": "11"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

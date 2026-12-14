@@ -1,14 +1,50 @@
 {
   "horse_id": "2022107411",
   "horse_name": "コッコラーレ",
+  "updated_at": "2026-12-14T15:26:43+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫尾原強",
+    "stable_id": "a01f5"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "晴",
+      "R": "05",
+      "レース名": "プレアデス賞C2",
+      "頭数": "10",
+      "枠番": "5",
+      "馬番": "5",
+      "オッズ": "342.1",
+      "人気": "10",
+      "着順": "9",
+      "騎手": "大山真吾",
+      "斤量": "55.0",
+      "距離": "ダ1230m",
+      "馬場": "重",
+      "タイム": "1:24.0",
+      "着差": "3",
+      "通過": "7-6-10-10",
+      "上り": "42.3",
+      "馬体重": "490(-3)",
+      "race_id": "202650121105",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "05"
+    },
     {
       "日付": "20261127",
       "開催": "園田",
@@ -87,15 +123,5 @@
       "race_track": "園田",
       "race_num": "05"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

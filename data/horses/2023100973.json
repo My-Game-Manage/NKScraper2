@@ -1,14 +1,50 @@
 {
   "horse_id": "2023100973",
   "horse_name": "コースタルロード",
+  "updated_at": "2026-12-14T15:27:21+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫保利幸作",
+    "stable_id": "a0221"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "12",
+      "レース名": "アネモネ賞C1二",
+      "頭数": "10",
+      "枠番": "7",
+      "馬番": "8",
+      "オッズ": "2.5",
+      "人気": "1",
+      "着順": "2",
+      "騎手": "廣瀬航",
+      "斤量": "55.0",
+      "距離": "ダ1230m",
+      "馬場": "稍",
+      "タイム": "1:20.2",
+      "着差": "1.3/4",
+      "通過": "1-1-1-1",
+      "上り": "39.7",
+      "馬体重": "408(0)",
+      "race_id": "202650121112",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "12"
+    },
     {
       "日付": "20261127",
       "開催": "園田",
@@ -61,15 +97,5 @@
       "race_track": "阪神",
       "race_num": "04"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

@@ -1,14 +1,50 @@
 {
   "horse_id": "2024102721",
   "horse_name": "サウンドジーク",
+  "updated_at": "2026-12-14T15:26:48+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫坂本和也",
+    "stable_id": "05718"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "06",
+      "レース名": "2歳未勝利",
+      "頭数": "12",
+      "枠番": "6",
+      "馬番": "8",
+      "オッズ": "4.3",
+      "人気": "2",
+      "着順": "6",
+      "騎手": "吉村智洋",
+      "斤量": "56.0",
+      "距離": "ダ1400m",
+      "馬場": "重",
+      "タイム": "1:35.5",
+      "着差": "4",
+      "通過": "12-10-8",
+      "上り": "42.3",
+      "馬体重": "476(-4)",
+      "race_id": "202650121106",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "06"
+    },
     {
       "日付": "20261120",
       "開催": "園田",
@@ -35,15 +71,5 @@
       "race_track": "園田",
       "race_num": "02"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

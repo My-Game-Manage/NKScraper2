@@ -1,14 +1,50 @@
 {
   "horse_id": "2024105204",
   "horse_name": "フークブラントン",
+  "updated_at": "2026-12-14T15:26:48+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫藤川純",
+    "stable_id": "a0438"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "06",
+      "レース名": "2歳未勝利",
+      "頭数": "12",
+      "枠番": "5",
+      "馬番": "5",
+      "オッズ": "296.5",
+      "人気": "9",
+      "着順": "9",
+      "騎手": "山本咲希",
+      "斤量": "56.0",
+      "距離": "ダ1400m",
+      "馬場": "重",
+      "タイム": "1:36.7",
+      "着差": "4",
+      "通過": "11-9-10-7",
+      "上り": "43.3",
+      "馬体重": "486(-8)",
+      "race_id": "202650121106",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "06"
+    },
     {
       "日付": "20261127",
       "開催": "園田",
@@ -87,15 +123,5 @@
       "race_track": "園田",
       "race_num": "05"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

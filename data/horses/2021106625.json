@@ -1,14 +1,50 @@
 {
   "horse_id": "2021106625",
   "horse_name": "ノットイナフ",
+  "updated_at": "2026-12-14T15:27:16+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫松浦聡志",
+    "stable_id": "05760"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "11",
+      "レース名": "近畿畜産特別AB",
+      "頭数": "11",
+      "枠番": "3",
+      "馬番": "3",
+      "オッズ": "3.8",
+      "人気": "3",
+      "着順": "4",
+      "騎手": "廣瀬航",
+      "斤量": "57.0",
+      "距離": "ダ1700m",
+      "馬場": "稍",
+      "タイム": "1:53.2",
+      "着差": "1.1/2",
+      "通過": "7-8-8-9",
+      "上り": "39.9",
+      "馬体重": "494(-2)",
+      "race_id": "202650121111",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "11"
+    },
     {
       "日付": "20261017",
       "開催": "京都",
@@ -35,15 +71,5 @@
       "race_track": "京都",
       "race_num": "04"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

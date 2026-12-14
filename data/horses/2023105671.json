@@ -1,14 +1,50 @@
 {
   "horse_id": "2023105671",
   "horse_name": "ヒカ",
+  "updated_at": "2026-12-14T15:26:58+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫石橋満",
+    "stable_id": "05775"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "08",
+      "レース名": "C3一",
+      "頭数": "10",
+      "枠番": "7",
+      "馬番": "7",
+      "オッズ": "4.7",
+      "人気": "2",
+      "着順": "1",
+      "騎手": "田野豊三",
+      "斤量": "55.0",
+      "距離": "ダ1400m",
+      "馬場": "稍",
+      "タイム": "1:33.4",
+      "着差": "",
+      "通過": "2-2-2-2",
+      "上り": "40.2",
+      "馬体重": "496(-15)",
+      "race_id": "202650121108",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "08"
+    },
     {
       "日付": "20261111",
       "開催": "園田",
@@ -61,15 +97,5 @@
       "race_track": "園田",
       "race_num": "10"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

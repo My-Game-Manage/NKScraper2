@@ -1,14 +1,50 @@
 {
   "horse_id": "2023105502",
   "horse_name": "エイシンニルヴァナ",
+  "updated_at": "2026-12-14T15:26:53+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫土屋洋之",
+    "stable_id": "05700"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "07",
+      "レース名": "C3",
+      "頭数": "12",
+      "枠番": "5",
+      "馬番": "5",
+      "オッズ": "47.6",
+      "人気": "6",
+      "着順": "8",
+      "騎手": "▲高橋洸佑",
+      "斤量": "52.0",
+      "距離": "ダ820m",
+      "馬場": "稍",
+      "タイム": "0:52.7",
+      "着差": "ハナ",
+      "通過": "9-7",
+      "上り": "37.7",
+      "馬体重": "476(-20)",
+      "race_id": "202650121107",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "07"
+    },
     {
       "日付": "20261106",
       "開催": "園田",
@@ -61,15 +97,5 @@
       "race_track": "園田",
       "race_num": "04"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

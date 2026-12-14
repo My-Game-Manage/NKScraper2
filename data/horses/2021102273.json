@@ -1,14 +1,50 @@
 {
   "horse_id": "2021102273",
   "horse_name": "テイラーテソーロ",
+  "updated_at": "2026-12-14T15:27:10+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫溝橋利喜",
+    "stable_id": "05268"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "10",
+      "レース名": "クリスマスローズ賞C1一",
+      "頭数": "10",
+      "枠番": "8",
+      "馬番": "10",
+      "オッズ": "430.5",
+      "人気": "10",
+      "着順": "7",
+      "騎手": "小谷周平",
+      "斤量": "57.0",
+      "距離": "ダ1230m",
+      "馬場": "稍",
+      "タイム": "1:22.0",
+      "着差": "3",
+      "通過": "8-7",
+      "上り": "39.3",
+      "馬体重": "493(0)",
+      "race_id": "202650121110",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "10"
+    },
     {
       "日付": "20261126",
       "開催": "園田",
@@ -113,15 +149,5 @@
       "race_track": "園田",
       "race_num": "10"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

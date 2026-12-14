@@ -1,14 +1,50 @@
 {
   "horse_id": "2018102081",
   "horse_name": "マクラガレーヌ",
+  "updated_at": "2026-12-14T15:26:53+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫大塚信次",
+    "stable_id": "05574"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "07",
+      "レース名": "C3",
+      "頭数": "12",
+      "枠番": "7",
+      "馬番": "10",
+      "オッズ": "520.1",
+      "人気": "12",
+      "着順": "6",
+      "騎手": "▲南部楓馬",
+      "斤量": "52.0",
+      "距離": "ダ820m",
+      "馬場": "稍",
+      "タイム": "0:52.5",
+      "着差": "1.1/2",
+      "通過": "8-8",
+      "上り": "37.6",
+      "馬体重": "465(0)",
+      "race_id": "202650121107",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "07"
+    },
     {
       "日付": "20261118",
       "開催": "園田",
@@ -87,15 +123,5 @@
       "race_track": "園田",
       "race_num": "06"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

@@ -1,14 +1,50 @@
 {
   "horse_id": "2024107280",
   "horse_name": "ルナベレッツァ",
+  "updated_at": "2026-12-14T15:26:48+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫三宅直之",
+    "stable_id": "05644"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "06",
+      "レース名": "2歳未勝利",
+      "頭数": "12",
+      "枠番": "5",
+      "馬番": "6",
+      "オッズ": "24.5",
+      "人気": "5",
+      "着順": "12",
+      "騎手": "大山真吾",
+      "斤量": "55.0",
+      "距離": "ダ1400m",
+      "馬場": "重",
+      "タイム": "1:39.9",
+      "着差": "大",
+      "通過": "2-2-5-8",
+      "上り": "47.4",
+      "馬体重": "452(-8)",
+      "race_id": "202650121106",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "06"
+    },
     {
       "日付": "20261119",
       "開催": "大井",
@@ -87,15 +123,5 @@
       "race_track": "大井",
       "race_num": "03"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

@@ -1,14 +1,50 @@
 {
   "horse_id": "2023103794",
   "horse_name": "グレンセロース",
+  "updated_at": "2026-12-14T15:27:10+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫田中一巧",
+    "stable_id": "05768"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "10",
+      "レース名": "クリスマスローズ賞C1一",
+      "頭数": "10",
+      "枠番": "3",
+      "馬番": "3",
+      "オッズ": "2.8",
+      "人気": "2",
+      "着順": "3",
+      "騎手": "杉浦健太",
+      "斤量": "55.0",
+      "距離": "ダ1230m",
+      "馬場": "稍",
+      "タイム": "1:20.8",
+      "着差": "3/4",
+      "通過": "3-3-3-3",
+      "上り": "38.8",
+      "馬体重": "444(+6)",
+      "race_id": "202650121110",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "10"
+    },
     {
       "日付": "20261113",
       "開催": "園田",
@@ -139,15 +175,5 @@
       "race_track": "中京",
       "race_num": "12"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

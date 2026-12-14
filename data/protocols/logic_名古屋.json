@@ -1,8 +1,8 @@
 {
   "venue_name": "名古屋",
-  "updated_at": "20261213",
-  "version": "v1.8-20261213",
-  "race_count": 276,
+  "updated_at": "20261211",
+  "version": "v1.8-20261211",
+  "race_count": 288,
   "best_config": {
     "bet_type": "tansho",
     "top_n_selection": 1,
@@ -54,21 +54,14 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 276,
-    "total_bets": 274,
-    "total_bet_amount": 27400.0,
-    "total_return": 30200.0,
-    "recovery_rate": 110.22,
-    "hit_rate": 34.06
+    "total_races": 288,
+    "total_bets": 286,
+    "total_bet_amount": 28600.0,
+    "total_return": 30730.0,
+    "recovery_rate": 107.45,
+    "hit_rate": 33.68
   },
   "patches": [
-    {
-      "rule_id": "LOSS_RISK_BAD_TRACK_INNER_名古屋",
-      "title": "【自動検出負け要因】名古屋・重/不良ダート内枠(1~2枠)砂被り失速リスク",
-      "condition": "会場が『名古屋』 かつ 馬場状態『重/不良』 かつ ダート1〜2枠",
-      "effect_description": "過去データ解析により重/不良ダート内枠での上位評価馬の敗戦率が 62% (8/13走) と高いため、評価スコアから -2.5pt 減点",
-      "score_delta": -2.5
-    },
     {
       "rule_id": "BAD_TRACK_FRONT_RUNNER_BOOST",
       "title": "【自動検出パッチ】名古屋・重/不良馬場における前残り・ポジション倍率強化",

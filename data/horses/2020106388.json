@@ -1,14 +1,50 @@
 {
   "horse_id": "2020106388",
   "horse_name": "ディアナゼロス",
+  "updated_at": "2026-12-14T15:26:53+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫土屋洋之",
+    "stable_id": "05700"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "07",
+      "レース名": "C3",
+      "頭数": "12",
+      "枠番": "8",
+      "馬番": "11",
+      "オッズ": "2.4",
+      "人気": "2",
+      "着順": "2",
+      "騎手": "川原正一",
+      "斤量": "55.0",
+      "距離": "ダ820m",
+      "馬場": "稍",
+      "タイム": "0:51.8",
+      "着差": "3",
+      "通過": "5-4",
+      "上り": "37.5",
+      "馬体重": "470(0)",
+      "race_id": "202650121107",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "07"
+    },
     {
       "日付": "20261120",
       "開催": "園田",
@@ -87,15 +123,5 @@
       "race_track": "園田",
       "race_num": "01"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

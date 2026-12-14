@@ -1,14 +1,50 @@
 {
   "horse_id": "2024101083",
   "horse_name": "ララララブソング",
+  "updated_at": "2026-12-14T15:26:48+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫西村守幸",
+    "stable_id": "05291"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "06",
+      "レース名": "2歳未勝利",
+      "頭数": "12",
+      "枠番": "8",
+      "馬番": "12",
+      "オッズ": "161.3",
+      "人気": "8",
+      "着順": "7",
+      "騎手": "▲高橋洸佑",
+      "斤量": "52.0",
+      "距離": "ダ1400m",
+      "馬場": "重",
+      "タイム": "1:35.8",
+      "着差": "2",
+      "通過": "8-11-11-10",
+      "上り": "42.2",
+      "馬体重": "394(+4)",
+      "race_id": "202650121106",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "06"
+    },
     {
       "日付": "20261125",
       "開催": "園田",
@@ -113,15 +149,5 @@
       "race_track": "中京",
       "race_num": "01"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

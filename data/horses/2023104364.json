@@ -1,14 +1,50 @@
 {
   "horse_id": "2023104364",
   "horse_name": "ヤマニンコルザ",
+  "updated_at": "2026-12-14T15:27:21+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫松平幸秀",
+    "stable_id": "05767"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "12",
+      "レース名": "アネモネ賞C1二",
+      "頭数": "10",
+      "枠番": "8",
+      "馬番": "10",
+      "オッズ": "9.2",
+      "人気": "6",
+      "着順": "7",
+      "騎手": "田野豊三",
+      "斤量": "55.0",
+      "距離": "ダ1230m",
+      "馬場": "稍",
+      "タイム": "1:21.5",
+      "着差": "クビ",
+      "通過": "6-6-5-5",
+      "上り": "40.4",
+      "馬体重": "453(-3)",
+      "race_id": "202650121112",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "12"
+    },
     {
       "日付": "20261120",
       "開催": "園田",
@@ -113,15 +149,5 @@
       "race_track": "中京",
       "race_num": "10"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

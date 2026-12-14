@@ -1,14 +1,50 @@
 {
   "horse_id": "2023101500",
   "horse_name": "クロカミジョウ",
+  "updated_at": "2026-12-14T15:26:43+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫盛本信春",
+    "stable_id": "05702"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "晴",
+      "R": "05",
+      "レース名": "プレアデス賞C2",
+      "頭数": "10",
+      "枠番": "4",
+      "馬番": "4",
+      "オッズ": "2.2",
+      "人気": "1",
+      "着順": "1",
+      "騎手": "小牧太",
+      "斤量": "55.0",
+      "距離": "ダ1230m",
+      "馬場": "重",
+      "タイム": "1:20.6",
+      "着差": "",
+      "通過": "5-4-3-3",
+      "上り": "39.5",
+      "馬体重": "481(+1)",
+      "race_id": "202650121105",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "05"
+    },
     {
       "日付": "20261118",
       "開催": "園田",
@@ -61,15 +97,5 @@
       "race_track": "中京",
       "race_num": "04"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

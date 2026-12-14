@@ -1,14 +1,50 @@
 {
   "horse_id": "2023104048",
   "horse_name": "カワキタベレッタ",
+  "updated_at": "2026-12-14T15:27:21+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫永島太郎",
+    "stable_id": "05755"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "12",
+      "レース名": "アネモネ賞C1二",
+      "頭数": "10",
+      "枠番": "3",
+      "馬番": "3",
+      "オッズ": "5.0",
+      "人気": "2",
+      "着順": "3",
+      "騎手": "吉村智洋",
+      "斤量": "55.0",
+      "距離": "ダ1230m",
+      "馬場": "稍",
+      "タイム": "1:20.9",
+      "着差": "4",
+      "通過": "10-9-9",
+      "上り": "39.0",
+      "馬体重": "432(-4)",
+      "race_id": "202650121112",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "12"
+    },
     {
       "日付": "20261119",
       "開催": "園田",
@@ -165,15 +201,5 @@
       "race_track": "中京",
       "race_num": "10"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

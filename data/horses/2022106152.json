@@ -1,14 +1,50 @@
 {
   "horse_id": "2022106152",
   "horse_name": "ラピドフィオーレ",
+  "updated_at": "2026-12-14T15:27:16+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫田中範雄",
+    "stable_id": "05289"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "11",
+      "レース名": "近畿畜産特別AB",
+      "頭数": "11",
+      "枠番": "6",
+      "馬番": "6",
+      "オッズ": "3.0",
+      "人気": "1",
+      "着順": "7",
+      "騎手": "田野豊三",
+      "斤量": "57.0",
+      "距離": "ダ1700m",
+      "馬場": "稍",
+      "タイム": "1:54.2",
+      "着差": "3",
+      "通過": "5-5-7-8",
+      "上り": "41.2",
+      "馬体重": "496(-7)",
+      "race_id": "202650121111",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "11"
+    },
     {
       "日付": "20261105",
       "開催": "園田",
@@ -61,15 +97,5 @@
       "race_track": "園田",
       "race_num": "10"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

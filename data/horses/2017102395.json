@@ -1,14 +1,50 @@
 {
   "horse_id": "2017102395",
   "horse_name": "フレーヴォ",
+  "updated_at": "2026-12-14T15:26:58+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫三宅直之",
+    "stable_id": "05644"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "08",
+      "レース名": "C3一",
+      "頭数": "10",
+      "枠番": "8",
+      "馬番": "9",
+      "オッズ": "78.2",
+      "人気": "9",
+      "着順": "8",
+      "騎手": "下原理",
+      "斤量": "55.0",
+      "距離": "ダ1400m",
+      "馬場": "稍",
+      "タイム": "1:35.3",
+      "着差": "アタマ",
+      "通過": "4-5-4-7",
+      "上り": "42.0",
+      "馬体重": "428(0)",
+      "race_id": "202650121108",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "08"
+    },
     {
       "日付": "20261127",
       "開催": "園田",
@@ -139,15 +175,5 @@
       "race_track": "園田",
       "race_num": "04"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

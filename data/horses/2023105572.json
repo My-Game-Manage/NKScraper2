@@ -1,14 +1,50 @@
 {
   "horse_id": "2023105572",
   "horse_name": "チャチャット",
+  "updated_at": "2026-12-14T15:26:58+09:00",
+  "missing_fields": [
+    "sire",
+    "dam",
+    "bms",
+    "birth_date",
+    "owner",
+    "breeder"
+  ],
   "horse_prof": {
     "horse_name": "",
     "horse_eng_name": "",
     "horse_age": "",
-    "horse_type": ""
+    "horse_type": "",
+    "trainer": "兵庫田中学",
+    "stable_id": "a074f"
   },
-  "is_freshly_scraped": true,
   "horse_history": [
+    {
+      "日付": "20261211",
+      "開催": "園田",
+      "天気": "曇",
+      "R": "08",
+      "レース名": "C3一",
+      "頭数": "10",
+      "枠番": "6",
+      "馬番": "6",
+      "オッズ": "487.2",
+      "人気": "10",
+      "着順": "10",
+      "騎手": "板野央",
+      "斤量": "55.0",
+      "距離": "ダ1400m",
+      "馬場": "稍",
+      "タイム": "1:36.8",
+      "着差": "7",
+      "通過": "7-10-10-11",
+      "上り": "43.0",
+      "馬体重": "421(-3)",
+      "race_id": "202650121108",
+      "target_date": "20261211",
+      "race_track": "園田",
+      "race_num": "08"
+    },
     {
       "日付": "20261126",
       "開催": "園田",
@@ -113,15 +149,5 @@
       "race_track": "福島",
       "race_num": "03"
     }
-  ],
-  "updated_at": "2026-12-11T15:59:14+09:00",
-  "missing_fields": [
-    "sire",
-    "dam",
-    "bms",
-    "birth_date",
-    "trainer",
-    "owner",
-    "breeder"
   ]
 }

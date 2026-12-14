@@ -1,8 +1,8 @@
 {
   "venue_name": "園田",
-  "updated_at": "20261213",
-  "version": "v1.8-20261213",
-  "race_count": 372,
+  "updated_at": "20261211",
+  "version": "v1.8-20261211",
+  "race_count": 384,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 372,
-    "total_bets": 370,
-    "total_bet_amount": 37000.0,
-    "total_return": 31101.0,
-    "recovery_rate": 84.06,
-    "hit_rate": 60.22
+    "total_races": 384,
+    "total_bets": 381,
+    "total_bet_amount": 38100.0,
+    "total_return": 30395.0,
+    "recovery_rate": 79.78,
+    "hit_rate": 59.38
   },
   "patches": [
     {
@@ -101,7 +101,7 @@
       "rule_id": "VALUE_ODDS_ZONE_BOOST_園田",
       "title": "【自動検出パッチ】園田・適正妙味オッズ(2.5~15.0倍)期待値バランスブースト",
       "condition": "会場が『園田』 かつ 単勝オッズ 2.5〜15.0倍",
-      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(50%)を評価し、+1.5点 を自動加算",
+      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(49%)を評価し、+1.5点 を自動加算",
       "score_delta": 1.5
     },
     {
