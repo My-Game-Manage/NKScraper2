@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "period_type": "daily",
+  "date_from": "20261204",
+  "date_to": "20261204",
+  "generated_at": "2026-12-15T19:23:23+09:00",
+  "conditions": {
+    "bet_plan": "Aプラン（手軽・少額プラン）を買った前提。Aプランが無い旧形式は推奨買い目全て",
+    "unit_yen": 100,
+    "missing_dates": []
+  },
+  "logic_versions": {
+    "2026.12.13-4": 36
+  },
+  "overall": {
+    "races": 36,
+    "honmei_win_rate": 30.6,
+    "honmei_place_rate": 77.8,
+    "bet": 8100.0,
+    "return": 4580.0,
+    "roi": 56.5,
+    "hit_races": 18,
+    "hit_rate": 50.0
+  },
+  "by_category": {
+    "中央": {
+      "races": 0,
+      "honmei_win_rate": null,
+      "honmei_place_rate": null,
+      "bet": 0,
+      "return": 0,
+      "roi": null,
+      "hit_races": 0,
+      "hit_rate": null
+    },
+    "地方": {
+      "races": 36,
+      "honmei_win_rate": 30.6,
+      "honmei_place_rate": 77.8,
+      "bet": 8100.0,
+      "return": 4580.0,
+      "roi": 56.5,
+      "hit_races": 18,
+      "hit_rate": 50.0
+    }
+  },
+  "by_venue": {
+    "園田": {
+      "races": 12,
+      "honmei_win_rate": 25.0,
+      "honmei_place_rate": 66.7,
+      "bet": 2600.0,
+      "return": 960.0,
+      "roi": 36.9,
+      "hit_races": 5,
+      "hit_rate": 41.7
+    },
+    "大井": {
+      "races": 12,
+      "honmei_win_rate": 33.3,
+      "honmei_place_rate": 91.7,
+      "bet": 3100.0,
+      "return": 2520.0,
+      "roi": 81.3,
+      "hit_races": 7,
+      "hit_rate": 58.3
+    },
+    "笠松": {
+      "races": 12,
+      "honmei_win_rate": 33.3,
+      "honmei_place_rate": 75.0,
+      "bet": 2400.0,
+      "return": 1100.0,
+      "roi": 45.8,
+      "hit_races": 6,
+      "hit_rate": 50.0
+    }
+  },
+  "by_mark": {
+    "◎": {
+      "count": 36,
+      "win_rate": 30.6,
+      "place_rate": 77.8
+    },
+    "○": {
+      "count": 36,
+      "win_rate": 11.1,
+      "place_rate": 41.7
+    },
+    "▲": {
+      "count": 36,
+      "win_rate": 13.9,
+      "place_rate": 44.4
+    },
+    "☆": {
+      "count": 107,
+      "win_rate": 10.3,
+      "place_rate": 29.9
+    },
+    "△": {
+      "count": 61,
+      "win_rate": 6.6,
+      "place_rate": 19.7
+    }
+  },
+  "by_axis_rank": {
+    "【Aランク】有力2強 (◎○接戦)": {
+      "races": 4,
+      "honmei_win_rate": 25.0,
+      "honmei_place_rate": 75.0,
+      "bet": 1200.0,
+      "return": 520.0,
+      "roi": 43.3,
+      "hit_races": 2,
+      "hit_rate": 50.0
+    },
+    "【Bランク】標準軸 (展開次第)": {
+      "races": 8,
+      "honmei_win_rate": 25.0,
+      "honmei_place_rate": 75.0,
+      "bet": 2400.0,
+      "return": 1340.0,
+      "roi": 55.8,
+      "hit_races": 5,
+      "hit_rate": 62.5
+    },
+    "【Cランク】混戦軸 (軸崩れ警戒)": {
+      "races": 8,
+      "honmei_win_rate": 12.5,
+      "honmei_place_rate": 75.0,
+      "bet": 2400.0,
+      "return": 1510.0,
+      "roi": 62.9,
+      "hit_races": 4,
+      "hit_rate": 50.0
+    },
+    "【Sランク】鉄板軸 (圧倒的一強)": {
+      "races": 16,
+      "honmei_win_rate": 43.8,
+      "honmei_place_rate": 81.2,
+      "bet": 2100.0,
+      "return": 1210.0,
+      "roi": 57.6,
+      "hit_races": 7,
+      "hit_rate": 43.8
+    }
+  },
+  "by_bet_type": {
+    "単勝": {
+      "races": 16,
+      "hits": 7,
+      "bet": 1600.0,
+      "return": 820.0,
+      "roi": 51.2,
+      "hit_rate": 43.8
+    },
+    "馬単": {
+      "races": 0,
+      "hits": 0,
+      "bet": 0.0,
+      "return": 0.0,
+      "roi": null,
+      "hit_rate": null
+    },
+    "馬連": {
+      "races": 0,
+      "hits": 0,
+      "bet": 0.0,
+      "return": 0.0,
+      "roi": null,
+      "hit_rate": null
+    },
+    "ワイド": {
+      "races": 21,
+      "hits": 12,
+      "bet": 6500.0,
+      "return": 3760.0,
+      "roi": 57.8,
+      "hit_rate": 57.1
+    },
+    "3連複": {
+      "races": 0,
+      "hits": 0,
+      "bet": 0.0,
+      "return": 0.0,
+      "roi": null,
+      "hit_rate": null
+    },
+    "3連単": {
+      "races": 0,
+      "hits": 0,
+      "bet": 0.0,
+      "return": 0.0,
+      "roi": null,
+      "hit_rate": null
+    }
+  }
+}
