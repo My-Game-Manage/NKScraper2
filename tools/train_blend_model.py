@@ -7,6 +7,8 @@ data/blend_model.json に保存する。予想時は evaluator がこの重み�
 使い方:
   python tools/train_blend_model.py
   python tools/train_blend_model.py --predictions data/predictions --results data/results
+  # 学習期間を区切る場合 (検証期間を学習に混ぜないため)
+  python tools/train_blend_model.py --from 20261101 --to 20261130 --out data/blend_model_nov.json
 結果が増えるたびに回し直すことで重みが自動更新される。
 """
 import argparse, glob, json, math, os, statistics
@@ -53,9 +55,14 @@ def main():
     ap.add_argument("--results", default="data/results")
     ap.add_argument("--out", default="data/blend_model.json")
     ap.add_argument("--alpha", type=float, default=0.5, help="回帰側のブレンド比率")
+    ap.add_argument("--from", dest="date_from", default="",
+                    help="学習対象の開始日 YYYYMMDD (省略時は制限なし)")
+    ap.add_argument("--to", dest="date_to", default="99999999",
+                    help="学習対象の終了日 YYYYMMDD (省略時は制限なし)")
     args = ap.parse_args()
 
-    races = load_races(args.predictions, args.results)
+    races = [r for r in load_races(args.predictions, args.results)
+             if args.date_from <= r["date"] <= args.date_to]
     if len(races) < 100:
         print(f"照合レースが少なすぎます: {len(races)}R")
         return
@@ -85,11 +92,12 @@ def main():
     model = {"keys": KEYS, "weights": w, "bias": b, "median": med,
              "mean": mu, "sd": sd, "alpha": args.alpha,
              "trained_races": len(races),
+             "trained_from": min(r["date"] for r in races),
              "trained_until": max(r["date"] for r in races)}
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(model, fh, ensure_ascii=False, indent=1)
-    print(f"学習 {len(races)}R -> {args.out}")
+    print(f"学習 {len(races)}R ({model['trained_from']}〜{model['trained_until']}) -> {args.out}")
     for k, wi in sorted(zip(KEYS, w), key=lambda x: -abs(x[1])):
         print(f"  {k}: {wi:.3f}")
 
