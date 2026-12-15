@@ -12,6 +12,10 @@ from typing import Dict, List, Any, Optional, Tuple, Union, Set
 from .bet_parser import BetParser
 from src.core.reporting.note_verification_formatter import generate_note_verification_article
 from src.core.verification.missed_favorite_analyzer import MissedFavoriteAnalyzer
+try:
+    from src.core.verification import verification_export as ve
+except Exception:
+    ve = None
 
 from src.core.reporting.note_verification_formatter import extract_verification_highlights
 
@@ -428,7 +432,9 @@ class NkPredictionVerifier:
             "race_num": str(result_json.get("race_num", "")),
             "race_name": result_json.get("race_name", ""),
             "mark_verification": mark_verification,
-            "bet_summary": bet_summary
+            "bet_summary": bet_summary,
+            "logic_version": pred_data.get("logic_version"),
+            "axis_rank": (pred_data.get("race_diagnosis") or {}).get("axis_confidence"),
         }
 
     def _collect_verification_data(self, target_date: str, category: str = "ALL", is_test: bool = False) -> Optional[Dict[str, Any]]:
@@ -780,6 +786,16 @@ class NkPredictionVerifier:
         if not data:
             return f"# ⚠️ 【予想検証レポート{category_label}】{target_date}\n\n対象カテゴリ ({category}) の照合可能な予想・結果ペアが見つかりませんでした。"
 
+        if ve is not None and not is_test:
+            try:
+                records = [ve.record_from_verify(target_date, vr.get("race_track", ""), vr,
+                             logic_version=vr.get("logic_version"), axis_rank=vr.get("axis_rank"))
+                           for vr in data["verified_races"]]
+                ve.write_and_index(Path(self.base_dir) / "verification",
+                                   f"daily_{target_date}.json",
+                                   ve.build("daily", target_date, target_date, records))
+            except Exception as e:
+                logger.warning(f"検証JSON出力失敗（記事生成は継続）: {e}")
         if generate_note_verification_article is not None:
             return generate_note_verification_article(
                 target_date=target_date,

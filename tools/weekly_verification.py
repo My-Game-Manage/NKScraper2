@@ -10,6 +10,7 @@ import argparse, collections, glob, json, os, sys
 from datetime import date, timedelta
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.core.verification.prediction_verifier import NkPredictionVerifier
+from src.core.verification import verification_export as ve
 
 CENTRAL = {"東京","中山","京都","阪神","中京","新潟","福島","小倉","札幌","函館"}
 
@@ -36,6 +37,7 @@ def main():
             pass
 
     total, bycat, byvenue = agg(), {"地方": agg(), "中央": agg()}, collections.defaultdict(agg)
+    records = []
     matched_dates = set()
     v = NkPredictionVerifier()
     for f in sorted(glob.glob("data/predictions/**/*_predictions.json", recursive=True)):
@@ -52,6 +54,9 @@ def main():
                 continue
             matched_dates.add(str(d["target_date"]))
             r = v.verify_race(p, res)
+            records.append(ve.record_from_verify(str(d["target_date"]), venue, r,
+                logic_version=p.get("logic_version") or d.get("logic_version"),
+                axis_rank=(p.get("race_diagnosis") or {}).get("axis_confidence")))
             b = sum(x["bet"] for x in r["bet_summary"].values())
             ret = sum(x["return"] for x in r["bet_summary"].values())
             hon = [m for m in r["mark_verification"] if m["mark"] == "◎"]
@@ -100,6 +105,18 @@ def main():
     if missing:
         lines += ["", f"※{'・'.join(missing)}分はデータが揃っていないため集計対象外です。"]
     lines += ["", "来週も地方競馬を中心に、全レース予想を毎日公開します。"]
+    # 実績ページ用JSONを並行出力（失敗しても記事生成は止めない）
+    try:
+        miss = []
+        dd = a
+        while dd <= b:
+            if dd.strftime("%Y%m%d") not in matched_dates: miss.append(dd.strftime("%Y%m%d"))
+            dd += timedelta(days=1)
+        jp = ve.write_and_index("data/verification", f"weekly_{args.from_date}_{args.to_date}.json",
+                                ve.build("weekly", args.from_date, args.to_date, records, miss))
+        print(f"検証JSON出力: {jp}")
+    except Exception as e:
+        print(f"検証JSON出力失敗（記事生成は継続）: {e}")
     text = "\n".join(lines)
     if args.out:
         open(args.out, "w", encoding="utf-8").write(text)
