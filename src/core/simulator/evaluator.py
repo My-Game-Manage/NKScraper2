@@ -354,6 +354,8 @@ class RaceEvaluator:
         evaluated_horses = []
 
         for horse in results:
+            distance_diff_avg = None
+            distance_diff_prev = None
             horse_id = str(horse.get("horse_id", ""))
             horse_name = str(horse.get("horse_name", "")).strip()
             h_key = horse_id or horse_name
@@ -711,10 +713,17 @@ class RaceEvaluator:
                         past_dists.append(int(d_s))
                 if past_dists:
                     avg_past_d = sum(past_dists) / len(past_dists)
-                    if abs(target_dist_int - avg_past_d) >= 400:
+                    distance_diff_avg = target_dist_int - avg_past_d
+                    distance_diff_prev = target_dist_int - past_dists[0]
+                    # 大幅延長のみ減点。短縮は脚質次第でプラスにも働くため一律減点しない
+                    # (2026-12-15: 短縮馬は減点で印を落とされた割によく走っていた)。
+                    # 距離差そのものは features に記録し、ブレンド学習で重みを決める。
+                    if distance_diff_avg >= 400:
                         dist_pen = getattr(self.config, "distance_shift_penalty", -2.0)
                         score += dist_pen
-                        reasons.append(f"【自動検出負け要因】急激な距離変更(過去走平均{avg_past_d:.0f}m➔今回{target_dist_int}m)適応失速リスク {dist_pen:+.1f}pt")
+                        reasons.append(f"【自動検出負け要因】急激な距離延長(過去走平均{avg_past_d:.0f}m➔今回{target_dist_int}m)適応失速リスク {dist_pen:+.1f}pt")
+                    elif distance_diff_avg <= -400:
+                        reasons.append(f"大幅な距離短縮(過去走平均{avg_past_d:.0f}m➔今回{target_dist_int}m)")
 
             w_diff_str = str(horse.get("weight_diff", "0"))
             try:
@@ -777,6 +786,8 @@ class RaceEvaluator:
                     "is_s_jockey": bool(locals().get("is_s_jockey")),
                     "is_a_jockey": bool(locals().get("is_a_jockey")),
                     "is_top_stable": bool(locals().get("is_top_stable")),
+                    "distance_diff_avg": locals().get("distance_diff_avg"),
+                    "distance_diff_prev": locals().get("distance_diff_prev"),
                 },
                 "raw_reasons": horse.get("reasons", []),
                 "peak_rating": peak_r,
