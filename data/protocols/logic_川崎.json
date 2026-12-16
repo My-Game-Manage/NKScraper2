@@ -1,12 +1,12 @@
 {
   "venue_name": "川崎",
-  "updated_at": "20261215",
-  "version": "v1.8-20261215",
-  "race_count": 144,
+  "updated_at": "20261216",
+  "version": "v1.8-20261216",
+  "race_count": 156,
   "best_config": {
-    "bet_type": "tansho",
+    "bet_type": "fukusho",
     "top_n_selection": 1,
-    "min_score_threshold": 40.0,
+    "min_score_threshold": 30.0,
     "bet_unit_amount": 100.0,
     "default_base_score": 60.0,
     "newcomer_base_ability_score": 60.0,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 144,
-    "total_bets": 143,
-    "total_bet_amount": 14300.0,
-    "total_return": 19060.0,
-    "recovery_rate": 133.29,
-    "hit_rate": 28.47
+    "total_races": 156,
+    "total_bets": 153,
+    "total_bet_amount": 15300.0,
+    "total_return": 16358.0,
+    "recovery_rate": 106.92,
+    "hit_rate": 66.67
   },
   "patches": [
     {
@@ -115,7 +115,7 @@
       "rule_id": "JOCKEY_VALUE_BOOST_川崎",
       "title": "【自動検出パッチ】川崎・リーディング上位騎手×中穴(2~4番人気)妙味期待値ブースト",
       "condition": "会場が『川崎』 かつ トップ騎手騎乗 かつ 2〜4番人気",
-      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(44%)の高さを評価し、+2.0点 を自動加算",
+      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(43%)の高さを評価し、+2.0点 を自動加算",
       "score_delta": 2.0
     }
   ]
