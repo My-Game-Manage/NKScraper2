@@ -74,6 +74,38 @@ def score_components_from_reasons(reasons):
     return {k: round(v, 2) for k, v in comp.items() if v != 0}
 
 
+CENTRAL_VENUES = ("札幌", "函館", "福島", "新潟", "東京", "中山", "中京", "京都", "阪神", "小倉")
+
+def _is_central_track(track):
+    return any(v in str(track or "") for v in CENTRAL_VENUES)
+
+def origin_features_from_history(history, race_track):
+    """中央・地方の由来を特徴量にする (2026-12-18)。
+
+    転厩馬や交流重賞の地方馬評価は手作業の加減点では決めにくいため、
+    生の由来情報だけ記録し、重みはブレンド学習に決めさせる。
+    """
+    if not history:
+        return {"prev_is_central": None, "central_rate_5": None,
+                "central_best_rank": None, "is_transfer_first": None}
+    def track_of(h):
+        return str(h.get("開催", "") or h.get("場名", "") or h.get("トラック", ""))
+    prev_central = _is_central_track(track_of(history[0]))
+    recent5 = history[:5]
+    central_rate = sum(1 for h in recent5 if _is_central_track(track_of(h))) / len(recent5)
+    central_ranks = []
+    for h in history[:10]:
+        if _is_central_track(track_of(h)):
+            r = str(h.get("着順", ""))
+            if r.isdigit():
+                central_ranks.append(int(r))
+    return {
+        "prev_is_central": 1 if prev_central else 0,
+        "central_rate_5": round(central_rate, 3),
+        "central_best_rank": min(central_ranks) if central_ranks else None,
+        "is_transfer_first": 1 if (prev_central and not _is_central_track(race_track)) else 0,
+    }
+
 def style_features_from_history(history):
     """過去走の通過順位・上がりから脚質特徴を作る。
 
@@ -788,6 +820,7 @@ class RaceEvaluator:
                     "is_top_stable": bool(locals().get("is_top_stable")),
                     "distance_diff_avg": locals().get("distance_diff_avg"),
                     "distance_diff_prev": locals().get("distance_diff_prev"),
+                    **origin_features_from_history(matching_history, race_track),
                 },
                 "raw_reasons": horse.get("reasons", []),
                 "peak_rating": peak_r,
