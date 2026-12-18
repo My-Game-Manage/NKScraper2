@@ -573,7 +573,15 @@ class NkScraper:
                 if any(c <= 10 for c in codes):
                     targets.append(False)  # 中央
         for is_nar in targets:
-            ids = self.get_kaisai_ids(date, is_nar)
+            try:
+                ids = self.get_kaisai_ids(date, is_nar)
+            except BlockedAccessError as e:
+                logger.error(
+                    f"🚨 {'地方' if is_nar else '中央'}の一覧取得でアクセス制限を検知しました: {e}。"
+                    "制限を悪化させないため、取得全体を即停止します。"
+                    "時間をおいてから再実行してください。"
+                )
+                raise
             if not ids:
                 logger.info(
                     f"{date} は{'地方' if is_nar else '中央'}競馬の開催がありません（スキップ）"

@@ -7,6 +7,7 @@ from datetime import datetime
 from src.constants.netkeibatag import JYO_NAME_MAP
 
 from src.client.scraper import NkScraper
+from src.client.all_html_dump import BlockedAccessError
 
 from src.workflows.prediction_workflow import (
     run_prediction_workflow,
@@ -265,6 +266,10 @@ def main():
             trials = args.trials if args.trials is not None else 0
             run_prediction_workflow(target_date, target_course_codes, args.race_num, trials=trials, is_test=args.test)
 
+    except BlockedAccessError as e:
+        print(f"🚨 アクセス制限を検知したため停止しました: {e}")
+        print("時間をおいてから再実行してください。取得済みデータはそのまま残ります。")
+        sys.exit(2)
     except KeyboardInterrupt:
         print("ユーザーにより中断されました。")
         sys.exit(0)
