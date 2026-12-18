@@ -104,8 +104,8 @@ INDEX_BAR_LEGEND = "指数内訳バー: █タイム偏差 ▓適性 ▒展開 �
 
 
 def _classify_reason(reason: str) -> str:
-    # 前日好調厩舎は厩舎、前日バイアスは展開に寄せる
-    if "好調厩舎" in reason:
+    # 前日好調厩舎・好調騎手は騎手・厩舎、前日バイアスは展開に寄せる
+    if "好調厩舎" in reason or "好調騎手" in reason:
         return "騎手・厩舎"
     for category, _pattern, keywords in _INDEX_CATEGORIES:
         if any(k in reason for k in keywords):
@@ -124,7 +124,7 @@ def make_index_bars(p: Dict[str, Any]) -> str:
     totals = {cat: 0.0 for cat in _INDEX_ORDER}
     for r in p.get("reasons", []) or []:
         if "ベース能力" in r:
-            m = re.search(r"指数:\s*([0-9.]+)", r)
+            m = re.search(r"指数:\s*([0-9.]+)", r) or re.search(r"([0-9.]+)点", r)
             if m:
                 totals["タイム"] += float(m.group(1))
             continue
