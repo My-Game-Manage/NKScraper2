@@ -597,7 +597,7 @@ class NkScraper:
     def get_kaisai_ids(self, date: str, is_nar: bool) -> List[str]:
         top_url = self.get_top_page_url(date, is_nar)
         pw_client = self.pw_mgr.get_client()
-        html_contents = pw_client.fetch_js_html(top_url, SELECTOR_KAISAI_HP)
+        html_contents = pw_client.fetch_js_html(top_url, SELECTOR_KAISAI_HP, timeout_ms=3000, quiet_timeout=True)
         return self.fetcher.fetch_kaisai_race_ids(top_url, html_contents)
 
     def filtered_race_ids(

@@ -94,7 +94,7 @@ class NkPlaywrightClient:
             )
             logger.info("🚀 Playwrightブラウザインスタンスを常駐開始しました。(User-Agent/Bot回避設定適用済み)")
 
-    def fetch_js_html(self, url: str, selector: str = "") -> str:
+    def fetch_js_html(self, url: str, selector: str = "", timeout_ms: int = 10000, quiet_timeout: bool = False) -> str:
         """起動済みのブラウザから新しいタブ(Page)のみを開閉してHTMLを取得"""
         if not self._browser:
             self.start()
@@ -115,13 +115,27 @@ class NkPlaywrightClient:
 
             if selector:
                 try:
-                    page.wait_for_selector(selector, timeout=10000)
+                    if "||" in selector:
+                        # "CSSセレクタ||代替テキスト" 形式: どちらかが出たら待機終了
+                        # (新馬ページは戦績テーブルが無く「競走データがありません」だけ出るため、
+                        #  テーブルだけ待つと毎回10秒タイムアウトする)
+                        css, alt_text = [x.strip() for x in selector.split("||", 1)]
+                        page.wait_for_function(
+                            """([css, text]) => document.querySelector(css)
+                               || (document.body && document.body.innerText.includes(text))""",
+                            arg=[css, alt_text], timeout=timeout_ms)
+                    else:
+                        page.wait_for_selector(selector, timeout=timeout_ms)
                     logger.info(f"指定要素 ({selector}) の読み込みを確認しました。")
                     # DEBUG時だけ使う
                     # dump_debug_page(page)
                 except Exception as e:
-                    logger.warning(f"指定要素の読み込みを待機タイムアウトしました ({selector}): {e}")
-                    dump_debug_page(page)
+                    if quiet_timeout:
+                        # 開催なし日の一覧ページ等、要素が無いのが正常なケース
+                        logger.info(f"指定要素 ({selector}) はありませんでした（開催なし等として続行）")
+                    else:
+                        logger.warning(f"指定要素の読み込みを待機タイムアウトしました ({selector}): {e}")
+                        dump_debug_page(page)
 
             return page.content()
         finally:
