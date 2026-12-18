@@ -2,11 +2,11 @@
   "venue_name": "川崎",
   "updated_at": "20261217",
   "version": "v1.8-20261217",
-  "race_count": 156,
+  "race_count": 168,
   "best_config": {
-    "bet_type": "tansho",
+    "bet_type": "fukusho",
     "top_n_selection": 1,
-    "min_score_threshold": 40.0,
+    "min_score_threshold": 30.0,
     "bet_unit_amount": 100.0,
     "default_base_score": 60.0,
     "newcomer_base_ability_score": 60.0,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 156,
-    "total_bets": 154,
-    "total_bet_amount": 15400.0,
-    "total_return": 15740.0,
-    "recovery_rate": 102.21,
-    "hit_rate": 33.97
+    "total_races": 168,
+    "total_bets": 166,
+    "total_bet_amount": 16600.0,
+    "total_return": 16788.0,
+    "recovery_rate": 101.13,
+    "hit_rate": 64.88
   },
   "patches": [
     {
@@ -91,10 +91,17 @@
       "score_delta": 0.0
     },
     {
+      "rule_id": "COURSE_OUTER_PENALTY_ダ_2000m",
+      "title": "【自動検出パッチ】川崎・ダ 2000m 外枠被せられリスクペナルティ",
+      "condition": "コース条件が 『ダ 2000m』 かつ 7〜8枠",
+      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
+      "score_delta": -5.0
+    },
+    {
       "rule_id": "COURSE_REAR_PENALTY_川崎_ダ_2000m",
       "title": "【自動検出負け要因】川崎・ダ 2000m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『ダ 2000m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(76%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
@@ -108,14 +115,14 @@
       "rule_id": "VALUE_ODDS_ZONE_BOOST_川崎",
       "title": "【自動検出パッチ】川崎・適正妙味オッズ(2.5~15.0倍)期待値バランスブースト",
       "condition": "会場が『川崎』 かつ 単勝オッズ 2.5〜15.0倍",
-      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(42%)を評価し、+1.5点 を自動加算",
+      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(41%)を評価し、+1.5点 を自動加算",
       "score_delta": 1.5
     },
     {
       "rule_id": "JOCKEY_VALUE_BOOST_川崎",
       "title": "【自動検出パッチ】川崎・リーディング上位騎手×中穴(2~4番人気)妙味期待値ブースト",
       "condition": "会場が『川崎』 かつ トップ騎手騎乗 かつ 2〜4番人気",
-      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(43%)の高さを評価し、+2.0点 を自動加算",
+      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(44%)の高さを評価し、+2.0点 を自動加算",
       "score_delta": 2.0
     }
   ]
