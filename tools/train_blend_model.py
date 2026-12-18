@@ -17,7 +17,8 @@ KEYS = ["base_index","place_rate_5","avg_rank_5","peak_rating","recent_rating",
         "bracket","weight_diff","prev_rank","jockey_fukusho_rate",
         "stable_fukusho_rate","early_ratio","front_rate","closing_3f",
         "distance_diff_avg","distance_diff_prev",
-        "prev_is_central","central_rate_5","central_best_rank","is_transfer_first"]
+        "prev_is_central","central_rate_5","central_best_rank","is_transfer_first",
+        "is_exchange","is_graded","local_rate_5","exchange_local","bias_days_ago"]
 STYLE_KEYS = ("early_ratio", "front_rate", "closing_3f")
 
 def fv(h, k):

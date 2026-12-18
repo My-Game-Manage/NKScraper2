@@ -106,6 +106,97 @@ def origin_features_from_history(history, race_track):
         "is_transfer_first": 1 if (prev_central and not _is_central_track(race_track)) else 0,
     }
 
+def race_context_features(race_json, history, race_track, prior_bias):
+    """交流・重賞と地元割合、前日バイアスの鮮度を記録する (2026-12-18)。
+
+    記録のみで学習キーにはまだ入れない。由来4項目の検証と混ぜないため、
+    効果測定は次の検証で学習キーへ足してから行う。
+    """
+    text = " ".join(str(race_json.get(k, "")) for k in ("race_name", "race_class", "race_grade"))
+    is_exchange = 1 if "交流" in text else 0
+    grade = str(race_json.get("race_grade", "")).upper()
+    is_graded = 1 if ("重賞" in text or any(g in grade for g in
+                      ("G1", "G2", "G3", "JPN1", "JPN2", "JPN3", "S1", "S2", "S3"))) else 0
+    if history:
+        recent5 = history[:5]
+        local_rate = sum(1 for h in recent5
+                         if race_track and race_track in str(h.get("開催", "") or h.get("場名", ""))) / len(recent5)
+    else:
+        local_rate = None
+    bias_days = None
+    target = "".join(filter(str.isdigit, str(race_json.get("target_date", ""))))
+    prior = "".join(filter(str.isdigit, str((prior_bias or {}).get("prior_date", ""))))
+    if len(target) == 8 and len(prior) == 8:
+        from datetime import datetime
+        try:
+            bias_days = (datetime.strptime(target, "%Y%m%d") - datetime.strptime(prior, "%Y%m%d")).days
+        except ValueError:
+            bias_days = None
+    return {
+        "is_exchange": is_exchange,
+        "is_graded": is_graded,
+        "local_rate_5": round(local_rate, 3) if local_rate is not None else None,
+        "exchange_local": round(max(is_exchange, is_graded) * local_rate, 3) if local_rate is not None else None,
+        "bias_days_ago": bias_days,
+    }
+
+def sex_age_features(horse, race_json):
+    """性別・年齢と季節の交互作用を記録する (2026-12-18)。
+
+    若齢期や夏場に牝馬が強いという傾向の検証用。記録のみで学習キーには
+    まだ入れない。夏場は6〜8月、若齢は3歳以下と定義する。
+    """
+    text = str(horse.get("horse_age") or horse.get("sex_age") or horse.get("性齢") or "")
+    is_female = 1 if "牝" in text else 0
+    is_gelding = 1 if text.startswith("セ") else 0
+    m = re.search(r"(\d+)", text)
+    age = int(m.group(1)) if m else None
+    target = "".join(filter(str.isdigit, str(race_json.get("target_date", ""))))
+    month = int(target[4:6]) if len(target) == 8 else None
+    return {
+        "age": age,
+        "is_female": is_female,
+        "is_gelding": is_gelding,
+        "female_young": is_female if (age is not None and age <= 3) else 0,
+        "female_summer": is_female if (month is not None and 6 <= month <= 8) else 0,
+    }
+
+def closing_rank_features(history):
+    """近走の上り順位を記録する (2026-12-18)。記録のみで学習キーには未追加。
+
+    上り順位は結果追記時に計算して戦績へ入れるため、古い戦績には無い。
+    値が取れた走だけで集計し、無ければnull。
+    """
+    ranks = []
+    for h in (history or [])[:5]:
+        r = re.sub(r"\D", "", str(h.get("上り順位", "") or h.get("上がり順位", "") or ""))
+        if r.isdigit():
+            ranks.append(int(r))
+    if not ranks:
+        return {"closing_top3_rate_5": None, "closing_rank_avg_3": None,
+                "closing_rank_runs": 0}
+    recent3 = ranks[:3]
+    return {
+        "closing_top3_rate_5": round(sum(1 for r in ranks if r <= 3) / len(ranks), 3),
+        "closing_rank_avg_3": round(sum(recent3) / len(recent3), 2),
+        "closing_rank_runs": len(ranks),
+    }
+
+def gate_parity_features(horse_num, field_size):
+    """馬番の奇偶とゲート待ち時間の代理指標を記録する (2026-12-18)。
+
+    奇数馬番は先入れ、偶数馬番は後入れのため、奇数馬は全馬ゲートインまで
+    待ち時間が発生する。gate_wait は「自分の後に入る馬の数」の近似で、
+    奇数馬は残り全馬分、偶数馬はほぼ0として置く。記録のみで学習キー未追加。
+    """
+    try:
+        num = int(str(horse_num).strip())
+    except (ValueError, AttributeError):
+        return {"horse_num_int": None, "is_odd_num": None, "gate_wait": None}
+    is_odd = 1 if num % 2 == 1 else 0
+    wait = max(0, field_size - num) if is_odd else 0
+    return {"horse_num_int": num, "is_odd_num": is_odd, "gate_wait": wait}
+
 def style_features_from_history(history):
     """過去走の通過順位・上がりから脚質特徴を作る。
 
@@ -821,6 +912,10 @@ class RaceEvaluator:
                     "distance_diff_avg": locals().get("distance_diff_avg"),
                     "distance_diff_prev": locals().get("distance_diff_prev"),
                     **origin_features_from_history(matching_history, race_track),
+                    **race_context_features(race_json, matching_history, race_track, prior_bias),
+                    **sex_age_features(horse, race_json),
+                    **closing_rank_features(matching_history),
+                    **gate_parity_features(horse_num, len(results)),
                 },
                 "raw_reasons": horse.get("reasons", []),
                 "peak_rating": peak_r,

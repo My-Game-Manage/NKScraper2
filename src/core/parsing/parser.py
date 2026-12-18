@@ -434,12 +434,13 @@ class NkParser:
                 ],
                 1,
             ):
-                elm = row.find(selector)
+                # row.find(".rank_1") はタグ名検索になり一致しないため select_one を使う
+                elm = row.select_one(selector)
                 if elm:
-                    last3f_num = f"{i}番"
+                    last3f_num = str(i)
                     break
 
-            cell_data.append("上がり順位" if is_header else last3f_num)
+            cell_data.append("上り順位" if is_header else last3f_num)
             if is_header:
                 is_header = False
 

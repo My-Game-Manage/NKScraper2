@@ -45,7 +45,7 @@ from src.utils.text_utils import (
 logger = logging.getLogger(__name__)
 
 DEFAULT_BASE_DIR = "data"
-SELECTOR_HORSE_DB = "table.db_h_race_results"
+SELECTOR_HORSE_DB = "table.db_h_race_results||競走データがありません"
 SELECTOR_KAISAI_HP = ".RaceList_Body"
 SELECTOR_SHUTUBA_HP = ".RaceName"
 SELECTOR_RESULT_HP = ".ResultTableWrap"
@@ -217,6 +217,9 @@ class NkScraper:
                     "horse_name": horse_name,
                     "horse_prof": self.fetcher.fetch_horse_profile(horse_html),
                     "horse_history": self.fetcher.fetch_horse_history(horse_html),
+                    # 新馬判定: 戦績テーブルが無く「競走データがありません」表示の馬。
+                    # 履歴なしがデータ欠損なのか新馬なのかを後から区別できるようにする
+                    "is_new_horse": "競走データがありません" in horse_html,
                     "is_freshly_scraped": True
                 }
 
@@ -831,6 +834,21 @@ class NkScraper:
                 back3f = pace[-1] - cum_at(total_dist - 600)
                 pace_str = f"{front3f:.1f}-{back3f:.1f}"
 
+        # 上り順位: レース内全馬の上がり3Fから順位を付ける (2026-12-18)。
+        # 秒数は会場・馬場・ペースで水準が変わるため、順位の方が条件差に強い。
+        closing_ranks = {}
+        timed = []
+        for h_res in horse_results:
+            if isinstance(h_res, dict):
+                try:
+                    v = float(str(h_res.get("last3f", "")).strip())
+                    if 30.0 < v < 45.0:
+                        timed.append((v, str(h_res.get("horse_id", "")).strip()))
+                except ValueError:
+                    pass
+        for i, (_v, hid) in enumerate(sorted(timed), start=1):
+            closing_ranks[hid] = i
+
         updated_count = 0
 
         for h_res in horse_results:
@@ -878,6 +896,7 @@ class NkScraper:
                 "通過": str(h_res.get("passing_order", "")),
                 "ペース": pace_str,
                 "上り": str(h_res.get("last3f", "")),
+                "上り順位": str(closing_ranks.get(h_id, "")),
                 "馬体重": w_str,
                 "race_id": race_id,
                 "target_date": d_str,
