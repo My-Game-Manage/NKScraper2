@@ -1,8 +1,8 @@
 {
   "venue_name": "佐賀",
-  "updated_at": "20261218",
-  "version": "v1.8-20261218",
-  "race_count": 286,
+  "updated_at": "20261219",
+  "version": "v1.8-20261219",
+  "race_count": 297,
   "best_config": {
     "bet_type": "tansho",
     "top_n_selection": 1,
@@ -54,14 +54,21 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 286,
-    "total_bets": 286,
-    "total_bet_amount": 28600.0,
-    "total_return": 26870.0,
-    "recovery_rate": 93.95,
-    "hit_rate": 39.16
+    "total_races": 297,
+    "total_bets": 297,
+    "total_bet_amount": 29700.0,
+    "total_return": 28250.0,
+    "recovery_rate": 95.12,
+    "hit_rate": 39.73
   },
   "patches": [
+    {
+      "rule_id": "LOSS_RISK_OUTER_BRACKET_佐賀_ダ_900m",
+      "title": "【自動検出負け要因】佐賀・ダ 900m 外枠(7~8枠)高評価馬の取りこぼしリスク",
+      "condition": "会場が『佐賀』 かつ コース『ダ 900m』 かつ 7〜8枠",
+      "effect_description": "過去データ解析により上位評価馬の敗戦率が 62% (5/8走) と高いため、評価スコアから -2.5pt 減点",
+      "score_delta": -2.5
+    },
     {
       "rule_id": "BAD_TRACK_FRONT_RUNNER_BOOST",
       "title": "【自動検出パッチ】佐賀・重/不良馬場における前残り・ポジション倍率強化",
@@ -89,13 +96,6 @@
       "condition": "会場が『佐賀』 かつ 単勝オッズ2.0倍未満",
       "effect_description": "小回りトラブル時の低オッズ取りこぼしによる回収率低下を防ぐため、単勝単体購入を見送り、適正オッズ(2.5~15.0倍)馬または馬連・3連複軸へシフト",
       "score_delta": 0.0
-    },
-    {
-      "rule_id": "COURSE_OUTER_PENALTY_ダ_1800m",
-      "title": "【自動検出パッチ】佐賀・ダ 1800m 外枠被せられリスクペナルティ",
-      "condition": "コース条件が 『ダ 1800m』 かつ 7〜8枠",
-      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
-      "score_delta": -5.0
     },
     {
       "rule_id": "VALUE_ODDS_ZONE_BOOST_佐賀",
