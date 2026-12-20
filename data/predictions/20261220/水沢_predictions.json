@@ -12,7 +12,7 @@
         "race_name": "2歳",
         "race_type": "ダ",
         "race_distance": "850m",
-        "condition": "−"
+        "condition": "重"
       },
       "predictions": [
         {
@@ -25,15 +25,16 @@
           "popularity": "0",
           "jockey": "村上忍",
           "stable": "岩手村上実",
-          "score": 62.1,
-          "predicted_time": "53.6",
+          "score": 61.4,
+          "predicted_time": "52.4",
           "time_diff": -0.93,
           "max_time_index": 54.4,
           "reasons": [
-            "ベース能力(予測タイム:53.6 / 指数:54.4): 54.4点",
+            "ベース能力(予測タイム:52.4 / 指数:54.4): 54.4点",
             "S評価騎手(村上忍) +2.0pt",
             "トップ厩舎・リーディング上位(岩手村上実) +1.0pt",
-            "前日(20261216)同会場好調騎手(村上忍) +1.0pt"
+            "前日(20261216)同会場好調騎手(村上忍) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
           "style_features": {
             "early_ratio": 0.672,
@@ -85,90 +86,12 @@
           "score_components": {
             "base": 54.4,
             "jockey": 3.0,
-            "stable": 1.0
+            "stable": 1.0,
+            "bracket": -1.5
           },
-          "original_score": 58.4,
-          "blend_reg": 0.752,
+          "original_score": 56.9,
+          "blend_reg": 0.763,
           "mark": "◎"
-        },
-        {
-          "horse_id": "2024103289",
-          "horse_num": "2",
-          "bracket_num": "2",
-          "horse_name": "リュウノアシュラ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "塚本涼人",
-          "stable": "岩手新田守",
-          "score": 57.9,
-          "predicted_time": "54.3",
-          "time_diff": -1.59,
-          "max_time_index": 50.5,
-          "reasons": [
-            "ベース能力(予測タイム:54.3 / 指数:50.5): 50.5点",
-            "近5走掲示板級(複勝率0%/平均5.8位) +0.5pt",
-            "A評価騎手(塚本涼人) +1.0pt",
-            "トップ厩舎・リーディング上位(岩手新田守) +1.0pt",
-            "前日(20261216)同会場好調騎手(塚本涼人) +1.0pt",
-            "前日(20261216)同会場好調厩舎(岩手新田守) +1.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.673,
-            "front_rate": 0.0,
-            "closing_3f": 40.0,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 50.5,
-            "place_rate_5": 0.0,
-            "avg_rank_5": 5.833333333333333,
-            "peak_rating": 62.0,
-            "recent_rating": 53.3,
-            "bracket": 2,
-            "weight_diff": 0.0,
-            "prev_rank": 7,
-            "jockey_fukusho_rate": 22.15568862275449,
-            "jockey_rides": 334,
-            "stable_fukusho_rate": 32.16374269005848,
-            "is_s_jockey": false,
-            "is_a_jockey": true,
-            "is_top_stable": true,
-            "distance_diff_avg": -250.0,
-            "distance_diff_prev": -450,
-            "prev_is_central": 0,
-            "central_rate_5": 0.0,
-            "central_best_rank": null,
-            "is_transfer_first": 0,
-            "is_exchange": 0,
-            "is_graded": 0,
-            "local_rate_5": 0.2,
-            "exchange_local": 0.0,
-            "bias_days_ago": 4,
-            "age": 2,
-            "is_female": 0,
-            "is_gelding": 0,
-            "female_young": 0,
-            "female_summer": 0,
-            "closing_top3_rate_5": null,
-            "closing_rank_avg_3": null,
-            "closing_rank_runs": 0,
-            "horse_num_int": 2,
-            "is_odd_num": 0,
-            "gate_wait": 0
-          },
-          "raw_reasons": [],
-          "peak_rating": 62.0,
-          "recent_rating": 53.3,
-          "score_components": {
-            "base": 50.5,
-            "place_rate": 0.5,
-            "jockey": 2.0,
-            "stable": 2.0
-          },
-          "original_score": 55.0,
-          "blend_reg": -0.247,
-          "mark": "○"
         },
         {
           "horse_id": "2024102508",
@@ -180,12 +103,12 @@
           "popularity": "0",
           "jockey": "佐々木志",
           "stable": "岩手橘友和",
-          "score": 57.8,
-          "predicted_time": "54.6",
+          "score": 57.7,
+          "predicted_time": "53.4",
           "time_diff": -1.94,
           "max_time_index": 48.4,
           "reasons": [
-            "ベース能力(予測タイム:54.6 / 指数:48.4): 48.4点",
+            "ベース能力(予測タイム:53.4 / 指数:48.4): 48.4点",
             "A評価騎手(佐々木志) +1.0pt",
             "トップ厩舎・リーディング上位(岩手橘友和) +1.0pt",
             "前日(20261216)同会場好調厩舎(岩手橘友和) +1.0pt",
@@ -247,53 +170,55 @@
             "other": 1.5
           },
           "original_score": 54.4,
-          "blend_reg": -0.175,
-          "mark": "▲"
+          "blend_reg": -0.188,
+          "mark": "○"
         },
         {
-          "horse_id": "2024105066",
-          "horse_num": "8",
-          "bracket_num": "8",
-          "horse_name": "ケリーグランメイ",
+          "horse_id": "2024103289",
+          "horse_num": "2",
+          "bracket_num": "2",
+          "horse_name": "リュウノアシュラ",
           "rank": "",
           "odds": "0",
           "popularity": "0",
-          "jockey": "坂井瑛音",
-          "stable": "岩手千葉博次",
-          "score": 55.1,
-          "predicted_time": "54.3",
-          "time_diff": -1.56,
-          "max_time_index": 50.7,
+          "jockey": "塚本涼人",
+          "stable": "岩手新田守",
+          "score": 57.1,
+          "predicted_time": "53.1",
+          "time_diff": -1.59,
+          "max_time_index": 50.5,
           "reasons": [
-            "ベース能力(予測タイム:54.3 / 指数:50.7): 50.7点",
-            "ダート外枠優位(8枠) +1.0pt",
-            "S評価騎手(坂井瑛音) +2.0pt",
-            "【自動検出負け要因】小回り会場(水沢)大外枠(8枠)被せられ・距離ロスリスク -2.0pt",
-            "スローペース想定(後方届かず懸念) -1.0pt"
+            "ベース能力(予測タイム:53.1 / 指数:50.5): 50.5点",
+            "近5走掲示板級(複勝率0%/平均5.8位) +0.5pt",
+            "A評価騎手(塚本涼人) +1.0pt",
+            "トップ厩舎・リーディング上位(岩手新田守) +1.0pt",
+            "前日(20261216)同会場好調騎手(塚本涼人) +1.0pt",
+            "前日(20261216)同会場好調厩舎(岩手新田守) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
           "style_features": {
-            "early_ratio": 0.733,
+            "early_ratio": 0.673,
             "front_rate": 0.0,
-            "closing_3f": 39.4,
+            "closing_3f": 40.0,
             "style_runs": 5
           },
           "features": {
-            "base_index": 50.7,
+            "base_index": 50.5,
             "place_rate_5": 0.0,
-            "avg_rank_5": 9.6,
-            "peak_rating": 54.0,
-            "recent_rating": 47.3,
-            "bracket": 8,
+            "avg_rank_5": 5.833333333333333,
+            "peak_rating": 62.0,
+            "recent_rating": 53.3,
+            "bracket": 2,
             "weight_diff": 0.0,
-            "prev_rank": 5,
-            "jockey_fukusho_rate": 20.819112627986346,
-            "jockey_rides": 293,
-            "stable_fukusho_rate": 7.608695652173914,
-            "is_s_jockey": true,
+            "prev_rank": 7,
+            "jockey_fukusho_rate": 22.15568862275449,
+            "jockey_rides": 334,
+            "stable_fukusho_rate": 32.16374269005848,
+            "is_s_jockey": false,
             "is_a_jockey": true,
-            "is_top_stable": false,
-            "distance_diff_avg": -120.0,
-            "distance_diff_prev": 0,
+            "is_top_stable": true,
+            "distance_diff_avg": -250.0,
+            "distance_diff_prev": -450,
             "prev_is_central": 0,
             "central_rate_5": 0.0,
             "central_best_rank": null,
@@ -304,30 +229,30 @@
             "exchange_local": 0.0,
             "bias_days_ago": 4,
             "age": 2,
-            "is_female": 1,
+            "is_female": 0,
             "is_gelding": 0,
-            "female_young": 1,
+            "female_young": 0,
             "female_summer": 0,
             "closing_top3_rate_5": null,
             "closing_rank_avg_3": null,
             "closing_rank_runs": 0,
-            "horse_num_int": 8,
+            "horse_num_int": 2,
             "is_odd_num": 0,
             "gate_wait": 0
           },
           "raw_reasons": [],
-          "peak_rating": 54.0,
-          "recent_rating": 47.3,
+          "peak_rating": 62.0,
+          "recent_rating": 53.3,
           "score_components": {
-            "base": 50.7,
-            "bracket": 1.0,
+            "base": 50.5,
+            "place_rate": 0.5,
             "jockey": 2.0,
-            "turn_apt": -2.0,
-            "pace": -1.0
+            "stable": 2.0,
+            "bracket": -1.5
           },
-          "original_score": 50.7,
-          "blend_reg": -0.513,
-          "mark": "☆"
+          "original_score": 53.5,
+          "blend_reg": -0.263,
+          "mark": "▲"
         },
         {
           "horse_id": "2024105002",
@@ -339,12 +264,12 @@
           "popularity": "0",
           "jockey": "山本聡紀",
           "stable": "岩手高橋純",
-          "score": 54.9,
-          "predicted_time": "55.6",
+          "score": 55.6,
+          "predicted_time": "54.4",
           "time_diff": -2.94,
           "max_time_index": 42.4,
           "reasons": [
-            "ベース能力(予測タイム:55.6 / 指数:42.4): 42.4点",
+            "ベース能力(予測タイム:54.4 / 指数:42.4): 42.4点",
             "ダート外枠優位(8枠) +1.0pt",
             "A評価騎手(山本聡紀) +1.0pt",
             "トップ厩舎・リーディング上位(岩手高橋純) +1.0pt",
@@ -410,7 +335,86 @@
             "pace": -1.0
           },
           "original_score": 44.4,
-          "blend_reg": 0.685,
+          "blend_reg": 0.979,
+          "mark": "☆"
+        },
+        {
+          "horse_id": "2024105066",
+          "horse_num": "8",
+          "bracket_num": "8",
+          "horse_name": "ケリーグランメイ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "坂井瑛音",
+          "stable": "岩手千葉博次",
+          "score": 55.1,
+          "predicted_time": "53.0",
+          "time_diff": -1.56,
+          "max_time_index": 50.7,
+          "reasons": [
+            "ベース能力(予測タイム:53.0 / 指数:50.7): 50.7点",
+            "ダート外枠優位(8枠) +1.0pt",
+            "S評価騎手(坂井瑛音) +2.0pt",
+            "【自動検出負け要因】小回り会場(水沢)大外枠(8枠)被せられ・距離ロスリスク -2.0pt",
+            "スローペース想定(後方届かず懸念) -1.0pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.733,
+            "front_rate": 0.0,
+            "closing_3f": 39.4,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 50.7,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 9.6,
+            "peak_rating": 54.0,
+            "recent_rating": 47.3,
+            "bracket": 8,
+            "weight_diff": 0.0,
+            "prev_rank": 5,
+            "jockey_fukusho_rate": 20.819112627986346,
+            "jockey_rides": 293,
+            "stable_fukusho_rate": 7.608695652173914,
+            "is_s_jockey": true,
+            "is_a_jockey": true,
+            "is_top_stable": false,
+            "distance_diff_avg": -120.0,
+            "distance_diff_prev": 0,
+            "prev_is_central": 0,
+            "central_rate_5": 0.0,
+            "central_best_rank": null,
+            "is_transfer_first": 0,
+            "is_exchange": 0,
+            "is_graded": 0,
+            "local_rate_5": 0.2,
+            "exchange_local": 0.0,
+            "bias_days_ago": 4,
+            "age": 2,
+            "is_female": 1,
+            "is_gelding": 0,
+            "female_young": 1,
+            "female_summer": 0,
+            "closing_top3_rate_5": null,
+            "closing_rank_avg_3": null,
+            "closing_rank_runs": 0,
+            "horse_num_int": 8,
+            "is_odd_num": 0,
+            "gate_wait": 0
+          },
+          "raw_reasons": [],
+          "peak_rating": 54.0,
+          "recent_rating": 47.3,
+          "score_components": {
+            "base": 50.7,
+            "bracket": 1.0,
+            "jockey": 2.0,
+            "turn_apt": -2.0,
+            "pace": -1.0
+          },
+          "original_score": 50.7,
+          "blend_reg": -0.52,
           "mark": "☆"
         },
         {
@@ -423,12 +427,12 @@
           "popularity": "0",
           "jockey": "岩本怜",
           "stable": "岩手西野直樹",
-          "score": 54.6,
-          "predicted_time": "54.9",
+          "score": 54.4,
+          "predicted_time": "53.7",
           "time_diff": -2.2,
           "max_time_index": 46.8,
           "reasons": [
-            "ベース能力(予測タイム:54.9 / 指数:46.8): 46.8点",
+            "ベース能力(予測タイム:53.7 / 指数:46.8): 46.8点",
             "ダート外枠優位(5枠) +1.0pt",
             "A評価騎手(岩本怜) +1.0pt",
             "トップ厩舎・リーディング上位(岩手西野直樹) +1.0pt",
@@ -489,7 +493,7 @@
             "stable": 1.0
           },
           "original_score": 50.8,
-          "blend_reg": -0.704,
+          "blend_reg": -0.782,
           "mark": "☆"
         },
         {
@@ -502,12 +506,12 @@
           "popularity": "0",
           "jockey": "斉藤友香",
           "stable": "岩手工藤裕孝",
-          "score": 54.1,
-          "predicted_time": "54.9",
+          "score": 53.9,
+          "predicted_time": "53.7",
           "time_diff": -2.2,
           "max_time_index": 46.8,
           "reasons": [
-            "ベース能力(予測タイム:54.9 / 指数:46.8): 46.8点",
+            "ベース能力(予測タイム:53.7 / 指数:46.8): 46.8点",
             "ダート外枠優位(6枠) +1.0pt",
             "前日(20261216)同会場好調騎手(斉藤友香) +1.0pt",
             "前日(20261216)同会場好調厩舎(岩手工藤裕孝) +1.0pt"
@@ -561,7 +565,7 @@
             "stable": 1.0
           },
           "original_score": 49.8,
-          "blend_reg": -0.708,
+          "blend_reg": -0.813,
           "mark": "△"
         },
         {
@@ -575,11 +579,11 @@
           "jockey": "小林凌",
           "stable": "岩手飯田弘道",
           "score": 53.6,
-          "predicted_time": "54.9",
+          "predicted_time": "53.7",
           "time_diff": -2.2,
           "max_time_index": 46.8,
           "reasons": [
-            "ベース能力(予測タイム:54.9 / 指数:46.8): 46.8点",
+            "ベース能力(予測タイム:53.7 / 指数:46.8): 46.8点",
             "ダート外枠優位(7枠) +1.0pt",
             "A評価騎手(小林凌) +1.0pt",
             "前日(20261216)同会場好調騎手(小林凌) +1.0pt",
@@ -652,12 +656,12 @@
           "popularity": "0",
           "jockey": "関本玲花",
           "stable": "岩手永田幸宏",
-          "score": 53.4,
-          "predicted_time": "54.9",
+          "score": 53.3,
+          "predicted_time": "53.7",
           "time_diff": -2.2,
           "max_time_index": 46.8,
           "reasons": [
-            "ベース能力(予測タイム:54.9 / 指数:46.8): 46.8点",
+            "ベース能力(予測タイム:53.7 / 指数:46.8): 46.8点",
             "トップ厩舎・リーディング上位(岩手永田幸宏) +1.0pt",
             "前日(20261216)同会場好調騎手(関本玲花) +1.0pt",
             "前日(20261216)同会場好調厩舎(岩手永田幸宏) +1.0pt"
@@ -715,14 +719,14 @@
             "jockey": 1.0
           },
           "original_score": 49.8,
-          "blend_reg": -0.992,
+          "blend_reg": -1.026,
           "mark": "−"
         }
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 01 (ファミリーアイ) 1点",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算700円)】 馬単1着固定: 01 ➔ 02, 04, 08, 09, 05, 06, 07 (計 7点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算2100円)】 3連複1頭軸流し: 01 − 02, 04, 08, 09, 05, 06, 07 (計 21点) (実績ROI: 231.3%)"
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算700円)】 馬単1着固定: 01 ➔ 04, 02, 09, 08, 05, 06, 07 (計 7点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算2100円)】 3連複1頭軸流し: 01 − 04, 02, 09, 08, 05, 06, 07 (計 21点) (実績ROI: 180.5%)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "DOMINANT_AXIS",
@@ -737,10 +741,10 @@
           "type": "umatan_1axis",
           "axis": "01",
           "partners": [
-            "02",
             "04",
-            "08",
+            "02",
             "09",
+            "08",
             "05",
             "06",
             "07"
@@ -752,10 +756,10 @@
             "01"
           ],
           "partners": [
-            "02",
             "04",
-            "08",
+            "02",
             "09",
+            "08",
             "05",
             "06",
             "07"
@@ -768,7 +772,7 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 20,
           "target_time": "0:51.0",
-          "suitable_horses": "1番ファミリーアイ、2番リュウノアシュラ、8番ケリーグランメイ、9番ラストフィールド",
+          "suitable_horses": "1番ファミリーアイ、2番リュウノアシュラ、9番ラストフィールド、8番ケリーグランメイ",
           "formation": {
             "escape": "4プロパティクシオン, 2リュウノアシュラ, 7ユウユウラプレイス",
             "leading": "5コイコイ, 3アラジンチャンス, 1ファミリーアイ, 6エニシ",
@@ -780,8 +784,8 @@
                 "horse_name": "プロパティクシオン",
                 "bracket_num": "4",
                 "jockey": "佐々木志",
-                "score": 57.8,
-                "mark": "▲",
+                "score": 57.7,
+                "mark": "○",
                 "tactic": "逃げ",
                 "speed_score": 8.4
               },
@@ -790,8 +794,8 @@
                 "horse_name": "リュウノアシュラ",
                 "bracket_num": "2",
                 "jockey": "塚本涼人",
-                "score": 57.9,
-                "mark": "○",
+                "score": 57.1,
+                "mark": "▲",
                 "tactic": "差し",
                 "speed_score": 3.44
               },
@@ -813,7 +817,7 @@
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 45,
           "target_time": "0:53.0",
-          "suitable_horses": "4番プロパティクシオン、1番ファミリーアイ、2番リュウノアシュラ、8番ケリーグランメイ",
+          "suitable_horses": "4番プロパティクシオン、1番ファミリーアイ、2番リュウノアシュラ、9番ラストフィールド",
           "formation": {
             "escape": "4プロパティクシオン",
             "leading": "2リュウノアシュラ, 7ユウユウラプレイス, 5コイコイ, 3アラジンチャンス",
@@ -825,8 +829,8 @@
                 "horse_name": "プロパティクシオン",
                 "bracket_num": "4",
                 "jockey": "佐々木志",
-                "score": 57.8,
-                "mark": "▲",
+                "score": 57.7,
+                "mark": "○",
                 "tactic": "逃げ",
                 "speed_score": 8.4
               }
@@ -838,7 +842,7 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 35,
           "target_time": "0:51.8",
-          "suitable_horses": "1番ファミリーアイ、2番リュウノアシュラ、4番プロパティクシオン、8番ケリーグランメイ、9番ラストフィールド",
+          "suitable_horses": "1番ファミリーアイ、4番プロパティクシオン、2番リュウノアシュラ、9番ラストフィールド、8番ケリーグランメイ",
           "formation": {
             "escape": "4プロパティクシオン, 2リュウノアシュラ",
             "leading": "7ユウユウラプレイス, 5コイコイ, 3アラジンチャンス, 1ファミリーアイ",
@@ -850,8 +854,8 @@
                 "horse_name": "プロパティクシオン",
                 "bracket_num": "4",
                 "jockey": "佐々木志",
-                "score": 57.8,
-                "mark": "▲",
+                "score": 57.7,
+                "mark": "○",
                 "tactic": "逃げ",
                 "speed_score": 8.4
               },
@@ -860,8 +864,8 @@
                 "horse_name": "リュウノアシュラ",
                 "bracket_num": "2",
                 "jockey": "塚本涼人",
-                "score": 57.9,
-                "mark": "○",
+                "score": 57.1,
+                "mark": "▲",
                 "tactic": "差し",
                 "speed_score": 3.44
               }
@@ -873,11 +877,11 @@
       "race_diagnosis": {
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
-        "score_gap_1_2": 4.2,
-        "score_gap_5": 7.2,
+        "score_gap_1_2": 3.7,
+        "score_gap_5": 6.3,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
-        "bet_style": "【最適マトリクス推奨: 3連複1頭軸 (◎−○▲☆△) (実績ROI:231.3%)】",
-        "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 水沢 × 平場・前半(1-8R) × 1強型 (DOMINANT)では 3連複1頭軸 (◎−○▲☆△)(ROI 231.3%) および 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 216.1%) が最高パフォーマンスを記録]"
+        "bet_style": "【最適マトリクス推奨: 3連複1頭軸 (◎−○▲☆△) (実績ROI:180.5%)】",
+        "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 水沢 × 平場・前半(1-8R) × 1強型 (DOMINANT)では 3連複1頭軸 (◎−○▲☆△)(ROI 180.5%) および 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 162.1%) が最高パフォーマンスを記録]"
       }
     },
     {
@@ -889,7 +893,7 @@
         "race_name": "2歳",
         "race_type": "ダ",
         "race_distance": "1300m",
-        "condition": "−"
+        "condition": "重"
       },
       "predictions": [
         {
@@ -903,11 +907,11 @@
           "jockey": "村上忍",
           "stable": "岩手陶文峰",
           "score": 57.6,
-          "predicted_time": "1:26.4",
+          "predicted_time": "1:26.3",
           "time_diff": -2.32,
           "max_time_index": 46.1,
           "reasons": [
-            "ベース能力(予測タイム:1:26.4 / 指数:46.1): 46.1点",
+            "ベース能力(予測タイム:1:26.3 / 指数:46.1): 46.1点",
             "ダート外枠優位(5枠) +1.0pt",
             "S評価騎手(村上忍) +2.0pt",
             "トップ厩舎・リーディング上位(岩手陶文峰) +1.0pt",
@@ -969,7 +973,7 @@
             "other": 1.0
           },
           "original_score": 52.1,
-          "blend_reg": 0.209,
+          "blend_reg": 0.215,
           "mark": "◎"
         },
         {
@@ -982,12 +986,12 @@
           "popularity": "0",
           "jockey": "菅原辰徳",
           "stable": "岩手瀬戸幸一",
-          "score": 57.0,
-          "predicted_time": "1:25.5",
+          "score": 57.1,
+          "predicted_time": "1:25.4",
           "time_diff": -1.41,
           "max_time_index": 51.6,
           "reasons": [
-            "ベース能力(予測タイム:1:25.5 / 指数:51.6): 51.6点",
+            "ベース能力(予測タイム:1:25.4 / 指数:51.6): 51.6点",
             "近5走掲示板級(複勝率10%/平均7.0位) +0.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(菅原辰徳) +1.0pt",
@@ -1049,7 +1053,7 @@
             "stable": 1.0
           },
           "original_score": 56.1,
-          "blend_reg": -0.835,
+          "blend_reg": -0.77,
           "mark": "○"
         },
         {
@@ -1063,11 +1067,11 @@
           "jockey": "岩本怜",
           "stable": "岩手佐々木由",
           "score": 56.7,
-          "predicted_time": "1:25.9",
+          "predicted_time": "1:25.8",
           "time_diff": -1.81,
           "max_time_index": 49.2,
           "reasons": [
-            "ベース能力(予測タイム:1:25.9 / 指数:49.2): 49.2点",
+            "ベース能力(予測タイム:1:25.8 / 指数:49.2): 49.2点",
             "近5走掲示板級(複勝率0%/平均5.8位) +0.5pt",
             "ダート外枠優位(6枠) +1.0pt",
             "A評価騎手(岩本怜) +1.0pt",
@@ -1130,7 +1134,7 @@
             "stable": 2.0
           },
           "original_score": 54.7,
-          "blend_reg": -0.657,
+          "blend_reg": -0.658,
           "mark": "▲"
         },
         {
@@ -1143,12 +1147,12 @@
           "popularity": "0",
           "jockey": "塚本涼人",
           "stable": "岩手板垣吉則",
-          "score": 55.4,
-          "predicted_time": "1:26.1",
+          "score": 55.2,
+          "predicted_time": "1:26.0",
           "time_diff": -2.01,
           "max_time_index": 47.9,
           "reasons": [
-            "ベース能力(予測タイム:1:26.1 / 指数:47.9): 47.9点",
+            "ベース能力(予測タイム:1:26.0 / 指数:47.9): 47.9点",
             "近5走掲示板級(複勝率0%/平均6.2位) +0.5pt",
             "ダート外枠優位(7枠) +1.0pt",
             "A評価騎手(塚本涼人) +1.0pt",
@@ -1212,7 +1216,7 @@
             "turn_apt": -2.0
           },
           "original_score": 50.4,
-          "blend_reg": -0.325,
+          "blend_reg": -0.396,
           "mark": "☆"
         },
         {
@@ -1225,12 +1229,12 @@
           "popularity": "0",
           "jockey": "鈴木祐",
           "stable": "岩手橘友和",
-          "score": 55.1,
-          "predicted_time": "1:25.9",
+          "score": 55.0,
+          "predicted_time": "1:25.7",
           "time_diff": -1.79,
           "max_time_index": 49.3,
           "reasons": [
-            "ベース能力(予測タイム:1:25.9 / 指数:49.3): 49.3点",
+            "ベース能力(予測タイム:1:25.7 / 指数:49.3): 49.3点",
             "ダート外枠優位(8枠) +1.0pt",
             "A評価騎手(鈴木祐) +1.0pt",
             "トップ厩舎・リーディング上位(岩手橘友和) +1.0pt",
@@ -1294,7 +1298,7 @@
             "other": -0.5
           },
           "original_score": 50.8,
-          "blend_reg": -0.506,
+          "blend_reg": -0.564,
           "mark": "☆"
         },
         {
@@ -1307,15 +1311,16 @@
           "popularity": "0",
           "jockey": "小林凌",
           "stable": "岩手飯田弘道",
-          "score": 54.7,
-          "predicted_time": "1:26.3",
+          "score": 54.1,
+          "predicted_time": "1:26.2",
           "time_diff": -2.23,
           "max_time_index": 46.6,
           "reasons": [
-            "ベース能力(予測タイム:1:26.3 / 指数:46.6): 46.6点",
+            "ベース能力(予測タイム:1:26.2 / 指数:46.6): 46.6点",
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(小林凌) +1.0pt",
-            "前日(20261216)同会場好調騎手(小林凌) +1.0pt"
+            "前日(20261216)同会場好調騎手(小林凌) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
           "style_features": {
             "early_ratio": 0.405,
@@ -1367,10 +1372,11 @@
           "score_components": {
             "base": 46.6,
             "class": 1.0,
-            "jockey": 2.0
+            "jockey": 2.0,
+            "bracket": -1.5
           },
-          "original_score": 49.6,
-          "blend_reg": -0.435,
+          "original_score": 48.1,
+          "blend_reg": -0.374,
           "mark": "☆"
         },
         {
@@ -1383,12 +1389,12 @@
           "popularity": "0",
           "jockey": "坂井瑛音",
           "stable": "岩手千葉博次",
-          "score": 53.9,
-          "predicted_time": "1:26.3",
+          "score": 53.8,
+          "predicted_time": "1:26.2",
           "time_diff": -2.2,
           "max_time_index": 46.8,
           "reasons": [
-            "ベース能力(予測タイム:1:26.3 / 指数:46.8): 46.8点",
+            "ベース能力(予測タイム:1:26.2 / 指数:46.8): 46.8点",
             "近5走掲示板級(複勝率20%/平均8.1位) +0.5pt",
             "同コース超得意(複勝率67%) +2.0pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -1448,7 +1454,7 @@
             "jockey": 2.0
           },
           "original_score": 52.3,
-          "blend_reg": -1.32,
+          "blend_reg": -1.346,
           "mark": "△"
         },
         {
@@ -1461,17 +1467,18 @@
           "popularity": "0",
           "jockey": "山本聡紀",
           "stable": "岩手板垣吉則",
-          "score": 53.4,
-          "predicted_time": "1:26.3",
+          "score": 52.6,
+          "predicted_time": "1:26.2",
           "time_diff": -2.2,
           "max_time_index": 46.8,
           "reasons": [
-            "ベース能力(予測タイム:1:26.3 / 指数:46.8): 46.8点",
+            "ベース能力(予測タイム:1:26.2 / 指数:46.8): 46.8点",
             "近5走安定(複勝率0%/平均4.0位) +1.0pt",
             "A評価騎手(山本聡紀) +1.0pt",
             "トップ厩舎・リーディング上位(岩手板垣吉則) +1.0pt",
             "前日(20261216)同会場好調騎手(山本聡紀) +1.0pt",
             "【自動検出負け要因】急激な距離延長(過去走平均850m➔今回1300m)適応失速リスク -2.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt",
             "位置取り指数: スローペース後方不利 -0.5pt"
           ],
           "style_features": {
@@ -1527,10 +1534,11 @@
             "jockey": 2.0,
             "stable": 1.0,
             "penalty": -2.0,
+            "bracket": -1.5,
             "other": -0.5
           },
-          "original_score": 48.3,
-          "blend_reg": -0.687,
+          "original_score": 46.8,
+          "blend_reg": -0.738,
           "mark": "△"
         },
         {
@@ -1543,12 +1551,12 @@
           "popularity": "0",
           "jockey": "斉藤友香",
           "stable": "岩手及川裕一",
-          "score": 52.2,
-          "predicted_time": "1:26.3",
+          "score": 52.1,
+          "predicted_time": "1:26.2",
           "time_diff": -2.2,
           "max_time_index": 46.8,
           "reasons": [
-            "ベース能力(予測タイム:1:26.3 / 指数:46.8): 46.8点",
+            "ベース能力(予測タイム:1:26.2 / 指数:46.8): 46.8点",
             "近5走掲示板級(複勝率0%/平均7.0位) +0.5pt",
             "ダート外枠優位(8枠) +1.0pt",
             "トップ厩舎・リーディング上位(岩手及川裕一) +1.0pt",
@@ -1611,7 +1619,7 @@
             "turn_apt": -2.0
           },
           "original_score": 48.3,
-          "blend_reg": -1.163,
+          "blend_reg": -1.208,
           "mark": "△"
         }
       ],
@@ -1679,7 +1687,7 @@
                 "horse_name": "カゾクノアイ",
                 "bracket_num": "2",
                 "jockey": "小林凌",
-                "score": 54.7,
+                "score": 54.1,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 4.0
@@ -1689,7 +1697,7 @@
                 "horse_name": "ラブドラゴン",
                 "bracket_num": "1",
                 "jockey": "山本聡紀",
-                "score": 53.4,
+                "score": 52.6,
                 "mark": "△",
                 "tactic": "先行",
                 "speed_score": 4.0
@@ -1749,7 +1757,7 @@
                 "horse_name": "カゾクノアイ",
                 "bracket_num": "2",
                 "jockey": "小林凌",
-                "score": 54.7,
+                "score": 54.1,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 4.0
@@ -1762,11 +1770,11 @@
       "race_diagnosis": {
         "chaos_type": "大混戦レース (波乱警戒・ヒモ荒れ)",
         "chaos_stars": "★★★★★ (高)",
-        "score_gap_1_2": 0.6,
-        "score_gap_5": 2.5,
+        "score_gap_1_2": 0.5,
+        "score_gap_5": 2.6,
         "axis_confidence": "【Cランク】混戦軸 (軸崩れ警戒)",
-        "bet_style": "【最適マトリクス推奨: ワイドBOX (上位4頭) (実績ROI:70.2%)】",
-        "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 水沢 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)では ワイドBOX (上位4頭)(ROI 70.2%) および 単勝2頭 (◎,○)(ROI 56.0%) が最高パフォーマンスを記録]"
+        "bet_style": "【最適マトリクス推奨: ワイドBOX (上位4頭) (実績ROI:74.2%)】",
+        "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 水沢 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)では ワイドBOX (上位4頭)(ROI 74.2%) および 単勝2頭 (◎,○)(ROI 55.2%) が最高パフォーマンスを記録]"
       }
     },
     {
@@ -1778,7 +1786,7 @@
         "race_name": "C2二組",
         "race_type": "ダ",
         "race_distance": "1400m",
-        "condition": "−"
+        "condition": "重"
       },
       "predictions": [
         {
@@ -1791,12 +1799,12 @@
           "popularity": "0",
           "jockey": "村上忍",
           "stable": "岩手村上実",
-          "score": 71.5,
-          "predicted_time": "1:30.0",
+          "score": 70.7,
+          "predicted_time": "1:28.7",
           "time_diff": 0.68,
           "max_time_index": 64.1,
           "reasons": [
-            "ベース能力(予測タイム:1:30.0 / 指数:64.1): 64.1点",
+            "ベース能力(予測タイム:1:28.7 / 指数:64.1): 64.1点",
             "近5走掲示板級(複勝率20%/平均6.9位) +0.5pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース超得意(複勝率100%) +2.0pt",
@@ -1804,7 +1812,8 @@
             "同クラス1~3着実績あり +1.0pt",
             "S評価騎手(村上忍) +2.0pt",
             "トップ厩舎・リーディング上位(岩手村上実) +1.0pt",
-            "前日(20261216)同会場好調騎手(村上忍) +1.0pt"
+            "前日(20261216)同会場好調騎手(村上忍) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
           "style_features": {
             "early_ratio": 0.451,
@@ -1859,10 +1868,11 @@
             "close_finish": 1.5,
             "class": 1.0,
             "jockey": 3.0,
-            "stable": 1.0
+            "stable": 1.0,
+            "bracket": -1.5
           },
-          "original_score": 74.6,
-          "blend_reg": 1.267,
+          "original_score": 73.1,
+          "blend_reg": 1.253,
           "mark": "◎"
         },
         {
@@ -1876,11 +1886,11 @@
           "jockey": "坂井瑛音",
           "stable": "岩手菅原勲",
           "score": 67.6,
-          "predicted_time": "1:30.5",
+          "predicted_time": "1:29.2",
           "time_diff": 0.18,
           "max_time_index": 61.1,
           "reasons": [
-            "ベース能力(予測タイム:1:30.5 / 指数:61.1): 61.1点",
+            "ベース能力(予測タイム:1:29.2 / 指数:61.1): 61.1点",
             "近5走掲示板級(複勝率30%/平均5.1位) +0.5pt",
             "同コース超得意(複勝率75%) +2.0pt",
             "【右回り超得意】同回り過去走(複勝率75% / 3/4走) +1.5pt",
@@ -1948,7 +1958,7 @@
             "turn_apt": -2.0
           },
           "original_score": 69.1,
-          "blend_reg": 0.813,
+          "blend_reg": 0.815,
           "mark": "○"
         },
         {
@@ -1961,12 +1971,12 @@
           "popularity": "0",
           "jockey": "高松亮",
           "stable": "岩手千葉幸喜",
-          "score": 67.3,
-          "predicted_time": "1:31.0",
+          "score": 67.0,
+          "predicted_time": "1:29.7",
           "time_diff": -0.36,
           "max_time_index": 57.8,
           "reasons": [
-            "ベース能力(予測タイム:1:31.0 / 指数:57.8): 57.8点",
+            "ベース能力(予測タイム:1:29.7 / 指数:57.8): 57.8点",
             "近5走掲示板級(複勝率30%/平均6.7位) +0.5pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース適性高(複勝率33%) +1.0pt",
@@ -2034,7 +2044,7 @@
             "stable": 2.0
           },
           "original_score": 67.8,
-          "blend_reg": 0.954,
+          "blend_reg": 0.855,
           "mark": "▲"
         },
         {
@@ -2048,11 +2058,11 @@
           "jockey": "山本聡哉",
           "stable": "岩手石川栄",
           "score": 66.6,
-          "predicted_time": "1:31.0",
+          "predicted_time": "1:29.6",
           "time_diff": -0.28,
           "max_time_index": 58.3,
           "reasons": [
-            "ベース能力(予測タイム:1:31.0 / 指数:58.3): 58.3点",
+            "ベース能力(予測タイム:1:29.6 / 指数:58.3): 58.3点",
             "近5走掲示板級(複勝率20%/平均6.2位) +0.5pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -2117,7 +2127,7 @@
             "stable": 2.0
           },
           "original_score": 66.3,
-          "blend_reg": 0.988,
+          "blend_reg": 0.981,
           "mark": "☆"
         },
         {
@@ -2131,11 +2141,11 @@
           "jockey": "菅原辰徳",
           "stable": "岩手畠山信一",
           "score": 65.7,
-          "predicted_time": "1:30.7",
+          "predicted_time": "1:29.4",
           "time_diff": -0.02,
           "max_time_index": 59.9,
           "reasons": [
-            "ベース能力(予測タイム:1:30.7 / 指数:59.9): 59.9点",
+            "ベース能力(予測タイム:1:29.4 / 指数:59.9): 59.9点",
             "近5走安定(複勝率40%/平均4.8位) +1.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "【右回り適性良好】同回り過去走(複勝率40% / 4/10走) +1.0pt",
@@ -2203,7 +2213,7 @@
             "other": 1.5
           },
           "original_score": 69.9,
-          "blend_reg": -0.082,
+          "blend_reg": -0.114,
           "mark": "☆"
         },
         {
@@ -2216,12 +2226,12 @@
           "popularity": "0",
           "jockey": "山本政聡",
           "stable": "岩手櫻田康二",
-          "score": 65.7,
-          "predicted_time": "1:30.8",
+          "score": 65.4,
+          "predicted_time": "1:29.5",
           "time_diff": -0.09,
           "max_time_index": 59.5,
           "reasons": [
-            "ベース能力(予測タイム:1:30.8 / 指数:59.5): 59.5点",
+            "ベース能力(予測タイム:1:29.5 / 指数:59.5): 59.5点",
             "近5走掲示板級(複勝率20%/平均6.1位) +0.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(8枠) +1.0pt",
@@ -2288,7 +2298,7 @@
             "turn_apt": -2.0
           },
           "original_score": 65.0,
-          "blend_reg": 0.881,
+          "blend_reg": 0.767,
           "mark": "☆"
         },
         {
@@ -2301,18 +2311,19 @@
           "popularity": "0",
           "jockey": "山本聡紀",
           "stable": "岩手及川裕一",
-          "score": 64.1,
-          "predicted_time": "1:30.4",
+          "score": 63.5,
+          "predicted_time": "1:29.1",
           "time_diff": 0.3,
           "max_time_index": 61.8,
           "reasons": [
-            "ベース能力(予測タイム:1:30.4 / 指数:61.8): 61.8点",
+            "ベース能力(予測タイム:1:29.1 / 指数:61.8): 61.8点",
             "近5走安定(複勝率30%/平均4.8位) +1.0pt",
             "最高スピード(接戦差0.2s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(山本聡紀) +1.0pt",
             "トップ厩舎・リーディング上位(岩手及川裕一) +1.0pt",
-            "前日(20261216)同会場好調騎手(山本聡紀) +1.0pt"
+            "前日(20261216)同会場好調騎手(山本聡紀) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
           "style_features": {
             "early_ratio": 0.795,
@@ -2367,10 +2378,11 @@
             "close_finish": 1.5,
             "class": 1.0,
             "jockey": 2.0,
-            "stable": 1.0
+            "stable": 1.0,
+            "bracket": -1.5
           },
-          "original_score": 68.3,
-          "blend_reg": -0.431,
+          "original_score": 66.8,
+          "blend_reg": -0.362,
           "mark": "△"
         },
         {
@@ -2383,12 +2395,12 @@
           "popularity": "0",
           "jockey": "斉藤友香",
           "stable": "岩手斉藤雄一",
-          "score": 62.5,
-          "predicted_time": "1:31.5",
+          "score": 62.3,
+          "predicted_time": "1:30.2",
           "time_diff": -0.85,
           "max_time_index": 54.9,
           "reasons": [
-            "ベース能力(予測タイム:1:31.5 / 指数:54.9): 54.9点",
+            "ベース能力(予測タイム:1:30.2 / 指数:54.9): 54.9点",
             "近5走安定(複勝率30%/平均4.4位) +1.0pt",
             "同コース適性高(複勝率40%) +1.0pt",
             "【右回り適性良好】同回り過去走(複勝率40% / 2/5走) +1.0pt",
@@ -2454,7 +2466,7 @@
             "jockey": 1.0
           },
           "original_score": 62.9,
-          "blend_reg": 0.024,
+          "blend_reg": -0.077,
           "mark": "△"
         },
         {
@@ -2467,12 +2479,12 @@
           "popularity": "0",
           "jockey": "高橋悠里",
           "stable": "岩手伊藤和忍",
-          "score": 62.5,
-          "predicted_time": "1:31.4",
+          "score": 62.3,
+          "predicted_time": "1:30.1",
           "time_diff": -0.7,
           "max_time_index": 55.8,
           "reasons": [
-            "ベース能力(予測タイム:1:31.4 / 指数:55.8): 55.8点",
+            "ベース能力(予測タイム:1:30.1 / 指数:55.8): 55.8点",
             "近5走掲示板級(複勝率20%/平均5.6位) +0.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(7枠) +1.0pt",
@@ -2539,7 +2551,7 @@
             "turn_apt": -2.0
           },
           "original_score": 61.3,
-          "blend_reg": 0.355,
+          "blend_reg": 0.252,
           "mark": "−"
         },
         {
@@ -2552,12 +2564,12 @@
           "popularity": "0",
           "jockey": "佐々木志",
           "stable": "岩手工藤裕孝",
-          "score": 61.8,
-          "predicted_time": "1:30.8",
+          "score": 61.5,
+          "predicted_time": "1:29.5",
           "time_diff": -0.1,
           "max_time_index": 59.4,
           "reasons": [
-            "ベース能力(予測タイム:1:30.8 / 指数:59.4): 59.4点",
+            "ベース能力(予測タイム:1:29.5 / 指数:59.4): 59.4点",
             "近5走安定(複勝率50%/平均4.4位) +1.0pt",
             "接戦好走歴(着差0.4s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -2624,7 +2636,7 @@
             "turn_apt": -2.0
           },
           "original_score": 63.4,
-          "blend_reg": -0.372,
+          "blend_reg": -0.474,
           "mark": "−"
         },
         {
@@ -2637,12 +2649,12 @@
           "popularity": "0",
           "jockey": "鈴木祐",
           "stable": "岩手橘友和",
-          "score": 61.6,
-          "predicted_time": "1:31.3",
+          "score": 61.5,
+          "predicted_time": "1:30.0",
           "time_diff": -0.63,
           "max_time_index": 56.2,
           "reasons": [
-            "ベース能力(予測タイム:1:31.3 / 指数:56.2): 56.2点",
+            "ベース能力(予測タイム:1:30.0 / 指数:56.2): 56.2点",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(5枠) +1.0pt",
@@ -2706,7 +2718,7 @@
             "stable": 2.0
           },
           "original_score": 62.7,
-          "blend_reg": -0.296,
+          "blend_reg": -0.336,
           "mark": "−"
         },
         {
@@ -2719,12 +2731,12 @@
           "popularity": "0",
           "jockey": "関本玲花",
           "stable": "岩手工藤裕孝",
-          "score": 55.5,
-          "predicted_time": "1:32.9",
+          "score": 55.3,
+          "predicted_time": "1:31.6",
           "time_diff": -2.2,
           "max_time_index": 46.8,
           "reasons": [
-            "ベース能力(予測タイム:1:32.9 / 指数:46.8): 46.8点",
+            "ベース能力(予測タイム:1:31.6 / 指数:46.8): 46.8点",
             "近5走掲示板級(複勝率20%/平均7.7位) +0.5pt",
             "同コース適性高(複勝率33%) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -2788,14 +2800,14 @@
             "stable": 1.0
           },
           "original_score": 52.3,
-          "blend_reg": -0.666,
+          "blend_reg": -0.753,
           "mark": "−"
         }
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 02 (ラヴィングリー) 1点",
         "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算700円)】 馬単1着固定: 02 ➔ 09, 08, 03, 04, 11, 01, 07 (計 7点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算2100円)】 3連複1頭軸流し: 02 − 09, 08, 03, 04, 11, 01, 07 (計 21点) (実績ROI: 231.3%)"
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算2100円)】 3連複1頭軸流し: 02 − 09, 08, 03, 04, 11, 01, 07 (計 21点) (実績ROI: 180.5%)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "DOMINANT_AXIS",
@@ -2863,7 +2875,7 @@
                 "horse_name": "イイヒ",
                 "bracket_num": "5",
                 "jockey": "鈴木祐",
-                "score": 61.6,
+                "score": 61.5,
                 "mark": "−",
                 "tactic": "先行",
                 "speed_score": 5.0
@@ -2873,7 +2885,7 @@
                 "horse_name": "ユマハム",
                 "bracket_num": "7",
                 "jockey": "高橋悠里",
-                "score": 62.5,
+                "score": 62.3,
                 "mark": "−",
                 "tactic": "先行",
                 "speed_score": 4.8
@@ -2933,7 +2945,7 @@
                 "horse_name": "イイヒ",
                 "bracket_num": "5",
                 "jockey": "鈴木祐",
-                "score": 61.6,
+                "score": 61.5,
                 "mark": "−",
                 "tactic": "先行",
                 "speed_score": 5.0
@@ -2946,11 +2958,11 @@
       "race_diagnosis": {
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
-        "score_gap_1_2": 3.9,
-        "score_gap_5": 5.8,
+        "score_gap_1_2": 3.1,
+        "score_gap_5": 5.0,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
-        "bet_style": "【最適マトリクス推奨: 3連複1頭軸 (◎−○▲☆△) (実績ROI:231.3%)】",
-        "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 水沢 × 平場・前半(1-8R) × 1強型 (DOMINANT)では 3連複1頭軸 (◎−○▲☆△)(ROI 231.3%) および 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 216.1%) が最高パフォーマンスを記録]"
+        "bet_style": "【最適マトリクス推奨: 3連複1頭軸 (◎−○▲☆△) (実績ROI:180.5%)】",
+        "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 水沢 × 平場・前半(1-8R) × 1強型 (DOMINANT)では 3連複1頭軸 (◎−○▲☆△)(ROI 180.5%) および 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 162.1%) が最高パフォーマンスを記録]"
       }
     },
     {
@@ -2962,7 +2974,7 @@
         "race_name": "C2一組",
         "race_type": "ダ",
         "race_distance": "1400m",
-        "condition": "−"
+        "condition": "重"
       },
       "predictions": [
         {
@@ -2975,12 +2987,12 @@
           "popularity": "0",
           "jockey": "山本聡哉",
           "stable": "岩手菅原勲",
-          "score": 75.6,
-          "predicted_time": "1:29.7",
+          "score": 74.8,
+          "predicted_time": "1:28.3",
           "time_diff": 1.01,
           "max_time_index": 66.1,
           "reasons": [
-            "ベース能力(予測タイム:1:29.7 / 指数:66.1): 66.1点",
+            "ベース能力(予測タイム:1:28.3 / 指数:66.1): 66.1点",
             "近5走安定(複勝率50%/平均4.7位) +1.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同コース超得意(複勝率100%) +2.0pt",
@@ -2989,7 +3001,8 @@
             "S評価騎手(山本聡哉) +2.0pt",
             "トップ厩舎・リーディング上位(岩手菅原勲) +1.0pt",
             "前日(20261216)同会場好調騎手(山本聡哉) +1.0pt",
-            "前日(20261216)同会場好調厩舎(岩手菅原勲) +1.0pt"
+            "前日(20261216)同会場好調厩舎(岩手菅原勲) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
           "style_features": {
             "early_ratio": 0.395,
@@ -3044,10 +3057,11 @@
             "close_finish": 1.5,
             "class": 1.0,
             "jockey": 3.0,
-            "stable": 2.0
+            "stable": 2.0,
+            "bracket": -1.5
           },
-          "original_score": 77.6,
-          "blend_reg": 2.321,
+          "original_score": 76.1,
+          "blend_reg": 2.314,
           "mark": "◎"
         },
         {
@@ -3060,12 +3074,12 @@
           "popularity": "0",
           "jockey": "村上忍",
           "stable": "岩手村上実",
-          "score": 73.2,
-          "predicted_time": "1:30.0",
+          "score": 73.1,
+          "predicted_time": "1:28.7",
           "time_diff": 0.69,
           "max_time_index": 64.1,
           "reasons": [
-            "ベース能力(予測タイム:1:30.0 / 指数:64.1): 64.1点",
+            "ベース能力(予測タイム:1:28.7 / 指数:64.1): 64.1点",
             "近5走好走率極高(複勝率70%/平均4.8位) +2.0pt",
             "接戦好走歴(着差0.3s) +1.0pt",
             "同コース超得意(複勝率100%) +2.0pt",
@@ -3133,7 +3147,7 @@
             "stable": 1.0
           },
           "original_score": 76.6,
-          "blend_reg": 1.544,
+          "blend_reg": 1.511,
           "mark": "○"
         },
         {
@@ -3146,12 +3160,12 @@
           "popularity": "0",
           "jockey": "塚本涼人",
           "stable": "岩手陶文峰",
-          "score": 70.6,
-          "predicted_time": "1:29.8",
+          "score": 70.4,
+          "predicted_time": "1:28.5",
           "time_diff": 0.86,
           "max_time_index": 65.1,
           "reasons": [
-            "ベース能力(予測タイム:1:29.8 / 指数:65.1): 65.1点",
+            "ベース能力(予測タイム:1:28.5 / 指数:65.1): 65.1点",
             "近5走安定(複勝率50%/平均4.9位) +1.0pt",
             "最高スピード(接戦差0.2s) +1.5pt",
             "同コース超得意(複勝率100%) +2.0pt",
@@ -3221,7 +3235,7 @@
             "turn_apt": -2.0
           },
           "original_score": 73.6,
-          "blend_reg": 1.105,
+          "blend_reg": 1.024,
           "mark": "▲"
         },
         {
@@ -3234,12 +3248,12 @@
           "popularity": "0",
           "jockey": "山本聡紀",
           "stable": "岩手村上実",
-          "score": 70.4,
-          "predicted_time": "1:30.1",
+          "score": 70.3,
+          "predicted_time": "1:28.8",
           "time_diff": 0.57,
           "max_time_index": 63.4,
           "reasons": [
-            "ベース能力(予測タイム:1:30.1 / 指数:63.4): 63.4点",
+            "ベース能力(予測タイム:1:28.8 / 指数:63.4): 63.4点",
             "近5走安定(複勝率40%/平均5.3位) +1.0pt",
             "最高スピード(接戦差0.2s) +1.5pt",
             "同コース超得意(複勝率75%) +2.0pt",
@@ -3307,7 +3321,7 @@
             "stable": 1.0
           },
           "original_score": 73.9,
-          "blend_reg": 0.994,
+          "blend_reg": 0.923,
           "mark": "☆"
         },
         {
@@ -3320,17 +3334,18 @@
           "popularity": "0",
           "jockey": "斉藤友香",
           "stable": "岩手菅原学",
-          "score": 70.1,
-          "predicted_time": "1:29.8",
+          "score": 69.4,
+          "predicted_time": "1:28.5",
           "time_diff": 0.89,
           "max_time_index": 65.4,
           "reasons": [
-            "ベース能力(予測タイム:1:29.8 / 指数:65.4): 65.4点",
+            "ベース能力(予測タイム:1:28.5 / 指数:65.4): 65.4点",
             "近5走好走率極高(複勝率70%/平均3.8位) +2.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "トップ厩舎・リーディング上位(岩手菅原学) +1.0pt",
-            "前日(20261216)同会場好調騎手(斉藤友香) +1.0pt"
+            "前日(20261216)同会場好調騎手(斉藤友香) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
           "style_features": {
             "early_ratio": 0.097,
@@ -3385,10 +3400,11 @@
             "close_finish": 1.5,
             "class": 1.0,
             "stable": 1.0,
-            "jockey": 1.0
+            "jockey": 1.0,
+            "bracket": -1.5
           },
-          "original_score": 71.9,
-          "blend_reg": 1.267,
+          "original_score": 70.4,
+          "blend_reg": 1.269,
           "mark": "☆"
         },
         {
@@ -3401,12 +3417,12 @@
           "popularity": "0",
           "jockey": "佐々木志",
           "stable": "岩手菅原勲",
-          "score": 69.4,
-          "predicted_time": "1:30.0",
+          "score": 69.2,
+          "predicted_time": "1:28.7",
           "time_diff": 0.69,
           "max_time_index": 64.1,
           "reasons": [
-            "ベース能力(予測タイム:1:30.0 / 指数:64.1): 64.1点",
+            "ベース能力(予測タイム:1:28.7 / 指数:64.1): 64.1点",
             "近5走掲示板級(複勝率30%/平均6.1位) +0.5pt",
             "同コース超得意(複勝率60%) +2.0pt",
             "【右回り超得意】同回り過去走(複勝率60% / 3/5走) +1.5pt",
@@ -3474,7 +3490,7 @@
             "turn_apt": -2.0
           },
           "original_score": 71.1,
-          "blend_reg": 1.154,
+          "blend_reg": 1.069,
           "mark": "☆"
         },
         {
@@ -3487,12 +3503,12 @@
           "popularity": "0",
           "jockey": "高橋悠里",
           "stable": "岩手畠山信一",
-          "score": 67.8,
-          "predicted_time": "1:31.4",
+          "score": 67.5,
+          "predicted_time": "1:30.1",
           "time_diff": -0.75,
           "max_time_index": 55.5,
           "reasons": [
-            "ベース能力(予測タイム:1:31.4 / 指数:55.5): 55.5点",
+            "ベース能力(予測タイム:1:30.1 / 指数:55.5): 55.5点",
             "近5走好走率極高(複勝率80%/平均2.9位) +2.0pt",
             "接戦好走歴(着差0.5s) +1.0pt",
             "同コース超得意(複勝率71%) +2.0pt",
@@ -3563,7 +3579,7 @@
             "turn_apt": -2.0
           },
           "original_score": 67.0,
-          "blend_reg": 1.301,
+          "blend_reg": 1.202,
           "mark": "△"
         },
         {
@@ -3576,12 +3592,12 @@
           "popularity": "0",
           "jockey": "坂井瑛音",
           "stable": "岩手小林俊彦",
-          "score": 65.8,
-          "predicted_time": "1:30.9",
+          "score": 65.7,
+          "predicted_time": "1:29.6",
           "time_diff": -0.24,
           "max_time_index": 58.6,
           "reasons": [
-            "ベース能力(予測タイム:1:30.9 / 指数:58.6): 58.6点",
+            "ベース能力(予測タイム:1:29.6 / 指数:58.6): 58.6点",
             "近5走掲示板級(複勝率11%/平均6.8位) +0.5pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース適性高(複勝率33%) +1.0pt",
@@ -3648,7 +3664,7 @@
             "stable": 2.0
           },
           "original_score": 67.6,
-          "blend_reg": 0.384,
+          "blend_reg": 0.349,
           "mark": "△"
         },
         {
@@ -3661,12 +3677,12 @@
           "popularity": "0",
           "jockey": "菅原辰徳",
           "stable": "岩手新田守",
-          "score": 65.5,
-          "predicted_time": "1:30.5",
+          "score": 65.6,
+          "predicted_time": "1:29.2",
           "time_diff": 0.14,
           "max_time_index": 60.8,
           "reasons": [
-            "ベース能力(予測タイム:1:30.5 / 指数:60.8): 60.8点",
+            "ベース能力(予測タイム:1:29.2 / 指数:60.8): 60.8点",
             "近5走安定(複勝率50%/平均3.7位) +1.0pt",
             "接戦好走歴(着差0.3s) +1.0pt",
             "同コース適性高(複勝率33%) +1.0pt",
@@ -3734,8 +3750,8 @@
             "penalty": -2.0
           },
           "original_score": 66.8,
-          "blend_reg": 0.445,
-          "mark": "−"
+          "blend_reg": 0.467,
+          "mark": "△"
         },
         {
           "horse_id": "2020106820",
@@ -3747,12 +3763,12 @@
           "popularity": "0",
           "jockey": "鈴木祐",
           "stable": "岩手斉藤雄一",
-          "score": 65.2,
-          "predicted_time": "1:30.5",
+          "score": 65.1,
+          "predicted_time": "1:29.2",
           "time_diff": 0.14,
           "max_time_index": 60.9,
           "reasons": [
-            "ベース能力(予測タイム:1:30.5 / 指数:60.9): 60.9点",
+            "ベース能力(予測タイム:1:29.2 / 指数:60.9): 60.9点",
             "近5走安定(複勝率50%/平均4.2位) +1.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -3820,7 +3836,7 @@
             "turn_apt": -2.0
           },
           "original_score": 66.4,
-          "blend_reg": 0.386,
+          "blend_reg": 0.347,
           "mark": "−"
         },
         {
@@ -3833,12 +3849,12 @@
           "popularity": "0",
           "jockey": "阿部英俊",
           "stable": "岩手新田守",
-          "score": 65.1,
-          "predicted_time": "1:30.5",
+          "score": 64.8,
+          "predicted_time": "1:29.2",
           "time_diff": 0.13,
           "max_time_index": 60.8,
           "reasons": [
-            "ベース能力(予測タイム:1:30.5 / 指数:60.8): 60.8点",
+            "ベース能力(予測タイム:1:29.2 / 指数:60.8): 60.8点",
             "近5走掲示板級(複勝率0%/平均6.6位) +0.5pt",
             "接戦好走歴(着差0.5s) +1.0pt",
             "A評価騎手(阿部英俊) +1.0pt",
@@ -3901,7 +3917,7 @@
             "stable": 2.0
           },
           "original_score": 66.3,
-          "blend_reg": 0.364,
+          "blend_reg": 0.279,
           "mark": "−"
         },
         {
@@ -3915,11 +3931,11 @@
           "jockey": "山本政聡",
           "stable": "岩手菅原学",
           "score": 64.4,
-          "predicted_time": "1:31.9",
+          "predicted_time": "1:30.6",
           "time_diff": -1.27,
           "max_time_index": 52.4,
           "reasons": [
-            "ベース能力(予測タイム:1:31.9 / 指数:52.4): 52.4点",
+            "ベース能力(予測タイム:1:30.6 / 指数:52.4): 52.4点",
             "近5走掲示板級(複勝率20%/平均6.9位) +0.5pt",
             "同コース超得意(複勝率50%) +2.0pt",
             "【右回り適性良好】同回り過去走(複勝率50% / 2/4走) +1.0pt",
@@ -3985,50 +4001,53 @@
             "stable": 1.0
           },
           "original_score": 61.9,
-          "blend_reg": 0.977,
+          "blend_reg": 0.981,
           "mark": "−"
         }
       ],
       "recommended_bets": {
-        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 02 (ロールスワン) 1点",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算700円)】 馬単1着固定: 02 ➔ 06, 11, 05, 01, 10, 12, 08 (計 7点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算2100円)】 3連複1頭軸流し: 02 − 06, 11, 05, 01, 10, 12, 08 (計 21点) (実績ROI: 231.3%)"
+        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイド軸流し: 02 − 06, 11, 05 (計 3点)",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (★マトリクス推奨/予算600円)】 馬連BOX: 02, 06, 11, 05 (計 6点) (実績ROI: 454.9%)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算800円)】 3連複フォーメーション: 1頭目: 02 / 2頭目: 06,11 / 3頭目: 06,11,05,01,10 (計 8点)"
       },
       "recommended_bets_detail": {
-        "bet_pattern": "DOMINANT_AXIS",
-        "matrix_label": "水沢 × 平場・前半(1-8R) × 1強型 (DOMINANT)",
+        "bet_pattern": "STANDARD",
+        "matrix_label": "水沢 × 平場・前半(1-8R) × 標準型 (STANDARD)",
         "plan_a": {
-          "type": "single",
-          "horses": [
-            "02"
-          ]
-        },
-        "plan_b": {
-          "type": "umatan_1axis",
-          "axis": "02",
-          "partners": [
-            "06",
-            "11",
-            "05",
-            "01",
-            "10",
-            "12",
-            "08"
-          ]
-        },
-        "plan_c": {
-          "type": "nagashi_1axis",
+          "type": "nagashi",
           "axis": [
             "02"
           ],
           "partners": [
             "06",
             "11",
+            "05"
+          ]
+        },
+        "plan_b": {
+          "type": "box",
+          "horses": [
+            "02",
+            "06",
+            "11",
+            "05"
+          ]
+        },
+        "plan_c": {
+          "type": "formation",
+          "first": [
+            "02"
+          ],
+          "second": [
+            "06",
+            "11"
+          ],
+          "third": [
+            "06",
+            "11",
             "05",
             "01",
-            "10",
-            "12",
-            "08"
+            "10"
           ]
         }
       },
@@ -4050,7 +4069,7 @@
                 "horse_name": "ハピネスドリーム",
                 "bracket_num": "1",
                 "jockey": "斉藤友香",
-                "score": 70.1,
+                "score": 69.4,
                 "mark": "☆",
                 "tactic": "逃げ",
                 "speed_score": 9.0
@@ -4060,7 +4079,7 @@
                 "horse_name": "ハニービート",
                 "bracket_num": "8",
                 "jockey": "高橋悠里",
-                "score": 67.8,
+                "score": 67.5,
                 "mark": "△",
                 "tactic": "逃げ",
                 "speed_score": 7.8
@@ -4070,8 +4089,8 @@
                 "horse_name": "ティンクルバレット",
                 "bracket_num": "3",
                 "jockey": "菅原辰徳",
-                "score": 65.5,
-                "mark": "−",
+                "score": 65.6,
+                "mark": "△",
                 "tactic": "先行",
                 "speed_score": 4.5
               }
@@ -4095,7 +4114,7 @@
                 "horse_name": "ハピネスドリーム",
                 "bracket_num": "1",
                 "jockey": "斉藤友香",
-                "score": 70.1,
+                "score": 69.4,
                 "mark": "☆",
                 "tactic": "逃げ",
                 "speed_score": 9.0
@@ -4120,7 +4139,7 @@
                 "horse_name": "ハピネスドリーム",
                 "bracket_num": "1",
                 "jockey": "斉藤友香",
-                "score": 70.1,
+                "score": 69.4,
                 "mark": "☆",
                 "tactic": "逃げ",
                 "speed_score": 9.0
@@ -4130,7 +4149,7 @@
                 "horse_name": "ハニービート",
                 "bracket_num": "8",
                 "jockey": "高橋悠里",
-                "score": 67.8,
+                "score": 67.5,
                 "mark": "△",
                 "tactic": "逃げ",
                 "speed_score": 7.8
@@ -4141,13 +4160,13 @@
         }
       },
       "race_diagnosis": {
-        "chaos_type": "堅調レース (1強・軸不動)",
-        "chaos_stars": "★☆☆☆☆ (低)",
-        "score_gap_1_2": 2.4,
-        "score_gap_5": 5.5,
-        "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
-        "bet_style": "【最適マトリクス推奨: 3連複1頭軸 (◎−○▲☆△) (実績ROI:231.3%)】",
-        "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 水沢 × 平場・前半(1-8R) × 1強型 (DOMINANT)では 3連複1頭軸 (◎−○▲☆△)(ROI 231.3%) および 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 216.1%) が最高パフォーマンスを記録]"
+        "chaos_type": "標準レース (平穏〜中波乱)",
+        "chaos_stars": "★★★☆☆ (中)",
+        "score_gap_1_2": 1.7,
+        "score_gap_5": 5.4,
+        "axis_confidence": "【Bランク】標準軸 (展開次第)",
+        "bet_style": "【最適マトリクス推奨: 馬連BOX (上位4頭) (実績ROI:454.9%)】",
+        "short_summary": "標準的な混戦模様です。◎からの馬単流しおよび展開に対応した基本馬券構成で臨みます。 [過去データ検証: 水沢 × 平場・前半(1-8R) × 標準型 (STANDARD)では 馬連BOX (上位4頭)(ROI 454.9%) および 馬単BOX (上位4頭)(ROI 398.4%) が最高パフォーマンスを記録]"
       }
     },
     {
@@ -4159,7 +4178,7 @@
         "race_name": "C2",
         "race_type": "ダ",
         "race_distance": "850m",
-        "condition": "−"
+        "condition": "重"
       },
       "predictions": [
         {
@@ -4172,12 +4191,12 @@
           "popularity": "0",
           "jockey": "村上忍",
           "stable": "岩手吉田司",
-          "score": 70.4,
-          "predicted_time": "52.7",
+          "score": 70.1,
+          "predicted_time": "51.5",
           "time_diff": -0.01,
           "max_time_index": 59.9,
           "reasons": [
-            "ベース能力(予測タイム:52.7 / 指数:59.9): 59.9点",
+            "ベース能力(予測タイム:51.5 / 指数:59.9): 59.9点",
             "近5走掲示板級(複勝率25%/平均8.0位) +0.5pt",
             "同コース超得意(複勝率50%) +2.0pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -4248,7 +4267,7 @@
             "other": 1.5
           },
           "original_score": 69.4,
-          "blend_reg": 1.884,
+          "blend_reg": 1.77,
           "mark": "◎"
         },
         {
@@ -4261,12 +4280,12 @@
           "popularity": "0",
           "jockey": "高橋悠里",
           "stable": "岩手小林俊彦",
-          "score": 65.8,
-          "predicted_time": "53.4",
+          "score": 64.9,
+          "predicted_time": "52.2",
           "time_diff": -0.72,
           "max_time_index": 55.7,
           "reasons": [
-            "ベース能力(予測タイム:53.4 / 指数:55.7): 55.7点",
+            "ベース能力(予測タイム:52.2 / 指数:55.7): 55.7点",
             "近5走安定(複勝率40%/平均6.0位) +1.0pt",
             "同コース超得意(複勝率50%) +2.0pt",
             "【右回り適性良好】同回り過去走(複勝率50% / 2/4走) +1.0pt",
@@ -4275,6 +4294,7 @@
             "トップ厩舎・リーディング上位(岩手小林俊彦) +1.0pt",
             "前日(20261216)同会場好調騎手(高橋悠里) +1.0pt",
             "前日(20261216)同会場好調厩舎(岩手小林俊彦) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
           "style_features": {
@@ -4330,10 +4350,11 @@
             "class": 1.0,
             "jockey": 3.0,
             "stable": 2.0,
+            "bracket": -1.5,
             "pace": 1.5
           },
-          "original_score": 67.2,
-          "blend_reg": 0.469,
+          "original_score": 65.7,
+          "blend_reg": 0.429,
           "mark": "○"
         },
         {
@@ -4346,12 +4367,12 @@
           "popularity": "0",
           "jockey": "山本聡紀",
           "stable": "岩手板垣吉則",
-          "score": 64.9,
-          "predicted_time": "53.0",
+          "score": 64.7,
+          "predicted_time": "51.8",
           "time_diff": -0.29,
           "max_time_index": 58.3,
           "reasons": [
-            "ベース能力(予測タイム:53.0 / 指数:58.3): 58.3点",
+            "ベース能力(予測タイム:51.8 / 指数:58.3): 58.3点",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(8枠) +1.0pt",
@@ -4419,7 +4440,7 @@
             "pace": 1.5
           },
           "original_score": 64.3,
-          "blend_reg": 0.696,
+          "blend_reg": 0.612,
           "mark": "▲"
         },
         {
@@ -4432,12 +4453,12 @@
           "popularity": "0",
           "jockey": "菅原辰徳",
           "stable": "岩手高橋純",
-          "score": 63.3,
-          "predicted_time": "53.4",
+          "score": 63.2,
+          "predicted_time": "52.2",
           "time_diff": -0.7,
           "max_time_index": 55.8,
           "reasons": [
-            "ベース能力(予測タイム:53.4 / 指数:55.8): 55.8点",
+            "ベース能力(予測タイム:52.2 / 指数:55.8): 55.8点",
             "近5走安定(複勝率30%/平均4.4位) +1.0pt",
             "接戦好走歴(着差0.4s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -4508,7 +4529,7 @@
             "pace": 1.5
           },
           "original_score": 63.3,
-          "blend_reg": 0.263,
+          "blend_reg": 0.205,
           "mark": "☆"
         },
         {
@@ -4521,12 +4542,12 @@
           "popularity": "0",
           "jockey": "佐々木志",
           "stable": "岩手石川栄",
-          "score": 62.0,
-          "predicted_time": "53.0",
+          "score": 62.1,
+          "predicted_time": "51.8",
           "time_diff": -0.29,
           "max_time_index": 58.2,
           "reasons": [
-            "ベース能力(予測タイム:53.0 / 指数:58.2): 58.2点",
+            "ベース能力(予測タイム:51.8 / 指数:58.2): 58.2点",
             "接戦好走歴(着差0.3s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(佐々木志) +1.0pt",
@@ -4588,7 +4609,7 @@
             "stable": 2.0
           },
           "original_score": 63.2,
-          "blend_reg": -0.233,
+          "blend_reg": -0.214,
           "mark": "☆"
         },
         {
@@ -4601,12 +4622,12 @@
           "popularity": "0",
           "jockey": "岩本怜",
           "stable": "岩手佐々木由",
-          "score": 61.5,
-          "predicted_time": "53.9",
+          "score": 61.4,
+          "predicted_time": "52.7",
           "time_diff": -1.24,
           "max_time_index": 52.5,
           "reasons": [
-            "ベース能力(予測タイム:53.9 / 指数:52.5): 52.5点",
+            "ベース能力(予測タイム:52.7 / 指数:52.5): 52.5点",
             "近5走掲示板級(複勝率30%/平均6.7位) +0.5pt",
             "接戦好走歴(着差0.3s) +1.0pt",
             "同コース適性高(複勝率33%) +1.0pt",
@@ -4674,7 +4695,7 @@
             "stable": 2.0
           },
           "original_score": 61.0,
-          "blend_reg": 0.02,
+          "blend_reg": -0.044,
           "mark": "☆"
         },
         {
@@ -4687,12 +4708,12 @@
           "popularity": "0",
           "jockey": "鈴木祐",
           "stable": "岩手佐々木由",
-          "score": 59.1,
-          "predicted_time": "53.9",
+          "score": 58.9,
+          "predicted_time": "52.6",
           "time_diff": -1.16,
           "max_time_index": 53.1,
           "reasons": [
-            "ベース能力(予測タイム:53.9 / 指数:53.1): 53.1点",
+            "ベース能力(予測タイム:52.6 / 指数:53.1): 53.1点",
             "ダート外枠優位(8枠) +1.0pt",
             "A評価騎手(鈴木祐) +1.0pt",
             "トップ厩舎・リーディング上位(岩手佐々木由) +1.0pt",
@@ -4754,7 +4775,7 @@
             "turn_apt": -2.0
           },
           "original_score": 55.1,
-          "blend_reg": 0.223,
+          "blend_reg": 0.12,
           "mark": "△"
         },
         {
@@ -4767,12 +4788,12 @@
           "popularity": "0",
           "jockey": "阿部英俊",
           "stable": "岩手三野宮通",
-          "score": 57.9,
-          "predicted_time": "53.8",
+          "score": 57.8,
+          "predicted_time": "52.6",
           "time_diff": -1.08,
           "max_time_index": 53.5,
           "reasons": [
-            "ベース能力(予測タイム:53.8 / 指数:53.5): 53.5点",
+            "ベース能力(予測タイム:52.6 / 指数:53.5): 53.5点",
             "A評価騎手(阿部英俊) +1.0pt",
             "トップ厩舎・リーディング上位(岩手三野宮通) +1.0pt",
             "前日(20261216)同会場好調騎手(阿部英俊) +1.0pt",
@@ -4833,7 +4854,7 @@
             "pace": -1.0
           },
           "original_score": 56.5,
-          "blend_reg": -0.531,
+          "blend_reg": -0.582,
           "mark": "△"
         },
         {
@@ -4846,12 +4867,12 @@
           "popularity": "0",
           "jockey": "斉藤友香",
           "stable": "岩手石川栄",
-          "score": 55.6,
-          "predicted_time": "54.5",
+          "score": 55.5,
+          "predicted_time": "53.3",
           "time_diff": -1.79,
           "max_time_index": 49.2,
           "reasons": [
-            "ベース能力(予測タイム:54.5 / 指数:49.2): 49.2点",
+            "ベース能力(予測タイム:53.3 / 指数:49.2): 49.2点",
             "ダート外枠優位(6枠) +1.0pt",
             "トップ厩舎・リーディング上位(岩手石川栄) +1.0pt",
             "前日(20261216)同会場好調騎手(斉藤友香) +1.0pt",
@@ -4911,7 +4932,7 @@
             "jockey": 1.0
           },
           "original_score": 53.2,
-          "blend_reg": -0.795,
+          "blend_reg": -0.844,
           "mark": "−"
         },
         {
@@ -4924,18 +4945,19 @@
           "popularity": "0",
           "jockey": "関本玲花",
           "stable": "岩手千葉幸喜",
-          "score": 55.5,
-          "predicted_time": "54.7",
+          "score": 54.4,
+          "predicted_time": "53.5",
           "time_diff": -1.99,
           "max_time_index": 48.0,
           "reasons": [
-            "ベース能力(予測タイム:54.7 / 指数:48.0): 48.0点",
+            "ベース能力(予測タイム:53.5 / 指数:48.0): 48.0点",
             "接戦好走歴(着差0.3s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "トップ厩舎・リーディング上位(岩手千葉幸喜) +1.0pt",
             "前日(20261216)同会場好調騎手(関本玲花) +1.0pt",
             "前日(20261216)同会場好調厩舎(岩手千葉幸喜) +1.0pt",
             "大幅な距離短縮(過去走平均1400m➔今回850m)",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt",
             "スローペース想定(後方届かず懸念) -1.0pt"
           ],
           "style_features": {
@@ -4991,17 +5013,18 @@
             "class": 1.0,
             "stable": 2.0,
             "jockey": 1.0,
+            "bracket": -1.5,
             "pace": -1.0
           },
-          "original_score": 52.0,
-          "blend_reg": -0.594,
+          "original_score": 50.5,
+          "blend_reg": -0.726,
           "mark": "−"
         }
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 08 (ホカミテダメ) 1点",
         "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算700円)】 馬単1着固定: 08 ➔ 01, 09, 07, 03, 05, 10, 04 (計 7点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算2100円)】 3連複1頭軸流し: 08 − 01, 09, 07, 03, 05, 10, 04 (計 21点) (実績ROI: 231.3%)"
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算2100円)】 3連複1頭軸流し: 08 − 01, 09, 07, 03, 05, 10, 04 (計 21点) (実績ROI: 180.5%)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "DOMINANT_AXIS",
@@ -5059,7 +5082,7 @@
                 "horse_name": "ホカミテダメ",
                 "bracket_num": "7",
                 "jockey": "村上忍",
-                "score": 70.4,
+                "score": 70.1,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.2
@@ -5069,7 +5092,7 @@
                 "horse_name": "コシタンタン",
                 "bracket_num": "7",
                 "jockey": "菅原辰徳",
-                "score": 63.3,
+                "score": 63.2,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 5.0
@@ -5079,7 +5102,7 @@
                 "horse_name": "リオンアンサー",
                 "bracket_num": "1",
                 "jockey": "高橋悠里",
-                "score": 65.8,
+                "score": 64.9,
                 "mark": "○",
                 "tactic": "先行",
                 "speed_score": 4.2
@@ -5104,7 +5127,7 @@
                 "horse_name": "ホカミテダメ",
                 "bracket_num": "7",
                 "jockey": "村上忍",
-                "score": 70.4,
+                "score": 70.1,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.2
@@ -5129,7 +5152,7 @@
                 "horse_name": "ホカミテダメ",
                 "bracket_num": "7",
                 "jockey": "村上忍",
-                "score": 70.4,
+                "score": 70.1,
                 "mark": "◎",
                 "tactic": "逃げ",
                 "speed_score": 8.2
@@ -5139,7 +5162,7 @@
                 "horse_name": "コシタンタン",
                 "bracket_num": "7",
                 "jockey": "菅原辰徳",
-                "score": 63.3,
+                "score": 63.2,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 5.0
@@ -5152,11 +5175,11 @@
       "race_diagnosis": {
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
-        "score_gap_1_2": 4.6,
-        "score_gap_5": 8.4,
+        "score_gap_1_2": 5.2,
+        "score_gap_5": 8.0,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
-        "bet_style": "【最適マトリクス推奨: 3連複1頭軸 (◎−○▲☆△) (実績ROI:231.3%)】",
-        "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 水沢 × 平場・前半(1-8R) × 1強型 (DOMINANT)では 3連複1頭軸 (◎−○▲☆△)(ROI 231.3%) および 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 216.1%) が最高パフォーマンスを記録]"
+        "bet_style": "【最適マトリクス推奨: 3連複1頭軸 (◎−○▲☆△) (実績ROI:180.5%)】",
+        "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 水沢 × 平場・前半(1-8R) × 1強型 (DOMINANT)では 3連複1頭軸 (◎−○▲☆△)(ROI 180.5%) および 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 162.1%) が最高パフォーマンスを記録]"
       }
     },
     {
@@ -5168,7 +5191,7 @@
         "race_name": "C2",
         "race_type": "ダ",
         "race_distance": "850m",
-        "condition": "−"
+        "condition": "重"
       },
       "predictions": [
         {
@@ -5181,12 +5204,12 @@
           "popularity": "0",
           "jockey": "山本聡哉",
           "stable": "岩手櫻田康二",
-          "score": 73.6,
-          "predicted_time": "52.4",
+          "score": 73.5,
+          "predicted_time": "51.2",
           "time_diff": 0.3,
           "max_time_index": 61.8,
           "reasons": [
-            "ベース能力(予測タイム:52.4 / 指数:61.8): 61.8点",
+            "ベース能力(予測タイム:51.2 / 指数:61.8): 61.8点",
             "近5走好走率極高(複勝率70%/平均4.0位) +2.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース超得意(複勝率100%) +2.0pt",
@@ -5259,7 +5282,7 @@
             "pace": 1.5
           },
           "original_score": 75.3,
-          "blend_reg": 1.978,
+          "blend_reg": 1.928,
           "mark": "◎"
         },
         {
@@ -5272,12 +5295,12 @@
           "popularity": "0",
           "jockey": "山本政聡",
           "stable": "岩手佐藤雅彦",
-          "score": 73.0,
-          "predicted_time": "52.3",
+          "score": 72.1,
+          "predicted_time": "51.0",
           "time_diff": 0.43,
           "max_time_index": 62.6,
           "reasons": [
-            "ベース能力(予測タイム:52.3 / 指数:62.6): 62.6点",
+            "ベース能力(予測タイム:51.0 / 指数:62.6): 62.6点",
             "近5走掲示板級(複勝率30%/平均6.0位) +0.5pt",
             "接戦好走歴(着差0.4s) +1.0pt",
             "同コース超得意(複勝率60%) +2.0pt",
@@ -5287,6 +5310,7 @@
             "トップ厩舎・リーディング上位(岩手佐藤雅彦) +1.0pt",
             "前日(20261216)同会場好調騎手(山本政聡) +1.0pt",
             "前日(20261216)同会場好調厩舎(岩手佐藤雅彦) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
           "style_features": {
@@ -5343,10 +5367,11 @@
             "class": 1.0,
             "jockey": 3.0,
             "stable": 2.0,
+            "bracket": -1.5,
             "pace": 1.5
           },
-          "original_score": 75.1,
-          "blend_reg": 1.767,
+          "original_score": 73.6,
+          "blend_reg": 1.737,
           "mark": "○"
         },
         {
@@ -5359,12 +5384,12 @@
           "popularity": "0",
           "jockey": "村上忍",
           "stable": "岩手陶文峰",
-          "score": 70.6,
-          "predicted_time": "52.4",
+          "score": 70.5,
+          "predicted_time": "51.2",
           "time_diff": 0.32,
           "max_time_index": 61.9,
           "reasons": [
-            "ベース能力(予測タイム:52.4 / 指数:61.9): 61.9点",
+            "ベース能力(予測タイム:51.2 / 指数:61.9): 61.9点",
             "近5走安定(複勝率44%/平均5.2位) +1.0pt",
             "接戦好走歴(着差0.5s) +1.0pt",
             "同コース超得意(複勝率100%) +2.0pt",
@@ -5435,7 +5460,7 @@
             "pace": 1.5
           },
           "original_score": 71.4,
-          "blend_reg": 1.568,
+          "blend_reg": 1.512,
           "mark": "▲"
         },
         {
@@ -5448,12 +5473,12 @@
           "popularity": "0",
           "jockey": "斉藤友香",
           "stable": "岩手飯田弘道",
-          "score": 69.7,
-          "predicted_time": "52.1",
+          "score": 69.6,
+          "predicted_time": "50.9",
           "time_diff": 0.63,
           "max_time_index": 63.8,
           "reasons": [
-            "ベース能力(予測タイム:52.1 / 指数:63.8): 63.8点",
+            "ベース能力(予測タイム:50.9 / 指数:63.8): 63.8点",
             "近5走安定(複勝率40%/平均6.2位) +1.0pt",
             "接戦好走歴(着差0.4s) +1.0pt",
             "同コース超得意(複勝率100%) +2.0pt",
@@ -5518,7 +5543,7 @@
             "pace": 1.5
           },
           "original_score": 72.8,
-          "blend_reg": 0.901,
+          "blend_reg": 0.868,
           "mark": "☆"
         },
         {
@@ -5531,12 +5556,12 @@
           "popularity": "0",
           "jockey": "小林凌",
           "stable": "岩手飯田弘道",
-          "score": 64.7,
-          "predicted_time": "52.9",
+          "score": 64.6,
+          "predicted_time": "51.6",
           "time_diff": -0.15,
           "max_time_index": 59.1,
           "reasons": [
-            "ベース能力(予測タイム:52.9 / 指数:59.1): 59.1点",
+            "ベース能力(予測タイム:51.6 / 指数:59.1): 59.1点",
             "近5走掲示板級(複勝率20%/平均5.3位) +0.5pt",
             "接戦好走歴(着差0.4s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -5600,83 +5625,7 @@
             "pace": 1.5
           },
           "original_score": 65.1,
-          "blend_reg": 0.451,
-          "mark": "☆"
-        },
-        {
-          "horse_id": "2021104919",
-          "horse_num": "2",
-          "bracket_num": "2",
-          "horse_name": "ロッサヴィール",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "山本聡紀",
-          "stable": "岩手飯田弘道",
-          "score": 62.1,
-          "predicted_time": "52.9",
-          "time_diff": -0.2,
-          "max_time_index": 58.8,
-          "reasons": [
-            "ベース能力(予測タイム:52.9 / 指数:58.8): 58.8点",
-            "近5走掲示板級(複勝率0%/平均6.6位) +0.5pt",
-            "A評価騎手(山本聡紀) +1.0pt",
-            "前日(20261216)同会場好調騎手(山本聡紀) +1.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.507,
-            "front_rate": 0.0,
-            "closing_3f": 37.16,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 58.8,
-            "place_rate_5": 0.0,
-            "avg_rank_5": 6.6,
-            "peak_rating": 66.0,
-            "recent_rating": 63.5,
-            "bracket": 2,
-            "weight_diff": 0.0,
-            "prev_rank": 4,
-            "jockey_fukusho_rate": 25.0,
-            "jockey_rides": 364,
-            "stable_fukusho_rate": 22.943722943722943,
-            "is_s_jockey": false,
-            "is_a_jockey": true,
-            "is_top_stable": false,
-            "distance_diff_avg": -200.0,
-            "distance_diff_prev": 0,
-            "prev_is_central": 0,
-            "central_rate_5": 0.0,
-            "central_best_rank": null,
-            "is_transfer_first": 0,
-            "is_exchange": 0,
-            "is_graded": 0,
-            "local_rate_5": 0.2,
-            "exchange_local": 0.0,
-            "bias_days_ago": 4,
-            "age": 5,
-            "is_female": 0,
-            "is_gelding": 0,
-            "female_young": 0,
-            "female_summer": 0,
-            "closing_top3_rate_5": null,
-            "closing_rank_avg_3": null,
-            "closing_rank_runs": 0,
-            "horse_num_int": 2,
-            "is_odd_num": 0,
-            "gate_wait": 0
-          },
-          "raw_reasons": [],
-          "peak_rating": 66.0,
-          "recent_rating": 63.5,
-          "score_components": {
-            "base": 58.8,
-            "place_rate": 0.5,
-            "jockey": 2.0
-          },
-          "original_score": 61.3,
-          "blend_reg": 0.178,
+          "blend_reg": 0.415,
           "mark": "☆"
         },
         {
@@ -5689,12 +5638,12 @@
           "popularity": "0",
           "jockey": "岩本怜",
           "stable": "岩手三野宮通",
-          "score": 61.8,
-          "predicted_time": "53.3",
+          "score": 61.4,
+          "predicted_time": "52.0",
           "time_diff": -0.56,
           "max_time_index": 56.6,
           "reasons": [
-            "ベース能力(予測タイム:53.3 / 指数:56.6): 56.6点",
+            "ベース能力(予測タイム:52.0 / 指数:56.6): 56.6点",
             "ダート外枠優位(6枠) +1.0pt",
             "A評価騎手(岩本怜) +1.0pt",
             "トップ厩舎・リーディング上位(岩手三野宮通) +1.0pt",
@@ -5755,7 +5704,85 @@
             "stable": 2.0
           },
           "original_score": 61.6,
-          "blend_reg": 0.012,
+          "blend_reg": -0.142,
+          "mark": "☆"
+        },
+        {
+          "horse_id": "2021104919",
+          "horse_num": "2",
+          "bracket_num": "2",
+          "horse_name": "ロッサヴィール",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "山本聡紀",
+          "stable": "岩手飯田弘道",
+          "score": 61.4,
+          "predicted_time": "51.7",
+          "time_diff": -0.2,
+          "max_time_index": 58.8,
+          "reasons": [
+            "ベース能力(予測タイム:51.7 / 指数:58.8): 58.8点",
+            "近5走掲示板級(複勝率0%/平均6.6位) +0.5pt",
+            "A評価騎手(山本聡紀) +1.0pt",
+            "前日(20261216)同会場好調騎手(山本聡紀) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.507,
+            "front_rate": 0.0,
+            "closing_3f": 37.16,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 58.8,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 6.6,
+            "peak_rating": 66.0,
+            "recent_rating": 63.5,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": 4,
+            "jockey_fukusho_rate": 25.0,
+            "jockey_rides": 364,
+            "stable_fukusho_rate": 22.943722943722943,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": false,
+            "distance_diff_avg": -200.0,
+            "distance_diff_prev": 0,
+            "prev_is_central": 0,
+            "central_rate_5": 0.0,
+            "central_best_rank": null,
+            "is_transfer_first": 0,
+            "is_exchange": 0,
+            "is_graded": 0,
+            "local_rate_5": 0.2,
+            "exchange_local": 0.0,
+            "bias_days_ago": 4,
+            "age": 5,
+            "is_female": 0,
+            "is_gelding": 0,
+            "female_young": 0,
+            "female_summer": 0,
+            "closing_top3_rate_5": null,
+            "closing_rank_avg_3": null,
+            "closing_rank_runs": 0,
+            "horse_num_int": 2,
+            "is_odd_num": 0,
+            "gate_wait": 0
+          },
+          "raw_reasons": [],
+          "peak_rating": 66.0,
+          "recent_rating": 63.5,
+          "score_components": {
+            "base": 58.8,
+            "place_rate": 0.5,
+            "jockey": 2.0,
+            "bracket": -1.5
+          },
+          "original_score": 59.8,
+          "blend_reg": 0.188,
           "mark": "△"
         },
         {
@@ -5768,12 +5795,12 @@
           "popularity": "0",
           "jockey": "坂井瑛音",
           "stable": "岩手吉田司",
-          "score": 61.5,
-          "predicted_time": "53.3",
+          "score": 61.3,
+          "predicted_time": "52.1",
           "time_diff": -0.63,
           "max_time_index": 56.2,
           "reasons": [
-            "ベース能力(予測タイム:53.3 / 指数:56.2): 56.2点",
+            "ベース能力(予測タイム:52.1 / 指数:56.2): 56.2点",
             "近5走安定(複勝率40%/平均5.6位) +1.0pt",
             "最高スピード(接戦差0.2s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -5840,7 +5867,7 @@
             "turn_apt": -2.0
           },
           "original_score": 61.7,
-          "blend_reg": -0.156,
+          "blend_reg": -0.217,
           "mark": "△"
         },
         {
@@ -5853,12 +5880,12 @@
           "popularity": "0",
           "jockey": "関本玲花",
           "stable": "岩手関本浩司",
-          "score": 58.0,
-          "predicted_time": "54.0",
-          "time_diff": -1.33,
-          "max_time_index": 52.0,
+          "score": 58.1,
+          "predicted_time": "52.8",
+          "time_diff": -1.32,
+          "max_time_index": 52.1,
           "reasons": [
-            "ベース能力(予測タイム:54.0 / 指数:52.0): 52.0点",
+            "ベース能力(予測タイム:52.8 / 指数:52.1): 52.1点",
             "近5走掲示板級(複勝率30%/平均7.0位) +0.5pt",
             "接戦好走歴(着差0.5s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -5877,7 +5904,7 @@
             "style_runs": 5
           },
           "features": {
-            "base_index": 52.0,
+            "base_index": 52.1,
             "place_rate_5": 30.0,
             "avg_rank_5": 7.0,
             "peak_rating": 66.0,
@@ -5918,7 +5945,7 @@
           "peak_rating": 66.0,
           "recent_rating": 50.3,
           "score_components": {
-            "base": 52.0,
+            "base": 52.1,
             "place_rate": 0.5,
             "close_finish": 1.0,
             "class": 1.0,
@@ -5928,8 +5955,8 @@
             "turn_apt": -2.0,
             "pace": 1.5
           },
-          "original_score": 58.0,
-          "blend_reg": -0.79,
+          "original_score": 58.1,
+          "blend_reg": -0.784,
           "mark": "−"
         },
         {
@@ -5942,12 +5969,12 @@
           "popularity": "0",
           "jockey": "鈴木祐",
           "stable": "岩手永田幸宏",
-          "score": 55.9,
-          "predicted_time": "54.3",
+          "score": 55.7,
+          "predicted_time": "53.1",
           "time_diff": -1.63,
           "max_time_index": 50.2,
           "reasons": [
-            "ベース能力(予測タイム:54.3 / 指数:50.2): 50.2点",
+            "ベース能力(予測タイム:53.1 / 指数:50.2): 50.2点",
             "ダート外枠優位(5枠) +1.0pt",
             "A評価騎手(鈴木祐) +1.0pt",
             "トップ厩舎・リーディング上位(岩手永田幸宏) +1.0pt",
@@ -6009,7 +6036,7 @@
             "pace": -1.0
           },
           "original_score": 53.2,
-          "blend_reg": -0.667,
+          "blend_reg": -0.759,
           "mark": "−"
         }
       ],
@@ -6079,7 +6106,7 @@
                 "horse_name": "ウロンブランカ",
                 "bracket_num": "4",
                 "jockey": "斉藤友香",
-                "score": 69.7,
+                "score": 69.6,
                 "mark": "☆",
                 "tactic": "逃げ",
                 "speed_score": 8.8
@@ -6089,7 +6116,7 @@
                 "horse_name": "メインテーマ",
                 "bracket_num": "8",
                 "jockey": "村上忍",
-                "score": 70.6,
+                "score": 70.5,
                 "mark": "▲",
                 "tactic": "先行",
                 "speed_score": 5.0
@@ -6099,7 +6126,7 @@
                 "horse_name": "ゴールドサイカ",
                 "bracket_num": "7",
                 "jockey": "山本聡哉",
-                "score": 73.6,
+                "score": 73.5,
                 "mark": "◎",
                 "tactic": "先行",
                 "speed_score": 4.5
@@ -6124,7 +6151,7 @@
                 "horse_name": "ウロンブランカ",
                 "bracket_num": "4",
                 "jockey": "斉藤友香",
-                "score": 69.7,
+                "score": 69.6,
                 "mark": "☆",
                 "tactic": "逃げ",
                 "speed_score": 8.8
@@ -6149,7 +6176,7 @@
                 "horse_name": "ウロンブランカ",
                 "bracket_num": "4",
                 "jockey": "斉藤友香",
-                "score": 69.7,
+                "score": 69.6,
                 "mark": "☆",
                 "tactic": "逃げ",
                 "speed_score": 8.8
@@ -6159,7 +6186,7 @@
                 "horse_name": "メインテーマ",
                 "bracket_num": "8",
                 "jockey": "村上忍",
-                "score": 70.6,
+                "score": 70.5,
                 "mark": "▲",
                 "tactic": "先行",
                 "speed_score": 5.0
@@ -6172,11 +6199,11 @@
       "race_diagnosis": {
         "chaos_type": "標準〜好カード (2強・一騎討ち)",
         "chaos_stars": "★★☆☆☆ (中)",
-        "score_gap_1_2": 0.6,
+        "score_gap_1_2": 1.4,
         "score_gap_5": 8.9,
         "axis_confidence": "【Aランク】有力2強 (◎○接戦)",
-        "bet_style": "【最適マトリクス推奨: 馬単BOX (上位4頭) (実績ROI:300.1%)】",
-        "short_summary": "◎と○の指数が拮抗している【2強・一騎討ち型】レースです。◎・○の単勝2頭押さえおよび馬単折り返し・3連単裏表フォーメーションで効率よく高配当を狙います。 [過去データ検証: 水沢 × 平場・前半(1-8R) × 2強型 (DUO_BATTLE)では 馬単BOX (上位4頭)(ROI 300.1%) および 馬連BOX (上位4頭)(ROI 258.3%) が最高パフォーマンスを記録]"
+        "bet_style": "【最適マトリクス推奨: 馬単BOX (上位4頭) (実績ROI:324.6%)】",
+        "short_summary": "◎と○の指数が拮抗している【2強・一騎討ち型】レースです。◎・○の単勝2頭押さえおよび馬単折り返し・3連単裏表フォーメーションで効率よく高配当を狙います。 [過去データ検証: 水沢 × 平場・前半(1-8R) × 2強型 (DUO_BATTLE)では 馬単BOX (上位4頭)(ROI 324.6%) および 馬連BOX (上位4頭)(ROI 279.4%) が最高パフォーマンスを記録]"
       }
     },
     {
@@ -6188,7 +6215,7 @@
         "race_name": "C1",
         "race_type": "ダ",
         "race_distance": "1400m",
-        "condition": "−"
+        "condition": "重"
       },
       "predictions": [
         {
@@ -6202,11 +6229,11 @@
           "jockey": "高松亮",
           "stable": "岩手佐藤雅彦",
           "score": 70.4,
-          "predicted_time": "1:30.5",
+          "predicted_time": "1:29.2",
           "time_diff": 0.13,
           "max_time_index": 60.8,
           "reasons": [
-            "ベース能力(予測タイム:1:30.5 / 指数:60.8): 60.8点",
+            "ベース能力(予測タイム:1:29.2 / 指数:60.8): 60.8点",
             "近5走掲示板級(複勝率30%/平均5.4位) +0.5pt",
             "接戦好走歴(着差0.3s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -6273,7 +6300,7 @@
             "stable": 2.0
           },
           "original_score": 69.3,
-          "blend_reg": 1.906,
+          "blend_reg": 1.89,
           "mark": "◎"
         },
         {
@@ -6286,12 +6313,12 @@
           "popularity": "0",
           "jockey": "山本政聡",
           "stable": "岩手三野宮通",
-          "score": 65.8,
-          "predicted_time": "1:31.2",
+          "score": 65.6,
+          "predicted_time": "1:29.9",
           "time_diff": -0.5,
           "max_time_index": 57.0,
           "reasons": [
-            "ベース能力(予測タイム:1:31.2 / 指数:57.0): 57.0点",
+            "ベース能力(予測タイム:1:29.9 / 指数:57.0): 57.0点",
             "近5走安定(複勝率40%/平均4.1位) +1.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同コース適性高(複勝率33%) +1.0pt",
@@ -6359,7 +6386,7 @@
             "stable": 2.0
           },
           "original_score": 67.5,
-          "blend_reg": 0.424,
+          "blend_reg": 0.36,
           "mark": "○"
         },
         {
@@ -6372,12 +6399,12 @@
           "popularity": "0",
           "jockey": "高橋悠里",
           "stable": "岩手伊藤和忍",
-          "score": 64.7,
-          "predicted_time": "1:31.5",
+          "score": 64.6,
+          "predicted_time": "1:30.1",
           "time_diff": -0.78,
           "max_time_index": 55.3,
           "reasons": [
-            "ベース能力(予測タイム:1:31.5 / 指数:55.3): 55.3点",
+            "ベース能力(予測タイム:1:30.1 / 指数:55.3): 55.3点",
             "近5走掲示板級(複勝率20%/平均6.0位) +0.5pt",
             "接戦好走歴(着差0.3s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -6442,7 +6469,7 @@
             "stable": 2.0
           },
           "original_score": 62.8,
-          "blend_reg": 0.902,
+          "blend_reg": 0.87,
           "mark": "▲"
         },
         {
@@ -6455,12 +6482,12 @@
           "popularity": "0",
           "jockey": "村上忍",
           "stable": "岩手石川栄",
-          "score": 63.7,
-          "predicted_time": "1:31.3",
+          "score": 63.5,
+          "predicted_time": "1:30.0",
           "time_diff": -0.62,
           "max_time_index": 56.3,
           "reasons": [
-            "ベース能力(予測タイム:1:31.3 / 指数:56.3): 56.3点",
+            "ベース能力(予測タイム:1:30.0 / 指数:56.3): 56.3点",
             "近5走掲示板級(複勝率20%/平均6.6位) +0.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(7枠) +1.0pt",
@@ -6527,7 +6554,7 @@
             "turn_apt": -2.0
           },
           "original_score": 61.8,
-          "blend_reg": 0.703,
+          "blend_reg": 0.646,
           "mark": "☆"
         },
         {
@@ -6540,12 +6567,12 @@
           "popularity": "0",
           "jockey": "菅原辰徳",
           "stable": "岩手瀬戸幸一",
-          "score": 62.7,
-          "predicted_time": "1:30.9",
+          "score": 62.6,
+          "predicted_time": "1:29.5",
           "time_diff": -0.19,
           "max_time_index": 58.8,
           "reasons": [
-            "ベース能力(予測タイム:1:30.9 / 指数:58.8): 58.8点",
+            "ベース能力(予測タイム:1:29.5 / 指数:58.8): 58.8点",
             "近5走掲示板級(複勝率33%/平均5.7位) +0.5pt",
             "最高スピード(接戦差0.2s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -6613,7 +6640,7 @@
             "turn_apt": -2.0
           },
           "original_score": 63.8,
-          "blend_reg": -0.087,
+          "blend_reg": -0.134,
           "mark": "☆"
         },
         {
@@ -6626,12 +6653,12 @@
           "popularity": "0",
           "jockey": "阿部英俊",
           "stable": "岩手及川良春",
-          "score": 62.2,
-          "predicted_time": "1:31.0",
+          "score": 61.9,
+          "predicted_time": "1:29.7",
           "time_diff": -0.35,
           "max_time_index": 57.9,
           "reasons": [
-            "ベース能力(予測タイム:1:31.0 / 指数:57.9): 57.9点",
+            "ベース能力(予測タイム:1:29.7 / 指数:57.9): 57.9点",
             "近5走安定(複勝率20%/平均4.4位) +1.0pt",
             "接戦好走歴(着差0.5s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -6695,7 +6722,7 @@
             "stable": 1.0
           },
           "original_score": 63.9,
-          "blend_reg": -0.305,
+          "blend_reg": -0.41,
           "mark": "☆"
         },
         {
@@ -6708,12 +6735,12 @@
           "popularity": "0",
           "jockey": "坂井瑛音",
           "stable": "岩手及川良春",
-          "score": 61.2,
-          "predicted_time": "1:31.0",
+          "score": 61.1,
+          "predicted_time": "1:29.7",
           "time_diff": -0.34,
           "max_time_index": 58.0,
           "reasons": [
-            "ベース能力(予測タイム:1:31.0 / 指数:58.0): 58.0点",
+            "ベース能力(予測タイム:1:29.7 / 指数:58.0): 58.0点",
             "ダート外枠優位(5枠) +1.0pt",
             "S評価騎手(坂井瑛音) +2.0pt",
             "前日(20261216)同会場好調厩舎(岩手及川良春) +1.0pt"
@@ -6772,7 +6799,7 @@
             "stable": 1.0
           },
           "original_score": 62.0,
-          "blend_reg": -0.318,
+          "blend_reg": -0.364,
           "mark": "△"
         },
         {
@@ -6785,15 +6812,16 @@
           "popularity": "0",
           "jockey": "小林凌",
           "stable": "岩手飯田弘道",
-          "score": 61.0,
-          "predicted_time": "1:30.8",
+          "score": 60.2,
+          "predicted_time": "1:29.5",
           "time_diff": -0.11,
           "max_time_index": 59.3,
           "reasons": [
-            "ベース能力(予測タイム:1:30.8 / 指数:59.3): 59.3点",
+            "ベース能力(予測タイム:1:29.5 / 指数:59.3): 59.3点",
             "近5走掲示板級(複勝率0%/平均6.4位) +0.5pt",
             "A評価騎手(小林凌) +1.0pt",
-            "前日(20261216)同会場好調騎手(小林凌) +1.0pt"
+            "前日(20261216)同会場好調騎手(小林凌) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
           "style_features": {
             "early_ratio": 0.917,
@@ -6845,10 +6873,11 @@
           "score_components": {
             "base": 59.3,
             "place_rate": 0.5,
-            "jockey": 2.0
+            "jockey": 2.0,
+            "bracket": -1.5
           },
-          "original_score": 61.8,
-          "blend_reg": -0.358,
+          "original_score": 60.3,
+          "blend_reg": -0.393,
           "mark": "△"
         },
         {
@@ -6862,11 +6891,11 @@
           "jockey": "塚本涼人",
           "stable": "岩手酒井仁",
           "score": 60.1,
-          "predicted_time": "1:31.3",
+          "predicted_time": "1:30.0",
           "time_diff": -0.68,
           "max_time_index": 55.9,
           "reasons": [
-            "ベース能力(予測タイム:1:31.3 / 指数:55.9): 55.9点",
+            "ベース能力(予測タイム:1:30.0 / 指数:55.9): 55.9点",
             "近5走安定(複勝率40%/平均5.1位) +1.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -6937,7 +6966,7 @@
             "turn_apt": -2.0
           },
           "original_score": 60.4,
-          "blend_reg": -0.423,
+          "blend_reg": -0.426,
           "mark": "−"
         },
         {
@@ -6950,12 +6979,12 @@
           "popularity": "0",
           "jockey": "関本玲花",
           "stable": "岩手千葉博次",
-          "score": 58.9,
-          "predicted_time": "1:31.2",
+          "score": 58.8,
+          "predicted_time": "1:29.9",
           "time_diff": -0.51,
           "max_time_index": 57.0,
           "reasons": [
-            "ベース能力(予測タイム:1:31.2 / 指数:57.0): 57.0点",
+            "ベース能力(予測タイム:1:29.9 / 指数:57.0): 57.0点",
             "近5走掲示板級(複勝率10%/平均6.5位) +0.5pt",
             "接戦好走歴(着差0.4s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -7020,7 +7049,7 @@
             "turn_apt": -2.0
           },
           "original_score": 59.5,
-          "blend_reg": -0.74,
+          "blend_reg": -0.765,
           "mark": "−"
         },
         {
@@ -7033,18 +7062,19 @@
           "popularity": "0",
           "jockey": "岩本怜",
           "stable": "岩手三野宮通",
-          "score": 58.8,
-          "predicted_time": "1:31.8",
+          "score": 58.2,
+          "predicted_time": "1:30.5",
           "time_diff": -1.15,
           "max_time_index": 53.1,
           "reasons": [
-            "ベース能力(予測タイム:1:31.8 / 指数:53.1): 53.1点",
+            "ベース能力(予測タイム:1:30.5 / 指数:53.1): 53.1点",
             "近5走掲示板級(複勝率20%/平均6.7位) +0.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(岩本怜) +1.0pt",
             "トップ厩舎・リーディング上位(岩手三野宮通) +1.0pt",
             "前日(20261216)同会場好調騎手(岩本怜) +1.0pt",
-            "前日(20261216)同会場好調厩舎(岩手三野宮通) +1.0pt"
+            "前日(20261216)同会場好調厩舎(岩手三野宮通) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
           "style_features": {
             "early_ratio": 0.478,
@@ -7098,17 +7128,18 @@
             "place_rate": 0.5,
             "class": 1.0,
             "jockey": 2.0,
-            "stable": 2.0
+            "stable": 2.0,
+            "bracket": -1.5
           },
-          "original_score": 58.6,
-          "blend_reg": -0.591,
+          "original_score": 57.1,
+          "blend_reg": -0.539,
           "mark": "−"
         }
       ],
       "recommended_bets": {
         "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算100円)】 単勝: 07 (トキノシャトー) 1点",
         "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算700円)】 馬単1着固定: 07 ➔ 06, 03, 09, 10, 04, 05, 01 (計 7点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算2100円)】 3連複1頭軸流し: 07 − 06, 03, 09, 10, 04, 05, 01 (計 21点) (実績ROI: 231.3%)"
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (★マトリクス推奨/予算2100円)】 3連複1頭軸流し: 07 − 06, 03, 09, 10, 04, 05, 01 (計 21点) (実績ROI: 180.5%)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "DOMINANT_AXIS",
@@ -7176,7 +7207,7 @@
                 "horse_name": "アークエタニティ",
                 "bracket_num": "3",
                 "jockey": "高橋悠里",
-                "score": 64.7,
+                "score": 64.6,
                 "mark": "▲",
                 "tactic": "逃げ",
                 "speed_score": 7.8
@@ -7186,7 +7217,7 @@
                 "horse_name": "ノワスティエ",
                 "bracket_num": "2",
                 "jockey": "岩本怜",
-                "score": 58.8,
+                "score": 58.2,
                 "mark": "−",
                 "tactic": "差し",
                 "speed_score": 3.3200000000000003
@@ -7246,7 +7277,7 @@
                 "horse_name": "アークエタニティ",
                 "bracket_num": "3",
                 "jockey": "高橋悠里",
-                "score": 64.7,
+                "score": 64.6,
                 "mark": "▲",
                 "tactic": "逃げ",
                 "speed_score": 7.8
@@ -7259,11 +7290,11 @@
       "race_diagnosis": {
         "chaos_type": "堅調レース (1強・軸不動)",
         "chaos_stars": "★☆☆☆☆ (低)",
-        "score_gap_1_2": 4.6,
-        "score_gap_5": 7.7,
+        "score_gap_1_2": 4.8,
+        "score_gap_5": 7.8,
         "axis_confidence": "【Sランク】鉄板軸 (圧倒的一強)",
-        "bet_style": "【最適マトリクス推奨: 3連複1頭軸 (◎−○▲☆△) (実績ROI:231.3%)】",
-        "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 水沢 × 平場・前半(1-8R) × 1強型 (DOMINANT)では 3連複1頭軸 (◎−○▲☆△)(ROI 231.3%) および 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 216.1%) が最高パフォーマンスを記録]"
+        "bet_style": "【最適マトリクス推奨: 3連複1頭軸 (◎−○▲☆△) (実績ROI:180.5%)】",
+        "short_summary": "1位馬の指数が抜け出ている【1強・軸不動型】レースです。◎を軸に本線絞りで手堅く狙う戦略が有効です。 [過去データ検証: 水沢 × 平場・前半(1-8R) × 1強型 (DOMINANT)では 3連複1頭軸 (◎−○▲☆△)(ROI 180.5%) および 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 162.1%) が最高パフォーマンスを記録]"
       }
     },
     {
@@ -7275,7 +7306,7 @@
         "race_name": "C1",
         "race_type": "ダ",
         "race_distance": "1400m",
-        "condition": "−"
+        "condition": "重"
       },
       "predictions": [
         {
@@ -7288,12 +7319,12 @@
           "popularity": "0",
           "jockey": "菅原辰徳",
           "stable": "岩手瀬戸幸一",
-          "score": 65.9,
-          "predicted_time": "1:31.0",
+          "score": 65.8,
+          "predicted_time": "1:29.7",
           "time_diff": -0.33,
           "max_time_index": 58.0,
           "reasons": [
-            "ベース能力(予測タイム:1:31.0 / 指数:58.0): 58.0点",
+            "ベース能力(予測タイム:1:29.7 / 指数:58.0): 58.0点",
             "近5走掲示板級(複勝率30%/平均6.7位) +0.5pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース超得意(複勝率60%) +2.0pt",
@@ -7361,93 +7392,8 @@
             "stable": 1.0
           },
           "original_score": 68.5,
-          "blend_reg": 0.246,
+          "blend_reg": 0.204,
           "mark": "◎"
-        },
-        {
-          "horse_id": "2022102656",
-          "horse_num": "1",
-          "bracket_num": "1",
-          "horse_name": "フークタオユエン",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "山本政聡",
-          "stable": "岩手関本浩司",
-          "score": 65.5,
-          "predicted_time": "1:30.7",
-          "time_diff": -0.01,
-          "max_time_index": 59.9,
-          "reasons": [
-            "ベース能力(予測タイム:1:30.7 / 指数:59.9): 59.9点",
-            "近5走掲示板級(複勝率20%/平均5.6位) +0.5pt",
-            "接戦好走歴(着差0.3s) +1.0pt",
-            "同コース適性高(複勝率40%) +1.0pt",
-            "【右回り適性良好】同回り過去走(複勝率40% / 2/5走) +1.0pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "S評価騎手(山本政聡) +2.0pt",
-            "トップ厩舎・リーディング上位(岩手関本浩司) +1.0pt",
-            "前日(20261216)同会場好調騎手(山本政聡) +1.0pt",
-            "前日(20261216)同会場好調厩舎(岩手関本浩司) +1.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.548,
-            "front_rate": 0.4,
-            "closing_3f": 39.8,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 59.9,
-            "place_rate_5": 20.0,
-            "avg_rank_5": 5.6,
-            "peak_rating": 73.0,
-            "recent_rating": 68.7,
-            "bracket": 1,
-            "weight_diff": 0.0,
-            "prev_rank": 10,
-            "jockey_fukusho_rate": 46.13003095975232,
-            "jockey_rides": 323,
-            "stable_fukusho_rate": 18.97810218978102,
-            "is_s_jockey": true,
-            "is_a_jockey": false,
-            "is_top_stable": true,
-            "distance_diff_avg": 0.0,
-            "distance_diff_prev": 0,
-            "prev_is_central": 0,
-            "central_rate_5": 0.0,
-            "central_best_rank": null,
-            "is_transfer_first": 0,
-            "is_exchange": 0,
-            "is_graded": 0,
-            "local_rate_5": 0.6,
-            "exchange_local": 0.0,
-            "bias_days_ago": 4,
-            "age": 4,
-            "is_female": 0,
-            "is_gelding": 1,
-            "female_young": 0,
-            "female_summer": 0,
-            "closing_top3_rate_5": null,
-            "closing_rank_avg_3": null,
-            "closing_rank_runs": 0,
-            "horse_num_int": 1,
-            "is_odd_num": 1,
-            "gate_wait": 11
-          },
-          "raw_reasons": [],
-          "peak_rating": 73.0,
-          "recent_rating": 68.7,
-          "score_components": {
-            "base": 59.9,
-            "place_rate": 2.5,
-            "close_finish": 1.0,
-            "class": 1.0,
-            "jockey": 3.0,
-            "stable": 2.0
-          },
-          "original_score": 69.4,
-          "blend_reg": -0.076,
-          "mark": "○"
         },
         {
           "horse_id": "2021106114",
@@ -7460,11 +7406,11 @@
           "jockey": "坂井瑛音",
           "stable": "岩手小林義明",
           "score": 65.0,
-          "predicted_time": "1:30.5",
+          "predicted_time": "1:29.2",
           "time_diff": 0.2,
           "max_time_index": 61.2,
           "reasons": [
-            "ベース能力(予測タイム:1:30.5 / 指数:61.2): 61.2点",
+            "ベース能力(予測タイム:1:29.2 / 指数:61.2): 61.2点",
             "近5走好走率極高(複勝率67%/平均4.9位) +2.0pt",
             "接戦好走歴(着差0.4s) +1.0pt",
             "同コース適性高(複勝率40%) +1.0pt",
@@ -7533,7 +7479,94 @@
             "turn_apt": -2.0
           },
           "original_score": 69.2,
-          "blend_reg": -0.236,
+          "blend_reg": -0.254,
+          "mark": "○"
+        },
+        {
+          "horse_id": "2022102656",
+          "horse_num": "1",
+          "bracket_num": "1",
+          "horse_name": "フークタオユエン",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "山本政聡",
+          "stable": "岩手関本浩司",
+          "score": 64.7,
+          "predicted_time": "1:29.4",
+          "time_diff": -0.01,
+          "max_time_index": 59.9,
+          "reasons": [
+            "ベース能力(予測タイム:1:29.4 / 指数:59.9): 59.9点",
+            "近5走掲示板級(複勝率20%/平均5.6位) +0.5pt",
+            "接戦好走歴(着差0.3s) +1.0pt",
+            "同コース適性高(複勝率40%) +1.0pt",
+            "【右回り適性良好】同回り過去走(複勝率40% / 2/5走) +1.0pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "S評価騎手(山本政聡) +2.0pt",
+            "トップ厩舎・リーディング上位(岩手関本浩司) +1.0pt",
+            "前日(20261216)同会場好調騎手(山本政聡) +1.0pt",
+            "前日(20261216)同会場好調厩舎(岩手関本浩司) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.548,
+            "front_rate": 0.4,
+            "closing_3f": 39.8,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 59.9,
+            "place_rate_5": 20.0,
+            "avg_rank_5": 5.6,
+            "peak_rating": 73.0,
+            "recent_rating": 68.7,
+            "bracket": 1,
+            "weight_diff": 0.0,
+            "prev_rank": 10,
+            "jockey_fukusho_rate": 46.13003095975232,
+            "jockey_rides": 323,
+            "stable_fukusho_rate": 18.97810218978102,
+            "is_s_jockey": true,
+            "is_a_jockey": false,
+            "is_top_stable": true,
+            "distance_diff_avg": 0.0,
+            "distance_diff_prev": 0,
+            "prev_is_central": 0,
+            "central_rate_5": 0.0,
+            "central_best_rank": null,
+            "is_transfer_first": 0,
+            "is_exchange": 0,
+            "is_graded": 0,
+            "local_rate_5": 0.6,
+            "exchange_local": 0.0,
+            "bias_days_ago": 4,
+            "age": 4,
+            "is_female": 0,
+            "is_gelding": 1,
+            "female_young": 0,
+            "female_summer": 0,
+            "closing_top3_rate_5": null,
+            "closing_rank_avg_3": null,
+            "closing_rank_runs": 0,
+            "horse_num_int": 1,
+            "is_odd_num": 1,
+            "gate_wait": 11
+          },
+          "raw_reasons": [],
+          "peak_rating": 73.0,
+          "recent_rating": 68.7,
+          "score_components": {
+            "base": 59.9,
+            "place_rate": 2.5,
+            "close_finish": 1.0,
+            "class": 1.0,
+            "jockey": 3.0,
+            "stable": 2.0,
+            "bracket": -1.5
+          },
+          "original_score": 67.9,
+          "blend_reg": -0.104,
           "mark": "▲"
         },
         {
@@ -7546,12 +7579,12 @@
           "popularity": "0",
           "jockey": "塚本涼人",
           "stable": "岩手酒井仁",
-          "score": 64.5,
-          "predicted_time": "1:31.4",
+          "score": 64.4,
+          "predicted_time": "1:30.1",
           "time_diff": -0.73,
           "max_time_index": 55.6,
           "reasons": [
-            "ベース能力(予測タイム:1:31.4 / 指数:55.6): 55.6点",
+            "ベース能力(予測タイム:1:30.1 / 指数:55.6): 55.6点",
             "近5走掲示板級(複勝率30%/平均5.1位) +0.5pt",
             "最高スピード(接戦差0.2s) +1.5pt",
             "同コース超得意(複勝率60%) +2.0pt",
@@ -7620,7 +7653,7 @@
             "other": 1.0
           },
           "original_score": 67.1,
-          "blend_reg": -0.007,
+          "blend_reg": -0.047,
           "mark": "☆"
         },
         {
@@ -7633,12 +7666,12 @@
           "popularity": "0",
           "jockey": "鈴木祐",
           "stable": "岩手櫻田浩樹",
-          "score": 63.2,
-          "predicted_time": "1:30.8",
+          "score": 63.1,
+          "predicted_time": "1:29.5",
           "time_diff": -0.15,
           "max_time_index": 59.1,
           "reasons": [
-            "ベース能力(予測タイム:1:30.8 / 指数:59.1): 59.1点",
+            "ベース能力(予測タイム:1:29.5 / 指数:59.1): 59.1点",
             "近5走掲示板級(複勝率20%/平均8.0位) +0.5pt",
             "最高スピード(接戦差0.2s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -7703,84 +7736,7 @@
             "other": 1.0
           },
           "original_score": 65.1,
-          "blend_reg": -0.148,
-          "mark": "☆"
-        },
-        {
-          "horse_id": "2020102251",
-          "horse_num": "2",
-          "bracket_num": "2",
-          "horse_name": "キタノパッション",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "岩本怜",
-          "stable": "岩手三野宮通",
-          "score": 62.2,
-          "predicted_time": "1:30.5",
-          "time_diff": 0.14,
-          "max_time_index": 60.9,
-          "reasons": [
-            "ベース能力(予測タイム:1:30.5 / 指数:60.9): 60.9点",
-            "A評価騎手(岩本怜) +1.0pt",
-            "トップ厩舎・リーディング上位(岩手三野宮通) +1.0pt",
-            "前日(20261216)同会場好調騎手(岩本怜) +1.0pt",
-            "前日(20261216)同会場好調厩舎(岩手三野宮通) +1.0pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.46,
-            "front_rate": 0.0,
-            "closing_3f": 39.6,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 60.9,
-            "place_rate_5": 0.0,
-            "avg_rank_5": 9.7,
-            "peak_rating": 54.0,
-            "recent_rating": 51.3,
-            "bracket": 2,
-            "weight_diff": 0.0,
-            "prev_rank": 11,
-            "jockey_fukusho_rate": 21.768707482993197,
-            "jockey_rides": 294,
-            "stable_fukusho_rate": 25.462962962962965,
-            "is_s_jockey": false,
-            "is_a_jockey": true,
-            "is_top_stable": true,
-            "distance_diff_avg": 200.0,
-            "distance_diff_prev": 0,
-            "prev_is_central": 0,
-            "central_rate_5": 0.0,
-            "central_best_rank": null,
-            "is_transfer_first": 0,
-            "is_exchange": 0,
-            "is_graded": 0,
-            "local_rate_5": 0.4,
-            "exchange_local": 0.0,
-            "bias_days_ago": 4,
-            "age": 6,
-            "is_female": 1,
-            "is_gelding": 0,
-            "female_young": 0,
-            "female_summer": 0,
-            "closing_top3_rate_5": null,
-            "closing_rank_avg_3": null,
-            "closing_rank_runs": 0,
-            "horse_num_int": 2,
-            "is_odd_num": 0,
-            "gate_wait": 0
-          },
-          "raw_reasons": [],
-          "peak_rating": 54.0,
-          "recent_rating": 51.3,
-          "score_components": {
-            "base": 60.9,
-            "jockey": 2.0,
-            "stable": 2.0
-          },
-          "original_score": 64.9,
-          "blend_reg": -0.506,
+          "blend_reg": -0.167,
           "mark": "☆"
         },
         {
@@ -7793,12 +7749,12 @@
           "popularity": "0",
           "jockey": "佐々木志",
           "stable": "岩手小林俊彦",
-          "score": 62.1,
-          "predicted_time": "1:31.1",
+          "score": 62.2,
+          "predicted_time": "1:29.8",
           "time_diff": -0.39,
           "max_time_index": 57.7,
           "reasons": [
-            "ベース能力(予測タイム:1:31.1 / 指数:57.7): 57.7点",
+            "ベース能力(予測タイム:1:29.8 / 指数:57.7): 57.7点",
             "近5走安定(複勝率40%/平均5.1位) +1.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース超得意(複勝率50%) +2.0pt",
@@ -7870,8 +7826,8 @@
             "other": -0.5
           },
           "original_score": 65.7,
-          "blend_reg": -0.681,
-          "mark": "△"
+          "blend_reg": -0.673,
+          "mark": "☆"
         },
         {
           "horse_id": "2019103476",
@@ -7883,12 +7839,12 @@
           "popularity": "0",
           "jockey": "関本玲花",
           "stable": "岩手千葉博次",
-          "score": 62.0,
-          "predicted_time": "1:30.7",
+          "score": 61.9,
+          "predicted_time": "1:29.4",
           "time_diff": -0.06,
           "max_time_index": 59.6,
           "reasons": [
-            "ベース能力(予測タイム:1:30.7 / 指数:59.6): 59.6点",
+            "ベース能力(予測タイム:1:29.4 / 指数:59.6): 59.6点",
             "接戦好走歴(着差0.4s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(5枠) +1.0pt",
@@ -7949,7 +7905,86 @@
             "jockey": 1.0
           },
           "original_score": 63.6,
-          "blend_reg": -0.307,
+          "blend_reg": -0.345,
+          "mark": "△"
+        },
+        {
+          "horse_id": "2020102251",
+          "horse_num": "2",
+          "bracket_num": "2",
+          "horse_name": "キタノパッション",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "岩本怜",
+          "stable": "岩手三野宮通",
+          "score": 61.4,
+          "predicted_time": "1:29.2",
+          "time_diff": 0.14,
+          "max_time_index": 60.9,
+          "reasons": [
+            "ベース能力(予測タイム:1:29.2 / 指数:60.9): 60.9点",
+            "A評価騎手(岩本怜) +1.0pt",
+            "トップ厩舎・リーディング上位(岩手三野宮通) +1.0pt",
+            "前日(20261216)同会場好調騎手(岩本怜) +1.0pt",
+            "前日(20261216)同会場好調厩舎(岩手三野宮通) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.46,
+            "front_rate": 0.0,
+            "closing_3f": 39.6,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 60.9,
+            "place_rate_5": 0.0,
+            "avg_rank_5": 9.7,
+            "peak_rating": 54.0,
+            "recent_rating": 51.3,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": 11,
+            "jockey_fukusho_rate": 21.768707482993197,
+            "jockey_rides": 294,
+            "stable_fukusho_rate": 25.462962962962965,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true,
+            "distance_diff_avg": 200.0,
+            "distance_diff_prev": 0,
+            "prev_is_central": 0,
+            "central_rate_5": 0.0,
+            "central_best_rank": null,
+            "is_transfer_first": 0,
+            "is_exchange": 0,
+            "is_graded": 0,
+            "local_rate_5": 0.4,
+            "exchange_local": 0.0,
+            "bias_days_ago": 4,
+            "age": 6,
+            "is_female": 1,
+            "is_gelding": 0,
+            "female_young": 0,
+            "female_summer": 0,
+            "closing_top3_rate_5": null,
+            "closing_rank_avg_3": null,
+            "closing_rank_runs": 0,
+            "horse_num_int": 2,
+            "is_odd_num": 0,
+            "gate_wait": 0
+          },
+          "raw_reasons": [],
+          "peak_rating": 54.0,
+          "recent_rating": 51.3,
+          "score_components": {
+            "base": 60.9,
+            "jockey": 2.0,
+            "stable": 2.0,
+            "bracket": -1.5
+          },
+          "original_score": 63.4,
+          "blend_reg": -0.517,
           "mark": "△"
         },
         {
@@ -7962,12 +7997,12 @@
           "popularity": "0",
           "jockey": "小林凌",
           "stable": "岩手酒井仁",
-          "score": 60.5,
-          "predicted_time": "1:31.5",
+          "score": 60.4,
+          "predicted_time": "1:30.1",
           "time_diff": -0.78,
           "max_time_index": 55.3,
           "reasons": [
-            "ベース能力(予測タイム:1:31.5 / 指数:55.3): 55.3点",
+            "ベース能力(予測タイム:1:30.1 / 指数:55.3): 55.3点",
             "近5走掲示板級(複勝率22%/平均8.0位) +0.5pt",
             "同コース適性高(複勝率40%) +1.0pt",
             "【右回り適性良好】同回り過去走(複勝率40% / 2/5走) +1.0pt",
@@ -8036,7 +8071,7 @@
             "turn_apt": -2.0
           },
           "original_score": 61.8,
-          "blend_reg": -0.552,
+          "blend_reg": -0.608,
           "mark": "△"
         },
         {
@@ -8049,12 +8084,12 @@
           "popularity": "0",
           "jockey": "斉藤友香",
           "stable": "岩手斉藤雄一",
-          "score": 59.9,
-          "predicted_time": "1:31.0",
+          "score": 59.8,
+          "predicted_time": "1:29.7",
           "time_diff": -0.34,
           "max_time_index": 58.0,
           "reasons": [
-            "ベース能力(予測タイム:1:31.0 / 指数:58.0): 58.0点",
+            "ベース能力(予測タイム:1:29.7 / 指数:58.0): 58.0点",
             "近5走掲示板級(複勝率0%/平均6.8位) +0.5pt",
             "ダート外枠優位(7枠) +1.0pt",
             "トップ厩舎・リーディング上位(岩手斉藤雄一) +1.0pt",
@@ -8118,7 +8153,7 @@
             "turn_apt": -2.0
           },
           "original_score": 60.5,
-          "blend_reg": -0.543,
+          "blend_reg": -0.565,
           "mark": "△"
         },
         {
@@ -8132,11 +8167,11 @@
           "jockey": "南郷家全",
           "stable": "岩手櫻田浩樹",
           "score": 57.1,
-          "predicted_time": "1:31.4",
+          "predicted_time": "1:30.1",
           "time_diff": -0.7,
           "max_time_index": 55.8,
           "reasons": [
-            "ベース能力(予測タイム:1:31.4 / 指数:55.8): 55.8点",
+            "ベース能力(予測タイム:1:30.1 / 指数:55.8): 55.8点",
             "近5走掲示板級(複勝率30%/平均6.1位) +0.5pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -8199,7 +8234,7 @@
             "prev_race": -2.0
           },
           "original_score": 57.8,
-          "blend_reg": -1.101,
+          "blend_reg": -1.111,
           "mark": "−"
         },
         {
@@ -8213,11 +8248,11 @@
           "jockey": "山本聡紀",
           "stable": "岩手高橋純",
           "score": 56.4,
-          "predicted_time": "1:32.0",
+          "predicted_time": "1:30.7",
           "time_diff": -1.36,
           "max_time_index": 51.8,
           "reasons": [
-            "ベース能力(予測タイム:1:32.0 / 指数:51.8): 51.8点",
+            "ベース能力(予測タイム:1:30.7 / 指数:51.8): 51.8点",
             "A評価騎手(山本聡紀) +1.0pt",
             "トップ厩舎・リーディング上位(岩手高橋純) +1.0pt",
             "前日(20261216)同会場好調騎手(山本聡紀) +1.0pt",
@@ -8278,14 +8313,14 @@
             "other": -0.5
           },
           "original_score": 55.3,
-          "blend_reg": -0.901,
+          "blend_reg": -0.898,
           "mark": "−"
         }
       ],
       "recommended_bets": {
-        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 06, 01, 09 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 06, 01, 09, 04 (計 6点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 06, 01, 09, 04, 07 (計 10点)"
+        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 06, 09, 01 (計 3点)",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 06, 09, 01, 04 (計 6点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 06, 09, 01, 04, 07 (計 10点)"
       },
       "recommended_bets_detail": {
         "bet_pattern": "CHAOS_BOX",
@@ -8294,16 +8329,16 @@
           "type": "box",
           "horses": [
             "06",
-            "01",
-            "09"
+            "09",
+            "01"
           ]
         },
         "plan_b": {
           "type": "box",
           "horses": [
             "06",
-            "01",
             "09",
+            "01",
             "04"
           ]
         },
@@ -8311,8 +8346,8 @@
           "type": "box",
           "horses": [
             "06",
-            "01",
             "09",
+            "01",
             "04",
             "07"
           ]
@@ -8324,7 +8359,7 @@
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
           "target_time": "1:29.0",
-          "suitable_horses": "6番カレンルシェルブル、1番フークタオユエン、9番ヤマショウクイーン、2番キタノパッション",
+          "suitable_horses": "6番カレンルシェルブル、9番ヤマショウクイーン、1番フークタオユエン、11番エルモドーロ",
           "formation": {
             "escape": "4ヒロシゲウェーブ, 7デンコウセッカ, 2キタノパッション",
             "leading": "1フークタオユエン, 9ヤマショウクイーン, 6カレンルシェルブル, 12ライヴケチャップ",
@@ -8336,7 +8371,7 @@
                 "horse_name": "ヒロシゲウェーブ",
                 "bracket_num": "4",
                 "jockey": "塚本涼人",
-                "score": 64.5,
+                "score": 64.4,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 4.4
@@ -8346,7 +8381,7 @@
                 "horse_name": "デンコウセッカ",
                 "bracket_num": "6",
                 "jockey": "鈴木祐",
-                "score": 63.2,
+                "score": 63.1,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 3.5999999999999996
@@ -8356,20 +8391,20 @@
                 "horse_name": "キタノパッション",
                 "bracket_num": "2",
                 "jockey": "岩本怜",
-                "score": 62.2,
-                "mark": "☆",
+                "score": 61.4,
+                "mark": "△",
                 "tactic": "差し",
                 "speed_score": 3.44
               }
             ]
           },
-          "insight": "テンの速度を誇る4ヒロシゲウェーブ、7デンコウセッカ、2キタノパッションが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す6カレンルシェルブル、1フークタオユエンらに絶好の展開が向きます。"
+          "insight": "テンの速度を誇る4ヒロシゲウェーブ、7デンコウセッカ、2キタノパッションが激しいハナ争いを繰り広げて前半3Fが引き締まったハイペースへ。先頭集団が牽制し合うことで、好位待機・中団から差す6カレンルシェルブル、9ヤマショウクイーンらに絶好の展開が向きます。"
         },
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 25,
           "target_time": "1:31.0",
-          "suitable_horses": "4番ヒロシゲウェーブ、7番デンコウセッカ、6番カレンルシェルブル、1番フークタオユエン",
+          "suitable_horses": "4番ヒロシゲウェーブ、7番デンコウセッカ、6番カレンルシェルブル、9番ヤマショウクイーン",
           "formation": {
             "escape": "4ヒロシゲウェーブ",
             "leading": "7デンコウセッカ, 2キタノパッション, 1フークタオユエン, 9ヤマショウクイーン",
@@ -8381,7 +8416,7 @@
                 "horse_name": "ヒロシゲウェーブ",
                 "bracket_num": "4",
                 "jockey": "塚本涼人",
-                "score": 64.5,
+                "score": 64.4,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 4.4
@@ -8394,7 +8429,7 @@
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
           "target_time": "1:29.8",
-          "suitable_horses": "6番カレンルシェルブル、1番フークタオユエン、9番ヤマショウクイーン、4番ヒロシゲウェーブ、7番デンコウセッカ",
+          "suitable_horses": "6番カレンルシェルブル、9番ヤマショウクイーン、1番フークタオユエン、4番ヒロシゲウェーブ、7番デンコウセッカ",
           "formation": {
             "escape": "4ヒロシゲウェーブ, 7デンコウセッカ",
             "leading": "2キタノパッション, 1フークタオユエン, 9ヤマショウクイーン, 6カレンルシェルブル",
@@ -8406,7 +8441,7 @@
                 "horse_name": "ヒロシゲウェーブ",
                 "bracket_num": "4",
                 "jockey": "塚本涼人",
-                "score": 64.5,
+                "score": 64.4,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 4.4
@@ -8416,7 +8451,7 @@
                 "horse_name": "デンコウセッカ",
                 "bracket_num": "6",
                 "jockey": "鈴木祐",
-                "score": 63.2,
+                "score": 63.1,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 3.5999999999999996
@@ -8429,11 +8464,11 @@
       "race_diagnosis": {
         "chaos_type": "大混戦レース (波乱警戒・ヒモ荒れ)",
         "chaos_stars": "★★★★★ (高)",
-        "score_gap_1_2": 0.4,
+        "score_gap_1_2": 0.8,
         "score_gap_5": 2.7,
         "axis_confidence": "【Cランク】混戦軸 (軸崩れ警戒)",
-        "bet_style": "【最適マトリクス推奨: ワイドBOX (上位4頭) (実績ROI:70.2%)】",
-        "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 水沢 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)では ワイドBOX (上位4頭)(ROI 70.2%) および 単勝2頭 (◎,○)(ROI 56.0%) が最高パフォーマンスを記録]"
+        "bet_style": "【最適マトリクス推奨: ワイドBOX (上位4頭) (実績ROI:74.2%)】",
+        "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 水沢 × 平場・前半(1-8R) × 大混戦型 (CHAOS_BOX)では ワイドBOX (上位4頭)(ROI 74.2%) および 単勝2頭 (◎,○)(ROI 55.2%) が最高パフォーマンスを記録]"
       }
     },
     {
@@ -8445,7 +8480,7 @@
         "race_name": "C1",
         "race_type": "ダ",
         "race_distance": "1400m",
-        "condition": "−"
+        "condition": "重"
       },
       "predictions": [
         {
@@ -8458,12 +8493,12 @@
           "popularity": "0",
           "jockey": "山本聡哉",
           "stable": "岩手畠山信一",
-          "score": 72.5,
-          "predicted_time": "1:30.2",
+          "score": 72.4,
+          "predicted_time": "1:28.9",
           "time_diff": 0.46,
           "max_time_index": 62.7,
           "reasons": [
-            "ベース能力(予測タイム:1:30.2 / 指数:62.7): 62.7点",
+            "ベース能力(予測タイム:1:28.9 / 指数:62.7): 62.7点",
             "近5走好走率極高(複勝率60%/平均3.9位) +2.0pt",
             "同コース超得意(複勝率80%) +2.0pt",
             "【右回り超得意】同回り過去走(複勝率80% / 4/5走) +1.5pt",
@@ -8530,7 +8565,7 @@
             "stable": 2.0
           },
           "original_score": 75.2,
-          "blend_reg": 1.563,
+          "blend_reg": 1.502,
           "mark": "◎"
         },
         {
@@ -8543,12 +8578,12 @@
           "popularity": "0",
           "jockey": "山本政聡",
           "stable": "岩手斉藤雄一",
-          "score": 72.1,
-          "predicted_time": "1:30.3",
+          "score": 71.9,
+          "predicted_time": "1:29.0",
           "time_diff": 0.36,
           "max_time_index": 62.2,
           "reasons": [
-            "ベース能力(予測タイム:1:30.3 / 指数:62.2): 62.2点",
+            "ベース能力(予測タイム:1:29.0 / 指数:62.2): 62.2点",
             "近5走好走率極高(複勝率70%/平均2.8位) +2.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース超得意(複勝率100%) +2.0pt",
@@ -8617,7 +8652,7 @@
             "stable": 2.0
           },
           "original_score": 76.2,
-          "blend_reg": 1.182,
+          "blend_reg": 1.112,
           "mark": "○"
         },
         {
@@ -8630,12 +8665,12 @@
           "popularity": "0",
           "jockey": "高松亮",
           "stable": "岩手佐藤雅彦",
-          "score": 71.9,
-          "predicted_time": "1:30.4",
+          "score": 71.7,
+          "predicted_time": "1:29.1",
           "time_diff": 0.27,
           "max_time_index": 61.6,
           "reasons": [
-            "ベース能力(予測タイム:1:30.4 / 指数:61.6): 61.6点",
+            "ベース能力(予測タイム:1:29.1 / 指数:61.6): 61.6点",
             "近5走好走率極高(複勝率60%/平均3.6位) +2.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同コース超得意(複勝率62%) +2.0pt",
@@ -8708,7 +8743,7 @@
             "pace": 1.5
           },
           "original_score": 75.1,
-          "blend_reg": 1.357,
+          "blend_reg": 1.279,
           "mark": "▲"
         },
         {
@@ -8721,12 +8756,12 @@
           "popularity": "0",
           "jockey": "小林凌",
           "stable": "岩手陶文峰",
-          "score": 65.2,
-          "predicted_time": "1:30.7",
+          "score": 65.1,
+          "predicted_time": "1:29.4",
           "time_diff": -0.01,
           "max_time_index": 60.0,
           "reasons": [
-            "ベース能力(予測タイム:1:30.7 / 指数:60.0): 60.0点",
+            "ベース能力(予測タイム:1:29.4 / 指数:60.0): 60.0点",
             "近5走掲示板級(複勝率20%/平均6.2位) +0.5pt",
             "同コース適性高(複勝率33%) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -8789,7 +8824,7 @@
             "stable": 1.0
           },
           "original_score": 65.5,
-          "blend_reg": 0.562,
+          "blend_reg": 0.529,
           "mark": "☆"
         },
         {
@@ -8802,18 +8837,19 @@
           "popularity": "0",
           "jockey": "斉藤友香",
           "stable": "岩手木村暁",
-          "score": 64.0,
-          "predicted_time": "1:31.0",
+          "score": 63.2,
+          "predicted_time": "1:29.7",
           "time_diff": -0.32,
           "max_time_index": 58.1,
           "reasons": [
-            "ベース能力(予測タイム:1:31.0 / 指数:58.1): 58.1点",
+            "ベース能力(予測タイム:1:29.7 / 指数:58.1): 58.1点",
             "近5走掲示板級(複勝率30%/平均6.7位) +0.5pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "トップ厩舎・リーディング上位(岩手木村暁) +1.0pt",
             "前日(20261216)同会場好調騎手(斉藤友香) +1.0pt",
             "前日(20261216)同会場好調厩舎(岩手木村暁) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt",
             "スローペース想定(単騎前残り恵まれ) +1.5pt"
           ],
           "style_features": {
@@ -8870,10 +8906,11 @@
             "class": 1.0,
             "stable": 2.0,
             "jockey": 1.0,
+            "bracket": -1.5,
             "pace": 1.5
           },
-          "original_score": 65.6,
-          "blend_reg": 0.062,
+          "original_score": 64.1,
+          "blend_reg": 0.079,
           "mark": "☆"
         },
         {
@@ -8886,12 +8923,12 @@
           "popularity": "0",
           "jockey": "鈴木祐",
           "stable": "岩手小林俊彦",
-          "score": 63.2,
-          "predicted_time": "1:31.1",
+          "score": 63.1,
+          "predicted_time": "1:29.8",
           "time_diff": -0.46,
           "max_time_index": 57.2,
           "reasons": [
-            "ベース能力(予測タイム:1:31.1 / 指数:57.2): 57.2点",
+            "ベース能力(予測タイム:1:29.8 / 指数:57.2): 57.2点",
             "近5走掲示板級(複勝率11%/平均5.2位) +0.5pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(8枠) +1.0pt",
@@ -8959,7 +8996,7 @@
             "pace": 1.5
           },
           "original_score": 62.2,
-          "blend_reg": 0.453,
+          "blend_reg": 0.406,
           "mark": "☆"
         },
         {
@@ -8973,11 +9010,11 @@
           "jockey": "高橋悠里",
           "stable": "岩手永田幸宏",
           "score": 62.7,
-          "predicted_time": "1:30.9",
+          "predicted_time": "1:29.6",
           "time_diff": -0.23,
           "max_time_index": 58.6,
           "reasons": [
-            "ベース能力(予測タイム:1:30.9 / 指数:58.6): 58.6点",
+            "ベース能力(予測タイム:1:29.6 / 指数:58.6): 58.6点",
             "近5走掲示板級(複勝率0%/平均6.7位) +0.5pt",
             "接戦好走歴(着差0.4s) +1.0pt",
             "ダート外枠優位(7枠) +1.0pt",
@@ -9044,7 +9081,7 @@
             "turn_apt": -2.0
           },
           "original_score": 64.1,
-          "blend_reg": -0.126,
+          "blend_reg": -0.157,
           "mark": "△"
         },
         {
@@ -9058,11 +9095,11 @@
           "jockey": "岩本怜",
           "stable": "岩手橘友和",
           "score": 59.4,
-          "predicted_time": "1:31.6",
+          "predicted_time": "1:30.2",
           "time_diff": -0.89,
           "max_time_index": 54.7,
           "reasons": [
-            "ベース能力(予測タイム:1:31.6 / 指数:54.7): 54.7点",
+            "ベース能力(予測タイム:1:30.2 / 指数:54.7): 54.7点",
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(岩本怜) +1.0pt",
             "トップ厩舎・リーディング上位(岩手橘友和) +1.0pt",
@@ -9137,11 +9174,11 @@
           "jockey": "佐々木志",
           "stable": "岩手飯田弘道",
           "score": 59.2,
-          "predicted_time": "1:31.2",
+          "predicted_time": "1:29.9",
           "time_diff": -0.51,
           "max_time_index": 56.9,
           "reasons": [
-            "ベース能力(予測タイム:1:31.2 / 指数:56.9): 56.9点",
+            "ベース能力(予測タイム:1:29.9 / 指数:56.9): 56.9点",
             "ダート外枠優位(5枠) +1.0pt",
             "A評価騎手(佐々木志) +1.0pt"
           ],
@@ -9198,7 +9235,7 @@
             "jockey": 1.0
           },
           "original_score": 58.9,
-          "blend_reg": -0.486,
+          "blend_reg": -0.501,
           "mark": "△"
         },
         {
@@ -9212,11 +9249,11 @@
           "jockey": "坂井瑛音",
           "stable": "岩手千葉博次",
           "score": 57.0,
-          "predicted_time": "1:31.2",
+          "predicted_time": "1:29.9",
           "time_diff": -0.58,
           "max_time_index": 56.5,
           "reasons": [
-            "ベース能力(予測タイム:1:31.2 / 指数:56.5): 56.5点",
+            "ベース能力(予測タイム:1:29.9 / 指数:56.5): 56.5点",
             "ダート外枠優位(7枠) +1.0pt",
             "S評価騎手(坂井瑛音) +2.0pt",
             "【自動検出負け要因】小回り会場(水沢)大外枠(7枠)被せられ・距離ロスリスク -2.0pt"
@@ -9275,7 +9312,7 @@
             "turn_apt": -2.0
           },
           "original_score": 57.5,
-          "blend_reg": -1.09,
+          "blend_reg": -1.112,
           "mark": "−"
         },
         {
@@ -9288,17 +9325,18 @@
           "popularity": "0",
           "jockey": "塚本涼人",
           "stable": "岩手畠山信一",
-          "score": 56.3,
-          "predicted_time": "1:32.2",
+          "score": 55.6,
+          "predicted_time": "1:30.8",
           "time_diff": -1.48,
           "max_time_index": 51.1,
           "reasons": [
-            "ベース能力(予測タイム:1:32.2 / 指数:51.1): 51.1点",
+            "ベース能力(予測タイム:1:30.8 / 指数:51.1): 51.1点",
             "接戦好走歴(着差0.5s) +1.0pt",
             "A評価騎手(塚本涼人) +1.0pt",
             "トップ厩舎・リーディング上位(岩手畠山信一) +1.0pt",
             "前日(20261216)同会場好調騎手(塚本涼人) +1.0pt",
-            "前日(20261216)同会場好調厩舎(岩手畠山信一) +1.0pt"
+            "前日(20261216)同会場好調厩舎(岩手畠山信一) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
           "style_features": {
             "early_ratio": 0.676,
@@ -9351,10 +9389,11 @@
             "base": 51.1,
             "close_finish": 1.0,
             "jockey": 2.0,
-            "stable": 2.0
+            "stable": 2.0,
+            "bracket": -1.5
           },
-          "original_score": 56.1,
-          "blend_reg": -1.097,
+          "original_score": 54.6,
+          "blend_reg": -1.093,
           "mark": "−"
         },
         {
@@ -9368,11 +9407,11 @@
           "jockey": "菅原辰徳",
           "stable": "岩手瀬戸幸一",
           "score": 55.6,
-          "predicted_time": "1:32.4",
+          "predicted_time": "1:31.1",
           "time_diff": -1.7,
           "max_time_index": 49.8,
           "reasons": [
-            "ベース能力(予測タイム:1:32.4 / 指数:49.8): 49.8点",
+            "ベース能力(予測タイム:1:31.1 / 指数:49.8): 49.8点",
             "ダート外枠優位(6枠) +1.0pt",
             "A評価騎手(菅原辰徳) +1.0pt",
             "前日(20261216)同会場好調騎手(菅原辰徳) +1.0pt",
@@ -9432,7 +9471,7 @@
             "stable": 1.0
           },
           "original_score": 53.8,
-          "blend_reg": -0.903,
+          "blend_reg": -0.938,
           "mark": "−"
         }
       ],
@@ -9490,7 +9529,7 @@
                 "horse_name": "アイノヴァルキリー",
                 "bracket_num": "8",
                 "jockey": "高松亮",
-                "score": 71.9,
+                "score": 71.7,
                 "mark": "▲",
                 "tactic": "逃げ",
                 "speed_score": 8.0
@@ -9500,7 +9539,7 @@
                 "horse_name": "ダンストンセリュー",
                 "bracket_num": "8",
                 "jockey": "鈴木祐",
-                "score": 63.2,
+                "score": 63.1,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 6.0
@@ -9510,7 +9549,7 @@
                 "horse_name": "マルケイファイン",
                 "bracket_num": "2",
                 "jockey": "斉藤友香",
-                "score": 64.0,
+                "score": 63.2,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 4.6
@@ -9535,7 +9574,7 @@
                 "horse_name": "アイノヴァルキリー",
                 "bracket_num": "8",
                 "jockey": "高松亮",
-                "score": 71.9,
+                "score": 71.7,
                 "mark": "▲",
                 "tactic": "逃げ",
                 "speed_score": 8.0
@@ -9560,7 +9599,7 @@
                 "horse_name": "アイノヴァルキリー",
                 "bracket_num": "8",
                 "jockey": "高松亮",
-                "score": 71.9,
+                "score": 71.7,
                 "mark": "▲",
                 "tactic": "逃げ",
                 "speed_score": 8.0
@@ -9570,7 +9609,7 @@
                 "horse_name": "ダンストンセリュー",
                 "bracket_num": "8",
                 "jockey": "鈴木祐",
-                "score": 63.2,
+                "score": 63.1,
                 "mark": "☆",
                 "tactic": "先行",
                 "speed_score": 6.0
@@ -9583,8 +9622,8 @@
       "race_diagnosis": {
         "chaos_type": "大混戦レース (波乱警戒・ヒモ荒れ)",
         "chaos_stars": "★★★★★ (高)",
-        "score_gap_1_2": 0.4,
-        "score_gap_5": 8.5,
+        "score_gap_1_2": 0.5,
+        "score_gap_5": 9.2,
         "axis_confidence": "【Cランク】混戦軸 (軸崩れ警戒)",
         "bet_style": "【最適マトリクス推奨: 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△) (実績ROI:239.3%)】",
         "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 水沢 × メイン・後半(9-12R) × 大混戦型 (CHAOS_BOX)では 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 239.3%) および 3連複2頭軸 (◎○−▲☆△)(ROI 137.8%) が最高パフォーマンスを記録]"
@@ -9599,7 +9638,7 @@
         "race_name": "C1",
         "race_type": "ダ",
         "race_distance": "1400m",
-        "condition": "−"
+        "condition": "重"
       },
       "predictions": [
         {
@@ -9612,12 +9651,12 @@
           "popularity": "0",
           "jockey": "山本政聡",
           "stable": "岩手佐藤雅彦",
-          "score": 73.6,
-          "predicted_time": "1:30.1",
+          "score": 72.8,
+          "predicted_time": "1:28.8",
           "time_diff": 0.59,
           "max_time_index": 63.6,
           "reasons": [
-            "ベース能力(予測タイム:1:30.1 / 指数:63.6): 63.6点",
+            "ベース能力(予測タイム:1:28.8 / 指数:63.6): 63.6点",
             "近5走好走率極高(複勝率80%/平均3.2位) +2.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース超得意(複勝率100%) +2.0pt",
@@ -9626,7 +9665,8 @@
             "S評価騎手(山本政聡) +2.0pt",
             "トップ厩舎・リーディング上位(岩手佐藤雅彦) +1.0pt",
             "前日(20261216)同会場好調騎手(山本政聡) +1.0pt",
-            "前日(20261216)同会場好調厩舎(岩手佐藤雅彦) +1.0pt"
+            "前日(20261216)同会場好調厩舎(岩手佐藤雅彦) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
           "style_features": {
             "early_ratio": 0.403,
@@ -9681,10 +9721,11 @@
             "close_finish": 1.5,
             "class": 1.0,
             "jockey": 3.0,
-            "stable": 2.0
+            "stable": 2.0,
+            "bracket": -1.5
           },
-          "original_score": 76.6,
-          "blend_reg": 1.707,
+          "original_score": 75.1,
+          "blend_reg": 1.716,
           "mark": "◎"
         },
         {
@@ -9698,11 +9739,11 @@
           "jockey": "山本聡哉",
           "stable": "岩手佐々木由",
           "score": 72.7,
-          "predicted_time": "1:30.0",
+          "predicted_time": "1:28.7",
           "time_diff": 0.67,
           "max_time_index": 64.0,
           "reasons": [
-            "ベース能力(予測タイム:1:30.0 / 指数:64.0): 64.0点",
+            "ベース能力(予測タイム:1:28.7 / 指数:64.0): 64.0点",
             "近5走安定(複勝率50%/平均5.0位) +1.0pt",
             "接戦好走歴(着差0.4s) +1.0pt",
             "同コース超得意(複勝率100%) +2.0pt",
@@ -9773,7 +9814,7 @@
             "turn_apt": -2.0
           },
           "original_score": 74.0,
-          "blend_reg": 1.898,
+          "blend_reg": 1.87,
           "mark": "○"
         },
         {
@@ -9786,12 +9827,12 @@
           "popularity": "0",
           "jockey": "高橋悠里",
           "stable": "岩手小林俊彦",
-          "score": 71.5,
-          "predicted_time": "1:29.9",
+          "score": 70.7,
+          "predicted_time": "1:28.6",
           "time_diff": 0.74,
           "max_time_index": 64.4,
           "reasons": [
-            "ベース能力(予測タイム:1:29.9 / 指数:64.4): 64.4点",
+            "ベース能力(予測タイム:1:28.6 / 指数:64.4): 64.4点",
             "近5走安定(複勝率30%/平均4.3位) +1.0pt",
             "接戦好走歴(着差0.4s) +1.0pt",
             "同コース超得意(複勝率50%) +2.0pt",
@@ -9800,7 +9841,8 @@
             "S評価騎手(高橋悠里) +2.0pt",
             "トップ厩舎・リーディング上位(岩手小林俊彦) +1.0pt",
             "前日(20261216)同会場好調騎手(高橋悠里) +1.0pt",
-            "前日(20261216)同会場好調厩舎(岩手小林俊彦) +1.0pt"
+            "前日(20261216)同会場好調厩舎(岩手小林俊彦) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
           "style_features": {
             "early_ratio": 0.427,
@@ -9855,10 +9897,11 @@
             "close_finish": 1.0,
             "class": 1.0,
             "jockey": 3.0,
-            "stable": 2.0
+            "stable": 2.0,
+            "bracket": -1.5
           },
-          "original_score": 75.4,
-          "blend_reg": 1.123,
+          "original_score": 73.9,
+          "blend_reg": 1.091,
           "mark": "▲"
         },
         {
@@ -9871,12 +9914,12 @@
           "popularity": "0",
           "jockey": "菅原辰徳",
           "stable": "岩手酒井仁",
-          "score": 70.2,
-          "predicted_time": "1:30.1",
+          "score": 70.1,
+          "predicted_time": "1:28.8",
           "time_diff": 0.54,
           "max_time_index": 63.2,
           "reasons": [
-            "ベース能力(予測タイム:1:30.1 / 指数:63.2): 63.2点",
+            "ベース能力(予測タイム:1:28.8 / 指数:63.2): 63.2点",
             "近5走安定(複勝率50%/平均3.6位) +1.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同コース超得意(複勝率75%) +2.0pt",
@@ -9943,7 +9986,7 @@
             "stable": 2.0
           },
           "original_score": 74.2,
-          "blend_reg": 0.84,
+          "blend_reg": 0.811,
           "mark": "☆"
         },
         {
@@ -9956,12 +9999,12 @@
           "popularity": "0",
           "jockey": "村上忍",
           "stable": "岩手酒井仁",
-          "score": 69.3,
-          "predicted_time": "1:31.0",
+          "score": 69.2,
+          "predicted_time": "1:29.7",
           "time_diff": -0.34,
           "max_time_index": 58.0,
           "reasons": [
-            "ベース能力(予測タイム:1:31.0 / 指数:58.0): 58.0点",
+            "ベース能力(予測タイム:1:29.7 / 指数:58.0): 58.0点",
             "近5走好走率極高(複勝率70%/平均3.2位) +2.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース超得意(複勝率100%) +2.0pt",
@@ -10028,7 +10071,7 @@
             "stable": 2.0
           },
           "original_score": 71.0,
-          "blend_reg": 1.117,
+          "blend_reg": 1.093,
           "mark": "☆"
         },
         {
@@ -10041,12 +10084,12 @@
           "popularity": "0",
           "jockey": "塚本涼人",
           "stable": "岩手瀬戸幸一",
-          "score": 68.4,
-          "predicted_time": "1:30.1",
+          "score": 68.3,
+          "predicted_time": "1:28.8",
           "time_diff": 0.56,
           "max_time_index": 63.3,
           "reasons": [
-            "ベース能力(予測タイム:1:30.1 / 指数:63.3): 63.3点",
+            "ベース能力(予測タイム:1:28.8 / 指数:63.3): 63.3点",
             "近5走安定(複勝率30%/平均4.6位) +1.0pt",
             "接戦好走歴(着差0.3s) +1.0pt",
             "同コース超得意(複勝率75%) +2.0pt",
@@ -10116,7 +10159,7 @@
             "turn_apt": -2.0
           },
           "original_score": 71.8,
-          "blend_reg": 0.598,
+          "blend_reg": 0.556,
           "mark": "☆"
         },
         {
@@ -10130,11 +10173,11 @@
           "jockey": "坂井瑛音",
           "stable": "岩手佐藤浩一",
           "score": 67.0,
-          "predicted_time": "1:30.5",
+          "predicted_time": "1:29.2",
           "time_diff": 0.19,
           "max_time_index": 61.1,
           "reasons": [
-            "ベース能力(予測タイム:1:30.5 / 指数:61.1): 61.1点",
+            "ベース能力(予測タイム:1:29.2 / 指数:61.1): 61.1点",
             "近5走安定(複勝率22%/平均4.6位) +1.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -10199,7 +10242,7 @@
             "stable": 1.0
           },
           "original_score": 68.6,
-          "blend_reg": 0.664,
+          "blend_reg": 0.693,
           "mark": "△"
         },
         {
@@ -10212,12 +10255,12 @@
           "popularity": "0",
           "jockey": "岩本怜",
           "stable": "岩手佐藤敏彦",
-          "score": 66.3,
-          "predicted_time": "1:30.3",
+          "score": 66.4,
+          "predicted_time": "1:29.0",
           "time_diff": 0.35,
           "max_time_index": 62.1,
           "reasons": [
-            "ベース能力(予測タイム:1:30.3 / 指数:62.1): 62.1点",
+            "ベース能力(予測タイム:1:29.0 / 指数:62.1): 62.1点",
             "近5走安定(複勝率40%/平均5.6位) +1.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース超得意(複勝率50%) +2.0pt",
@@ -10285,7 +10328,7 @@
             "turn_apt": -2.0
           },
           "original_score": 69.6,
-          "blend_reg": 0.218,
+          "blend_reg": 0.225,
           "mark": "△"
         },
         {
@@ -10298,12 +10341,12 @@
           "popularity": "0",
           "jockey": "山本聡紀",
           "stable": "岩手板垣吉則",
-          "score": 64.6,
-          "predicted_time": "1:30.7",
+          "score": 64.5,
+          "predicted_time": "1:29.4",
           "time_diff": -0.05,
           "max_time_index": 59.7,
           "reasons": [
-            "ベース能力(予測タイム:1:30.7 / 指数:59.7): 59.7点",
+            "ベース能力(予測タイム:1:29.4 / 指数:59.7): 59.7点",
             "近5走安定(複勝率40%/平均5.5位) +1.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -10371,7 +10414,7 @@
             "turn_apt": -2.0
           },
           "original_score": 65.2,
-          "blend_reg": 0.413,
+          "blend_reg": 0.374,
           "mark": "△"
         },
         {
@@ -10385,11 +10428,11 @@
           "jockey": "斉藤友香",
           "stable": "岩手石川栄",
           "score": 63.8,
-          "predicted_time": "1:30.8",
+          "predicted_time": "1:29.5",
           "time_diff": -0.14,
           "max_time_index": 59.2,
           "reasons": [
-            "ベース能力(予測タイム:1:30.8 / 指数:59.2): 59.2点",
+            "ベース能力(予測タイム:1:29.5 / 指数:59.2): 59.2点",
             "近5走安定(複勝率50%/平均4.6位) +1.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -10455,8 +10498,8 @@
             "jockey": 1.0
           },
           "original_score": 66.7,
-          "blend_reg": -0.204,
-          "mark": "△"
+          "blend_reg": -0.227,
+          "mark": "−"
         },
         {
           "horse_id": "2022100709",
@@ -10469,11 +10512,11 @@
           "jockey": "小林凌",
           "stable": "岩手橘友和",
           "score": 63.3,
-          "predicted_time": "1:31.2",
+          "predicted_time": "1:29.8",
           "time_diff": -0.49,
           "max_time_index": 57.1,
           "reasons": [
-            "ベース能力(予測タイム:1:31.2 / 指数:57.1): 57.1点",
+            "ベース能力(予測タイム:1:29.8 / 指数:57.1): 57.1点",
             "近5走安定(複勝率40%/平均4.5位) +1.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -10540,7 +10583,7 @@
             "stable": 2.0
           },
           "original_score": 65.6,
-          "blend_reg": -0.211,
+          "blend_reg": -0.215,
           "mark": "−"
         },
         {
@@ -10553,12 +10596,12 @@
           "popularity": "0",
           "jockey": "佐々木志",
           "stable": "岩手三野宮通",
-          "score": 59.9,
-          "predicted_time": "1:31.3",
+          "score": 60.0,
+          "predicted_time": "1:30.0",
           "time_diff": -0.67,
           "max_time_index": 56.0,
           "reasons": [
-            "ベース能力(予測タイム:1:31.3 / 指数:56.0): 56.0点",
+            "ベース能力(予測タイム:1:30.0 / 指数:56.0): 56.0点",
             "ダート外枠優位(5枠) +1.0pt",
             "A評価騎手(佐々木志) +1.0pt",
             "トップ厩舎・リーディング上位(岩手三野宮通) +1.0pt",
@@ -10618,40 +10661,52 @@
             "stable": 2.0
           },
           "original_score": 60.0,
-          "blend_reg": -0.438,
+          "blend_reg": -0.417,
           "mark": "−"
         }
       ],
       "recommended_bets": {
-        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイドBOX: 01, 12, 02 (計 3点)",
-        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算600円)】 馬連BOX: 01, 12, 02, 04 (計 6点)",
-        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算1000円)】 3連複BOX: 01, 12, 02, 04, 03 (計 10点)"
+        "【A. 手軽・少額プラン】": "🔰 【A. 手軽・少額プラン (予算300円)】 ワイド軸流し: 01 − 12, 02, 04 (計 3点)",
+        "【B. 堅実・本線プラン】": "🎯 【B. 堅実・本線プラン (予算800円)】 馬単2頭軸裏表: 本線 01 ⇄ 12 (2点) ＋ 相手 01,12 ➔ 02, 04, 03 (計 8点)",
+        "【C. 高配当・一発狙いプラン】": "🚀 【C. 高配当・一発狙いプラン (予算600円)】 3連単裏表フォーメーション: 1・2着: 01,12 ➔ 3着: 02, 04, 03 (計 6点)"
       },
       "recommended_bets_detail": {
-        "bet_pattern": "CHAOS_BOX",
-        "matrix_label": "水沢 × メイン・後半(9-12R) × 大混戦型 (CHAOS_BOX)",
+        "bet_pattern": "DUO_BATTLE",
+        "matrix_label": "水沢 × メイン・後半(9-12R) × 2強型 (DUO_BATTLE)",
         "plan_a": {
-          "type": "box",
-          "horses": [
-            "01",
-            "12",
-            "02"
-          ]
-        },
-        "plan_b": {
-          "type": "box",
-          "horses": [
-            "01",
+          "type": "nagashi",
+          "axis": [
+            "01"
+          ],
+          "partners": [
             "12",
             "02",
             "04"
           ]
         },
-        "plan_c": {
-          "type": "box",
-          "horses": [
+        "plan_b": {
+          "type": "umatan_duo",
+          "axes": [
             "01",
-            "12",
+            "12"
+          ],
+          "partners": [
+            "02",
+            "04",
+            "03"
+          ]
+        },
+        "plan_c": {
+          "type": "formation",
+          "first": [
+            "01",
+            "12"
+          ],
+          "second": [
+            "01",
+            "12"
+          ],
+          "third": [
             "02",
             "04",
             "03"
@@ -10686,7 +10741,7 @@
                 "horse_name": "ディーヴァドリーム",
                 "bracket_num": "8",
                 "jockey": "山本聡紀",
-                "score": 64.6,
+                "score": 64.5,
                 "mark": "△",
                 "tactic": "逃げ",
                 "speed_score": 7.8
@@ -10696,7 +10751,7 @@
                 "horse_name": "セイブロッケン",
                 "bracket_num": "7",
                 "jockey": "岩本怜",
-                "score": 66.3,
+                "score": 66.4,
                 "mark": "△",
                 "tactic": "先行",
                 "speed_score": 5.2
@@ -10756,7 +10811,7 @@
                 "horse_name": "ディーヴァドリーム",
                 "bracket_num": "8",
                 "jockey": "山本聡紀",
-                "score": 64.6,
+                "score": 64.5,
                 "mark": "△",
                 "tactic": "逃げ",
                 "speed_score": 7.8
@@ -10767,13 +10822,13 @@
         }
       },
       "race_diagnosis": {
-        "chaos_type": "大混戦レース (波乱警戒・ヒモ荒れ)",
-        "chaos_stars": "★★★★★ (高)",
-        "score_gap_1_2": 0.9,
-        "score_gap_5": 4.3,
-        "axis_confidence": "【Cランク】混戦軸 (軸崩れ警戒)",
-        "bet_style": "【最適マトリクス推奨: 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△) (実績ROI:239.3%)】",
-        "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 水沢 × メイン・後半(9-12R) × 大混戦型 (CHAOS_BOX)では 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 239.3%) および 3連複2頭軸 (◎○−▲☆△)(ROI 137.8%) が最高パフォーマンスを記録]"
+        "chaos_type": "標準〜好カード (2強・一騎討ち)",
+        "chaos_stars": "★★☆☆☆ (中)",
+        "score_gap_1_2": 0.1,
+        "score_gap_5": 3.6,
+        "axis_confidence": "【Aランク】有力2強 (◎○接戦)",
+        "bet_style": "【最適マトリクス推奨: 3連複2頭軸 (◎○−▲☆△) (実績ROI:2422.1%)】",
+        "short_summary": "◎と○の指数が拮抗している【2強・一騎討ち型】レースです。◎・○の単勝2頭押さえおよび馬単折り返し・3連単裏表フォーメーションで効率よく高配当を狙います。 [過去データ検証: 水沢 × メイン・後半(9-12R) × 2強型 (DUO_BATTLE)では 3連複2頭軸 (◎○−▲☆△)(ROI 2422.1%) および ワイド軸流し (◎−○▲)(ROI 813.8%) が最高パフォーマンスを記録]"
       }
     },
     {
@@ -10785,7 +10840,7 @@
         "race_name": "水仙特別(A)",
         "race_type": "ダ",
         "race_distance": "1600m",
-        "condition": "−"
+        "condition": "重"
       },
       "predictions": [
         {
@@ -10798,12 +10853,12 @@
           "popularity": "0",
           "jockey": "菅原辰徳",
           "stable": "岩手千葉博次",
-          "score": 71.8,
-          "predicted_time": "1:42.3",
+          "score": 71.6,
+          "predicted_time": "1:42.0",
           "time_diff": 0.51,
           "max_time_index": 63.1,
           "reasons": [
-            "ベース能力(予測タイム:1:42.3 / 指数:63.1): 63.1点",
+            "ベース能力(予測タイム:1:42.0 / 指数:63.1): 63.1点",
             "近5走好走率極高(複勝率70%/平均3.6位) +2.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同コース超得意(複勝率71%) +2.0pt",
@@ -10875,7 +10930,7 @@
             "pace": 2.5
           },
           "original_score": 80.6,
-          "blend_reg": 0.193,
+          "blend_reg": 0.137,
           "mark": "◎"
         },
         {
@@ -10888,12 +10943,12 @@
           "popularity": "0",
           "jockey": "高松亮",
           "stable": "岩手佐藤雅彦",
-          "score": 70.7,
-          "predicted_time": "1:42.7",
+          "score": 70.6,
+          "predicted_time": "1:42.4",
           "time_diff": 0.13,
           "max_time_index": 60.8,
           "reasons": [
-            "ベース能力(予測タイム:1:42.7 / 指数:60.8): 60.8点",
+            "ベース能力(予測タイム:1:42.4 / 指数:60.8): 60.8点",
             "近5走安定(複勝率40%/平均4.1位) +1.0pt",
             "最高スピード(接戦差0.2s) +1.5pt",
             "同コース超得意(複勝率50%) +2.0pt",
@@ -10967,7 +11022,7 @@
             "pace": 2.5
           },
           "original_score": 73.8,
-          "blend_reg": 1.115,
+          "blend_reg": 1.086,
           "mark": "○"
         },
         {
@@ -10980,12 +11035,12 @@
           "popularity": "0",
           "jockey": "岩本怜",
           "stable": "岩手菅原勲",
-          "score": 70.5,
-          "predicted_time": "1:42.5",
+          "score": 70.4,
+          "predicted_time": "1:42.2",
           "time_diff": 0.32,
           "max_time_index": 61.9,
           "reasons": [
-            "ベース能力(予測タイム:1:42.5 / 指数:61.9): 61.9点",
+            "ベース能力(予測タイム:1:42.2 / 指数:61.9): 61.9点",
             "近5走好走率極高(複勝率60%/平均3.3位) +2.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース適性高(複勝率40%) +1.0pt",
@@ -11061,7 +11116,7 @@
             "other": -1.0
           },
           "original_score": 74.9,
-          "blend_reg": 0.82,
+          "blend_reg": 0.769,
           "mark": "▲"
         },
         {
@@ -11075,11 +11130,11 @@
           "jockey": "坂井瑛音",
           "stable": "岩手菅原勲",
           "score": 69.8,
-          "predicted_time": "1:42.2",
+          "predicted_time": "1:41.9",
           "time_diff": 0.64,
           "max_time_index": 63.9,
           "reasons": [
-            "ベース能力(予測タイム:1:42.2 / 指数:63.9): 63.9点",
+            "ベース能力(予測タイム:1:41.9 / 指数:63.9): 63.9点",
             "近5走安定(複勝率44%/平均4.0位) +1.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース超得意(複勝率75%) +2.0pt",
@@ -11153,7 +11208,7 @@
             "other": -1.0
           },
           "original_score": 71.4,
-          "blend_reg": 1.227,
+          "blend_reg": 1.229,
           "mark": "☆"
         },
         {
@@ -11166,12 +11221,12 @@
           "popularity": "0",
           "jockey": "塚本涼人",
           "stable": "岩手板垣吉則",
-          "score": 68.8,
-          "predicted_time": "1:43.3",
+          "score": 68.2,
+          "predicted_time": "1:43.0",
           "time_diff": -0.47,
           "max_time_index": 57.2,
           "reasons": [
-            "ベース能力(予測タイム:1:43.3 / 指数:57.2): 57.2点",
+            "ベース能力(予測タイム:1:43.0 / 指数:57.2): 57.2点",
             "近5走安定(複勝率50%/平均6.0位) +1.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同コース超得意(複勝率60%) +2.0pt",
@@ -11244,7 +11299,7 @@
             "pace": 1.5
           },
           "original_score": 74.2,
-          "blend_reg": 0.261,
+          "blend_reg": 0.026,
           "mark": "☆"
         },
         {
@@ -11257,12 +11312,12 @@
           "popularity": "0",
           "jockey": "村上忍",
           "stable": "岩手千葉幸喜",
-          "score": 67.7,
-          "predicted_time": "1:43.6",
+          "score": 67.6,
+          "predicted_time": "1:43.2",
           "time_diff": -0.72,
           "max_time_index": 55.7,
           "reasons": [
-            "ベース能力(予測タイム:1:43.6 / 指数:55.7): 55.7点",
+            "ベース能力(予測タイム:1:43.2 / 指数:55.7): 55.7点",
             "近5走好走率極高(複勝率70%/平均3.0位) +2.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース適性高(複勝率33%) +1.0pt",
@@ -11333,7 +11388,7 @@
             "pace": 1.5
           },
           "original_score": 71.7,
-          "blend_reg": 0.322,
+          "blend_reg": 0.316,
           "mark": "☆"
         },
         {
@@ -11346,12 +11401,12 @@
           "popularity": "0",
           "jockey": "山本政聡",
           "stable": "岩手櫻田浩樹",
-          "score": 66.5,
-          "predicted_time": "1:43.3",
+          "score": 66.3,
+          "predicted_time": "1:43.0",
           "time_diff": -0.47,
           "max_time_index": 57.2,
           "reasons": [
-            "ベース能力(予測タイム:1:43.3 / 指数:57.2): 57.2点",
+            "ベース能力(予測タイム:1:43.0 / 指数:57.2): 57.2点",
             "近5走安定(複勝率33%/平均4.7位) +1.0pt",
             "接戦好走歴(着差0.4s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -11419,7 +11474,7 @@
             "pace": 2.5
           },
           "original_score": 69.7,
-          "blend_reg": 0.248,
+          "blend_reg": 0.185,
           "mark": "△"
         },
         {
@@ -11433,11 +11488,11 @@
           "jockey": "高橋悠里",
           "stable": "岩手櫻田浩樹",
           "score": 65.1,
-          "predicted_time": "1:42.4",
+          "predicted_time": "1:42.1",
           "time_diff": 0.43,
           "max_time_index": 62.6,
           "reasons": [
-            "ベース能力(予測タイム:1:42.4 / 指数:62.6): 62.6点",
+            "ベース能力(予測タイム:1:42.1 / 指数:62.6): 62.6点",
             "近5走安定(複勝率20%/平均4.6位) +1.0pt",
             "最高スピード(接戦差0.2s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -11520,19 +11575,20 @@
           "popularity": "0",
           "jockey": "阿部英俊",
           "stable": "岩手菅原勲",
-          "score": 64.5,
-          "predicted_time": "1:43.3",
+          "score": 63.6,
+          "predicted_time": "1:43.0",
           "time_diff": -0.49,
           "max_time_index": 57.0,
           "reasons": [
-            "ベース能力(予測タイム:1:43.3 / 指数:57.0): 57.0点",
+            "ベース能力(予測タイム:1:43.0 / 指数:57.0): 57.0点",
             "近5走掲示板級(複勝率20%/平均5.6位) +0.5pt",
             "接戦好走歴(着差0.4s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "A評価騎手(阿部英俊) +1.0pt",
             "トップ厩舎・リーディング上位(岩手菅原勲) +1.0pt",
             "前日(20261216)同会場好調騎手(阿部英俊) +1.0pt",
-            "前日(20261216)同会場好調厩舎(岩手菅原勲) +1.0pt"
+            "前日(20261216)同会場好調厩舎(岩手菅原勲) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
           "style_features": {
             "early_ratio": 0.262,
@@ -11587,94 +11643,11 @@
             "close_finish": 1.0,
             "class": 1.0,
             "jockey": 2.0,
-            "stable": 2.0
+            "stable": 2.0,
+            "bracket": -1.5
           },
-          "original_score": 63.5,
-          "blend_reg": 0.68,
-          "mark": "△"
-        },
-        {
-          "horse_id": "2021101118",
-          "horse_num": "2",
-          "bracket_num": "2",
-          "horse_name": "アルサーフィ",
-          "rank": "",
-          "odds": "0",
-          "popularity": "0",
-          "jockey": "佐々木志",
-          "stable": "岩手及川裕一",
-          "score": 63.0,
-          "predicted_time": "1:43.1",
-          "time_diff": -0.22,
-          "max_time_index": 58.7,
-          "reasons": [
-            "ベース能力(予測タイム:1:43.1 / 指数:58.7): 58.7点",
-            "最高スピード(接戦差0.0s) +1.5pt",
-            "同クラス1~3着実績あり +1.0pt",
-            "OP・上級クラス好走実績あり(3着以内/接戦) +1.0pt",
-            "A評価騎手(佐々木志) +1.0pt",
-            "トップ厩舎・リーディング上位(岩手及川裕一) +1.0pt",
-            "【G2/G3/OP級レイティング保持(Peak:95.0)】 +1.5pt",
-            "【メンバー上位レイティング(Peak:95.0)】 +1.0pt",
-            "ハイペース想定(前崩れ展開好機) +1.5pt"
-          ],
-          "style_features": {
-            "early_ratio": 0.535,
-            "front_rate": 0.4,
-            "closing_3f": 38.9,
-            "style_runs": 5
-          },
-          "features": {
-            "base_index": 58.7,
-            "place_rate_5": 10.0,
-            "avg_rank_5": 7.1,
-            "peak_rating": 95.0,
-            "recent_rating": 66.5,
-            "bracket": 2,
-            "weight_diff": 0.0,
-            "prev_rank": 6,
-            "jockey_fukusho_rate": 18.64406779661017,
-            "jockey_rides": 354,
-            "stable_fukusho_rate": 16.9811320754717,
-            "is_s_jockey": false,
-            "is_a_jockey": true,
-            "is_top_stable": true,
-            "distance_diff_avg": 40.0,
-            "distance_diff_prev": 200,
-            "prev_is_central": 0,
-            "central_rate_5": 0.0,
-            "central_best_rank": null,
-            "is_transfer_first": 0,
-            "is_exchange": 0,
-            "is_graded": 0,
-            "local_rate_5": 0.4,
-            "exchange_local": 0.0,
-            "bias_days_ago": 4,
-            "age": 5,
-            "is_female": 0,
-            "is_gelding": 0,
-            "female_young": 0,
-            "female_summer": 0,
-            "closing_top3_rate_5": null,
-            "closing_rank_avg_3": null,
-            "closing_rank_runs": 0,
-            "horse_num_int": 2,
-            "is_odd_num": 0,
-            "gate_wait": 0
-          },
-          "raw_reasons": [],
-          "peak_rating": 95.0,
-          "recent_rating": 66.5,
-          "score_components": {
-            "base": 58.7,
-            "close_finish": 2.5,
-            "class": 3.5,
-            "jockey": 1.0,
-            "stable": 1.0,
-            "pace": 1.5
-          },
-          "original_score": 68.2,
-          "blend_reg": -0.846,
+          "original_score": 62.0,
+          "blend_reg": 0.657,
           "mark": "△"
         },
         {
@@ -11688,11 +11661,11 @@
           "jockey": "山本聡紀",
           "stable": "岩手板垣吉則",
           "score": 62.5,
-          "predicted_time": "1:43.0",
+          "predicted_time": "1:42.7",
           "time_diff": -0.19,
           "max_time_index": 58.9,
           "reasons": [
-            "ベース能力(予測タイム:1:43.0 / 指数:58.9): 58.9点",
+            "ベース能力(予測タイム:1:42.7 / 指数:58.9): 58.9点",
             "接戦好走歴(着差0.3s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(8枠) +1.0pt",
@@ -11761,7 +11734,93 @@
             "pace": 2.5
           },
           "original_score": 65.4,
-          "blend_reg": -0.493,
+          "blend_reg": -0.487,
+          "mark": "△"
+        },
+        {
+          "horse_id": "2021101118",
+          "horse_num": "2",
+          "bracket_num": "2",
+          "horse_name": "アルサーフィ",
+          "rank": "",
+          "odds": "0",
+          "popularity": "0",
+          "jockey": "佐々木志",
+          "stable": "岩手及川裕一",
+          "score": 62.3,
+          "predicted_time": "1:42.8",
+          "time_diff": -0.22,
+          "max_time_index": 58.7,
+          "reasons": [
+            "ベース能力(予測タイム:1:42.8 / 指数:58.7): 58.7点",
+            "最高スピード(接戦差0.0s) +1.5pt",
+            "同クラス1~3着実績あり +1.0pt",
+            "OP・上級クラス好走実績あり(3着以内/接戦) +1.0pt",
+            "A評価騎手(佐々木志) +1.0pt",
+            "トップ厩舎・リーディング上位(岩手及川裕一) +1.0pt",
+            "【G2/G3/OP級レイティング保持(Peak:95.0)】 +1.5pt",
+            "【メンバー上位レイティング(Peak:95.0)】 +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt",
+            "ハイペース想定(前崩れ展開好機) +1.5pt"
+          ],
+          "style_features": {
+            "early_ratio": 0.535,
+            "front_rate": 0.4,
+            "closing_3f": 38.9,
+            "style_runs": 5
+          },
+          "features": {
+            "base_index": 58.7,
+            "place_rate_5": 10.0,
+            "avg_rank_5": 7.1,
+            "peak_rating": 95.0,
+            "recent_rating": 66.5,
+            "bracket": 2,
+            "weight_diff": 0.0,
+            "prev_rank": 6,
+            "jockey_fukusho_rate": 18.64406779661017,
+            "jockey_rides": 354,
+            "stable_fukusho_rate": 16.9811320754717,
+            "is_s_jockey": false,
+            "is_a_jockey": true,
+            "is_top_stable": true,
+            "distance_diff_avg": 40.0,
+            "distance_diff_prev": 200,
+            "prev_is_central": 0,
+            "central_rate_5": 0.0,
+            "central_best_rank": null,
+            "is_transfer_first": 0,
+            "is_exchange": 0,
+            "is_graded": 0,
+            "local_rate_5": 0.4,
+            "exchange_local": 0.0,
+            "bias_days_ago": 4,
+            "age": 5,
+            "is_female": 0,
+            "is_gelding": 0,
+            "female_young": 0,
+            "female_summer": 0,
+            "closing_top3_rate_5": null,
+            "closing_rank_avg_3": null,
+            "closing_rank_runs": 0,
+            "horse_num_int": 2,
+            "is_odd_num": 0,
+            "gate_wait": 0
+          },
+          "raw_reasons": [],
+          "peak_rating": 95.0,
+          "recent_rating": 66.5,
+          "score_components": {
+            "base": 58.7,
+            "close_finish": 2.5,
+            "class": 3.5,
+            "jockey": 1.0,
+            "stable": 1.0,
+            "bracket": -1.5,
+            "pace": 1.5
+          },
+          "original_score": 66.7,
+          "blend_reg": -0.822,
           "mark": "−"
         }
       ],
@@ -11806,7 +11865,7 @@
         "scenario_a": {
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 45,
-          "target_time": "1:42.0",
+          "target_time": "1:41.7",
           "suitable_horses": "6番リアルライン、10番タイセイストラーダ、5番コスモフロイデ、3番ソラーロ",
           "formation": {
             "escape": "7イタズラベガ, 8サンエイブレーヴ, 9コパノマロン",
@@ -11819,7 +11878,7 @@
                 "horse_name": "イタズラベガ",
                 "bracket_num": "6",
                 "jockey": "岩本怜",
-                "score": 70.5,
+                "score": 70.4,
                 "mark": "▲",
                 "tactic": "逃げ",
                 "speed_score": 8.6
@@ -11851,7 +11910,7 @@
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 20,
-          "target_time": "1:44.0",
+          "target_time": "1:43.7",
           "suitable_horses": "7番イタズラベガ、8番サンエイブレーヴ、9番コパノマロン、1番ラティサワー",
           "formation": {
             "escape": "7イタズラベガ",
@@ -11864,7 +11923,7 @@
                 "horse_name": "イタズラベガ",
                 "bracket_num": "6",
                 "jockey": "岩本怜",
-                "score": 70.5,
+                "score": 70.4,
                 "mark": "▲",
                 "tactic": "逃げ",
                 "speed_score": 8.6
@@ -11876,7 +11935,7 @@
         "scenario_c": {
           "name": "ミドルペース（標準・実力戦）",
           "probability": 35,
-          "target_time": "1:42.8",
+          "target_time": "1:42.5",
           "suitable_horses": "6番リアルライン、10番タイセイストラーダ、7番イタズラベガ、8番サンエイブレーヴ、5番コスモフロイデ",
           "formation": {
             "escape": "7イタズラベガ, 8サンエイブレーヴ",
@@ -11889,7 +11948,7 @@
                 "horse_name": "イタズラベガ",
                 "bracket_num": "6",
                 "jockey": "岩本怜",
-                "score": 70.5,
+                "score": 70.4,
                 "mark": "▲",
                 "tactic": "逃げ",
                 "speed_score": 8.6
@@ -11912,8 +11971,8 @@
       "race_diagnosis": {
         "chaos_type": "大混戦レース (波乱警戒・ヒモ荒れ)",
         "chaos_stars": "★★★★★ (高)",
-        "score_gap_1_2": 1.1,
-        "score_gap_5": 3.0,
+        "score_gap_1_2": 1.0,
+        "score_gap_5": 3.4,
         "axis_confidence": "【Cランク】混戦軸 (軸崩れ警戒)",
         "bet_style": "【最適マトリクス推奨: 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△) (実績ROI:239.3%)】",
         "short_summary": "上位陣の指数差が非常に僅差な【大混戦・波乱警戒型】レースです。単勝2頭押さえおよび馬単/ワイド/3連複BOXで取りこぼしを防ぎます。 [過去データ検証: 水沢 × メイン・後半(9-12R) × 大混戦型 (CHAOS_BOX)では 3連単裏表フォーメーション (1・2:◎○➔3:▲☆△)(ROI 239.3%) および 3連複2頭軸 (◎○−▲☆△)(ROI 137.8%) が最高パフォーマンスを記録]"
@@ -11928,7 +11987,7 @@
         "race_name": "白鳥特別(A)",
         "race_type": "ダ",
         "race_distance": "1600m",
-        "condition": "−"
+        "condition": "重"
       },
       "predictions": [
         {
@@ -11942,11 +12001,11 @@
           "jockey": "山本聡哉",
           "stable": "岩手佐藤浩一",
           "score": 74.5,
-          "predicted_time": "1:42.3",
+          "predicted_time": "1:42.0",
           "time_diff": 0.56,
           "max_time_index": 63.4,
           "reasons": [
-            "ベース能力(予測タイム:1:42.3 / 指数:63.4): 63.4点",
+            "ベース能力(予測タイム:1:42.0 / 指数:63.4): 63.4点",
             "近5走好走率極高(複勝率90%/平均2.1位) +2.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同コース超得意(複勝率100%) +2.0pt",
@@ -12015,7 +12074,7 @@
             "stable": 1.0
           },
           "original_score": 79.4,
-          "blend_reg": 1.53,
+          "blend_reg": 1.524,
           "mark": "◎"
         },
         {
@@ -12028,12 +12087,12 @@
           "popularity": "0",
           "jockey": "村上忍",
           "stable": "岩手畠山信一",
-          "score": 73.4,
-          "predicted_time": "1:42.3",
+          "score": 73.3,
+          "predicted_time": "1:42.0",
           "time_diff": 0.51,
           "max_time_index": 63.0,
           "reasons": [
-            "ベース能力(予測タイム:1:42.3 / 指数:63.0): 63.0点",
+            "ベース能力(予測タイム:1:42.0 / 指数:63.0): 63.0点",
             "近5走好走率極高(複勝率70%/平均3.4位) +2.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース超得意(複勝率50%) +2.0pt",
@@ -12103,7 +12162,7 @@
             "stable": 2.0
           },
           "original_score": 78.5,
-          "blend_reg": 1.241,
+          "blend_reg": 1.201,
           "mark": "○"
         },
         {
@@ -12116,12 +12175,12 @@
           "popularity": "0",
           "jockey": "菅原辰徳",
           "stable": "岩手佐々木由",
-          "score": 70.2,
-          "predicted_time": "1:42.7",
+          "score": 69.9,
+          "predicted_time": "1:42.4",
           "time_diff": 0.15,
           "max_time_index": 60.9,
           "reasons": [
-            "ベース能力(予測タイム:1:42.7 / 指数:60.9): 60.9点",
+            "ベース能力(予測タイム:1:42.4 / 指数:60.9): 60.9点",
             "近5走安定(複勝率40%/平均3.8位) +1.0pt",
             "最高スピード(接戦差0.1s) +1.5pt",
             "同コース適性高(複勝率40%) +1.0pt",
@@ -12191,7 +12250,7 @@
             "stable": 2.0
           },
           "original_score": 74.4,
-          "blend_reg": 0.785,
+          "blend_reg": 0.699,
           "mark": "▲"
         },
         {
@@ -12204,12 +12263,12 @@
           "popularity": "0",
           "jockey": "岩本怜",
           "stable": "岩手菅原勲",
-          "score": 70.1,
-          "predicted_time": "1:42.5",
+          "score": 69.3,
+          "predicted_time": "1:42.2",
           "time_diff": 0.3,
           "max_time_index": 61.8,
           "reasons": [
-            "ベース能力(予測タイム:1:42.5 / 指数:61.8): 61.8点",
+            "ベース能力(予測タイム:1:42.2 / 指数:61.8): 61.8点",
             "近5走安定(複勝率50%/平均4.7位) +1.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース超得意(複勝率57%) +2.0pt",
@@ -12220,7 +12279,8 @@
             "トップ厩舎・リーディング上位(岩手菅原勲) +1.0pt",
             "前日(20261216)同会場好調騎手(岩本怜) +1.0pt",
             "前日(20261216)同会場好調厩舎(岩手菅原勲) +1.0pt",
-            "【3勝/A級レイティング保持(Peak:89.0)】 +1.0pt"
+            "【3勝/A級レイティング保持(Peak:89.0)】 +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
           "style_features": {
             "early_ratio": 0.427,
@@ -12275,10 +12335,11 @@
             "close_finish": 3.5,
             "class": 2.0,
             "jockey": 2.0,
-            "stable": 2.0
+            "stable": 2.0,
+            "bracket": -1.5
           },
-          "original_score": 75.3,
-          "blend_reg": 0.564,
+          "original_score": 73.8,
+          "blend_reg": 0.548,
           "mark": "☆"
         },
         {
@@ -12292,11 +12353,11 @@
           "jockey": "鈴木祐",
           "stable": "岩手櫻田康二",
           "score": 66.8,
-          "predicted_time": "1:42.5",
+          "predicted_time": "1:42.2",
           "time_diff": 0.29,
           "max_time_index": 61.8,
           "reasons": [
-            "ベース能力(予測タイム:1:42.5 / 指数:61.8): 61.8点",
+            "ベース能力(予測タイム:1:42.2 / 指数:61.8): 61.8点",
             "近5走好走率極高(複勝率67%/平均4.0位) +2.0pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同コース超得意(複勝率75%) +2.0pt",
@@ -12371,7 +12432,7 @@
             "other": -0.5
           },
           "original_score": 74.3,
-          "blend_reg": -0.534,
+          "blend_reg": -0.544,
           "mark": "☆"
         },
         {
@@ -12384,12 +12445,12 @@
           "popularity": "0",
           "jockey": "高松亮",
           "stable": "岩手伊藤和忍",
-          "score": 65.7,
-          "predicted_time": "1:43.1",
+          "score": 65.6,
+          "predicted_time": "1:42.8",
           "time_diff": -0.23,
           "max_time_index": 58.6,
           "reasons": [
-            "ベース能力(予測タイム:1:43.1 / 指数:58.6): 58.6点",
+            "ベース能力(予測タイム:1:42.8 / 指数:58.6): 58.6点",
             "近5走掲示板級(複勝率10%/平均6.0位) +0.5pt",
             "同コース適性高(複勝率33%) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -12459,7 +12520,7 @@
             "turn_apt": -2.0
           },
           "original_score": 67.1,
-          "blend_reg": 0.451,
+          "blend_reg": 0.422,
           "mark": "☆"
         },
         {
@@ -12472,12 +12533,12 @@
           "popularity": "0",
           "jockey": "塚本涼人",
           "stable": "岩手新田守",
-          "score": 65.4,
-          "predicted_time": "1:42.4",
-          "time_diff": 0.45,
-          "max_time_index": 62.7,
+          "score": 65.3,
+          "predicted_time": "1:42.1",
+          "time_diff": 0.44,
+          "max_time_index": 62.6,
           "reasons": [
-            "ベース能力(予測タイム:1:42.4 / 指数:62.7): 62.7点",
+            "ベース能力(予測タイム:1:42.1 / 指数:62.6): 62.6点",
             "接戦好走歴(着差0.3s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "OP・上級クラス好走実績あり(3着以内/接戦) +1.0pt",
@@ -12496,7 +12557,7 @@
             "style_runs": 5
           },
           "features": {
-            "base_index": 62.7,
+            "base_index": 62.6,
             "place_rate_5": 10.0,
             "avg_rank_5": 8.2,
             "peak_rating": 88.0,
@@ -12537,7 +12598,7 @@
           "peak_rating": 88.0,
           "recent_rating": 74.2,
           "score_components": {
-            "base": 62.7,
+            "base": 62.6,
             "close_finish": 2.0,
             "class": 2.0,
             "bracket": 1.0,
@@ -12545,8 +12606,8 @@
             "stable": 2.0,
             "turn_apt": -2.0
           },
-          "original_score": 69.7,
-          "blend_reg": -0.197,
+          "original_score": 69.6,
+          "blend_reg": -0.181,
           "mark": "△"
         },
         {
@@ -12559,12 +12620,12 @@
           "popularity": "0",
           "jockey": "高橋悠里",
           "stable": "岩手伊藤和忍",
-          "score": 63.2,
-          "predicted_time": "1:43.3",
+          "score": 63.1,
+          "predicted_time": "1:43.0",
           "time_diff": -0.45,
           "max_time_index": 57.3,
           "reasons": [
-            "ベース能力(予測タイム:1:43.3 / 指数:57.3): 57.3点",
+            "ベース能力(予測タイム:1:43.0 / 指数:57.3): 57.3点",
             "重賞・グレード競走実績あり(5着以内/接戦) +2.0pt",
             "ダート外枠優位(7枠) +1.0pt",
             "S評価騎手(高橋悠里) +2.0pt",
@@ -12629,7 +12690,7 @@
             "turn_apt": -2.0
           },
           "original_score": 63.3,
-          "blend_reg": 0.212,
+          "blend_reg": 0.188,
           "mark": "△"
         },
         {
@@ -12643,11 +12704,11 @@
           "jockey": "坂井瑛音",
           "stable": "岩手菅原勲",
           "score": 62.1,
-          "predicted_time": "1:43.6",
+          "predicted_time": "1:43.2",
           "time_diff": -0.72,
           "max_time_index": 55.7,
           "reasons": [
-            "ベース能力(予測タイム:1:43.6 / 指数:55.7): 55.7点",
+            "ベース能力(予測タイム:1:43.2 / 指数:55.7): 55.7点",
             "近5走掲示板級(複勝率10%/平均6.8位) +0.5pt",
             "接戦好走歴(着差0.5s) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -12715,7 +12776,7 @@
             "other": -0.5
           },
           "original_score": 62.7,
-          "blend_reg": -0.101,
+          "blend_reg": -0.089,
           "mark": "△"
         },
         {
@@ -12729,11 +12790,11 @@
           "jockey": "山本聡紀",
           "stable": "岩手板垣吉則",
           "score": 61.5,
-          "predicted_time": "1:44.0",
+          "predicted_time": "1:43.7",
           "time_diff": -1.18,
           "max_time_index": 52.9,
           "reasons": [
-            "ベース能力(予測タイム:1:44.0 / 指数:52.9): 52.9点",
+            "ベース能力(予測タイム:1:43.7 / 指数:52.9): 52.9点",
             "近5走掲示板級(複勝率30%/平均5.8位) +0.5pt",
             "最高スピード(接戦差0.0s) +1.5pt",
             "同クラス1~3着実績あり +1.0pt",
@@ -12804,7 +12865,7 @@
             "other": 1.0
           },
           "original_score": 65.9,
-          "blend_reg": -0.988,
+          "blend_reg": -0.989,
           "mark": "−"
         },
         {
@@ -12817,12 +12878,12 @@
           "popularity": "0",
           "jockey": "山本政聡",
           "stable": "岩手工藤裕孝",
-          "score": 58.8,
-          "predicted_time": "1:44.3",
+          "score": 58.7,
+          "predicted_time": "1:44.0",
           "time_diff": -1.51,
           "max_time_index": 51.0,
           "reasons": [
-            "ベース能力(予測タイム:1:44.3 / 指数:51.0): 51.0点",
+            "ベース能力(予測タイム:1:44.0 / 指数:51.0): 51.0点",
             "同コース適性高(複勝率33%) +1.0pt",
             "同クラス1~3着実績あり +1.0pt",
             "ダート外枠優位(6枠) +1.0pt",
@@ -12886,7 +12947,7 @@
             "stable": 1.0
           },
           "original_score": 58.0,
-          "blend_reg": -0.472,
+          "blend_reg": -0.515,
           "mark": "−"
         },
         {
@@ -12899,16 +12960,17 @@
           "popularity": "0",
           "jockey": "阿部英俊",
           "stable": "岩手菅原勲",
-          "score": 58.1,
-          "predicted_time": "1:43.7",
+          "score": 57.6,
+          "predicted_time": "1:43.4",
           "time_diff": -0.9,
           "max_time_index": 54.6,
           "reasons": [
-            "ベース能力(予測タイム:1:43.7 / 指数:54.6): 54.6点",
+            "ベース能力(予測タイム:1:43.4 / 指数:54.6): 54.6点",
             "A評価騎手(阿部英俊) +1.0pt",
             "トップ厩舎・リーディング上位(岩手菅原勲) +1.0pt",
             "前日(20261216)同会場好調騎手(阿部英俊) +1.0pt",
-            "前日(20261216)同会場好調厩舎(岩手菅原勲) +1.0pt"
+            "前日(20261216)同会場好調厩舎(岩手菅原勲) +1.0pt",
+            "【自動検出負け要因】重/不良ダート内枠(1~2枠)砂被り失速リスク -1.5pt"
           ],
           "style_features": {
             "early_ratio": 0.702,
@@ -12960,10 +13022,11 @@
           "score_components": {
             "base": 54.6,
             "jockey": 2.0,
-            "stable": 2.0
+            "stable": 2.0,
+            "bracket": -1.5
           },
-          "original_score": 58.6,
-          "blend_reg": -0.882,
+          "original_score": 57.1,
+          "blend_reg": -0.779,
           "mark": "−"
         }
       ],
@@ -13020,7 +13083,7 @@
         "scenario_a": {
           "name": "ハイペース（前崩れ・スタミナ戦）",
           "probability": 35,
-          "target_time": "1:42.0",
+          "target_time": "1:41.7",
           "suitable_horses": "3番トーセンマッシモ、6番プリンスミノル、4番ビップアクア、1番ボウトロイ",
           "formation": {
             "escape": "5ブラックバトラー, 1ボウトロイ, 3トーセンマッシモ",
@@ -13043,7 +13106,7 @@
                 "horse_name": "ボウトロイ",
                 "bracket_num": "1",
                 "jockey": "岩本怜",
-                "score": 70.1,
+                "score": 69.3,
                 "mark": "☆",
                 "tactic": "差し",
                 "speed_score": 3.56
@@ -13065,7 +13128,7 @@
         "scenario_b": {
           "name": "スローペース（前残り・位置取り戦）",
           "probability": 25,
-          "target_time": "1:44.0",
+          "target_time": "1:43.7",
           "suitable_horses": "5番ブラックバトラー、3番トーセンマッシモ、6番プリンスミノル、4番ビップアクア",
           "formation": {
             "escape": "5ブラックバトラー",
@@ -13090,7 +13153,7 @@
         "scenario_c": {
           "name": "ミドルペース（標準・実力戦）",
           "probability": 40,
-          "target_time": "1:42.8",
+          "target_time": "1:42.5",
           "suitable_horses": "3番トーセンマッシモ、6番プリンスミノル、4番ビップアクア、1番ボウトロイ、11番シンヨモギネス",
           "formation": {
             "escape": "5ブラックバトラー, 1ボウトロイ",
@@ -13113,7 +13176,7 @@
                 "horse_name": "ボウトロイ",
                 "bracket_num": "1",
                 "jockey": "岩本怜",
-                "score": 70.1,
+                "score": 69.3,
                 "mark": "☆",
                 "tactic": "差し",
                 "speed_score": 3.56
@@ -13126,7 +13189,7 @@
       "race_diagnosis": {
         "chaos_type": "標準〜好カード (2強・一騎討ち)",
         "chaos_stars": "★★☆☆☆ (中)",
-        "score_gap_1_2": 1.1,
+        "score_gap_1_2": 1.2,
         "score_gap_5": 7.7,
         "axis_confidence": "【Aランク】有力2強 (◎○接戦)",
         "bet_style": "【最適マトリクス推奨: 3連複2頭軸 (◎○−▲☆△) (実績ROI:2422.1%)】",
@@ -13136,7 +13199,7 @@
   ],
   "logic_version": "2026.12.15-1",
   "protocol_snapshot": {
-    "protocol_version": "v1.8-20261218",
+    "protocol_version": "v1.8-20261219",
     "config_hash": "85118daf85ac"
   }
 }
