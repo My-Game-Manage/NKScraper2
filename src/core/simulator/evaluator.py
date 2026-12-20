@@ -182,6 +182,29 @@ def closing_rank_features(history):
         "closing_rank_runs": len(ranks),
     }
 
+def wet_track_features(history, condition):
+    """道悪実績を記録する (2026-12-20)。記録のみで学習キー未追加。
+
+    雨天補助予想の土台。過去10走のうち稍重・重・不良だった走の
+    3着以内率と平均着順、当日が道悪かとの交互作用を記録する。
+    """
+    wet_ranks = []
+    for h in (history or [])[:10]:
+        cond = str(h.get("馬場", "") or h.get("馬場状態", "") or "")
+        if any(k in cond for k in ("稍", "重", "不")):
+            r = re.sub(r"\D", "", str(h.get("着順", "") or ""))
+            if r.isdigit():
+                wet_ranks.append(int(r))
+    is_wet = 1 if any(k in str(condition or "") for k in ("稍", "重", "不")) else 0
+    rate = round(sum(1 for r in wet_ranks if r <= 3) / len(wet_ranks), 3) if wet_ranks else None
+    return {
+        "wet_runs_10": len(wet_ranks),
+        "wet_top3_rate": rate,
+        "wet_rank_avg": round(sum(wet_ranks) / len(wet_ranks), 2) if wet_ranks else None,
+        "is_wet_today": is_wet,
+        "wet_x_rate": round(is_wet * rate, 3) if rate is not None else None,
+    }
+
 def gate_parity_features(horse_num, field_size):
     """馬番の奇偶とゲート待ち時間の代理指標を記録する (2026-12-18)。
 
@@ -916,6 +939,7 @@ class RaceEvaluator:
                     **sex_age_features(horse, race_json),
                     **closing_rank_features(matching_history),
                     **gate_parity_features(horse_num, len(results)),
+                    **wet_track_features(matching_history, condition),
                 },
                 "raw_reasons": horse.get("reasons", []),
                 "peak_rating": peak_r,
