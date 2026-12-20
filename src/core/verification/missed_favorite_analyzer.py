@@ -21,7 +21,7 @@ def format_date_str(date_val: str) -> str:
 def _extract_base_index(reasons: List[str]) -> Optional[float]:
     """理由リストからベース能力・タイム指数を抽出"""
     for r in reasons:
-        m = re.search(r"指数:\s*([0-9.]+)", r)
+        m = re.search(r"指数:\s*([0-9.]+)", r) or re.search(r"([0-9.]+)点", r)
         if m:
             try:
                 return float(m.group(1))
@@ -39,6 +39,8 @@ class MissedFavoriteAnalyzer:
         本命馬(◎)との相対比較および減点優先順位に基づき真の低評価原因を特定する
         """
         missed_items = []
+        low_top3_items = []  # 1〜3着なのに低評価 (△以下)
+        high_flop_items = []  # 高評価 (◎○▲) なのに凡走 (7着以下)
         cause_counts = {
             "前走大敗ペナルティの過剰減点": 0,
             "急激な距離変更ペナルティの適用": 0,
@@ -74,6 +76,25 @@ class MissedFavoriteAnalyzer:
                 pop = str(mv.get("pop", ""))
                 rank = mv.get("actual_rank", 99)
                 mark = mv.get("mark", "−")
+
+                # --- 追加反省項目の収集 (2026-12-20) ---
+                _base = {
+                    "race_track": track, "race_num": r_num_fmt, "race_name": r_name,
+                    "horse_num": str(mv.get("horse_num", "")).zfill(2),
+                    "horse_name": str(mv.get("horse_name", "")),
+                    "jockey": str(mv.get("jockey", "")),
+                    "mark": mark, "score": mv.get("score", 0.0),
+                    "actual_rank": rank, "pop": pop,
+                    "reasons": mv.get("reasons", []),
+                    "honmei_num": str(honmei.get("horse_num", "")).zfill(2) if honmei else "",
+                    "honmei_name": str(honmei.get("horse_name", "")) if honmei else "",
+                    "honmei_score": honmei_score,
+                    "score_gap": max(0.0, honmei_score - mv.get("score", 0.0)),
+                }
+                if isinstance(rank, int) and 1 <= rank <= 3 and mark in ["△", "✕", "−"]:
+                    low_top3_items.append(_base)
+                if isinstance(rank, int) and rank >= 7 and mark in ["◎", "○", "▲"]:
+                    high_flop_items.append(_base)
 
                 # 条件: 単勝1番人気 ＆ 実際1着 ＆ AI判定印が △, ✕, − (◎, ○, ▲, ☆ の上位に選べなかった馬)
                 if (pop == "1" or mv.get("is_1st_pop_win")) and rank == 1 and mark in ["△", "✕", "−"]:
@@ -203,7 +224,9 @@ class MissedFavoriteAnalyzer:
         return {
             "total_missed_count": len(missed_items),
             "cause_counts": cause_counts,
-            "missed_items": missed_items
+            "missed_items": missed_items,
+            "low_top3_items": low_top3_items,
+            "high_flop_items": high_flop_items,
         }
 
     def format_missed_favorites_markdown(self, analysis_result: Dict[str, Any], target_date: str = "", category: str = "ALL") -> str:
@@ -300,5 +323,34 @@ class MissedFavoriteAnalyzer:
                 feedback_idx += 1
 
             lines.append(f"{feedback_idx}.  **継続的なバックテスト検証**: 上記分析で抽出されたパターンを `config.py` パラメータへ反映し、`--filter_backtest` で全体回収率への影響をシミュレーション検証します。")
+
+        # --- 追加反省項目 (2026-12-20): 1〜3着低評価 / 高評価凡走 ---
+        low_items = analysis_result.get("low_top3_items", [])
+        flop_items = analysis_result.get("high_flop_items", [])
+        lines.extend(["", divider, "",
+                      "##### 📋 4. 1〜3着低評価馬（3着以内 ＆ AI評価△以下）", "",
+                      f"*   **該当件数** : **{len(low_items)} 件**", ""])
+        if not low_items:
+            lines.append("*   *※該当なし。3着以内は全て◎〜☆で捉えられています。*")
+        for it in low_items:
+            lines.append(
+                f"*   **{it['race_track']}{it['race_num']}R {it['race_name']}** ｜ "
+                f"🐴 **{it['horse_num']}番 {it['horse_name']}** ({it['jockey']}) ｜ "
+                f"実際{it['actual_rank']}着（{it['pop']}番人気）➔ **AI評価: `{it['mark']}`** "
+                f"(AIスコア: `{it['score']:.1f}点` / ◎との差: `{it['score_gap']:.1f}pt`)")
+            for r in it["reasons"]:
+                lines.append(f"    *   {r}")
+        lines.extend(["", divider, "",
+                      "##### 📋 5. 高評価凡走馬（AI評価◎○▲ ＆ 7着以下）", "",
+                      f"*   **該当件数** : **{len(flop_items)} 件**", ""])
+        if not flop_items:
+            lines.append("*   *※該当なし。◎○▲は全て6着以内でした。*")
+        for it in flop_items:
+            lines.append(
+                f"*   **{it['race_track']}{it['race_num']}R {it['race_name']}** ｜ "
+                f"🐴 **{it['horse_num']}番 {it['horse_name']}** ({it['jockey']}) ｜ "
+                f"**AI評価: `{it['mark']}`** (AIスコア: `{it['score']:.1f}点`) ➔ 実際{it['actual_rank']}着（{it['pop']}番人気）")
+            for r in it["reasons"]:
+                lines.append(f"    *   {r}")
 
         return "\n".join(lines)
