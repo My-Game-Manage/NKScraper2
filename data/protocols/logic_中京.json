@@ -1,8 +1,8 @@
 {
   "venue_name": "中京",
-  "updated_at": "20261219",
-  "version": "v1.8-20261219",
-  "race_count": 180,
+  "updated_at": "20261220",
+  "version": "v1.8-20261220",
+  "race_count": 192,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 180,
-    "total_bets": 178,
-    "total_bet_amount": 17800.0,
-    "total_return": 18430.0,
-    "recovery_rate": 103.54,
-    "hit_rate": 52.22
+    "total_races": 192,
+    "total_bets": 190,
+    "total_bet_amount": 19000.0,
+    "total_return": 18050.0,
+    "recovery_rate": 95.0,
+    "hit_rate": 47.4
   },
   "patches": [
     {
@@ -80,7 +80,7 @@
       "rule_id": "COURSE_REAR_PENALTY_中京_芝_1400m",
       "title": "【自動検出負け要因】中京・芝 1400m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『芝 1400m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
@@ -101,7 +101,7 @@
       "rule_id": "COURSE_REAR_PENALTY_中京_芝_1600m",
       "title": "【自動検出負け要因】中京・芝 1600m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『芝 1600m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(76%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
@@ -136,7 +136,7 @@
       "rule_id": "VALUE_ODDS_ZONE_BOOST_中京",
       "title": "【自動検出パッチ】中京・適正妙味オッズ(2.5~15.0倍)期待値バランスブースト",
       "condition": "会場が『中京』 かつ 単勝オッズ 2.5〜15.0倍",
-      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(40%)を評価し、+1.5点 を自動加算",
+      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(39%)を評価し、+1.5点 を自動加算",
       "score_delta": 1.5
     },
     {

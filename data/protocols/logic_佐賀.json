@@ -1,8 +1,8 @@
 {
   "venue_name": "佐賀",
-  "updated_at": "20261219",
-  "version": "v1.8-20261219",
-  "race_count": 297,
+  "updated_at": "20261220",
+  "version": "v1.8-20261220",
+  "race_count": 308,
   "best_config": {
     "bet_type": "tansho",
     "top_n_selection": 1,
@@ -54,21 +54,14 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 297,
-    "total_bets": 297,
-    "total_bet_amount": 29700.0,
-    "total_return": 28250.0,
-    "recovery_rate": 95.12,
-    "hit_rate": 39.73
+    "total_races": 308,
+    "total_bets": 308,
+    "total_bet_amount": 30800.0,
+    "total_return": 29660.0,
+    "recovery_rate": 96.3,
+    "hit_rate": 40.26
   },
   "patches": [
-    {
-      "rule_id": "LOSS_RISK_OUTER_BRACKET_佐賀_ダ_900m",
-      "title": "【自動検出負け要因】佐賀・ダ 900m 外枠(7~8枠)高評価馬の取りこぼしリスク",
-      "condition": "会場が『佐賀』 かつ コース『ダ 900m』 かつ 7〜8枠",
-      "effect_description": "過去データ解析により上位評価馬の敗戦率が 62% (5/8走) と高いため、評価スコアから -2.5pt 減点",
-      "score_delta": -2.5
-    },
     {
       "rule_id": "BAD_TRACK_FRONT_RUNNER_BOOST",
       "title": "【自動検出パッチ】佐賀・重/不良馬場における前残り・ポジション倍率強化",
@@ -108,7 +101,7 @@
       "rule_id": "JOCKEY_VALUE_BOOST_佐賀",
       "title": "【自動検出パッチ】佐賀・リーディング上位騎手×中穴(2~4番人気)妙味期待値ブースト",
       "condition": "会場が『佐賀』 かつ トップ騎手騎乗 かつ 2〜4番人気",
-      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(50%)の高さを評価し、+2.0点 を自動加算",
+      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(49%)の高さを評価し、+2.0点 を自動加算",
       "score_delta": 2.0
     }
   ]
