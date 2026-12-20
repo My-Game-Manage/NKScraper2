@@ -91,9 +91,11 @@ class MissedFavoriteAnalyzer:
                     "honmei_score": honmei_score,
                     "score_gap": max(0.0, honmei_score - mv.get("score", 0.0)),
                 }
-                if isinstance(rank, int) and 1 <= rank <= 3 and mark in ["△", "✕", "−"]:
+                # 絞り込み (2026-12-20): 件数が多すぎたため、本当に外したケース中心に限定
+                _pop_int = int(pop) if str(pop).isdigit() else 99
+                if isinstance(rank, int) and 1 <= rank <= 3 and mark in ["△", "✕", "−"] and _pop_int <= 5:
                     low_top3_items.append(_base)
-                if isinstance(rank, int) and rank >= 7 and mark in ["◎", "○", "▲"]:
+                if isinstance(rank, int) and rank >= 10 and mark in ["◎", "○"]:
                     high_flop_items.append(_base)
 
                 # 条件: 単勝1番人気 ＆ 実際1着 ＆ AI判定印が △, ✕, − (◎, ○, ▲, ☆ の上位に選べなかった馬)
@@ -327,12 +329,17 @@ class MissedFavoriteAnalyzer:
         # --- 追加反省項目 (2026-12-20): 1〜3着低評価 / 高評価凡走 ---
         low_items = analysis_result.get("low_top3_items", [])
         flop_items = analysis_result.get("high_flop_items", [])
+        # 履歴なし (新馬・想定点60.0) は評価材料が無いケースとして別枠に分ける
+        def _is_no_history(it):
+            return any("新馬・想定点" in r for r in it.get("reasons", []))
+        low_main = [it for it in low_items if not _is_no_history(it)]
+        low_nohist = [it for it in low_items if _is_no_history(it)]
         lines.extend(["", divider, "",
-                      "##### 📋 4. 1〜3着低評価馬（3着以内 ＆ AI評価△以下）", "",
-                      f"*   **該当件数** : **{len(low_items)} 件**", ""])
-        if not low_items:
+                      "##### 📋 4. 1〜3着低評価馬（3着以内 ＆ AI評価△以下 ＆ 5番人気以内）", "",
+                      f"*   **該当件数** : **{len(low_main)} 件**（履歴なし別枠 {len(low_nohist)} 件を除く）", ""])
+        if not low_main:
             lines.append("*   *※該当なし。3着以内は全て◎〜☆で捉えられています。*")
-        for it in low_items:
+        for it in low_main:
             lines.append(
                 f"*   **{it['race_track']}{it['race_num']}R {it['race_name']}** ｜ "
                 f"🐴 **{it['horse_num']}番 {it['horse_name']}** ({it['jockey']}) ｜ "
@@ -341,10 +348,21 @@ class MissedFavoriteAnalyzer:
             for r in it["reasons"]:
                 lines.append(f"    *   {r}")
         lines.extend(["", divider, "",
-                      "##### 📋 5. 高評価凡走馬（AI評価◎○▲ ＆ 7着以下）", "",
+                      "##### 📋 4-2. 1〜3着低評価馬・履歴なし別枠（新馬・想定点60.0点）", "",
+                      f"*   **該当件数** : **{len(low_nohist)} 件**", ""])
+        if not low_nohist:
+            lines.append("*   *※該当なし。*")
+        for it in low_nohist:
+            lines.append(
+                f"*   **{it['race_track']}{it['race_num']}R {it['race_name']}** ｜ "
+                f"🐴 **{it['horse_num']}番 {it['horse_name']}** ({it['jockey']}) ｜ "
+                f"実際{it['actual_rank']}着（{it['pop']}番人気）➔ **AI評価: `{it['mark']}`** "
+                f"(AIスコア: `{it['score']:.1f}点` / ◎との差: `{it['score_gap']:.1f}pt`)")
+        lines.extend(["", divider, "",
+                      "##### 📋 5. 高評価凡走馬（AI評価◎○ ＆ 10着以下）", "",
                       f"*   **該当件数** : **{len(flop_items)} 件**", ""])
         if not flop_items:
-            lines.append("*   *※該当なし。◎○▲は全て6着以内でした。*")
+            lines.append("*   *※該当なし。◎○は全て9着以内でした。*")
         for it in flop_items:
             lines.append(
                 f"*   **{it['race_track']}{it['race_num']}R {it['race_name']}** ｜ "

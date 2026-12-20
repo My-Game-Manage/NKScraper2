@@ -22,6 +22,15 @@ from pathlib import Path
 TEMPERATURE = 2.8  # 指数差3.5点で勝率比約3.5倍になる目安
 
 
+def _deviations(horses):
+    scores = [h.get("score", 0) for h in horses]
+    if not scores:
+        return {}
+    mean = sum(scores) / len(scores)
+    sd = (sum((x - mean) ** 2 for x in scores) / len(scores)) ** 0.5
+    return {id(h): (50.0 + 10.0 * (h.get("score", 0) - mean) / sd if sd > 0 else 50.0)
+            for h in horses}
+
 def simulate(horses, sims=10000, seed=42):
     rng = random.Random(seed)
     wins = {h["horse_num"]: 0 for h in horses}
@@ -177,7 +186,7 @@ def build_article(data, race, sims=10000):
     for mark in ("◎", "○", "▲"):
         for h in by_mark.get(mark, []):
             sm = sim_map[h["horse_num"]]
-            lines.append(f"* **{mark} {h['horse_num']} {h['horse_name']}**（指数{h['score']:.1f} / 勝率{sm['_win_rate']:.1f}%）")
+            lines.append(f"* **{mark} {h['horse_num']} {h['horse_name']}**（指数{h['score']:.1f} / 偏差値{_deviations(horses)[id(h)]:.1f} / 勝率{sm['_win_rate']:.1f}%）")
             reasons = [r for r in h.get("reasons", []) if "ベース能力" not in r][:3]
             if reasons:
                 lines.append("　" + "、".join(reasons) + "。")
@@ -203,17 +212,17 @@ def build_article(data, race, sims=10000):
     lines.append("")
     for mark in ("◎", "○", "▲", "☆"):
         for h in by_mark.get(mark, []):
-            lines.append(f"* **{mark} {h['horse_num']} {h['horse_name']}**（指数{h['score']:.1f}）")
+            lines.append(f"* **{mark} {h['horse_num']} {h['horse_name']}**（指数{h['score']:.1f} / 偏差値{_deviations(horses)[id(h)]:.1f}）")
     deltas = by_mark.get("△", [])
     if deltas:
         lines.append("* **△ " + "・".join(str(h["horse_num"]) for h in deltas) + "**")
     lines.append("")
     lines.append("## 📈 全頭評価（指数バー）")
     lines.append("")
-    lines.append(INDEX_BAR_LEGEND)
+    lines.append(INDEX_BAR_LEGEND + "／偏差値はレース内平均50・標準偏差10")
     lines.append("")
     for h in sorted(horses, key=lambda x: -x["score"]):
-        lines.append(f"* {h.get('mark','−')} **{h['horse_num']} {h['horse_name']}** 指数{h['score']:.1f}")
+        lines.append(f"* {h.get('mark','−')} **{h['horse_num']} {h['horse_name']}** 指数{h['score']:.1f} 偏差値{_deviations(horses)[id(h)]:.1f}")
         lines.append(f"　{make_index_bar(h)}")
         extra = []
         sf = h.get("style_features") or {}

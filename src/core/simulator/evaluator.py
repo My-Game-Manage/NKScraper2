@@ -205,6 +205,78 @@ def wet_track_features(history, condition):
         "wet_x_rate": round(is_wet * rate, 3) if rate is not None else None,
     }
 
+_CLASS_LEVELS = [
+    (("G1", "JPN1", "S1"), 112), (("G2", "G3", "JPN2", "JPN3", "S2"), 105),
+    (("OP", "オープン", "リステッド", "S3", "重賞", "準重賞"), 97),
+    (("3勝", "A級", "A1", "A2"), 90), (("2勝", "B級", "B1", "B2", "B3"), 82),
+    (("1勝", "C級", "C1", "C2", "C3"), 74), (("未勝利", "新馬"), 68),
+]
+
+def _class_level(text):
+    t = str(text or "").upper()
+    for keys, level in _CLASS_LEVELS:
+        if any(k in t for k in keys):
+            return level
+    return None
+
+def class_change_features(history, race_json):
+    """降級・昇級を記録する (2026-12-20)。記録のみで学習キー未追加。
+
+    園田の降級馬のように、上のクラスから下がってきた馬は近走着順が
+    悪くても格上で走れる。前走クラス水準と今回クラス水準の差を記録する。
+    """
+    cur = _class_level(" ".join(str(race_json.get(k, "")) for k in
+                                ("race_class", "race_grade", "race_name")))
+    prev = None
+    if history:
+        h = history[0]
+        prev = _class_level(" ".join(str(h.get(k, "")) for k in
+                                     ("クラス", "条件", "レース名")))
+    diff = (prev - cur) if (prev is not None and cur is not None) else None
+    return {
+        "prev_class_level": prev,
+        "class_level_diff": diff,
+        "is_downgrade": 1 if (diff is not None and diff > 0) else 0,
+        "is_upgrade": 1 if (diff is not None and diff < 0) else 0,
+    }
+
+_SIRE_STATS_CACHE = None
+
+def sire_features(sire_name, is_turf, dist_m, is_wet, stats_path="data/sire_stats.json"):
+    """種牡馬の産駒成績を記録する (2026-12-20)。記録のみで学習キー未追加。
+
+    data/sire_stats.json (tools/build_sire_stats.py で生成) があれば、
+    芝・ダート別 / 距離帯別 / 道悪の3着以内率を平滑化して記録する。
+    平滑化は事前率0.25・重み20走で、産駒数が少ない父ほど平均へ寄る。
+    """
+    global _SIRE_STATS_CACHE
+    empty = {"sire_runs": 0, "sire_top3_rate": None, "sire_surface_rate": None,
+             "sire_band_rate": None, "sire_wet_rate": None}
+    if not sire_name:
+        return empty
+    if _SIRE_STATS_CACHE is None:
+        import json as _json
+        import os as _os
+        try:
+            _SIRE_STATS_CACHE = _json.load(open(stats_path, encoding="utf-8")) if _os.path.exists(stats_path) else {}
+        except Exception:
+            _SIRE_STATS_CACHE = {}
+    c = _SIRE_STATS_CACHE.get(sire_name)
+    if not c:
+        return empty
+    def rate(n_key, t_key):
+        n, t = c.get(n_key, 0), c.get(t_key, 0)
+        return round((t + 0.25 * 20) / (n + 20), 3) if n else None
+    surface = "turf" if is_turf else "dirt"
+    band = "short" if dist_m <= 1400 else ("mile" if dist_m <= 1800 else "long")
+    return {
+        "sire_runs": c.get("n", 0),
+        "sire_top3_rate": rate("n", "top3"),
+        "sire_surface_rate": rate(f"{surface}_n", f"{surface}_top3"),
+        "sire_band_rate": rate(f"{band}_n", f"{band}_top3"),
+        "sire_wet_rate": rate("wet_n", "wet_top3") if is_wet else None,
+    }
+
 def gate_parity_features(horse_num, field_size):
     """馬番の奇偶とゲート待ち時間の代理指標を記録する (2026-12-18)。
 
@@ -940,6 +1012,13 @@ class RaceEvaluator:
                     **closing_rank_features(matching_history),
                     **gate_parity_features(horse_num, len(results)),
                     **wet_track_features(matching_history, condition),
+                    **class_change_features(matching_history, race_json),
+                    **sire_features(((master_data.get("horse_prof") or {}).get("sire") or {}).get("name"),
+                                    is_turf, target_dist_int, is_bad_condition),
+                },
+                "pedigree": {
+                    "sire": ((master_data.get("horse_prof") or {}).get("sire") or {}).get("name"),
+                    "dam_sire": ((master_data.get("horse_prof") or {}).get("dam_sire") or {}).get("name"),
                 },
                 "raw_reasons": horse.get("reasons", []),
                 "peak_rating": peak_r,
@@ -947,6 +1026,14 @@ class RaceEvaluator:
             })
 
         evaluated_horses.sort(key=lambda x: x["score"], reverse=True)
+
+        # レース内の中央転入馬割合を記録 (2026-12-20、記録のみ)
+        if evaluated_horses:
+            _tr = [h["features"].get("is_transfer_first") or 0 for h in evaluated_horses]
+            _rate = round(sum(_tr) / len(_tr), 3)
+            for h in evaluated_horses:
+                h["features"]["transfer_rate_in_race"] = _rate
+                h["features"]["transfer_x_self"] = round(_rate * (h["features"].get("is_transfer_first") or 0), 3)
 
         if NkPaceSimulator is not None and evaluated_horses:
             try:
@@ -1012,5 +1099,16 @@ class RaceEvaluator:
             h["score_components"] = comp
 
         apply_blend_model(evaluated_horses)
+
+        # レース内偏差値を記録 (2026-12-20)。平均50・標準偏差10。
+        if evaluated_horses:
+            _scores = [h["score"] for h in evaluated_horses]
+            _mean = sum(_scores) / len(_scores)
+            _var = sum((x - _mean) ** 2 for x in _scores) / len(_scores)
+            _sd = _var ** 0.5
+            for h in evaluated_horses:
+                _dev = 50.0 + 10.0 * (h["score"] - _mean) / _sd if _sd > 0 else 50.0
+                h["score_deviation"] = round(_dev, 1)
+                h["features"]["score_deviation"] = round(_dev, 1)
 
         return evaluated_horses

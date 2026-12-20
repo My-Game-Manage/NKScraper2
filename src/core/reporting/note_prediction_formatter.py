@@ -275,6 +275,15 @@ def format_single_race_prediction_for_note(pred_result: Dict[str, Any]) -> str:
         "△": "相手候補",
     }
 
+    # レース内偏差値 (平均50・標準偏差10)。記録があればそれを使い、無ければ計算
+    _scores = [p.get("score", 0) for p in preds]
+    _mean = sum(_scores) / len(_scores) if _scores else 0
+    _sd = (sum((x - _mean) ** 2 for x in _scores) / len(_scores)) ** 0.5 if _scores else 0
+    def _dev(p):
+        if p.get("score_deviation") is not None:
+            return p["score_deviation"]
+        return 50.0 + 10.0 * (p.get("score", 0) - _mean) / _sd if _sd > 0 else 50.0
+
     # 印馬と無印馬を分離
     marked_horses = []
     unmarked_horses = []
@@ -297,7 +306,7 @@ def format_single_race_prediction_for_note(pred_result: Dict[str, Any]) -> str:
 
         reason_summary = make_horse_reason_summary(p)
         lines.append(
-            f"- **{m} {h_num} {h_name}**（{jockey}）指数{score_int}：{reason_summary}"
+            f"- **{m} {h_num} {h_name}**（{jockey}）指数{score_int} 偏差値{_dev(p):.1f}：{reason_summary}"
         )
         if m in ("◎", "○", "▲", "☆"):
             lines.append(f"  {make_index_bars(p)}")
@@ -312,7 +321,7 @@ def format_single_race_prediction_for_note(pred_result: Dict[str, Any]) -> str:
         short_comment = make_horse_short_comment(p)
 
         lines.append(
-            f"- {h_num} {h_name}（指数{score_int}）{short_comment}"
+            f"- {h_num} {h_name}（指数{score_int} 偏差値{_dev(p):.1f}）{short_comment}"
         )
 
     lines.append("")
