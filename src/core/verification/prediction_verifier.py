@@ -160,6 +160,8 @@ class NkPredictionVerifier:
                                     r_num = raw_r
                                 if track and r_num:
                                     key = f"{track}_{r_num}"
+                                    if not item.get("logic_version"):
+                                        item["logic_version"] = jdata.get("logic_version")
                                     pred_map[key] = item
 
                     # 形式B: 単体レースシミュレーションJSON
@@ -788,9 +790,10 @@ class NkPredictionVerifier:
 
         if ve is not None and not is_test:
             try:
+                all_data = data if category == "ALL" else self._collect_verification_data(target_date, category="ALL", is_test=is_test)
                 records = [ve.record_from_verify(target_date, vr.get("race_track", ""), vr,
                              logic_version=vr.get("logic_version"), axis_rank=vr.get("axis_rank"))
-                           for vr in data["verified_races"]]
+                           for vr in (all_data or data)["verified_races"]]
                 ve.write_and_index(Path(self.base_dir) / "verification",
                                    f"daily_{target_date}.json",
                                    ve.build("daily", target_date, target_date, records))
