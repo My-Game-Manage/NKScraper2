@@ -144,6 +144,8 @@ def main():
     ap.add_argument("--from", dest="date_from", default="")
     ap.add_argument("--to", dest="date_to", default="99999999")
     ap.add_argument("--by-venue", action="store_true")
+    ap.add_argument("--exchange-only", action="store_true",
+                    help="交流・重賞 (is_exchange/is_graded) のレースだけ集計")
     ap.add_argument("--out", default="")
     args = ap.parse_args()
 
@@ -168,6 +170,23 @@ def main():
             result = results.get((date, d["track_name"], rn))
             if not result:
                 continue
+            if args.exchange_only:
+                feats = [h.get("features") or {} for h in p.get("predictions", [])]
+                # 旧JSONではJpn1〜3がis_gradedに入っていないため、
+                # レース名・クラス・グレードからも判定して対象を揃える。
+                import unicodedata
+                info = p.get("race_info") or {}
+                text = " ".join(str(info.get(k, "")) for k in
+                                ("race_name", "race_class", "race_grade"))
+                norm = unicodedata.normalize("NFKC", text).upper()
+                for roman, digit in (("Ⅰ", "1"), ("Ⅱ", "2"), ("Ⅲ", "3"),
+                                     ("III", "3"), ("II", "2")):
+                    norm = norm.replace(roman, digit)
+                is_target = ("交流" in text or "重賞" in text
+                             or re.search(r"(JPN|G|S)[123](?!\d)", norm))
+                if not (is_target or any(f.get("is_exchange") or f.get("is_graded")
+                                         for f in feats)):
+                    continue
             for stats in (overall, by_version[version], by_venue[d["track_name"]]):
                 stats.add(p["predictions"], result)
 
