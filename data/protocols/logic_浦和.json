@@ -1,12 +1,12 @@
 {
   "venue_name": "浦和",
-  "updated_at": "20261221",
-  "version": "v1.8-20261221",
-  "race_count": 108,
+  "updated_at": "20261222",
+  "version": "v1.8-20261222",
+  "race_count": 120,
   "best_config": {
-    "bet_type": "tansho",
+    "bet_type": "fukusho",
     "top_n_selection": 1,
-    "min_score_threshold": 40.0,
+    "min_score_threshold": 30.0,
     "bet_unit_amount": 100.0,
     "default_base_score": 60.0,
     "newcomer_base_ability_score": 60.0,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 107,
-    "total_bets": 106,
-    "total_bet_amount": 10600.0,
-    "total_return": 10030.0,
-    "recovery_rate": 94.62,
-    "hit_rate": 27.1
+    "total_races": 119,
+    "total_bets": 118,
+    "total_bet_amount": 11800.0,
+    "total_return": 10364.0,
+    "recovery_rate": 87.83,
+    "hit_rate": 57.98
   },
   "patches": [
     {
@@ -89,13 +89,6 @@
       "condition": "会場が『浦和』 かつ 単勝オッズ 2.5〜15.0倍",
       "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(46%)を評価し、+1.5点 を自動加算",
       "score_delta": 1.5
-    },
-    {
-      "rule_id": "JOCKEY_VALUE_BOOST_浦和",
-      "title": "【自動検出パッチ】浦和・リーディング上位騎手×中穴(2~4番人気)妙味期待値ブースト",
-      "condition": "会場が『浦和』 かつ トップ騎手騎乗 かつ 2〜4番人気",
-      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(42%)の高さを評価し、+2.0点 を自動加算",
-      "score_delta": 2.0
     }
   ]
 }
