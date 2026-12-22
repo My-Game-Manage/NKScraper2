@@ -1,7 +1,7 @@
 {
   "venue_name": "阪神",
-  "updated_at": "20261220",
-  "version": "v1.8-20261220",
+  "updated_at": "20261221",
+  "version": "v1.8-20261221",
   "race_count": 180,
   "best_config": {
     "bet_type": "tansho",
@@ -57,9 +57,9 @@
     "total_races": 180,
     "total_bets": 180,
     "total_bet_amount": 18000.0,
-    "total_return": 24360.0,
-    "recovery_rate": 135.33,
-    "hit_rate": 26.11
+    "total_return": 24590.0,
+    "recovery_rate": 136.61,
+    "hit_rate": 25.56
   },
   "patches": [
     {
@@ -67,13 +67,6 @@
       "title": "【自動検出負け要因】阪神・芝 1200m 外枠(7~8枠)高評価馬の取りこぼしリスク",
       "condition": "会場が『阪神』 かつ コース『芝 1200m』 かつ 7〜8枠",
       "effect_description": "過去データ解析により上位評価馬の敗戦率が 67% (4/6走) と高いため、評価スコアから -2.5pt 減点",
-      "score_delta": -2.5
-    },
-    {
-      "rule_id": "LOSS_RISK_OUTER_BRACKET_阪神_芝_2200m",
-      "title": "【自動検出負け要因】阪神・芝 2200m 外枠(7~8枠)高評価馬の取りこぼしリスク",
-      "condition": "会場が『阪神』 かつ コース『芝 2200m』 かつ 7〜8枠",
-      "effect_description": "過去データ解析により上位評価馬の敗戦率が 100% (3/3走) と高いため、評価スコアから -2.5pt 減点",
       "score_delta": -2.5
     },
     {
@@ -87,6 +80,13 @@
       "rule_id": "LOSS_RISK_OUTER_BRACKET_阪神_芝_2400m",
       "title": "【自動検出負け要因】阪神・芝 2400m 外枠(7~8枠)高評価馬の取りこぼしリスク",
       "condition": "会場が『阪神』 かつ コース『芝 2400m』 かつ 7〜8枠",
+      "effect_description": "過去データ解析により上位評価馬の敗戦率が 100% (3/3走) と高いため、評価スコアから -2.5pt 減点",
+      "score_delta": -2.5
+    },
+    {
+      "rule_id": "LOSS_RISK_OUTER_BRACKET_阪神_芝_2200m",
+      "title": "【自動検出負け要因】阪神・芝 2200m 外枠(7~8枠)高評価馬の取りこぼしリスク",
+      "condition": "会場が『阪神』 かつ コース『芝 2200m』 かつ 7〜8枠",
       "effect_description": "過去データ解析により上位評価馬の敗戦率が 100% (3/3走) と高いため、評価スコアから -2.5pt 減点",
       "score_delta": -2.5
     },
@@ -112,6 +112,13 @@
       "score_delta": -3.0
     },
     {
+      "rule_id": "COURSE_REAR_PENALTY_阪神_障_3140m",
+      "title": "【自動検出負け要因】阪神・障 3140m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『障 3140m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
       "rule_id": "COURSE_REAR_PENALTY_阪神_芝_1400m",
       "title": "【自動検出負け要因】阪神・芝 1400m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『芝 1400m』 かつ 4角6番手以降想定馬",
@@ -126,10 +133,24 @@
       "score_delta": -3.0
     },
     {
+      "rule_id": "COURSE_OUTER_PENALTY_芝_2400m",
+      "title": "【自動検出パッチ】阪神・芝 2400m 外枠被せられリスクペナルティ",
+      "condition": "コース条件が 『芝 2400m』 かつ 7〜8枠",
+      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
+      "score_delta": -5.0
+    },
+    {
       "rule_id": "COURSE_REAR_PENALTY_阪神_ダ_1200m",
       "title": "【自動検出負け要因】阪神・ダ 1200m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『ダ 1200m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_阪神_ダ_2000m",
+      "title": "【自動検出負け要因】阪神・ダ 2000m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 2000m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
@@ -144,27 +165,6 @@
       "title": "【自動検出負け要因】阪神・芝 2200m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『芝 2200m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_阪神_障_3140m",
-      "title": "【自動検出負け要因】阪神・障 3140m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『障 3140m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_OUTER_PENALTY_芝_2400m",
-      "title": "【自動検出パッチ】阪神・芝 2400m 外枠被せられリスクペナルティ",
-      "condition": "コース条件が 『芝 2400m』 かつ 7〜8枠",
-      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
-      "score_delta": -5.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_阪神_ダ_2000m",
-      "title": "【自動検出負け要因】阪神・ダ 2000m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 2000m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
