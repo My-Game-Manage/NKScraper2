@@ -1,12 +1,12 @@
 {
   "venue_name": "金沢",
-  "updated_at": "20261222",
-  "version": "v1.8-20261222",
-  "race_count": 302,
+  "updated_at": "20261223",
+  "version": "v1.8-20261223",
+  "race_count": 314,
   "best_config": {
-    "bet_type": "tansho",
+    "bet_type": "fukusho",
     "top_n_selection": 1,
-    "min_score_threshold": 40.0,
+    "min_score_threshold": 30.0,
     "bet_unit_amount": 100.0,
     "default_base_score": 60.0,
     "newcomer_base_ability_score": 60.0,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 302,
-    "total_bets": 299,
-    "total_bet_amount": 29900.0,
-    "total_return": 27250.0,
-    "recovery_rate": 91.14,
-    "hit_rate": 38.41
+    "total_races": 314,
+    "total_bets": 312,
+    "total_bet_amount": 31200.0,
+    "total_return": 27584.0,
+    "recovery_rate": 88.41,
+    "hit_rate": 65.92
   },
   "patches": [
     {
@@ -77,9 +77,23 @@
       "score_delta": 0.0
     },
     {
-      "rule_id": "COURSE_REAR_PENALTY_金沢_ダ_2100m",
-      "title": "【自動検出負け要因】金沢・ダ 2100m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 2100m』 かつ 4角6番手以降想定馬",
+      "rule_id": "COURSE_OUTER_PENALTY_ダ_1700m",
+      "title": "【自動検出パッチ】金沢・ダ 1700m 外枠被せられリスクペナルティ",
+      "condition": "コース条件が 『ダ 1700m』 かつ 7〜8枠",
+      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
+      "score_delta": -5.0
+    },
+    {
+      "rule_id": "COURSE_OUTER_BOOST_ダ_2000m",
+      "title": "【自動検出パッチ】金沢・ダ 2000m 外枠砂被り回避ブースト",
+      "condition": "コース条件が 『ダ 2000m』 かつ 6〜8枠",
+      "effect_description": "砂被り回避・スムーズ差しを評価し、評価スコアに +5点 を自動加算",
+      "score_delta": 5.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_金沢_ダ_2000m",
+      "title": "【自動検出負け要因】金沢・ダ 2000m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 2000m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
@@ -98,16 +112,9 @@
       "score_delta": -3.0
     },
     {
-      "rule_id": "COURSE_OUTER_BOOST_ダ_2000m",
-      "title": "【自動検出パッチ】金沢・ダ 2000m 外枠砂被り回避ブースト",
-      "condition": "コース条件が 『ダ 2000m』 かつ 6〜8枠",
-      "effect_description": "砂被り回避・スムーズ差しを評価し、評価スコアに +5点 を自動加算",
-      "score_delta": 5.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_金沢_ダ_2000m",
-      "title": "【自動検出負け要因】金沢・ダ 2000m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 2000m』 かつ 4角6番手以降想定馬",
+      "rule_id": "COURSE_REAR_PENALTY_金沢_ダ_2100m",
+      "title": "【自動検出負け要因】金沢・ダ 2100m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 2100m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },

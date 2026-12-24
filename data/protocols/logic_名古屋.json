@@ -1,8 +1,8 @@
 {
   "venue_name": "名古屋",
-  "updated_at": "20261222",
-  "version": "v1.8-20261222",
-  "race_count": 312,
+  "updated_at": "20261223",
+  "version": "v1.8-20261223",
+  "race_count": 324,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 312,
-    "total_bets": 308,
-    "total_bet_amount": 30800.0,
-    "total_return": 29662.0,
-    "recovery_rate": 96.31,
-    "hit_rate": 67.31
+    "total_races": 324,
+    "total_bets": 320,
+    "total_bet_amount": 32000.0,
+    "total_return": 32122.0,
+    "recovery_rate": 100.38,
+    "hit_rate": 65.74
   },
   "patches": [
     {
@@ -101,15 +101,8 @@
       "rule_id": "VALUE_ODDS_ZONE_BOOST_名古屋",
       "title": "【自動検出パッチ】名古屋・適正妙味オッズ(2.5~15.0倍)期待値バランスブースト",
       "condition": "会場が『名古屋』 かつ 単勝オッズ 2.5〜15.0倍",
-      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(46%)を評価し、+1.5点 を自動加算",
+      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(45%)を評価し、+1.5点 を自動加算",
       "score_delta": 1.5
-    },
-    {
-      "rule_id": "JOCKEY_VALUE_BOOST_名古屋",
-      "title": "【自動検出パッチ】名古屋・リーディング上位騎手×中穴(2~4番人気)妙味期待値ブースト",
-      "condition": "会場が『名古屋』 かつ トップ騎手騎乗 かつ 2〜4番人気",
-      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(50%)の高さを評価し、+2.0点 を自動加算",
-      "score_delta": 2.0
     }
   ]
 }

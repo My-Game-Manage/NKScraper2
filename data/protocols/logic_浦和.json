@@ -1,8 +1,8 @@
 {
   "venue_name": "浦和",
-  "updated_at": "20261222",
-  "version": "v1.8-20261222",
-  "race_count": 120,
+  "updated_at": "20261223",
+  "version": "v1.8-20261223",
+  "race_count": 132,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,14 +54,21 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 119,
-    "total_bets": 118,
-    "total_bet_amount": 11800.0,
-    "total_return": 10364.0,
-    "recovery_rate": 87.83,
-    "hit_rate": 57.98
+    "total_races": 131,
+    "total_bets": 130,
+    "total_bet_amount": 13000.0,
+    "total_return": 12672.0,
+    "recovery_rate": 97.48,
+    "hit_rate": 58.02
   },
   "patches": [
+    {
+      "rule_id": "BAD_TRACK_FRONT_RUNNER_BOOST",
+      "title": "【自動検出パッチ】浦和・重/不良馬場における前残り・ポジション倍率強化",
+      "condition": "馬場状態が『重』または『不良』の開催日",
+      "effect_description": "4角3番手以内の展開想定馬に対し、ポジションスコアを 1.25倍〜1.3倍（+5〜8点）へ自動増幅",
+      "score_delta": 6.0
+    },
     {
       "rule_id": "SHORT_TRACK_INNER_FRONT_浦和",
       "title": "【自動検出パッチ】浦和・小回り内枠(1~3枠)×逃げ・先行超優位バイアス",
@@ -87,7 +94,7 @@
       "rule_id": "VALUE_ODDS_ZONE_BOOST_浦和",
       "title": "【自動検出パッチ】浦和・適正妙味オッズ(2.5~15.0倍)期待値バランスブースト",
       "condition": "会場が『浦和』 かつ 単勝オッズ 2.5〜15.0倍",
-      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(46%)を評価し、+1.5点 を自動加算",
+      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(45%)を評価し、+1.5点 を自動加算",
       "score_delta": 1.5
     }
   ]
