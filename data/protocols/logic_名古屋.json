@@ -1,8 +1,8 @@
 {
   "venue_name": "名古屋",
-  "updated_at": "20261223",
-  "version": "v1.8-20261223",
-  "race_count": 324,
+  "updated_at": "20261224",
+  "version": "v1.8-20261224",
+  "race_count": 336,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 324,
-    "total_bets": 320,
-    "total_bet_amount": 32000.0,
-    "total_return": 32122.0,
-    "recovery_rate": 100.38,
-    "hit_rate": 65.74
+    "total_races": 336,
+    "total_bets": 333,
+    "total_bet_amount": 33300.0,
+    "total_return": 31307.0,
+    "recovery_rate": 94.02,
+    "hit_rate": 65.18
   },
   "patches": [
     {
@@ -101,7 +101,7 @@
       "rule_id": "VALUE_ODDS_ZONE_BOOST_名古屋",
       "title": "【自動検出パッチ】名古屋・適正妙味オッズ(2.5~15.0倍)期待値バランスブースト",
       "condition": "会場が『名古屋』 かつ 単勝オッズ 2.5〜15.0倍",
-      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(45%)を評価し、+1.5点 を自動加算",
+      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(46%)を評価し、+1.5点 を自動加算",
       "score_delta": 1.5
     }
   ]

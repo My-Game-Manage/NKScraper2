@@ -1,7 +1,7 @@
 {
   "venue_name": "福島",
-  "updated_at": "20261223",
-  "version": "v1.8-20261223",
+  "updated_at": "20261224",
+  "version": "v1.8-20261224",
   "race_count": 144,
   "best_config": {
     "bet_type": "fukusho",
@@ -57,18 +57,11 @@
     "total_races": 144,
     "total_bets": 144,
     "total_bet_amount": 14400.0,
-    "total_return": 17490.0,
-    "recovery_rate": 121.46,
+    "total_return": 16100.0,
+    "recovery_rate": 111.81,
     "hit_rate": 52.78
   },
   "patches": [
-    {
-      "rule_id": "LOSS_RISK_OUTER_BRACKET_福島_芝_2600m",
-      "title": "【自動検出負け要因】福島・芝 2600m 外枠(7~8枠)高評価馬の取りこぼしリスク",
-      "condition": "会場が『福島』 かつ コース『芝 2600m』 かつ 7〜8枠",
-      "effect_description": "過去データ解析により上位評価馬の敗戦率が 60% (3/5走) と高いため、評価スコアから -2.5pt 減点",
-      "score_delta": -2.5
-    },
     {
       "rule_id": "LOSS_RISK_OUTER_BRACKET_福島_芝_2000m",
       "title": "【自動検出負け要因】福島・芝 2000m 外枠(7~8枠)高評価馬の取りこぼしリスク",
@@ -84,23 +77,16 @@
       "score_delta": -2.5
     },
     {
+      "rule_id": "LOSS_RISK_OUTER_BRACKET_福島_芝_2600m",
+      "title": "【自動検出負け要因】福島・芝 2600m 外枠(7~8枠)高評価馬の取りこぼしリスク",
+      "condition": "会場が『福島』 かつ コース『芝 2600m』 かつ 7〜8枠",
+      "effect_description": "過去データ解析により上位評価馬の敗戦率が 60% (3/5走) と高いため、評価スコアから -2.5pt 減点",
+      "score_delta": -2.5
+    },
+    {
       "rule_id": "COURSE_REAR_PENALTY_福島_芝_1800m",
       "title": "【自動検出負け要因】福島・芝 1800m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『芝 1800m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_福島_芝_1200m",
-      "title": "【自動検出負け要因】福島・芝 1200m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『芝 1200m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(80%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_福島_ダ_1700m",
-      "title": "【自動検出負け要因】福島・ダ 1700m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 1700m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
@@ -112,6 +98,20 @@
       "score_delta": -3.0
     },
     {
+      "rule_id": "COURSE_REAR_PENALTY_福島_ダ_1700m",
+      "title": "【自動検出負け要因】福島・ダ 1700m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 1700m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_福島_芝_1200m",
+      "title": "【自動検出負け要因】福島・芝 1200m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1200m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(80%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
       "rule_id": "COURSE_REAR_PENALTY_福島_芝_2000m",
       "title": "【自動検出負け要因】福島・芝 2000m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『芝 2000m』 かつ 4角6番手以降想定馬",
@@ -119,10 +119,10 @@
       "score_delta": -3.0
     },
     {
-      "rule_id": "COURSE_REAR_PENALTY_福島_障_2770m",
-      "title": "【自動検出負け要因】福島・障 2770m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『障 2770m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "rule_id": "COURSE_REAR_PENALTY_福島_ダ_1150m",
+      "title": "【自動検出負け要因】福島・ダ 1150m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 1150m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(80%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
@@ -133,10 +133,10 @@
       "score_delta": -3.0
     },
     {
-      "rule_id": "COURSE_REAR_PENALTY_福島_ダ_1150m",
-      "title": "【自動検出負け要因】福島・ダ 1150m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 1150m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(80%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "rule_id": "COURSE_REAR_PENALTY_福島_障_2770m",
+      "title": "【自動検出負け要因】福島・障 2770m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『障 2770m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {

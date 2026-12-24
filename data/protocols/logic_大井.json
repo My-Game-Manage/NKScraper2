@@ -1,8 +1,8 @@
 {
   "venue_name": "大井",
-  "updated_at": "20261223",
-  "version": "v1.8-20261223",
-  "race_count": 244,
+  "updated_at": "20261224",
+  "version": "v1.8-20261224",
+  "race_count": 255,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 244,
-    "total_bets": 241,
-    "total_bet_amount": 24100.0,
-    "total_return": 21370.0,
-    "recovery_rate": 88.67,
-    "hit_rate": 66.39
+    "total_races": 255,
+    "total_bets": 252,
+    "total_bet_amount": 25200.0,
+    "total_return": 22960.0,
+    "recovery_rate": 91.11,
+    "hit_rate": 68.63
   },
   "patches": [
     {
@@ -84,20 +84,6 @@
       "score_delta": 0.0
     },
     {
-      "rule_id": "COURSE_REAR_PENALTY_大井_ダ_1200m",
-      "title": "【自動検出負け要因】大井・ダ 1200m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 1200m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_大井_ダ_1650m",
-      "title": "【自動検出負け要因】大井・ダ 1650m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 1650m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
       "rule_id": "COURSE_REAR_PENALTY_大井_ダ_2400m",
       "title": "【自動検出負け要因】大井・ダ 2400m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『ダ 2400m』 かつ 4角6番手以降想定馬",
@@ -110,6 +96,20 @@
       "condition": "コース条件が 『ダ 2000m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_大井_ダ_1650m",
+      "title": "【自動検出負け要因】大井・ダ 1650m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 1650m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_OUTER_PENALTY_ダ_2600m",
+      "title": "【自動検出パッチ】大井・ダ 2600m 外枠被せられリスクペナルティ",
+      "condition": "コース条件が 『ダ 2600m』 かつ 7〜8枠",
+      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
+      "score_delta": -5.0
     },
     {
       "rule_id": "VALUE_ODDS_ZONE_BOOST_大井",
