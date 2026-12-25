@@ -358,6 +358,23 @@ def generate_note_prediction_articles(
 
     divider = "---"
 
+    def _make_version_line():
+        """記事冒頭に予想ロジックバージョンと予想時点の日時を入れる (2026-12-25)。"""
+        from datetime import datetime, timezone, timedelta
+        version = ""
+        for pr in sorted_preds:
+            version = pr.get("logic_version") or (pr.get("race_info") or {}).get("logic_version") or ""
+            if version:
+                break
+        if not version:
+            try:
+                from src.core.logic_version import LOGIC_VERSION
+                version = LOGIC_VERSION
+            except Exception:
+                version = "不明"
+        now = datetime.now(timezone(timedelta(hours=9)))
+        return [f"予想ロジック: {version} ／ 予想日時: {now:%Y-%m-%d %H:%M}", ""]
+
     def _make_bias_summary(t_name):
         return [
             f"天候 {weather} ／ 馬場 {condition}。{t_name}コースは内〜中枠の先行馬と、被されずに追走できる外枠が優勢になりやすい条件です。4角5番手以内で立ち回れる馬を中心に評価しています。",
@@ -434,7 +451,7 @@ def generate_note_prediction_articles(
         free_preds = [p for p in sorted_preds if _get_r_num(p) <= 2]
         paid_preds = [p for p in sorted_preds if _get_r_num(p) >= 3]
 
-        header_lines = [title, ""] + _make_bias_summary(track_name) + _make_highlight(sorted_preds)
+        header_lines = [title, ""] + _make_version_line() + _make_bias_summary(track_name) + _make_highlight(sorted_preds)
         header_lines.extend([
             f"### 🏇 全レース 予想印・サマリー一覧（無料公開分：01R〜02R）",
             "**【無料公開エリア（01R〜02R）】**"
@@ -489,7 +506,7 @@ def generate_note_prediction_articles(
         f_free_preds = [p for p in front_preds if _get_r_num(p) <= 2]
         f_paid_preds = [p for p in front_preds if _get_r_num(p) >= 3]
 
-        f_header = [front_title, ""] + _make_bias_summary(track_name) + _make_highlight(front_preds)
+        f_header = [front_title, ""] + _make_version_line() + _make_bias_summary(track_name) + _make_highlight(front_preds)
         f_header.extend([
             f"### 🏇 前半レース 予想印・サマリー一覧（無料公開分：01R〜02R）",
             "**【無料公開エリア（01R〜02R）】**"
@@ -542,7 +559,7 @@ def generate_note_prediction_articles(
         b_free_preds = [p for p in back_preds if _get_r_num(p) <= back_free_boundary]
         b_paid_preds = [p for p in back_preds if _get_r_num(p) >= back_paid_boundary]
 
-        b_header = [back_title, ""] + _make_bias_summary(track_name) + _make_highlight(back_preds)
+        b_header = [back_title, ""] + _make_version_line() + _make_bias_summary(track_name) + _make_highlight(back_preds)
         b_header.extend([
             f"### 🏇 後半レース 予想印・サマリー一覧（無料公開分：{back_start_r:02d}R〜{back_free_boundary:02d}R）",
             f"**【無料公開エリア（{back_start_r:02d}R〜{back_free_boundary:02d}R）】**"
