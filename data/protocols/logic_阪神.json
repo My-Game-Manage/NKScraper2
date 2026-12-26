@@ -1,12 +1,12 @@
 {
   "venue_name": "阪神",
-  "updated_at": "20261225",
-  "version": "v1.8-20261225",
-  "race_count": 180,
+  "updated_at": "20261226",
+  "version": "v1.8-20261226",
+  "race_count": 192,
   "best_config": {
-    "bet_type": "fukusho",
+    "bet_type": "tansho",
     "top_n_selection": 1,
-    "min_score_threshold": 30.0,
+    "min_score_threshold": 40.0,
     "bet_unit_amount": 100.0,
     "default_base_score": 60.0,
     "newcomer_base_ability_score": 60.0,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 180,
-    "total_bets": 180,
-    "total_bet_amount": 18000.0,
-    "total_return": 19733.0,
-    "recovery_rate": 109.63,
-    "hit_rate": 55.56
+    "total_races": 192,
+    "total_bets": 192,
+    "total_bet_amount": 19200.0,
+    "total_return": 21360.0,
+    "recovery_rate": 111.25,
+    "hit_rate": 27.6
   },
   "patches": [
     {
@@ -67,6 +67,13 @@
       "title": "【自動検出負け要因】阪神・芝 1200m 外枠(7~8枠)高評価馬の取りこぼしリスク",
       "condition": "会場が『阪神』 かつ コース『芝 1200m』 かつ 7〜8枠",
       "effect_description": "過去データ解析により上位評価馬の敗戦率が 67% (4/6走) と高いため、評価スコアから -2.5pt 減点",
+      "score_delta": -2.5
+    },
+    {
+      "rule_id": "LOSS_RISK_OUTER_BRACKET_阪神_芝_2200m",
+      "title": "【自動検出負け要因】阪神・芝 2200m 外枠(7~8枠)高評価馬の取りこぼしリスク",
+      "condition": "会場が『阪神』 かつ コース『芝 2200m』 かつ 7〜8枠",
+      "effect_description": "過去データ解析により上位評価馬の敗戦率が 100% (3/3走) と高いため、評価スコアから -2.5pt 減点",
       "score_delta": -2.5
     },
     {
@@ -84,18 +91,11 @@
       "score_delta": -2.5
     },
     {
-      "rule_id": "LOSS_RISK_OUTER_BRACKET_阪神_芝_2200m",
-      "title": "【自動検出負け要因】阪神・芝 2200m 外枠(7~8枠)高評価馬の取りこぼしリスク",
-      "condition": "会場が『阪神』 かつ コース『芝 2200m』 かつ 7〜8枠",
-      "effect_description": "過去データ解析により上位評価馬の敗戦率が 100% (3/3走) と高いため、評価スコアから -2.5pt 減点",
-      "score_delta": -2.5
-    },
-    {
-      "rule_id": "LOSS_RISK_WEIGHT_SHIFT_阪神",
-      "title": "【自動検出負け要因】阪神・馬体重急激増減(±10kg以上)時の仕上がりリスク",
-      "condition": "会場が『阪神』 かつ 馬体重増減±10kg以上",
-      "effect_description": "過去データ解析により馬体重急増減時の上位評価馬の敗戦率が 64% (21/33走) を記録しているため、評価スコアから -2.0pt 減点",
-      "score_delta": -2.0
+      "rule_id": "BAD_TRACK_FRONT_RUNNER_BOOST",
+      "title": "【自動検出パッチ】阪神・重/不良馬場における前残り・ポジション倍率強化",
+      "condition": "馬場状態が『重』または『不良』の開催日",
+      "effect_description": "4角3番手以内の展開想定馬に対し、ポジションスコアを 1.25倍〜1.3倍（+5〜8点）へ自動増幅",
+      "score_delta": 6.0
     },
     {
       "rule_id": "COURSE_REAR_PENALTY_阪神_ダ_1400m",
@@ -108,21 +108,14 @@
       "rule_id": "COURSE_REAR_PENALTY_阪神_芝_1600m",
       "title": "【自動検出負け要因】阪神・芝 1600m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『芝 1600m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_阪神_障_3140m",
-      "title": "【自動検出負け要因】阪神・障 3140m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『障 3140m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
       "rule_id": "COURSE_REAR_PENALTY_阪神_芝_1400m",
       "title": "【自動検出負け要因】阪神・芝 1400m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『芝 1400m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
@@ -133,24 +126,10 @@
       "score_delta": -3.0
     },
     {
-      "rule_id": "COURSE_OUTER_PENALTY_芝_2400m",
-      "title": "【自動検出パッチ】阪神・芝 2400m 外枠被せられリスクペナルティ",
-      "condition": "コース条件が 『芝 2400m』 かつ 7〜8枠",
-      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
-      "score_delta": -5.0
-    },
-    {
       "rule_id": "COURSE_REAR_PENALTY_阪神_ダ_1200m",
       "title": "【自動検出負け要因】阪神・ダ 1200m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『ダ 1200m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_阪神_ダ_2000m",
-      "title": "【自動検出負け要因】阪神・ダ 2000m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 2000m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
@@ -165,6 +144,27 @@
       "title": "【自動検出負け要因】阪神・芝 2200m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『芝 2200m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_阪神_障_3140m",
+      "title": "【自動検出負け要因】阪神・障 3140m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『障 3140m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_OUTER_PENALTY_芝_2400m",
+      "title": "【自動検出パッチ】阪神・芝 2400m 外枠被せられリスクペナルティ",
+      "condition": "コース条件が 『芝 2400m』 かつ 7〜8枠",
+      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
+      "score_delta": -5.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_阪神_ダ_2000m",
+      "title": "【自動検出負け要因】阪神・ダ 2000m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 2000m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
@@ -185,7 +185,7 @@
       "rule_id": "VALUE_ODDS_ZONE_BOOST_阪神",
       "title": "【自動検出パッチ】阪神・適正妙味オッズ(2.5~15.0倍)期待値バランスブースト",
       "condition": "会場が『阪神』 かつ 単勝オッズ 2.5〜15.0倍",
-      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(39%)を評価し、+1.5点 を自動加算",
+      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(40%)を評価し、+1.5点 を自動加算",
       "score_delta": 1.5
     }
   ]
