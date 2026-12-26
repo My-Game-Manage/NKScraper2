@@ -1,8 +1,8 @@
 {
   "venue_name": "浦和",
-  "updated_at": "20261224",
-  "version": "v1.8-20261224",
-  "race_count": 144,
+  "updated_at": "20261225",
+  "version": "v1.8-20261225",
+  "race_count": 156,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 143,
-    "total_bets": 140,
-    "total_bet_amount": 14000.0,
-    "total_return": 15698.0,
-    "recovery_rate": 112.13,
-    "hit_rate": 59.44
+    "total_races": 155,
+    "total_bets": 153,
+    "total_bet_amount": 15300.0,
+    "total_return": 15321.0,
+    "recovery_rate": 100.14,
+    "hit_rate": 52.26
   },
   "patches": [
     {
@@ -91,10 +91,17 @@
       "score_delta": 0.0
     },
     {
+      "rule_id": "COURSE_OUTER_PENALTY_ダ_1300m",
+      "title": "【自動検出パッチ】浦和・ダ 1300m 外枠被せられリスクペナルティ",
+      "condition": "コース条件が 『ダ 1300m』 かつ 7〜8枠",
+      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
+      "score_delta": -5.0
+    },
+    {
       "rule_id": "VALUE_ODDS_ZONE_BOOST_浦和",
       "title": "【自動検出パッチ】浦和・適正妙味オッズ(2.5~15.0倍)期待値バランスブースト",
       "condition": "会場が『浦和』 かつ 単勝オッズ 2.5〜15.0倍",
-      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(45%)を評価し、+1.5点 を自動加算",
+      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(44%)を評価し、+1.5点 を自動加算",
       "score_delta": 1.5
     }
   ]

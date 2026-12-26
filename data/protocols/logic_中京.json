@@ -1,7 +1,7 @@
 {
   "venue_name": "中京",
-  "updated_at": "20261224",
-  "version": "v1.8-20261224",
+  "updated_at": "20261225",
+  "version": "v1.8-20261225",
   "race_count": 192,
   "best_config": {
     "bet_type": "fukusho",
@@ -57,9 +57,9 @@
     "total_races": 192,
     "total_bets": 190,
     "total_bet_amount": 19000.0,
-    "total_return": 17810.0,
-    "recovery_rate": 93.74,
-    "hit_rate": 48.44
+    "total_return": 20969.0,
+    "recovery_rate": 110.36,
+    "hit_rate": 52.08
   },
   "patches": [
     {
@@ -68,20 +68,6 @@
       "condition": "馬場状態が『重』または『不良』の開催日",
       "effect_description": "4角3番手以内の展開想定馬に対し、ポジションスコアを 1.25倍〜1.3倍（+5〜8点）へ自動増幅",
       "score_delta": 6.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_中京_芝_2000m",
-      "title": "【自動検出負け要因】中京・芝 2000m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『芝 2000m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_中京_芝_1400m",
-      "title": "【自動検出負け要因】中京・芝 1400m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『芝 1400m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
     },
     {
       "rule_id": "COURSE_REAR_PENALTY_中京_ダ_1800m",
@@ -98,10 +84,31 @@
       "score_delta": -3.0
     },
     {
+      "rule_id": "COURSE_REAR_PENALTY_中京_芝_2000m",
+      "title": "【自動検出負け要因】中京・芝 2000m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 2000m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_中京_芝_2200m",
+      "title": "【自動検出負け要因】中京・芝 2200m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 2200m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
       "rule_id": "COURSE_REAR_PENALTY_中京_芝_1600m",
       "title": "【自動検出負け要因】中京・芝 1600m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『芝 1600m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(76%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_中京_芝_1400m",
+      "title": "【自動検出負け要因】中京・芝 1400m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1400m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
@@ -116,13 +123,6 @@
       "title": "【自動検出負け要因】中京・ダ 1900m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『ダ 1900m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_中京_芝_2200m",
-      "title": "【自動検出負け要因】中京・芝 2200m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『芝 2200m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
