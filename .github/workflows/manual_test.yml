@@ -8,8 +8,13 @@ on:
         required: true
         default: "test"
         type: string
+      script:
+        description: "実行するスクリプト"
+        required: true
+        default: "main.py"
+        type: string
       args:
-        description: "main.pyへの引数（例: --date 20261229 --shutuba_only）"
+        description: "スクリプトへの引数（例: --date 20261229 --shutuba_only / 馬ID）"
         required: false
         default: ""
         type: string
@@ -37,8 +42,8 @@ jobs:
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
-      - name: Run main.py
-        run: python main.py ${{ inputs.args }}
+      - name: Run script
+        run: python ${{ inputs.script }} ${{ inputs.args }}
 
       - name: Commit and push changes
         run: |
@@ -48,6 +53,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "変更なし"
           else
-            git commit -m "manual-test: ${{ inputs.args }}"
+            git commit -m "manual-test: ${{ inputs.script }} ${{ inputs.args }}"
             git push origin HEAD:${{ inputs.branch }}
           fi
