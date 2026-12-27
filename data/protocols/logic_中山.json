@@ -1,8 +1,8 @@
 {
   "venue_name": "中山",
-  "updated_at": "20261226",
-  "version": "v1.8-20261226",
-  "race_count": 180,
+  "updated_at": "20261227",
+  "version": "v1.8-20261227",
+  "race_count": 192,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 180,
-    "total_bets": 180,
-    "total_bet_amount": 18000.0,
-    "total_return": 20754.0,
-    "recovery_rate": 115.3,
-    "hit_rate": 64.44
+    "total_races": 192,
+    "total_bets": 192,
+    "total_bet_amount": 19200.0,
+    "total_return": 21454.0,
+    "recovery_rate": 111.74,
+    "hit_rate": 62.5
   },
   "patches": [
     {
@@ -80,7 +80,7 @@
       "rule_id": "LOSS_RISK_OUTER_BRACKET_中山_芝_1600m",
       "title": "【自動検出負け要因】中山・芝 1600m 外枠(7~8枠)高評価馬の取りこぼしリスク",
       "condition": "会場が『中山』 かつ コース『芝 1600m』 かつ 7〜8枠",
-      "effect_description": "過去データ解析により上位評価馬の敗戦率が 67% (8/12走) と高いため、評価スコアから -2.5pt 減点",
+      "effect_description": "過去データ解析により上位評価馬の敗戦率が 62% (8/13走) と高いため、評価スコアから -2.5pt 減点",
       "score_delta": -2.5
     },
     {
@@ -101,7 +101,7 @@
       "rule_id": "COURSE_REAR_PENALTY_中山_芝_1600m",
       "title": "【自動検出負け要因】中山・芝 1600m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『芝 1600m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
@@ -150,7 +150,7 @@
       "rule_id": "COURSE_REAR_PENALTY_中山_芝_2500m",
       "title": "【自動検出負け要因】中山・芝 2500m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『芝 2500m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(76%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
@@ -199,7 +199,7 @@
       "rule_id": "VALUE_ODDS_ZONE_BOOST_中山",
       "title": "【自動検出パッチ】中山・適正妙味オッズ(2.5~15.0倍)期待値バランスブースト",
       "condition": "会場が『中山』 かつ 単勝オッズ 2.5〜15.0倍",
-      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(39%)を評価し、+1.5点 を自動加算",
+      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(38%)を評価し、+1.5点 を自動加算",
       "score_delta": 1.5
     }
   ]
