@@ -1,0 +1,53 @@
+name: manual-test
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "実行するブランチ"
+        required: true
+        default: "test"
+        type: string
+      args:
+        description: "main.pyへの引数（例: --date 20261229 --shutuba_only）"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout target branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Run main.py
+        run: python main.py ${{ inputs.args }}
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "変更なし"
+          else
+            git commit -m "manual-test: ${{ inputs.args }}"
+            git push origin HEAD:${{ inputs.branch }}
+          fi
