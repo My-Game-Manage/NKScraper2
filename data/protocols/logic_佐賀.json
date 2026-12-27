@@ -2,7 +2,7 @@
   "venue_name": "佐賀",
   "updated_at": "20261227",
   "version": "v1.8-20261227",
-  "race_count": 332,
+  "race_count": 343,
   "best_config": {
     "bet_type": "tansho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 332,
-    "total_bets": 332,
-    "total_bet_amount": 33200.0,
-    "total_return": 37480.0,
-    "recovery_rate": 112.89,
-    "hit_rate": 36.45
+    "total_races": 343,
+    "total_bets": 343,
+    "total_bet_amount": 34300.0,
+    "total_return": 36870.0,
+    "recovery_rate": 107.49,
+    "hit_rate": 35.57
   },
   "patches": [
     {
@@ -101,7 +101,7 @@
       "rule_id": "JOCKEY_VALUE_BOOST_佐賀",
       "title": "【自動検出パッチ】佐賀・リーディング上位騎手×中穴(2~4番人気)妙味期待値ブースト",
       "condition": "会場が『佐賀』 かつ トップ騎手騎乗 かつ 2〜4番人気",
-      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(49%)の高さを評価し、+2.0点 を自動加算",
+      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(50%)の高さを評価し、+2.0点 を自動加算",
       "score_delta": 2.0
     }
   ]
