@@ -1,8 +1,8 @@
 {
   "venue_name": "大井",
-  "updated_at": "20261227",
-  "version": "v1.8-20261227",
-  "race_count": 266,
+  "updated_at": "20261228",
+  "version": "v1.8-20261228",
+  "race_count": 276,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 266,
-    "total_bets": 262,
-    "total_bet_amount": 26200.0,
-    "total_return": 23360.0,
-    "recovery_rate": 89.16,
-    "hit_rate": 66.17
+    "total_races": 276,
+    "total_bets": 272,
+    "total_bet_amount": 27200.0,
+    "total_return": 24425.0,
+    "recovery_rate": 89.8,
+    "hit_rate": 66.3
   },
   "patches": [
     {
@@ -115,7 +115,7 @@
       "rule_id": "JOCKEY_VALUE_BOOST_大井",
       "title": "【自動検出パッチ】大井・リーディング上位騎手×中穴(2~4番人気)妙味期待値ブースト",
       "condition": "会場が『大井』 かつ トップ騎手騎乗 かつ 2〜4番人気",
-      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(49%)の高さを評価し、+2.0点 を自動加算",
+      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(50%)の高さを評価し、+2.0点 を自動加算",
       "score_delta": 2.0
     }
   ]
