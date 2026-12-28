@@ -1,0 +1,54 @@
+name: Morning Shutuba Only + Predict
+
+# 朝用: 出馬表のみ再取得（除外馬・交代騎手の反映）→ 自動予想生成
+# 馬DB取得は行わない（Actionsからは403のため、馬データは事前に
+# ローカル取得してリポジトリへ入れておく前提）
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '対象日 (YYYYMMDD)'
+        required: true
+      course:
+        description: '会場名 (空なら全会場)'
+        required: false
+
+concurrency:
+  group: nkscraper2-main-push
+  cancel-in-progress: false
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          playwright install --with-deps
+
+      - name: Fetch shutuba only and predict
+        run: |
+          export PYTHONPATH=$PYTHONPATH:$(pwd)/src
+          ARGS="--date ${{ github.event.inputs.date }} --shutuba_only"
+          if [ -n "${{ github.event.inputs.course }}" ]; then
+            ARGS="$ARGS --course ${{ github.event.inputs.course }}"
+          fi
+          python main.py $ARGS
+
+      - name: Commit and Push
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add data/
+          git commit -m "Morning shutuba update & predict ${{ github.event.inputs.date }}" || exit 0
+          git pull origin main --rebase || echo "No rebase needed or already up-to-date"
+          git push
