@@ -1,7 +1,7 @@
 {
   "venue_name": "阪神",
-  "updated_at": "20261227",
-  "version": "v1.8-20261227",
+  "updated_at": "20260603",
+  "version": "v1.8-20260603",
   "race_count": 204,
   "best_config": {
     "bet_type": "fukusho",
@@ -57,9 +57,9 @@
     "total_races": 204,
     "total_bets": 204,
     "total_bet_amount": 20400.0,
-    "total_return": 22314.0,
-    "recovery_rate": 109.38,
-    "hit_rate": 57.35
+    "total_return": 22394.0,
+    "recovery_rate": 109.77,
+    "hit_rate": 57.84
   },
   "patches": [
     {
@@ -84,6 +84,27 @@
       "score_delta": 6.0
     },
     {
+      "rule_id": "COURSE_REAR_PENALTY_阪神_芝_1200m",
+      "title": "【自動検出負け要因】阪神・芝 1200m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1200m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_阪神_ダ_2000m",
+      "title": "【自動検出負け要因】阪神・ダ 2000m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 2000m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_阪神_ダ_1200m",
+      "title": "【自動検出負け要因】阪神・ダ 1200m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 1200m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
       "rule_id": "COURSE_REAR_PENALTY_阪神_ダ_1400m",
       "title": "【自動検出負け要因】阪神・ダ 1400m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『ダ 1400m』 かつ 4角6番手以降想定馬",
@@ -105,20 +126,6 @@
       "score_delta": -3.0
     },
     {
-      "rule_id": "COURSE_REAR_PENALTY_阪神_芝_1200m",
-      "title": "【自動検出負け要因】阪神・芝 1200m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『芝 1200m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_阪神_ダ_1200m",
-      "title": "【自動検出負け要因】阪神・ダ 1200m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 1200m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
       "rule_id": "COURSE_OUTER_PENALTY_芝_2200m",
       "title": "【自動検出パッチ】阪神・芝 2200m 外枠被せられリスクペナルティ",
       "condition": "コース条件が 『芝 2200m』 かつ 7〜8枠",
@@ -133,13 +140,6 @@
       "score_delta": -3.0
     },
     {
-      "rule_id": "COURSE_REAR_PENALTY_阪神_障_3140m",
-      "title": "【自動検出負け要因】阪神・障 3140m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『障 3140m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
       "rule_id": "COURSE_OUTER_PENALTY_芝_2400m",
       "title": "【自動検出パッチ】阪神・芝 2400m 外枠被せられリスクペナルティ",
       "condition": "コース条件が 『芝 2400m』 かつ 7〜8枠",
@@ -147,10 +147,10 @@
       "score_delta": -5.0
     },
     {
-      "rule_id": "COURSE_REAR_PENALTY_阪神_ダ_2000m",
-      "title": "【自動検出負け要因】阪神・ダ 2000m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 2000m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "rule_id": "COURSE_REAR_PENALTY_阪神_障_3140m",
+      "title": "【自動検出負け要因】阪神・障 3140m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『障 3140m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
