@@ -1,0 +1,67 @@
+name: Push Note Articles to keiba-note-pipeline
+
+# NKScraper2 の data/note_articles/YYYYMMDD/ 配下の記事mdを
+# keiba-note-pipeline の articles/YYYY/MM/ へコピーしてpushする。
+# pushを検知して keiba-note-pipeline 側のActionsがnote下書きを作成する。
+#
+# 事前準備:
+#   NKScraper2 の Actions secrets に KEIBA_NOTE_PIPELINE_TOKEN を登録する
+#   （keiba-note-pipeline への Contents Read and write 権限を持つPAT）
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '対象日 (YYYYMMDD)'
+        required: true
+  workflow_run:
+    workflows: ["Morning Shutuba Only + Predict"]
+    types: [completed]
+
+jobs:
+  push-articles:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Resolve date
+        id: resolve
+        run: |
+          if [ -n "${{ github.event.inputs.date }}" ]; then
+            DATE="${{ github.event.inputs.date }}"
+          else
+            DATE="$(TZ=Asia/Tokyo date +%Y%m%d)"
+          fi
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          echo "year=${DATE:0:4}" >> "$GITHUB_OUTPUT"
+          echo "month=${DATE:4:2}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout NKScraper2
+        uses: actions/checkout@v4
+        with:
+          path: source
+
+      - name: Checkout keiba-note-pipeline
+        uses: actions/checkout@v4
+        with:
+          repository: My-Game-Manage/keiba-note-pipeline
+          token: ${{ secrets.KEIBA_NOTE_PIPELINE_TOKEN }}
+          path: pipeline
+
+      - name: Copy articles
+        run: |
+          SRC="source/data/note_articles/${{ steps.resolve.outputs.date }}"
+          DST="pipeline/articles/${{ steps.resolve.outputs.year }}/${{ steps.resolve.outputs.month }}"
+          if [ ! -d "$SRC" ]; then
+            echo "記事フォルダがありません: $SRC"
+            exit 1
+          fi
+          mkdir -p "$DST"
+          cp -v "$SRC"/*.md "$DST"/
+
+      - name: Commit and Push
+        working-directory: pipeline
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add articles/
+          git commit -m "Add keiba articles ${{ steps.resolve.outputs.date }}" || exit 0
+          git push
