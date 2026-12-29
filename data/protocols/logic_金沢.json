@@ -1,8 +1,8 @@
 {
   "venue_name": "金沢",
-  "updated_at": "20260930",
-  "version": "v1.8-20260930",
-  "race_count": 331,
+  "updated_at": "20260929",
+  "version": "v1.8-20260929",
+  "race_count": 342,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 331,
-    "total_bets": 326,
-    "total_bet_amount": 32600.0,
-    "total_return": 28894.0,
-    "recovery_rate": 88.63,
-    "hit_rate": 62.84
+    "total_races": 342,
+    "total_bets": 337,
+    "total_bet_amount": 33700.0,
+    "total_return": 29117.0,
+    "recovery_rate": 86.4,
+    "hit_rate": 61.99
   },
   "patches": [
     {
@@ -122,7 +122,7 @@
       "rule_id": "VALUE_ODDS_ZONE_BOOST_金沢",
       "title": "【自動検出パッチ】金沢・適正妙味オッズ(2.5~15.0倍)期待値バランスブースト",
       "condition": "会場が『金沢』 かつ 単勝オッズ 2.5〜15.0倍",
-      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(50%)を評価し、+1.5点 を自動加算",
+      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(51%)を評価し、+1.5点 を自動加算",
       "score_delta": 1.5
     },
     {

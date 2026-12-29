@@ -1,15 +1,124 @@
 {
   "race_id": "202636092907",
+  "target_date": "20260929",
   "race_track": "水沢",
   "race_num": "07",
-  "target_date": "20260929",
   "race_name": "C1",
-  "race_grade": "C1",
   "race_type": "ダ",
   "race_distance": "850m",
-  "weather": "曇",
   "condition": "稍",
-  "race_class": "サラ系一般 C",
+  "payouts": {
+    "単勝": {
+      "results": [
+        "2"
+      ],
+      "payouts": [
+        "540円"
+      ],
+      "popularity": [
+        "3人気"
+      ]
+    },
+    "複勝": {
+      "results": [
+        "2",
+        "9",
+        "3"
+      ],
+      "payouts": [
+        "200円",
+        "810円",
+        "410円"
+      ],
+      "popularity": [
+        "2人気",
+        "9人気",
+        "6人気"
+      ]
+    },
+    "枠連": {
+      "results": [
+        "2",
+        "8"
+      ],
+      "payouts": [
+        "1,660円"
+      ],
+      "popularity": [
+        "8人気"
+      ]
+    },
+    "馬連": {
+      "results": [
+        "2",
+        "9"
+      ],
+      "payouts": [
+        "10,430円"
+      ],
+      "popularity": [
+        "27人気"
+      ]
+    },
+    "ワイド": {
+      "results": [
+        "2",
+        "9",
+        "2",
+        "3",
+        "3",
+        "9"
+      ],
+      "payouts": [
+        "3,040円",
+        "910円",
+        "7,260円"
+      ],
+      "popularity": [
+        "29人気",
+        "13人気",
+        "37人気"
+      ]
+    },
+    "馬単": {
+      "results": [
+        "2",
+        "9"
+      ],
+      "payouts": [
+        "16,040円"
+      ],
+      "popularity": [
+        "47人気"
+      ]
+    },
+    "3連複": {
+      "results": [
+        "2",
+        "3",
+        "9"
+      ],
+      "payouts": [
+        "26,270円"
+      ],
+      "popularity": [
+        "68人気"
+      ]
+    },
+    "3連単": {
+      "results": [
+        "2",
+        "9",
+        "3"
+      ],
+      "payouts": [
+        "183,260円"
+      ],
+      "popularity": [
+        "400人気"
+      ]
+    }
+  },
   "results": [
     {
       "rank": "1",
@@ -232,116 +341,12 @@
       "horse_url": "https://db.netkeiba.com/horse/2016103423/"
     }
   ],
-  "payouts": {
-    "単勝": {
-      "results": [
-        "2"
-      ],
-      "payouts": [
-        "540円"
-      ],
-      "popularity": [
-        "3人気"
-      ]
-    },
-    "複勝": {
-      "results": [
-        "2",
-        "9",
-        "3"
-      ],
-      "payouts": [
-        "200円",
-        "810円",
-        "410円"
-      ],
-      "popularity": [
-        "2人気",
-        "9人気",
-        "6人気"
-      ]
-    },
-    "枠連": {
-      "results": [
-        "2",
-        "8"
-      ],
-      "payouts": [
-        "1,660円"
-      ],
-      "popularity": [
-        "8人気"
-      ]
-    },
-    "馬連": {
-      "results": [
-        "2",
-        "9"
-      ],
-      "payouts": [
-        "10,430円"
-      ],
-      "popularity": [
-        "27人気"
-      ]
-    },
-    "ワイド": {
-      "results": [
-        "2",
-        "9",
-        "2",
-        "3",
-        "3",
-        "9"
-      ],
-      "payouts": [
-        "3,040円",
-        "910円",
-        "7,260円"
-      ],
-      "popularity": [
-        "29人気",
-        "13人気",
-        "37人気"
-      ]
-    },
-    "馬単": {
-      "results": [
-        "2",
-        "9"
-      ],
-      "payouts": [
-        "16,040円"
-      ],
-      "popularity": [
-        "47人気"
-      ]
-    },
-    "3連複": {
-      "results": [
-        "2",
-        "3",
-        "9"
-      ],
-      "payouts": [
-        "26,270円"
-      ],
-      "popularity": [
-        "68人気"
-      ]
-    },
-    "3連単": {
-      "results": [
-        "2",
-        "9",
-        "3"
-      ],
-      "payouts": [
-        "183,260円"
-      ],
-      "popularity": [
-        "400人気"
-      ]
-    }
-  }
+  "start_time": "15:10",
+  "race_grade": "C1",
+  "race_course": "(右)",
+  "weather": "曇",
+  "race_held_times": "6回",
+  "race_days": "6日目",
+  "race_class": "サラ系一般 C",
+  "horses_num": "110頭"
 }
