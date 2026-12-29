@@ -1,8 +1,8 @@
 {
   "venue_name": "大井",
-  "updated_at": "20260929",
-  "version": "v1.8-20260929",
-  "race_count": 276,
+  "updated_at": "20261229",
+  "version": "v1.8-20261229",
+  "race_count": 288,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 276,
-    "total_bets": 271,
-    "total_bet_amount": 27100.0,
-    "total_return": 25201.0,
-    "recovery_rate": 92.99,
-    "hit_rate": 66.67
+    "total_races": 288,
+    "total_bets": 283,
+    "total_bet_amount": 28300.0,
+    "total_return": 26626.0,
+    "recovery_rate": 94.08,
+    "hit_rate": 67.01
   },
   "patches": [
     {
@@ -84,10 +84,17 @@
       "score_delta": 0.0
     },
     {
+      "rule_id": "COURSE_REAR_PENALTY_大井_ダ_1200m",
+      "title": "【自動検出負け要因】大井・ダ 1200m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 1200m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
       "rule_id": "COURSE_REAR_PENALTY_大井_ダ_2000m",
       "title": "【自動検出負け要因】大井・ダ 2000m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『ダ 2000m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
@@ -115,7 +122,7 @@
       "rule_id": "JOCKEY_VALUE_BOOST_大井",
       "title": "【自動検出パッチ】大井・リーディング上位騎手×中穴(2~4番人気)妙味期待値ブースト",
       "condition": "会場が『大井』 かつ トップ騎手騎乗 かつ 2〜4番人気",
-      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(50%)の高さを評価し、+2.0点 を自動加算",
+      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(48%)の高さを評価し、+2.0点 を自動加算",
       "score_delta": 2.0
     }
   ]
