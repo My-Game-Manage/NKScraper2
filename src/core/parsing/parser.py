@@ -124,7 +124,14 @@ class NkParser:
     def get_race_condition(self, type_text: str) -> str:
         """馬場状態文字列（良・稍重・重・不良）を取得"""
         match = re.search(r"馬場[:：]?\s*([^\s/]+)", type_text)
-        return match.group(1) if match else ""
+        if not match:
+            return ""
+        value = match.group(1).strip()
+        # 発表前は「馬場:ー」と表示される。未発表として空扱いにし、
+        # 既存の発表済み値が「ー」で上書きされないようにする
+        if value in ("ー", "―", "-", "不明", "未発表"):
+            return ""
+        return value
 
     def get_race_held_info(self, info_text: str) -> Dict[str, str]:
         """開催回数・開催場・日数・クラス・頭数を一括抽出"""
