@@ -35,6 +35,21 @@ jobs:
           pip install -r requirements.txt
           playwright install --with-deps
 
+      - name: Fetch sire stats from private keiba-data
+        env:
+          GH_TOKEN: ${{ secrets.KEIBA_NOTE_PIPELINE_TOKEN }}
+        run: |
+          mkdir -p data
+          if curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+               -H "Accept: application/vnd.github.raw+json" \
+               "https://api.github.com/repos/My-Game-Manage/keiba-data/contents/sire_stats.json" \
+               -o data/sire_stats.json; then
+            echo "sire_stats.json fetched ($(wc -c < data/sire_stats.json) bytes)"
+          else
+            echo "sire_stats.json fetch failed; continuing without it"
+            rm -f data/sire_stats.json
+          fi
+
       - name: Fetch shutuba only and predict
         run: |
           export PYTHONPATH=$PYTHONPATH:$(pwd)/src
@@ -48,6 +63,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
+          rm -f data/sire_stats.json data/damsire_stats.json
           git add data/
           git commit -m "Morning shutuba update & predict ${{ github.event.inputs.date }}" || exit 0
           git pull origin main --rebase || echo "No rebase needed or already up-to-date"
