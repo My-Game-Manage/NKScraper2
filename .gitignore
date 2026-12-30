@@ -9,6 +9,11 @@ __pycache__/
 # for test DL
 data_test/
 
+# public repo no push
+data/results_nar/
+data/sire_stats.json
+data/damsire_stats.json
+
 # ※キャッシュは不要、かつサイズが大きいのでローカルからプッシュ時に拒否られる
 data/cache/
 
