@@ -253,6 +253,9 @@ class NkFetcher:
             condition_span = race_data_div.select_one("span.Item04")
             if condition_span:
                 condition = condition_span.text.strip()
+                # 発表前表示「ー」等は未発表として空扱い（既存値を上書きしない）
+                if condition in ("ー", "―", "-", "不明", "未発表"):
+                    condition = ""
 
         return {"weather": weather, "condition": condition}
 
