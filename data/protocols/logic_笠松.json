@@ -1,8 +1,8 @@
 {
   "venue_name": "笠松",
-  "updated_at": "20260922",
-  "version": "v1.8-20260922",
-  "race_count": 256,
+  "updated_at": "20261230",
+  "version": "v1.8-20261230",
+  "race_count": 267,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 256,
-    "total_bets": 254,
-    "total_bet_amount": 25400.0,
-    "total_return": 24492.0,
-    "recovery_rate": 96.43,
-    "hit_rate": 67.58
+    "total_races": 267,
+    "total_bets": 264,
+    "total_bet_amount": 26400.0,
+    "total_return": 25462.0,
+    "recovery_rate": 96.45,
+    "hit_rate": 67.42
   },
   "patches": [
     {
@@ -94,7 +94,7 @@
       "rule_id": "VALUE_ODDS_ZONE_BOOST_笠松",
       "title": "【自動検出パッチ】笠松・適正妙味オッズ(2.5~15.0倍)期待値バランスブースト",
       "condition": "会場が『笠松』 かつ 単勝オッズ 2.5〜15.0倍",
-      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(49%)を評価し、+1.5点 を自動加算",
+      "effect_description": "過剰人気を避け配当妙味・期待値の最も高いオッズゾーン(2.5~15.0倍)の馬の好走率(50%)を評価し、+1.5点 を自動加算",
       "score_delta": 1.5
     }
   ]

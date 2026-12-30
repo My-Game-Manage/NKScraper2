@@ -1,8 +1,8 @@
 {
   "venue_name": "園田",
-  "updated_at": "20260922",
-  "version": "v1.8-20260922",
-  "race_count": 480,
+  "updated_at": "20261230",
+  "version": "v1.8-20261230",
+  "race_count": 492,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 480,
-    "total_bets": 478,
-    "total_bet_amount": 47800.0,
-    "total_return": 41368.0,
-    "recovery_rate": 86.54,
-    "hit_rate": 62.08
+    "total_races": 492,
+    "total_bets": 488,
+    "total_bet_amount": 48800.0,
+    "total_return": 41790.0,
+    "recovery_rate": 85.64,
+    "hit_rate": 61.99
   },
   "patches": [
     {
@@ -96,6 +96,13 @@
       "condition": "コース条件が 『ダ 1870m』 かつ 6〜8枠",
       "effect_description": "砂被り回避・スムーズ差しを評価し、評価スコアに +5点 を自動加算",
       "score_delta": 5.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_園田_ダ_2400m",
+      "title": "【自動検出負け要因】園田・ダ 2400m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 2400m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
     },
     {
       "rule_id": "VALUE_ODDS_ZONE_BOOST_園田",
