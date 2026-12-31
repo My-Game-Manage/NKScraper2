@@ -429,12 +429,31 @@ class NkPredictionVerifier:
                         if santan_pay:
                             bet_summary["3連単"]["return"] = self._parse_payout_amount(santan_pay[0])
 
+        # 注目穴馬券 (2026-12-31): 地方・◎-☆(5位)差3.0pt以内、◎○頭-☆3着6点
+        ana_baken = None
+        _CENTRAL = {"東京", "中山", "京都", "阪神", "中京", "小倉", "福島", "新潟", "札幌", "函館"}
+        _sorted = sorted(mark_verification, key=lambda m: -(m.get("score") or 0))
+        if result_json.get("race_track", "") not in _CENTRAL and len(_sorted) >= 5:
+            _gap = (_sorted[0].get("score") or 0) - (_sorted[4].get("score") or 0)
+            if _gap <= 3.0:
+                _n = [m["horse_num"] for m in _sorted[:5]]
+                _combos = [(a, b, _n[4]) for a in _n[:2] for b in _n[:4] if a != b]
+                _hit = (rank1_num, rank2_num, rank3_num) in _combos
+                _pay = 0.0
+                if _hit:
+                    _p = payouts_info.get("3連単", {}).get("payouts", [])
+                    if _p:
+                        _pay = self._parse_payout_amount(_p[0])
+                ana_baken = {"star_num": _n[4], "star_name": _sorted[4].get("horse_name", ""),
+                             "bet": 600.0, "hit": _hit, "return": _pay}
+
         return {
             "race_track": result_json.get("race_track", ""),
             "race_num": str(result_json.get("race_num", "")),
             "race_name": result_json.get("race_name", ""),
             "mark_verification": mark_verification,
             "bet_summary": bet_summary,
+            "ana_baken": ana_baken,
             "logic_version": pred_data.get("logic_version"),
             "axis_rank": (pred_data.get("race_diagnosis") or {}).get("axis_confidence"),
         }

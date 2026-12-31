@@ -142,6 +142,21 @@ def generate_note_verification_article(
         "",
     ]
 
+    # 注目穴馬券の当日集計 (2026-12-31)
+    _ana = [(vr, vr["ana_baken"]) for vr in verified_races if vr.get("ana_baken")]
+    if _ana:
+        _ana_bet = sum(a["bet"] for _, a in _ana)
+        _ana_ret = sum(a["return"] for _, a in _ana)
+        _ana_hits = [(vr, a) for vr, a in _ana if a["hit"]]
+        lines.append(f"*   **🎯注目穴馬券** : 提示 {len(_ana)}R ｜ 的中 {len(_ana_hits)}回 ｜ "
+                     f"投資 {_ana_bet:,.0f}円 ➔ 回収 {_ana_ret:,.0f}円 "
+                     f"(回収率 **{(_ana_ret / _ana_bet * 100 if _ana_bet else 0):.1f}%**)")
+        for vr, a in _ana_hits:
+            lines.append(f"*   🎯 **{vr.get('race_track','')}{str(vr.get('race_num','')).zfill(2)}R "
+                         f"{vr.get('race_name','')}**: 注目穴馬券的中！ "
+                         f"☆{a['star_num']} {a['star_name']}3着固定 払戻金 **{a['return']:,.0f}円**")
+        lines.append("")
+
     highlights = extract_verification_highlights(verified_races)
     if highlights:
         lines.extend(highlights)
