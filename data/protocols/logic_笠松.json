@@ -1,8 +1,8 @@
 {
   "venue_name": "笠松",
-  "updated_at": "20261230",
-  "version": "v1.8-20261230",
-  "race_count": 267,
+  "updated_at": "20261231",
+  "version": "v1.8-20261231",
+  "race_count": 278,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 267,
-    "total_bets": 264,
-    "total_bet_amount": 26400.0,
-    "total_return": 25462.0,
-    "recovery_rate": 96.45,
-    "hit_rate": 67.42
+    "total_races": 278,
+    "total_bets": 274,
+    "total_bet_amount": 27400.0,
+    "total_return": 26356.0,
+    "recovery_rate": 96.19,
+    "hit_rate": 65.11
   },
   "patches": [
     {
@@ -89,6 +89,13 @@
       "condition": "会場が『笠松』 かつ 単勝オッズ2.0倍未満",
       "effect_description": "小回りトラブル時の低オッズ取りこぼしによる回収率低下を防ぐため、単勝単体購入を見送り、適正オッズ(2.5~15.0倍)馬または馬連・3連複軸へシフト",
       "score_delta": 0.0
+    },
+    {
+      "rule_id": "COURSE_OUTER_BOOST_ダ_2500m",
+      "title": "【自動検出パッチ】笠松・ダ 2500m 外枠砂被り回避ブースト",
+      "condition": "コース条件が 『ダ 2500m』 かつ 6〜8枠",
+      "effect_description": "砂被り回避・スムーズ差しを評価し、評価スコアに +5点 を自動加算",
+      "score_delta": 5.0
     },
     {
       "rule_id": "VALUE_ODDS_ZONE_BOOST_笠松",
