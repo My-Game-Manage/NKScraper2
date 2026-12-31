@@ -259,6 +259,20 @@ def format_single_race_prediction_for_note(pred_result: Dict[str, Any]) -> str:
             lines.append(f"- {desc}" if "【" in desc else f"- {b_type}: {desc}")
         lines.append("")
 
+    # 注目穴馬券 (2026-12-31追加): 地方・◎-☆(5位)指数差3.0pt以内の時だけ
+    # ◎○頭-☆3着フォーメーション6点。過去検証246R・的中3.3%・中央値7,480円。
+    _CENTRAL = {"東京", "中山", "京都", "阪神", "中京", "小倉", "福島", "新潟", "札幌", "函館"}
+    if track not in _CENTRAL and len(preds) >= 5:
+        _gap = (preds[0].get("score") or 0) - (preds[4].get("score") or 0)
+        if _gap <= 3.0:
+            _n = [int(p.get("horse_num")) for p in preds[:5]]
+            _combos = [f"{a}-{b}-{_n[4]}" for a in _n[:2] for b in _n[:4] if a != b]
+            lines.append("**🎯注目穴馬券**")
+            lines.append(f"- 3連単6点: {'、'.join(_combos)}"
+                         f"（☆{_n[4]}番 {preds[4].get('horse_name','')}3着固定）")
+            lines.append("※穴狙いです。過去検証では的中率約3%・当たれば中央値7,480円程度")
+            lines.append("")
+
     lines.extend([
         f"**レース見解**：想定勝ちタイム `{top_pred_time}` 前後（{course_str}・{condition}馬場）。{sanitize_roi_text(diag.get('short_summary', ''))}",
         f"**展開想定**：{scenario_desc}",
