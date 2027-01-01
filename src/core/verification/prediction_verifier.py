@@ -280,6 +280,10 @@ class NkPredictionVerifier:
                 rank = 99
             result_map[h_num] = {
                 "rank": rank,
+                # 除外・競走中止・失格・取消等の元の着順表記を保持する。
+                # 数値化できない着順は rank=99 になるため、区別にはこちらが必要。
+                "rank_raw": rank_str,
+                "result_found": True,
                 "horse_name": r.get("horse_name", ""),
                 "odds": r.get("odds", "0"),
                 "pop": str(r.get("popularity", "0"))
@@ -299,7 +303,10 @@ class NkPredictionVerifier:
         mark_verification = []
         for p in preds:
             h_num = str(p.get("horse_num", "")).strip().zfill(2)
-            res = result_map.get(h_num, {"rank": 99, "pop": "0", "odds": "0"})
+            res = result_map.get(
+                h_num,
+                {"rank": 99, "rank_raw": "", "result_found": False, "pop": "0", "odds": "0"},
+            )
             rank = res["rank"]
             pop_str = res.get("pop", "0")
 
@@ -316,6 +323,8 @@ class NkPredictionVerifier:
                 "pop": pop_str,
                 "odds": res.get("odds", "0"),
                 "actual_rank": rank,
+                "actual_rank_raw": res.get("rank_raw", ""),
+                "result_found": res.get("result_found", True),
                 "is_1st": (rank == 1),
                 "is_top2": (1 <= rank <= 2),
                 "is_top3": (1 <= rank <= 3),

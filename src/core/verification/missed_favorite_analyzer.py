@@ -41,6 +41,7 @@ class MissedFavoriteAnalyzer:
         missed_items = []
         low_top3_items = []  # 1〜3着なのに低評価 (△以下)
         high_flop_items = []  # 高評価 (◎○▲) なのに凡走 (7着以下)
+        high_abnormal_items = []  # 高評価 (◎○▲) だが除外・中止・失格・照合不可等で正常完走でない馬
         cause_counts = {
             "前走大敗ペナルティの過剰減点": 0,
             "急激な距離変更ペナルティの適用": 0,
@@ -75,7 +76,20 @@ class MissedFavoriteAnalyzer:
             for mv in mark_verifs:
                 pop = str(mv.get("pop", ""))
                 rank = mv.get("actual_rank", 99)
+                rank_raw = str(mv.get("actual_rank_raw", "") or "").strip()
+                result_found = mv.get("result_found", True)
                 mark = mv.get("mark", "−")
+                # 着順が数字でない馬 (除外・競走中止・失格・取消等) は
+                # prediction_verifier 側で actual_rank=99 になる。
+                # 結果データに該当馬が無い場合も 99 になるため、状態を分けて保持する。
+                if not result_found:
+                    abnormal_status = "照合不可（結果データに該当馬なし・要確認）"
+                elif rank_raw and not rank_raw.isdigit():
+                    abnormal_status = rank_raw
+                elif isinstance(rank, int) and rank >= 99:
+                    abnormal_status = "着順不明（99）"
+                else:
+                    abnormal_status = ""
 
                 # --- 追加反省項目の収集 (2026-12-20) ---
                 _base = {
@@ -84,7 +98,9 @@ class MissedFavoriteAnalyzer:
                     "horse_name": str(mv.get("horse_name", "")),
                     "jockey": str(mv.get("jockey", "")),
                     "mark": mark, "score": mv.get("score", 0.0),
-                    "actual_rank": rank, "pop": pop,
+                    "actual_rank": rank, "actual_rank_raw": rank_raw,
+                    "result_found": result_found,
+                    "abnormal_status": abnormal_status, "pop": pop,
                     "reasons": mv.get("reasons", []),
                     "honmei_num": str(honmei.get("horse_num", "")).zfill(2) if honmei else "",
                     "honmei_name": str(honmei.get("horse_name", "")) if honmei else "",
@@ -93,7 +109,10 @@ class MissedFavoriteAnalyzer:
                 }
                 if isinstance(rank, int) and 1 <= rank <= 3 and mark in ["△", "✕", "−"]:
                     low_top3_items.append(_base)
-                if isinstance(rank, int) and rank >= 7 and mark in ["◎", "○", "▲"]:
+                # 異常走・照合不可は「凡走」とは分けて別枠へ入れる。
+                if mark in ["◎", "○", "▲"] and abnormal_status:
+                    high_abnormal_items.append(_base)
+                elif isinstance(rank, int) and 7 <= rank < 99 and mark in ["◎", "○", "▲"]:
                     high_flop_items.append(_base)
 
                 # 条件: 単勝1番人気 ＆ 実際1着 ＆ AI判定印が △, ✕, − (◎, ○, ▲, ☆ の上位に選べなかった馬)
@@ -227,6 +246,7 @@ class MissedFavoriteAnalyzer:
             "missed_items": missed_items,
             "low_top3_items": low_top3_items,
             "high_flop_items": high_flop_items,
+            "high_abnormal_items": high_abnormal_items,
         }
 
     def format_missed_favorites_markdown(self, analysis_result: Dict[str, Any], target_date: str = "", category: str = "ALL") -> str:
@@ -327,6 +347,7 @@ class MissedFavoriteAnalyzer:
         # --- 追加反省項目 (2026-12-20): 1〜3着低評価 / 高評価凡走 ---
         low_items = analysis_result.get("low_top3_items", [])
         flop_items = analysis_result.get("high_flop_items", [])
+        abnormal_items = analysis_result.get("high_abnormal_items", [])
         lines.extend(["", divider, "",
                       "##### 📋 4. 1〜3着低評価馬（3着以内 ＆ AI評価△以下）", "",
                       f"*   **該当件数** : **{len(low_items)} 件**", ""])
@@ -342,7 +363,7 @@ class MissedFavoriteAnalyzer:
                 lines.append(f"    *   {r}")
         lines.extend(["", divider, "",
                       "##### 📋 5. 高評価凡走馬（AI評価◎○▲ ＆ 7着以下）", "",
-                      f"*   **該当件数** : **{len(flop_items)} 件**", ""])
+                      f"*   **該当件数** : **{len(flop_items)} 件**（異常走別枠 {len(abnormal_items)} 件を除く）", ""])
         if not flop_items:
             lines.append("*   *※該当なし。◎○▲は全て6着以内でした。*")
         for it in flop_items:
@@ -352,5 +373,17 @@ class MissedFavoriteAnalyzer:
                 f"**AI評価: `{it['mark']}`** (AIスコア: `{it['score']:.1f}点`) ➔ 実際{it['actual_rank']}着（{it['pop']}番人気）")
             for r in it["reasons"]:
                 lines.append(f"    *   {r}")
+        lines.extend(["", divider, "",
+                      "##### 📋 5-2. 高評価・異常走別枠（AI評価◎○▲ ＆ 除外・中止・失格・照合不可等）", "",
+                      f"*   **該当件数** : **{len(abnormal_items)} 件**", ""])
+        if not abnormal_items:
+            lines.append("*   *※該当なし。*")
+        for it in abnormal_items:
+            pop_text = f"{it['pop']}番人気" if str(it.get("pop", "")).isdigit() and it["pop"] != "0" else "人気なし"
+            lines.append(
+                f"*   **{it['race_track']}{it['race_num']}R {it['race_name']}** ｜ "
+                f"🐴 **{it['horse_num']}番 {it['horse_name']}** ({it['jockey']}) ｜ "
+                f"**AI評価: `{it['mark']}`** (AIスコア: `{it['score']:.1f}点`) ➔ "
+                f"{it.get('abnormal_status') or '着順不明（99）'}（{pop_text}）")
 
         return "\n".join(lines)
