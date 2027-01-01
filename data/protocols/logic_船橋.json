@@ -1,8 +1,8 @@
 {
   "venue_name": "船橋",
-  "updated_at": "20261231",
-  "version": "v1.8-20261231",
-  "race_count": 168,
+  "updated_at": "20260928",
+  "version": "v1.8-20260928",
+  "race_count": 180,
   "best_config": {
     "bet_type": "tansho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 168,
-    "total_bets": 166,
-    "total_bet_amount": 16600.0,
-    "total_return": 20610.0,
-    "recovery_rate": 124.16,
-    "hit_rate": 28.57
+    "total_races": 180,
+    "total_bets": 178,
+    "total_bet_amount": 17800.0,
+    "total_return": 19850.0,
+    "recovery_rate": 111.52,
+    "hit_rate": 26.11
   },
   "patches": [
     {
@@ -82,13 +82,6 @@
       "condition": "コース条件が 『ダ 1800m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_OUTER_BOOST_ダ_1600m",
-      "title": "【自動検出パッチ】船橋・ダ 1600m 外枠砂被り回避ブースト",
-      "condition": "コース条件が 『ダ 1600m』 かつ 6〜8枠",
-      "effect_description": "砂被り回避・スムーズ差しを評価し、評価スコアに +5点 を自動加算",
-      "score_delta": 5.0
     },
     {
       "rule_id": "COURSE_REAR_PENALTY_船橋_ダ_1600m",

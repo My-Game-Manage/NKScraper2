@@ -1,12 +1,12 @@
 {
   "venue_name": "中山",
-  "updated_at": "20261231",
-  "version": "v1.8-20261231",
+  "updated_at": "20260928",
+  "version": "v1.8-20260928",
   "race_count": 204,
   "best_config": {
-    "bet_type": "fukusho",
+    "bet_type": "tansho",
     "top_n_selection": 1,
-    "min_score_threshold": 30.0,
+    "min_score_threshold": 40.0,
     "bet_unit_amount": 100.0,
     "default_base_score": 60.0,
     "newcomer_base_ability_score": 60.0,
@@ -57,9 +57,9 @@
     "total_races": 204,
     "total_bets": 204,
     "total_bet_amount": 20400.0,
-    "total_return": 23940.0,
-    "recovery_rate": 117.35,
-    "hit_rate": 61.27
+    "total_return": 24420.0,
+    "recovery_rate": 119.71,
+    "hit_rate": 29.41
   },
   "patches": [
     {
@@ -84,37 +84,9 @@
       "score_delta": 6.0
     },
     {
-      "rule_id": "COURSE_OUTER_PENALTY_障_3200m",
-      "title": "【自動検出パッチ】中山・障 3200m 外枠被せられリスクペナルティ",
-      "condition": "コース条件が 『障 3200m』 かつ 7〜8枠",
-      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
-      "score_delta": -5.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_中山_芝_1600m",
-      "title": "【自動検出負け要因】中山・芝 1600m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『芝 1600m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_中山_ダ_1800m",
-      "title": "【自動検出負け要因】中山・ダ 1800m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 1800m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
       "rule_id": "COURSE_REAR_PENALTY_中山_芝_1800m",
       "title": "【自動検出負け要因】中山・芝 1800m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『芝 1800m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_中山_芝_2000m",
-      "title": "【自動検出負け要因】中山・芝 2000m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『芝 2000m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
@@ -126,25 +98,11 @@
       "score_delta": -3.0
     },
     {
-      "rule_id": "COURSE_REAR_PENALTY_中山_芝_1200m",
-      "title": "【自動検出負け要因】中山・芝 1200m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『芝 1200m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
-      "rule_id": "COURSE_OUTER_PENALTY_障_2880m",
-      "title": "【自動検出パッチ】中山・障 2880m 外枠被せられリスクペナルティ",
-      "condition": "コース条件が 『障 2880m』 かつ 7〜8枠",
+      "rule_id": "COURSE_OUTER_PENALTY_障_3200m",
+      "title": "【自動検出パッチ】中山・障 3200m 外枠被せられリスクペナルティ",
+      "condition": "コース条件が 『障 3200m』 かつ 7〜8枠",
       "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
       "score_delta": -5.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_中山_芝_2500m",
-      "title": "【自動検出負け要因】中山・芝 2500m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『芝 2500m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
     },
     {
       "rule_id": "COURSE_REAR_PENALTY_中山_芝_2200m",
@@ -154,11 +112,46 @@
       "score_delta": -3.0
     },
     {
-      "rule_id": "COURSE_REAR_PENALTY_中山_障_3570m",
-      "title": "【自動検出負け要因】中山・障 3570m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『障 3570m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "rule_id": "COURSE_REAR_PENALTY_中山_芝_2000m",
+      "title": "【自動検出負け要因】中山・芝 2000m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 2000m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_中山_芝_1600m",
+      "title": "【自動検出負け要因】中山・芝 1600m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1600m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(78%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_中山_芝_1200m",
+      "title": "【自動検出負け要因】中山・芝 1200m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 1200m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_中山_ダ_1800m",
+      "title": "【自動検出負け要因】中山・ダ 1800m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 1800m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(79%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_中山_芝_2500m",
+      "title": "【自動検出負け要因】中山・芝 2500m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『芝 2500m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_OUTER_PENALTY_障_2880m",
+      "title": "【自動検出パッチ】中山・障 2880m 外枠被せられリスクペナルティ",
+      "condition": "コース条件が 『障 2880m』 かつ 7〜8枠",
+      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
+      "score_delta": -5.0
     },
     {
       "rule_id": "COURSE_OUTER_BOOST_芝_3600m",
@@ -186,6 +179,13 @@
       "title": "【自動検出負け要因】中山・ダ 2500m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『ダ 2500m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_中山_障_3570m",
+      "title": "【自動検出負け要因】中山・障 3570m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『障 3570m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {

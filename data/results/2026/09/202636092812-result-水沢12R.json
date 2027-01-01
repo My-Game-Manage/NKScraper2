@@ -1,15 +1,124 @@
 {
   "race_id": "202636092812",
+  "target_date": "20260928",
   "race_track": "水沢",
   "race_num": "12",
-  "target_date": "20260928",
   "race_name": "焼石岳賞(C1)",
-  "race_grade": "C1",
   "race_type": "ダ",
   "race_distance": "1400m",
-  "weather": "曇",
   "condition": "重",
-  "race_class": "サラ系一般 C",
+  "payouts": {
+    "単勝": {
+      "results": [
+        "12"
+      ],
+      "payouts": [
+        "190円"
+      ],
+      "popularity": [
+        "1人気"
+      ]
+    },
+    "複勝": {
+      "results": [
+        "12",
+        "11",
+        "8"
+      ],
+      "payouts": [
+        "100円",
+        "150円",
+        "260円"
+      ],
+      "popularity": [
+        "1人気",
+        "2人気",
+        "6人気"
+      ]
+    },
+    "枠連": {
+      "results": [
+        "8",
+        "8"
+      ],
+      "payouts": [
+        "230円"
+      ],
+      "popularity": [
+        "1人気"
+      ]
+    },
+    "馬連": {
+      "results": [
+        "11",
+        "12"
+      ],
+      "payouts": [
+        "250円"
+      ],
+      "popularity": [
+        "1人気"
+      ]
+    },
+    "ワイド": {
+      "results": [
+        "11",
+        "12",
+        "8",
+        "12",
+        "8",
+        "11"
+      ],
+      "payouts": [
+        "170円",
+        "720円",
+        "870円"
+      ],
+      "popularity": [
+        "1人気",
+        "8人気",
+        "12人気"
+      ]
+    },
+    "馬単": {
+      "results": [
+        "12",
+        "11"
+      ],
+      "payouts": [
+        "600円"
+      ],
+      "popularity": [
+        "1人気"
+      ]
+    },
+    "3連複": {
+      "results": [
+        "8",
+        "11",
+        "12"
+      ],
+      "payouts": [
+        "2,650円"
+      ],
+      "popularity": [
+        "7人気"
+      ]
+    },
+    "3連単": {
+      "results": [
+        "12",
+        "11",
+        "8"
+      ],
+      "payouts": [
+        "8,080円"
+      ],
+      "popularity": [
+        "18人気"
+      ]
+    }
+  },
   "results": [
     {
       "rank": "1",
@@ -276,116 +385,12 @@
       "horse_url": "https://db.netkeiba.com/horse/2021100015/"
     }
   ],
-  "payouts": {
-    "単勝": {
-      "results": [
-        "12"
-      ],
-      "payouts": [
-        "190円"
-      ],
-      "popularity": [
-        "1人気"
-      ]
-    },
-    "複勝": {
-      "results": [
-        "12",
-        "11",
-        "8"
-      ],
-      "payouts": [
-        "100円",
-        "150円",
-        "260円"
-      ],
-      "popularity": [
-        "1人気",
-        "2人気",
-        "6人気"
-      ]
-    },
-    "枠連": {
-      "results": [
-        "8",
-        "8"
-      ],
-      "payouts": [
-        "230円"
-      ],
-      "popularity": [
-        "1人気"
-      ]
-    },
-    "馬連": {
-      "results": [
-        "11",
-        "12"
-      ],
-      "payouts": [
-        "250円"
-      ],
-      "popularity": [
-        "1人気"
-      ]
-    },
-    "ワイド": {
-      "results": [
-        "11",
-        "12",
-        "8",
-        "12",
-        "8",
-        "11"
-      ],
-      "payouts": [
-        "170円",
-        "720円",
-        "870円"
-      ],
-      "popularity": [
-        "1人気",
-        "8人気",
-        "12人気"
-      ]
-    },
-    "馬単": {
-      "results": [
-        "12",
-        "11"
-      ],
-      "payouts": [
-        "600円"
-      ],
-      "popularity": [
-        "1人気"
-      ]
-    },
-    "3連複": {
-      "results": [
-        "8",
-        "11",
-        "12"
-      ],
-      "payouts": [
-        "2,650円"
-      ],
-      "popularity": [
-        "7人気"
-      ]
-    },
-    "3連単": {
-      "results": [
-        "12",
-        "11",
-        "8"
-      ],
-      "payouts": [
-        "8,080円"
-      ],
-      "popularity": [
-        "18人気"
-      ]
-    }
-  }
+  "start_time": "18:15",
+  "race_grade": "C1",
+  "race_course": "(右)",
+  "weather": "曇",
+  "race_held_times": "6回",
+  "race_days": "5日目",
+  "race_class": "サラ系一般 C",
+  "horses_num": "112頭"
 }
