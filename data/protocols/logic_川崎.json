@@ -1,12 +1,12 @@
 {
   "venue_name": "川崎",
-  "updated_at": "20270102",
-  "version": "v1.8-20270102",
+  "updated_at": "20260924",
+  "version": "v1.8-20260924",
   "race_count": 204,
   "best_config": {
-    "bet_type": "fukusho",
+    "bet_type": "tansho",
     "top_n_selection": 1,
-    "min_score_threshold": 30.0,
+    "min_score_threshold": 40.0,
     "bet_unit_amount": 100.0,
     "default_base_score": 60.0,
     "newcomer_base_ability_score": 60.0,
@@ -55,11 +55,11 @@
   },
   "best_stats": {
     "total_races": 204,
-    "total_bets": 204,
-    "total_bet_amount": 20400.0,
-    "total_return": 19430.0,
-    "recovery_rate": 95.25,
-    "hit_rate": 60.29
+    "total_bets": 203,
+    "total_bet_amount": 20300.0,
+    "total_return": 18090.0,
+    "recovery_rate": 89.11,
+    "hit_rate": 27.94
   },
   "patches": [
     {
