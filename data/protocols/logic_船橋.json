@@ -1,7 +1,7 @@
 {
   "venue_name": "船橋",
-  "updated_at": "20270101",
-  "version": "v1.8-20270101",
+  "updated_at": "20270102",
+  "version": "v1.8-20270102",
   "race_count": 180,
   "best_config": {
     "bet_type": "tansho",
@@ -57,9 +57,9 @@
     "total_races": 180,
     "total_bets": 178,
     "total_bet_amount": 17800.0,
-    "total_return": 19280.0,
-    "recovery_rate": 108.31,
-    "hit_rate": 24.44
+    "total_return": 21210.0,
+    "recovery_rate": 119.16,
+    "hit_rate": 26.67
   },
   "patches": [
     {
@@ -77,17 +77,17 @@
       "score_delta": 6.0
     },
     {
-      "rule_id": "COURSE_REAR_PENALTY_船橋_ダ_1800m",
-      "title": "【自動検出負け要因】船橋・ダ 1800m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 1800m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
-      "score_delta": -3.0
-    },
-    {
       "rule_id": "COURSE_REAR_PENALTY_船橋_ダ_1600m",
       "title": "【自動検出負け要因】船橋・ダ 1600m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『ダ 1600m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(76%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "score_delta": -3.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_船橋_ダ_1800m",
+      "title": "【自動検出負け要因】船橋・ダ 1800m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 1800m』 かつ 4角6番手以降想定馬",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {

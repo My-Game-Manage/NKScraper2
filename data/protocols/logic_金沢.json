@@ -1,7 +1,7 @@
 {
   "venue_name": "金沢",
-  "updated_at": "20270101",
-  "version": "v1.8-20270101",
+  "updated_at": "20270102",
+  "version": "v1.8-20270102",
   "race_count": 353,
   "best_config": {
     "bet_type": "fukusho",
@@ -55,11 +55,11 @@
   },
   "best_stats": {
     "total_races": 353,
-    "total_bets": 349,
-    "total_bet_amount": 34900.0,
-    "total_return": 30535.0,
-    "recovery_rate": 87.49,
-    "hit_rate": 62.04
+    "total_bets": 348,
+    "total_bet_amount": 34800.0,
+    "total_return": 31411.0,
+    "recovery_rate": 90.26,
+    "hit_rate": 62.89
   },
   "patches": [
     {
@@ -84,16 +84,9 @@
       "score_delta": -5.0
     },
     {
-      "rule_id": "COURSE_OUTER_BOOST_ダ_2000m",
-      "title": "【自動検出パッチ】金沢・ダ 2000m 外枠砂被り回避ブースト",
-      "condition": "コース条件が 『ダ 2000m』 かつ 6〜8枠",
-      "effect_description": "砂被り回避・スムーズ差しを評価し、評価スコアに +5点 を自動加算",
-      "score_delta": 5.0
-    },
-    {
-      "rule_id": "COURSE_REAR_PENALTY_金沢_ダ_2000m",
-      "title": "【自動検出負け要因】金沢・ダ 2000m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 2000m』 かつ 4角6番手以降想定馬",
+      "rule_id": "COURSE_REAR_PENALTY_金沢_ダ_2100m",
+      "title": "【自動検出負け要因】金沢・ダ 2100m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 2100m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
@@ -112,9 +105,16 @@
       "score_delta": -3.0
     },
     {
-      "rule_id": "COURSE_REAR_PENALTY_金沢_ダ_2100m",
-      "title": "【自動検出負け要因】金沢・ダ 2100m 4角6番手以降後方追込不振リスク",
-      "condition": "コース条件が 『ダ 2100m』 かつ 4角6番手以降想定馬",
+      "rule_id": "COURSE_OUTER_BOOST_ダ_2000m",
+      "title": "【自動検出パッチ】金沢・ダ 2000m 外枠砂被り回避ブースト",
+      "condition": "コース条件が 『ダ 2000m』 かつ 6〜8枠",
+      "effect_description": "砂被り回避・スムーズ差しを評価し、評価スコアに +5点 を自動加算",
+      "score_delta": 5.0
+    },
+    {
+      "rule_id": "COURSE_REAR_PENALTY_金沢_ダ_2000m",
+      "title": "【自動検出負け要因】金沢・ダ 2000m 4角6番手以降後方追込不振リスク",
+      "condition": "コース条件が 『ダ 2000m』 かつ 4角6番手以降想定馬",
       "effect_description": "同コースでの後方追込馬の不振敗戦率(75%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },

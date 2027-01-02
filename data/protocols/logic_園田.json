@@ -1,12 +1,12 @@
 {
   "venue_name": "園田",
-  "updated_at": "20270101",
-  "version": "v1.8-20270101",
-  "race_count": 516,
+  "updated_at": "20270102",
+  "version": "v1.8-20270102",
+  "race_count": 528,
   "best_config": {
-    "bet_type": "fukusho",
+    "bet_type": "tansho",
     "top_n_selection": 1,
-    "min_score_threshold": 30.0,
+    "min_score_threshold": 40.0,
     "bet_unit_amount": 100.0,
     "default_base_score": 60.0,
     "newcomer_base_ability_score": 60.0,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 516,
-    "total_bets": 512,
-    "total_bet_amount": 51200.0,
-    "total_return": 44357.0,
-    "recovery_rate": 86.63,
-    "hit_rate": 61.63
+    "total_races": 528,
+    "total_bets": 524,
+    "total_bet_amount": 52400.0,
+    "total_return": 47460.0,
+    "recovery_rate": 90.57,
+    "hit_rate": 31.44
   },
   "patches": [
     {
@@ -89,13 +89,6 @@
       "condition": "会場が『園田』 かつ 単勝オッズ2.0倍未満",
       "effect_description": "小回りトラブル時の低オッズ取りこぼしによる回収率低下を防ぐため、単勝単体購入を見送り、適正オッズ(2.5~15.0倍)馬または馬連・3連複軸へシフト",
       "score_delta": 0.0
-    },
-    {
-      "rule_id": "COURSE_OUTER_BOOST_ダ_1870m",
-      "title": "【自動検出パッチ】園田・ダ 1870m 外枠砂被り回避ブースト",
-      "condition": "コース条件が 『ダ 1870m』 かつ 6〜8枠",
-      "effect_description": "砂被り回避・スムーズ差しを評価し、評価スコアに +5点 を自動加算",
-      "score_delta": 5.0
     },
     {
       "rule_id": "COURSE_REAR_PENALTY_園田_ダ_2400m",

@@ -1,8 +1,8 @@
 {
   "venue_name": "川崎",
-  "updated_at": "20270101",
-  "version": "v1.8-20270101",
-  "race_count": 192,
+  "updated_at": "20270102",
+  "version": "v1.8-20270102",
+  "race_count": 204,
   "best_config": {
     "bet_type": "fukusho",
     "top_n_selection": 1,
@@ -54,12 +54,12 @@
     "min_axis_confidence": "ALL"
   },
   "best_stats": {
-    "total_races": 192,
-    "total_bets": 188,
-    "total_bet_amount": 18800.0,
-    "total_return": 17738.0,
-    "recovery_rate": 94.35,
-    "hit_rate": 60.42
+    "total_races": 204,
+    "total_bets": 204,
+    "total_bet_amount": 20400.0,
+    "total_return": 19430.0,
+    "recovery_rate": 95.25,
+    "hit_rate": 60.29
   },
   "patches": [
     {
@@ -91,17 +91,10 @@
       "score_delta": 0.0
     },
     {
-      "rule_id": "COURSE_OUTER_PENALTY_ダ_2000m",
-      "title": "【自動検出パッチ】川崎・ダ 2000m 外枠被せられリスクペナルティ",
-      "condition": "コース条件が 『ダ 2000m』 かつ 7〜8枠",
-      "effect_description": "包まれ・外回されリスクを考慮し、評価スコアから -5点 を自動減点",
-      "score_delta": -5.0
-    },
-    {
       "rule_id": "COURSE_REAR_PENALTY_川崎_ダ_2000m",
       "title": "【自動検出負け要因】川崎・ダ 2000m 4角6番手以降後方追込不振リスク",
       "condition": "コース条件が 『ダ 2000m』 かつ 4角6番手以降想定馬",
-      "effect_description": "同コースでの後方追込馬の不振敗戦率(76%)を考慮し、評価スコアから -3.0点 を自動減点",
+      "effect_description": "同コースでの後方追込馬の不振敗戦率(77%)を考慮し、評価スコアから -3.0点 を自動減点",
       "score_delta": -3.0
     },
     {
@@ -122,7 +115,7 @@
       "rule_id": "JOCKEY_VALUE_BOOST_川崎",
       "title": "【自動検出パッチ】川崎・リーディング上位騎手×中穴(2~4番人気)妙味期待値ブースト",
       "condition": "会場が『川崎』 かつ トップ騎手騎乗 かつ 2〜4番人気",
-      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(43%)の高さを評価し、+2.0点 を自動加算",
+      "effect_description": "過剰人気を避けた高期待値オッズゾーン(2~4番人気)での上位騎手好走率(45%)の高さを評価し、+2.0点 を自動加算",
       "score_delta": 2.0
     }
   ]
