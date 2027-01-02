@@ -187,6 +187,8 @@
     {
       "horse_id": "2023106112",
       "horse_name": "マイラヴノリピー",
+      "updated_at": "2027-01-01T19:28:20+09:00",
+      "missing_fields": [],
       "horse_prof": {
         "horse_name": "マイラヴノリピー",
         "horse_eng_name": "My Love Noripi",
@@ -201,7 +203,6 @@
         "獲得賞金 (中央)": "0万円",
         "獲得賞金 (地方)": "0万円",
         "通算成績": "4戦0勝 [0-0-0-4]",
-        "主な勝鞍": "",
         "近親馬": "ロジミザイ、ピコチマチ",
         "sire": {
           "name": "キズナ",
@@ -226,7 +227,12 @@
         "dam_dam": {
           "name": "アドマイヤメガミ",
           "url": "https://db.netkeiba.com/horse/ped/2002100802/"
-        }
+        },
+        "birth_date": "2023年2月7日",
+        "trainer": "田中淳司(北海道)",
+        "owner": "中谷典生",
+        "breeder": "チャンピオンズファーム",
+        "bms": "クロフネ"
       },
       "horse_history": [
         [
@@ -410,8 +416,7 @@
           ""
         ]
       ],
-      "is_new_horse": false,
-      "is_freshly_scraped": true
+      "is_freshly_scraped": false
     },
     {
       "horse_id": "2023104595",

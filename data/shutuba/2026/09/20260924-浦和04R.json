@@ -112,6 +112,8 @@
     {
       "horse_id": "2024101003",
       "horse_name": "イヴァンカ",
+      "updated_at": "2027-01-01T18:50:12+09:00",
+      "missing_fields": [],
       "horse_prof": {
         "horse_name": "イヴァンカ",
         "horse_eng_name": "Ivanka",
@@ -122,11 +124,9 @@
         "馬主": "小田吉男",
         "生産者": "藤本ファーム",
         "産地": "日高町",
-        "セリ取引価格": "-",
         "獲得賞金 (中央)": "0万円",
         "獲得賞金 (地方)": "168万円",
         "通算成績": "1戦0勝 [0-1-0-0]",
-        "主な勝鞍": "",
         "近親馬": "ガンダ、シーズザモーメント",
         "sire": {
           "name": "ホッコータルマエ",
@@ -151,7 +151,12 @@
         "dam_dam": {
           "name": "シナスタジア",
           "url": "https://db.netkeiba.com/horse/ped/2009110042/"
-        }
+        },
+        "birth_date": "2024年4月21日",
+        "trainer": "小久保智(浦和)",
+        "owner": "小田吉男",
+        "breeder": "藤本ファーム",
+        "bms": "オルフェーヴル"
       },
       "horse_history": [
         [
@@ -227,8 +232,7 @@
           "1"
         ]
       ],
-      "is_new_horse": false,
-      "is_freshly_scraped": true
+      "is_freshly_scraped": false
     },
     {
       "horse_id": "2024102917",

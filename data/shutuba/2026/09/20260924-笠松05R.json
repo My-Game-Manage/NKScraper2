@@ -142,6 +142,8 @@
     {
       "horse_id": "2023102793",
       "horse_name": "ホープレイジング",
+      "updated_at": "2027-01-01T19:08:57+09:00",
+      "missing_fields": [],
       "horse_prof": {
         "horse_name": "ホープレイジング",
         "horse_eng_name": "Hope Raising",
@@ -152,7 +154,6 @@
         "馬主": "三浦勝仁",
         "生産者": "曾我博",
         "産地": "新ひだか町",
-        "セリ取引価格": "-",
         "獲得賞金 (中央)": "0万円",
         "獲得賞金 (地方)": "85万円",
         "通算成績": "9戦1勝 [1-1-1-6]",
@@ -181,7 +182,12 @@
         "dam_dam": {
           "name": "メジロシルエット",
           "url": "https://db.netkeiba.com/horse/ped/2000101194/"
-        }
+        },
+        "birth_date": "2023年2月2日",
+        "trainer": "笹野博司(笠松)",
+        "owner": "三浦勝仁",
+        "breeder": "曾我博",
+        "bms": "フサイチコンコルド"
       },
       "horse_history": [
         [
@@ -545,8 +551,7 @@
           ""
         ]
       ],
-      "is_new_horse": false,
-      "is_freshly_scraped": true
+      "is_freshly_scraped": false
     },
     {
       "horse_id": "2023101064",

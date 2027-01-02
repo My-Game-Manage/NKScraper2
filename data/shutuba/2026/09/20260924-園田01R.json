@@ -8434,6 +8434,8 @@
     {
       "horse_id": "2018100803",
       "horse_name": "アークリオーソ",
+      "updated_at": "2027-01-01T18:31:15+09:00",
+      "missing_fields": [],
       "horse_prof": {
         "horse_name": "アークリオーソ",
         "horse_eng_name": "Arc Rioso",
@@ -8473,7 +8475,12 @@
         "dam_dam": {
           "name": "インヴァイト",
           "url": "https://db.netkeiba.com/horse/ped/000a00019e/"
-        }
+        },
+        "birth_date": "2018年5月25日",
+        "trainer": "諏訪貴正(兵庫)",
+        "owner": "赤澤仁司",
+        "breeder": "中川欽一",
+        "bms": "ウォーニング"
       },
       "horse_history": [
         [
@@ -11645,8 +11652,7 @@
           "2"
         ]
       ],
-      "is_new_horse": false,
-      "is_freshly_scraped": true
+      "is_freshly_scraped": false
     },
     {
       "horse_id": "2022103663",
